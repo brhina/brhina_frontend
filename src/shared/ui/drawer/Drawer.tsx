@@ -95,7 +95,7 @@ export function Drawer({
             )}
           >
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-slate-200 px-6 py-4.5 dark:border-slate-800">
+            <div className="shrink-0 flex items-start justify-between border-b border-slate-200 px-6 py-4.5 dark:border-slate-800">
               <div className="space-y-1">
                 {title && (
                   <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -124,7 +124,7 @@ export function Drawer({
 
             {/* Footer */}
             {footer && (
-              <div className="border-t border-slate-200 bg-slate-50/70 px-6 py-4 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="shrink-0 border-t border-slate-200 bg-slate-50/70 px-6 py-4 dark:border-slate-800 dark:bg-slate-900/70">
                 {footer}
               </div>
             )}

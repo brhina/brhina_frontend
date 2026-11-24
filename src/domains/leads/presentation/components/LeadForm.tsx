@@ -140,10 +140,10 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
                         : [...(field.value || []), srv.id];
                       field.onChange(next);
                     }}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border cursor-pointer active:scale-95 ${
                       isSelected
-                        ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500'
+                        ? 'bg-brand-500 text-white border-brand-500 shadow-xs'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-400'
                     }`}
                   >
                     {srv.label}
@@ -159,19 +159,21 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <Input
-            label="Your Name *"
-            placeholder="Jane Doe"
-            {...register('name', { required: 'Name is required' })}
+            label="Full Name"
+            required
+            placeholder="e.g. Jane Doe"
+            {...register('name', { required: 'Please enter your name' })}
             error={errors.name?.message}
           />
         </div>
         <div>
           <Input
-            label="Work Email *"
+            label="Work Email"
             type="email"
-            placeholder="jane@company.com"
+            required
+            placeholder="e.g. jane@company.com"
             {...register('email', {
-              required: 'Email is required',
+              required: 'Please enter your work email',
               pattern: {
                 value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
                 message: 'Invalid email address',
@@ -185,8 +187,8 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <Input
-            label="Company Name"
-            placeholder="Acme Global Inc."
+            label="Company / Organization"
+            placeholder="e.g. Acme Global Inc."
             {...register('company')}
           />
         </div>
@@ -194,7 +196,8 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
           <Input
             label="Phone Number"
             type="tel"
-            placeholder="+1 555 019 2831"
+            placeholder="e.g. +1 (555) 019-2831"
+            helperText="Optional — for fast proposal coordination"
             {...register('phone')}
           />
         </div>
@@ -203,7 +206,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
       {/* Budget & Timeline Selectors */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
         <div className="space-y-2">
-          <label className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
             Estimated Budget (USD)
           </label>
           <Controller
@@ -216,10 +219,10 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
                     key={opt.value}
                     type="button"
                     onClick={() => field.onChange(opt.value)}
-                    className={`py-2 px-3 text-xs font-semibold rounded-lg border text-center transition-all ${
+                    className={`py-2 px-3 text-xs font-semibold rounded-xl border text-center transition-all cursor-pointer active:scale-95 ${
                       field.value === opt.value
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-sm'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                        ? 'bg-brand-500 text-white border-brand-500 shadow-xs ring-2 ring-brand-500/20'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500/50'
                     }`}
                   >
                     {opt.label}
@@ -231,7 +234,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
             Target Delivery Timeline
           </label>
           <Controller
@@ -244,10 +247,10 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
                     key={opt.value}
                     type="button"
                     onClick={() => field.onChange(opt.value)}
-                    className={`py-2 px-3 text-xs font-semibold rounded-lg border text-center transition-all ${
+                    className={`py-2 px-3 text-xs font-semibold rounded-xl border text-center transition-all cursor-pointer active:scale-95 ${
                       field.value === opt.value
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                        ? 'bg-brand-500 text-white border-brand-500 shadow-xs ring-2 ring-brand-500/20'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500/50'
                     }`}
                   >
                     {opt.label}

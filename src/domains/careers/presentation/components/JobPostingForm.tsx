@@ -615,7 +615,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
       </div>
 
       {/* Form Submission Buttons */}
-      <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+      <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3">
         {onCancel && (
           <Button
             type="button"

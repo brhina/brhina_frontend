@@ -182,7 +182,7 @@ export function BlogPage() {
   };
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Hero Section */}
       <BlogHero
         totalArticles={blogData?.total ?? posts.length}

@@ -96,46 +96,54 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
       {/* Sender Details */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
-          label="Your Full Name *"
-          placeholder="David Vance"
-          {...register('name', { required: 'Name is required' })}
+          label="Full Name"
+          required
+          placeholder="e.g. David Vance"
+          {...register('name', { required: 'Please enter your full name' })}
           error={errors.name?.message}
         />
         <Input
-          label="Your Email Address *"
+          label="Email Address"
           type="email"
-          placeholder="david@example.com"
-          {...register('email', { required: 'Email is required' })}
+          required
+          placeholder="e.g. david@company.com"
+          {...register('email', { required: 'Please enter a valid work email' })}
           error={errors.email?.message}
         />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
-          label="Phone Number (Optional)"
+          label="Phone Number"
           type="tel"
-          placeholder="+1 555 234 5678"
+          placeholder="e.g. +1 (555) 234-5678"
+          helperText="Optional — for fast phone or WhatsApp outreach"
           {...register('phone')}
         />
         <Input
-          label="Subject / Topic *"
-          placeholder="Partnership inquiry, product inquiry..."
-          {...register('subject', { required: 'Subject is required' })}
+          label="Subject / Topic"
+          required
+          placeholder="e.g. Enterprise Cloud Architecture Consultation"
+          {...register('subject', { required: 'Please specify the subject or topic' })}
           error={errors.subject?.message}
         />
       </div>
 
       <div>
         <Textarea
-          label="How can we help? *"
+          label="How can we help?"
+          required
           rows={4}
-          placeholder="Provide details about your query or proposal..."
-          {...register('message', { required: 'Message is required' })}
+          placeholder="Tell us about your team, tech stack, timeline, or current technical bottlenecks..."
+          {...register('message', { required: 'Please provide some details so we can best assist you' })}
           error={errors.message?.message}
         />
       </div>
 
-      <div className="pt-2">
+      <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Our engineering team typically responds within 24 business hours.
+        </p>
         <Button
           type="submit"
           variant="primary"

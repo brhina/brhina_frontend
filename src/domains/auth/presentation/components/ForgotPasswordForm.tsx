@@ -88,23 +88,17 @@ export function ForgotPasswordForm({
         </p>
       </div>
 
-      <div>
-        <label
-          htmlFor="forgot-email"
-          className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
-        >
-          Work Email
-        </label>
-        <Input
-          id="forgot-email"
-          type="email"
-          placeholder="engineer@veyroo.tech"
-          autoComplete="email"
-          error={errors.email?.message}
-          {...register('email')}
-          leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
-        />
-      </div>
+      <Input
+        id="forgot-email"
+        label="Work Email"
+        required
+        type="email"
+        placeholder="engineer@veyroo.tech"
+        autoComplete="email"
+        error={errors.email?.message}
+        {...register('email')}
+        leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
+      />
 
       <div className="space-y-3 pt-1">
         <Button

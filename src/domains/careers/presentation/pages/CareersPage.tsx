@@ -99,7 +99,7 @@ export function CareersPage() {
   }, [jobs]);
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-10">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-10">
       {/* Header Banner */}
       <HeaderBanner
         badge="Autonomous Engineering & High Agency"

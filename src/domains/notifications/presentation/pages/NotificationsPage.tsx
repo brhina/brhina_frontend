@@ -71,7 +71,7 @@ export function NotificationsPage() {
   const unreadCount = notifications.filter((n) => n.status !== 'read').length;
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
       <HeaderBanner
         badge="Real-Time Broadcasts & Operational Alerts"

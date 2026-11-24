@@ -66,7 +66,7 @@ export function HomePage() {
       {/* Offering Highlights Section */}
       {!isLoadingSettings && (competenciesContent.badge || competenciesContent.title) && (
         <section className="py-20 bg-slate-50 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
-          <div className="w-full px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               {competenciesContent.badge && (
                 <Badge variant="brand" size="md">{competenciesContent.badge}</Badge>
@@ -117,7 +117,7 @@ export function HomePage() {
       {/* Engineering Process Section */}
       {!isLoadingSettings && !isLoadingProcess && (processContent.badge || processContent.title) && (
         <section className="py-20 bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80">
-          <div className="w-full px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <Badge variant="brand" size="md">
                 {processContent.badge}
@@ -162,7 +162,7 @@ export function HomePage() {
       {/* Client Testimonials Section */}
       {!isLoadingSettings && (testimonialsContent.badge || testimonialsContent.title) && (
         <section className="py-20 bg-slate-50 dark:bg-slate-900/40 border-b border-slate-200/80 dark:border-slate-800/80">
-          <div className="w-full px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               {testimonialsContent.badge && (
                 <Badge variant="brand" size="md">
@@ -215,7 +215,7 @@ export function HomePage() {
 
       {/* Newsletter Subscription Section */}
       <section className="py-20 bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div className="w-full px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
           <NewsletterBanner source="home_page" />
         </div>
       </section>
@@ -223,7 +223,7 @@ export function HomePage() {
       {/* Bottom CTA Section */}
       {!isLoadingSettings && cta.title && (
         <section className="py-20">
-          <div className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
             <div className="rounded-3xl border border-slate-200/90 bg-gradient-to-b from-slate-50 via-white to-slate-100/60 p-8 sm:p-16 text-slate-900 text-center space-y-6 dark:border-slate-800 dark:bg-radial dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 dark:text-white">
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 {cta.title}

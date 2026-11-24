@@ -195,7 +195,7 @@ export function ApplicationsPage() {
   };
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Page Header */}
       <div className="pb-6 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-2">

@@ -32,10 +32,10 @@ export function ContactTypePicker({
               key={topic.id}
               type="button"
               onClick={() => onChange(topic.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border cursor-pointer active:scale-95 ${
                 isSelected
-                  ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500'
+                  ? 'bg-brand-500 text-white border-brand-500 shadow-xs'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-400'
               }`}
             >
               {topic.label}

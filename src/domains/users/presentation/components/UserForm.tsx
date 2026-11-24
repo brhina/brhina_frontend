@@ -153,64 +153,49 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              First Name
-            </label>
-            <Input
-              placeholder="First name"
-              error={errors.firstName?.message}
-              {...register('firstName')}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Last Name
-            </label>
-            <Input
-              placeholder="Last name"
-              error={errors.lastName?.message}
-              {...register('lastName')}
-            />
-          </div>
+          <Input
+            label="First Name"
+            required
+            placeholder="e.g. David"
+            error={errors.firstName?.message}
+            {...register('firstName')}
+          />
+          <Input
+            label="Last Name"
+            required
+            placeholder="e.g. Vance"
+            error={errors.lastName?.message}
+            {...register('lastName')}
+          />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Email Address
-            </label>
-            <Input
-              type="email"
-              placeholder="email@veyroo.tech"
-              error={errors.email?.message}
-              {...register('email')}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Phone (Optional)
-            </label>
-            <Input
-              placeholder="+1 (555) 000-0000"
-              error={errors.phone?.message}
-              {...register('phone')}
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            {isEditing ? 'New Password (leave empty to keep current)' : 'Initial Password'}
-          </label>
           <Input
-            type="password"
-            placeholder={isEditing ? '••••••••••••' : 'Min. 8 characters'}
-            error={errors.password?.message}
-            {...register('password')}
-            leftIcon={<KeyRound className="h-4 w-4 text-slate-400" />}
+            label="Email Address"
+            type="email"
+            required
+            placeholder="email@veyroo.tech"
+            error={errors.email?.message}
+            {...register('email')}
+          />
+          <Input
+            label="Phone Number"
+            placeholder="+1 (555) 000-0000"
+            helperText="Optional"
+            error={errors.phone?.message}
+            {...register('phone')}
           />
         </div>
+
+        <Input
+          label={isEditing ? 'New Password' : 'Initial Password'}
+          required={!isEditing}
+          type="password"
+          placeholder={isEditing ? 'Leave empty to keep current password' : 'Min. 8 characters'}
+          error={errors.password?.message}
+          {...register('password')}
+          leftIcon={<KeyRound className="h-4 w-4 text-slate-400" />}
+        />
       </div>
 
       {/* Role & Status */}
@@ -298,8 +283,8 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
       </div>
 
       {/* Action Footer */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
-        <Button type="button" variant="outline" onClick={onCancel}>
+      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <Button type="button" variant="outline" onClick={onCancel} disabled={isPending}>
           Cancel
         </Button>
         <Button type="submit" variant="primary" isLoading={isPending}>

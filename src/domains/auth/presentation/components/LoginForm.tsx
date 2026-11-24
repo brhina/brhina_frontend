@@ -67,70 +67,60 @@ export function LoginForm({ onForgotPasswordClick, className = '' }: LoginFormPr
       )}
 
       {/* Email Field */}
-      <div>
-        <label
-          htmlFor="login-email"
-          className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
-        >
-          Work Email
-        </label>
-        <div className="relative">
-          <Input
-            id="login-email"
-            type="email"
-            placeholder="engineer@veyroo.tech"
-            autoComplete="email"
-            error={errors.email?.message}
-            {...register('email')}
-            leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
-          />
-        </div>
-      </div>
+      <Input
+        id="login-email"
+        label="Work Email"
+        required
+        type="email"
+        placeholder="engineer@veyroo.tech"
+        autoComplete="email"
+        error={errors.email?.message}
+        {...register('email')}
+        leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
+      />
 
       {/* Password Field */}
       <div>
         <div className="flex items-center justify-between mb-1.5">
           <label
             htmlFor="login-password"
-            className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors"
           >
-            Password
+            Password <span className="ml-1 text-brand-500 font-bold">*</span>
           </label>
           {onForgotPasswordClick && (
             <button
               type="button"
               onClick={onForgotPasswordClick}
-              className="text-xs font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 transition-colors focus:outline-none"
+              className="text-xs font-medium text-brand-600 hover:text-brand-500 dark:text-brand-400 transition-colors focus:outline-none cursor-pointer"
             >
               Forgot password?
             </button>
           )}
         </div>
-        <div className="relative">
-          <Input
-            id="login-password"
-            type={showPassword ? 'text' : 'password'}
-            placeholder="••••••••••••"
-            autoComplete="current-password"
-            error={errors.password?.message}
-            {...register('password')}
-            leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
-            rightIcon={
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors focus:outline-none"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-              >
-                {showPassword ? (
-                  <EyeOff className="h-4 w-4" />
-                ) : (
-                  <Eye className="h-4 w-4" />
-                )}
-              </button>
-            }
-          />
-        </div>
+        <Input
+          id="login-password"
+          type={showPassword ? 'text' : 'password'}
+          placeholder="••••••••••••"
+          autoComplete="current-password"
+          error={errors.password?.message}
+          {...register('password')}
+          leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
+          rightIcon={
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors focus:outline-none cursor-pointer"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+            </button>
+          }
+        />
       </div>
 
       {/* Submit Button */}

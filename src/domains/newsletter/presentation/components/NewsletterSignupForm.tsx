@@ -140,7 +140,7 @@ export function NewsletterSignupForm({
       {/* Topic Tag Selector */}
       <div className="space-y-1.5">
         <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-brand-600" />
+          <Sparkles className="w-3.5 h-3.5 text-brand-500" />
           Technical Focus Areas
         </label>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -151,10 +151,10 @@ export function NewsletterSignupForm({
                 key={t.id}
                 type="button"
                 onClick={() => toggleTag(t.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border cursor-pointer active:scale-95 ${
                   isSelected
-                    ? 'bg-brand-600 text-white border-brand-600'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500'
+                    ? 'bg-brand-500 text-white border-brand-500 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-400'
                 }`}
               >
                 {t.label}
@@ -166,15 +166,17 @@ export function NewsletterSignupForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
-          label="First Name (Optional)"
-          placeholder="David"
+          label="First Name"
+          placeholder="e.g. David"
+          helperText="Optional"
           {...register('firstName')}
         />
         <Input
-          label="Work Email *"
+          label="Work Email"
           type="email"
-          placeholder="david@company.com"
-          {...register('email', { required: 'Email is required' })}
+          required
+          placeholder="e.g. david@company.com"
+          {...register('email', { required: 'Please enter your work email' })}
           error={errors.email?.message}
         />
       </div>

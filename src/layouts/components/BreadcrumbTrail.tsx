@@ -77,7 +77,7 @@ export function BreadcrumbTrail({ className = '' }: BreadcrumbTrailProps) {
   return (
     <div
       aria-label="Breadcrumb navigation wrapper"
-      className={`w-full px-4 sm:px-6 lg:px-8 pt-4 pb-1 ${className}`}
+      className={`max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 pb-1 ${className}`}
     >
       <Breadcrumb items={items} />
     </div>

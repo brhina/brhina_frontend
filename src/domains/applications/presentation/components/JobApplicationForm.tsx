@@ -3,6 +3,7 @@ import { useApplyForJob } from '../../application/use-cases/useApplyForJob';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
+import { Select } from '@/shared/ui/select';
 import {
   FileText,
   CheckCircle2,
@@ -216,86 +217,59 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
       {currentStep === 1 && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                First Name *
-              </label>
-              <Input
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                placeholder="Ada"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Last Name *
-              </label>
-              <Input
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                placeholder="Lovelace"
-                required
-              />
-            </div>
+            <Input
+              label="First Name"
+              required
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              placeholder="e.g. Ada"
+            />
+            <Input
+              label="Last Name"
+              required
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              placeholder="e.g. Lovelace"
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Email Address *
-              </label>
-              <Input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="ada@example.com"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Phone Number
-              </label>
-              <Input
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+254 712 345 678"
-              />
-            </div>
+            <Input
+              label="Email Address"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="e.g. ada@example.com"
+            />
+            <Input
+              label="Phone Number"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="e.g. +1 (415) 555-0199"
+              helperText="Optional — for fast recruiter scheduling"
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                LinkedIn Profile URL
-              </label>
-              <Input
-                value={linkedinUrl}
-                onChange={(e) => setLinkedinUrl(e.target.value)}
-                placeholder="https://linkedin.com/in/ada"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                GitHub URL
-              </label>
-              <Input
-                value={githubUrl}
-                onChange={(e) => setGithubUrl(e.target.value)}
-                placeholder="https://github.com/ada"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Portfolio / Personal Website
-              </label>
-              <Input
-                value={portfolioUrl}
-                onChange={(e) => setPortfolioUrl(e.target.value)}
-                placeholder="https://ada.dev"
-              />
-            </div>
+            <Input
+              label="LinkedIn URL"
+              value={linkedinUrl}
+              onChange={(e) => setLinkedinUrl(e.target.value)}
+              placeholder="https://linkedin.com/in/ada"
+            />
+            <Input
+              label="GitHub URL"
+              value={githubUrl}
+              onChange={(e) => setGithubUrl(e.target.value)}
+              placeholder="https://github.com/ada"
+            />
+            <Input
+              label="Portfolio / Website"
+              value={portfolioUrl}
+              onChange={(e) => setPortfolioUrl(e.target.value)}
+              placeholder="https://ada.dev"
+            />
           </div>
         </div>
       )}
@@ -304,68 +278,48 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
       {currentStep === 2 && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Years of Relevant Experience
-              </label>
-              <Input
-                type="number"
-                min="0"
-                value={yearsOfExperience}
-                onChange={(e) => setYearsOfExperience(e.target.value)}
-                placeholder="5"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Current / Most Recent Company
-              </label>
-              <Input
-                value={currentCompany}
-                onChange={(e) => setCurrentCompany(e.target.value)}
-                placeholder="e.g. Distributed Labs Inc."
-              />
-            </div>
+            <Input
+              label="Years of Relevant Experience"
+              type="number"
+              min="0"
+              value={yearsOfExperience}
+              onChange={(e) => setYearsOfExperience(e.target.value)}
+              placeholder="e.g. 5"
+            />
+            <Input
+              label="Current / Most Recent Company"
+              value={currentCompany}
+              onChange={(e) => setCurrentCompany(e.target.value)}
+              placeholder="e.g. Distributed Labs Inc."
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Expected Monthly Salary (USD)
-              </label>
-              <Input
-                type="number"
-                value={expectedSalary}
-                onChange={(e) => setExpectedSalary(e.target.value)}
-                placeholder="6000"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Notice Period / Availability
-              </label>
-              <select
-                value={noticePeriod}
-                onChange={(e) => setNoticePeriod(e.target.value)}
-                className="w-full h-10 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-              >
-                <option value="Immediately">Immediately (No notice)</option>
-                <option value="2 weeks">2 Weeks</option>
-                <option value="1 month">1 Month</option>
-                <option value="2 months">2 Months</option>
-                <option value="3 months+">3 Months or more</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Referred By (Optional)
-              </label>
-              <Input
-                value={referredBy}
-                onChange={(e) => setReferredBy(e.target.value)}
-                placeholder="Colleague or friend at Veyroo Tech"
-              />
-            </div>
+            <Input
+              label="Expected Monthly Salary (USD)"
+              type="number"
+              value={expectedSalary}
+              onChange={(e) => setExpectedSalary(e.target.value)}
+              placeholder="e.g. 6000"
+            />
+            <Select
+              label="Notice Period / Availability"
+              value={noticePeriod}
+              onChange={(e) => setNoticePeriod(e.target.value)}
+              options={[
+                { value: 'Immediately', label: 'Immediately (No notice)' },
+                { value: '2 weeks', label: '2 Weeks' },
+                { value: '1 month', label: '1 Month' },
+                { value: '2 months', label: '2 Months' },
+                { value: '3 months+', label: '3 Months or more' },
+              ]}
+            />
+            <Input
+              label="Referred By (Optional)"
+              value={referredBy}
+              onChange={(e) => setReferredBy(e.target.value)}
+              placeholder="Colleague or friend at Veyroo"
+            />
           </div>
         </div>
       )}
@@ -397,27 +351,25 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
 
             {/* Alternative Direct URL option */}
             <div className="pt-3">
-              <label className="block text-2xs text-slate-500 dark:text-slate-400 mb-1">
-                Or paste a direct URL to your hosted resume (e.g. Google Drive, Dropbox, Portfolio):
-              </label>
               <Input
+                label="Or paste a direct URL to your hosted resume"
                 value={resumeUrl}
                 onChange={(e) => setResumeUrl(e.target.value)}
                 placeholder="https://drive.google.com/file/d/.../view"
+                helperText="Google Drive, Dropbox, or personal portfolio PDF link"
               />
             </div>
           </div>
 
           {/* Cover Letter */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-              Cover Letter / Personal Note (Optional)
-            </label>
             <Textarea
+              label="Cover Letter / Personal Note"
               value={coverLetter}
               onChange={(e) => setCoverLetter(e.target.value)}
               placeholder="Tell us what excites you about this role, your recent architectural wins, or what you bring to the team..."
               rows={4}
+              helperText="Optional — tell us about yourself"
             />
           </div>
         </div>

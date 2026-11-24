@@ -19,7 +19,7 @@ export function LeadsPage() {
   const { exportCsv, isExporting } = useExportLeads();
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* AUTHORIZED STAFF CRM HEADER */}
       {canViewCRM ? (
         <div className="space-y-6">

@@ -93,7 +93,7 @@ export function ConsultationCalendar({
         <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
           Select Preferred Date
         </label>
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none snap-x sm:grid sm:grid-cols-5 sm:gap-2.5 sm:overflow-visible sm:pb-0">
           {availableDates.map((item) => {
             const isSelected = selectedDate === item.dateString;
             return (
@@ -101,10 +101,10 @@ export function ConsultationCalendar({
                 key={item.dateString}
                 type="button"
                 onClick={() => onSelectDate(item.dateString)}
-                className={`py-3 px-2 rounded-2xl border text-center transition-all ${
+                className={`min-w-[76px] sm:min-w-0 snap-start py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer active:scale-95 shrink-0 sm:shrink ${
                   isSelected
-                    ? 'bg-brand-600 text-white border-brand-600 shadow-md ring-2 ring-brand-500/20'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                    ? 'bg-brand-500 text-white border-brand-500 shadow-md ring-2 ring-brand-500/20'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500/50'
                 }`}
               >
                 <div className={`text-[10px] font-bold uppercase tracking-wider ${isSelected ? 'text-brand-100' : 'text-slate-400'}`}>
@@ -113,7 +113,7 @@ export function ConsultationCalendar({
                 <div className="text-lg font-extrabold my-0.5 leading-none">
                   {item.dayNumber}
                 </div>
-                <div className={`text-[11px] font-medium ${isSelected ? 'text-brand-200' : 'text-slate-500'}`}>
+                <div className={`text-[11px] font-medium ${isSelected ? 'text-brand-100' : 'text-slate-500'}`}>
                   {item.monthName}
                 </div>
               </button>
@@ -125,7 +125,7 @@ export function ConsultationCalendar({
       {/* Time Slot Picker */}
       <div className="space-y-2">
         <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-brand-600" />
+          <Clock className="w-3.5 h-3.5 text-brand-500" />
           Select Preferred Slot ({timezone.split('/')[1]?.replace('_', ' ') || timezone})
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -136,10 +136,10 @@ export function ConsultationCalendar({
                 key={time}
                 type="button"
                 onClick={() => onSelectTime(time)}
-                className={`py-2.5 px-3 rounded-xl border text-center text-xs font-semibold transition-all ${
+                className={`py-2.5 px-3 rounded-xl border text-center text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
                   isSelected
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400'
+                    ? 'bg-brand-500 text-white border-brand-500 shadow-xs ring-2 ring-brand-500/20'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500/50'
                 }`}
               >
                 {time}

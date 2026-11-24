@@ -239,10 +239,10 @@ export function ConsultationBookingForm({
         {isTraining && (
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-2">
             <label className={`${SECTION_LABEL_CLASS} flex items-center gap-1.5`}>
-              <Users className="w-3.5 h-3.5 text-brand-600" />
+              <Users className="w-3.5 h-3.5 text-brand-500" />
               Target Engineering Team Size
             </label>
-            <div className="grid grid-cols-4 gap-2 pt-1">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
               {[
                 { value: 5, label: 'Small Team (1-5)' },
                 { value: 12, label: 'Core Team (6-15)' },
@@ -253,9 +253,9 @@ export function ConsultationBookingForm({
                   key={tier.value}
                   type="button"
                   onClick={() => setValue('attendeesCount', tier.value)}
-                  className={`py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer ${
+                  className={`py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer active:scale-95 ${
                     selectedAttendees === tier.value
-                      ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+                      ? 'bg-brand-500 text-white border-brand-500 shadow-xs'
                       : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-brand-500'
                   }`}
                 >
@@ -271,23 +271,26 @@ export function ConsultationBookingForm({
           <h4 className={SECTION_LABEL_CLASS}>Contact Details</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
-              label="Your Full Name *"
-              placeholder="Sarah Johnson"
-              {...register('name', { required: 'Name is required' })}
+              label="Your Full Name"
+              required
+              placeholder="e.g. Sarah Johnson"
+              {...register('name', { required: 'Please enter your full name' })}
               error={errors.name?.message}
             />
             <Input
-              label="Work Email *"
+              label="Work Email"
               type="email"
-              placeholder="sarah@techcorp.com"
-              {...register('email', { required: 'Email is required' })}
+              required
+              placeholder="e.g. sarah@techcorp.com"
+              {...register('email', { required: 'Please enter a valid work email' })}
               error={errors.email?.message}
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
-              label={isTraining ? 'Company / Organization *' : 'Company / Organization'}
-              placeholder="TechCorp Inc."
+              label="Company / Organization"
+              required={isTraining}
+              placeholder="e.g. TechCorp Inc."
               {...register('company', {
                 required: isTraining ? 'Company name is required for training sessions' : false,
               })}
@@ -296,7 +299,8 @@ export function ConsultationBookingForm({
             <Input
               label="Phone Number"
               type="tel"
-              placeholder="+1 415 555 2671"
+              placeholder="e.g. +1 (415) 555-2671"
+              helperText="Optional — for urgent coordination"
               {...register('phone')}
             />
           </div>
@@ -332,7 +336,7 @@ export function ConsultationBookingForm({
                       }}
                       className={`w-full p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-brand-600 bg-brand-50/70 dark:bg-brand-950/40 ring-2 ring-brand-500/20 shadow-sm'
+                          ? 'border-brand-500 bg-brand-500/10 dark:bg-brand-950/40 ring-1 ring-brand-500/30 shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
@@ -355,7 +359,8 @@ export function ConsultationBookingForm({
               </div>
 
               <Textarea
-                label="Team Skill Gaps & Specific Learning Goals *"
+                label="Team Skill Gaps & Specific Learning Goals"
+                required
                 rows={4}
                 placeholder="Describe your engineers' current proficiency, specific technologies, architecture challenges, or specific scenarios you want covered in live sandbox labs..."
                 {...register('projectDescription', {
@@ -378,7 +383,8 @@ export function ConsultationBookingForm({
               />
 
               <Textarea
-                label="Project Objectives & Technical Scope *"
+                label="Project Objectives & Technical Scope"
+                required
                 rows={4}
                 placeholder="Describe your current software platform, target cloud infrastructure, scaling challenges, or tech stack requirements..."
                 {...register('projectDescription', {
@@ -440,16 +446,16 @@ export function ConsultationBookingForm({
                           : MeetingType.VIDEO,
                       );
                     }}
-                    className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer active:scale-95 ${
                       isSelected
-                        ? 'border-brand-600 bg-brand-50/70 dark:bg-brand-950/40 ring-2 ring-brand-500/20 shadow-sm'
+                        ? 'border-brand-500 bg-brand-500/10 dark:bg-brand-950/40 ring-1 ring-brand-500/30 shadow-xs'
                         : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center mb-2 ${
                         isSelected
-                          ? 'bg-brand-600 text-white'
+                          ? 'bg-brand-500 text-white'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
@@ -495,12 +501,16 @@ export function ConsultationBookingForm({
         </div>
 
         {/* Submit */}
-        <div className="pt-4 flex justify-end border-t border-slate-200 dark:border-slate-800">
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
+          <p className="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
+            Confirmation coordinates and calendar invite dispatched upon booking.
+          </p>
           <Button
             type="submit"
             variant="primary"
             size="lg"
             isLoading={bookConsultation.isPending}
+            className="w-full sm:w-auto"
           >
             {isTraining ? 'Confirm & Reserve Training Workshop' : 'Confirm & Reserve Consultation'}
           </Button>
