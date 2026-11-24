@@ -8,6 +8,8 @@ export interface SettingsFormProps {
   activeCategory: string;
   categoryTitle: string;
   categoryDescription?: string;
+  categoryIcon?: React.ComponentType<{ className?: string }>;
+  clusterName?: string;
   settings: SettingEntity[];
   defaults?: Record<string, unknown>;
   onSave: (updates: Record<string, unknown>) => Promise<void>;
@@ -21,6 +23,8 @@ export interface SettingsFormProps {
 export function SettingsForm({
   categoryTitle,
   categoryDescription,
+  categoryIcon,
+  clusterName,
   settings,
   defaults,
   onSave,
@@ -120,6 +124,8 @@ export function SettingsForm({
       <SettingGroup
         title={categoryTitle}
         description={categoryDescription}
+        icon={categoryIcon}
+        clusterName={clusterName}
         settings={settings}
         values={formValues}
         defaults={defaults}
