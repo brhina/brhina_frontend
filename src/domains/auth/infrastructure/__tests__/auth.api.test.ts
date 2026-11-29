@@ -23,9 +23,9 @@ describe('authApi', () => {
         user: {
           id: 'cly123456',
           email: 'engineer@veyroo.tech',
-          firstName: 'Kanzen',
+          firstName: 'Veyroo',
           lastName: 'Engineer',
-          fullName: 'Kanzen Engineer',
+          fullName: 'Veyroo Engineer',
           isAdmin: true,
           permissions: ['admin:all'],
           status: 'active',

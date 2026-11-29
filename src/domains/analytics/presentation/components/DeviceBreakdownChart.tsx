@@ -10,18 +10,18 @@ import {
 } from 'recharts';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/ui/card';
 import { cn } from '@/shared/utils/cn';
+import { VEYROO_CHART_PALETTE, useChartTheme } from '../utils/chartTheme';
 
 export interface DeviceBreakdownChartProps {
   devices?: Array<{ device: string; count: number; percentage: number }>;
   className?: string;
 }
 
-const COLORS = ['#6366f1', '#06b6d4', '#10b981', '#f59e0b'];
-
 export function DeviceBreakdownChart({
   devices,
   className = '',
 }: DeviceBreakdownChartProps) {
+  const { gridStroke, tickColor, tooltipStyle } = useChartTheme();
   const data = (devices || []).map((d) => ({
     device: (d.device || 'Desktop').toUpperCase(),
     count: d.count,
@@ -50,31 +50,28 @@ export function DeviceBreakdownChart({
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.2} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridStroke} opacity={0.25} />
                 <XAxis
                   dataKey="device"
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tick={{ fill: tickColor, fontSize: 11 }}
                 />
                 <YAxis
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tick={{ fill: tickColor, fontSize: 11 }}
                 />
                 <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#0f172a',
-                    border: '1px solid #1e293b',
-                    borderRadius: '0.75rem',
-                    fontSize: '0.75rem',
-                    color: '#f8fafc',
-                  }}
+                  contentStyle={tooltipStyle}
                   formatter={(val: any) => [`${val} visitors`, 'Volume']}
                 />
                 <Bar dataKey="count" radius={[6, 6, 0, 0]}>
                   {data.map((_, index) => (
-                    <Cell key={`bar-${index}`} fill={COLORS[index % COLORS.length]} />
+                    <Cell
+                      key={`bar-${index}`}
+                      fill={VEYROO_CHART_PALETTE[index % VEYROO_CHART_PALETTE.length]}
+                    />
                   ))}
                 </Bar>
               </BarChart>

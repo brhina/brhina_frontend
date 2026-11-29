@@ -45,7 +45,7 @@ export function ResetPasswordPage() {
   if (!token) {
     return (
       <Card className="w-full text-center p-6 border-slate-200 dark:border-slate-800">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400 mb-4">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-400 mb-4">
           <AlertTriangle className="h-6 w-6" />
         </div>
         <CardTitle className="text-xl font-bold">Invalid Reset Token</CardTitle>

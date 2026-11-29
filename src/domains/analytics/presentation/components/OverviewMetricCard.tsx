@@ -57,7 +57,7 @@ export function OverviewMetricCard({
                 trend === 'up'
                   ? 'text-brand-600 dark:text-brand-400'
                   : trend === 'down'
-                    ? 'text-rose-600 dark:text-rose-400'
+                    ? 'text-red-600 dark:text-red-400'
                     : 'text-slate-500 dark:text-slate-400',
               )}
             >

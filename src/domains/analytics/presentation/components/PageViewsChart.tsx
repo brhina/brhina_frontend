@@ -9,6 +9,7 @@ import {
 } from 'recharts';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/ui/card';
 import { cn } from '@/shared/utils/cn';
+import { useChartTheme } from '../utils/chartTheme';
 
 export interface PageViewsChartProps {
   totalViews?: number;
@@ -51,6 +52,7 @@ export function PageViewsChart({
   data,
   className = '',
 }: PageViewsChartProps) {
+  const { gridStroke, tickColor, tooltipStyle } = useChartTheme();
   const chartData =
     data && data.length > 0
       ? data
@@ -74,7 +76,7 @@ export function PageViewsChart({
               <span className="text-slate-600 dark:text-slate-300">Page Views</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-400" />
+              <span className="h-2.5 w-2.5 rounded-full bg-slate-500" />
               <span className="text-slate-600 dark:text-slate-300">Unique Visitors</span>
             </div>
           </div>
@@ -85,53 +87,35 @@ export function PageViewsChart({
         <div className="h-72 w-full pt-2">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-              <defs>
-                <linearGradient id="viewsGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f97316" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#f97316" stopOpacity={0.0} />
-                </linearGradient>
-                <linearGradient id="visitorsGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#fb923c" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#fb923c" stopOpacity={0.0} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.2} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridStroke} opacity={0.25} />
               <XAxis
                 dataKey="date"
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
+                tick={{ fill: tickColor, fontSize: 11 }}
               />
               <YAxis
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
+                tick={{ fill: tickColor, fontSize: 11 }}
               />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: '#0f172a',
-                  border: '1px solid #1e293b',
-                  borderRadius: '0.75rem',
-                  fontSize: '0.75rem',
-                  color: '#f8fafc',
-                }}
-              />
+              <Tooltip contentStyle={tooltipStyle} />
               <Area
                 type="monotone"
                 dataKey="views"
                 stroke="#f97316"
                 strokeWidth={2}
-                fillOpacity={1}
-                fill="url(#viewsGradient)"
+                fillOpacity={0.14}
+                fill="#f97316"
                 name="Page Views"
               />
               <Area
                 type="monotone"
                 dataKey="visitors"
-                stroke="#fb923c"
+                stroke="#64748b"
                 strokeWidth={2}
-                fillOpacity={1}
-                fill="url(#visitorsGradient)"
+                fillOpacity={0.12}
+                fill="#64748b"
                 name="Unique Visitors"
               />
             </AreaChart>

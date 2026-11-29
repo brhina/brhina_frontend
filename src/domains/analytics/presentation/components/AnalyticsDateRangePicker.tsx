@@ -1,3 +1,4 @@
+import { FilterSelect } from '@/shared/ui/filter';
 import { cn } from '@/shared/utils/cn';
 
 export interface AnalyticsDateRangePickerProps {
@@ -18,33 +19,16 @@ export function AnalyticsDateRangePicker({
   className = '',
 }: AnalyticsDateRangePickerProps) {
   return (
-    <div
-      role="group"
-      aria-label="Analytics date range filter"
-      className={cn(
-        'inline-flex items-center rounded-xl bg-slate-100 p-1 dark:bg-slate-800',
-        className,
-      )}
-    >
-      {RANGES.map((range) => {
-        const isSelected = value === range.value;
-        return (
-          <button
-            key={range.value}
-            type="button"
-            onClick={() => onChange(range.value)}
-            className={cn(
-              'rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer',
-              isSelected
-                ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
-                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white',
-            )}
-            aria-pressed={isSelected}
-          >
-            {range.label}
-          </button>
-        );
-      })}
+    <div className={cn('w-full sm:w-44', className)}>
+      <FilterSelect
+        aria-label="Analytics date range filter"
+        value={String(value)}
+        onChange={(e) => onChange(Number(e.target.value))}
+        options={RANGES.map((range) => ({
+          value: String(range.value),
+          label: range.label,
+        }))}
+      />
     </div>
   );
 }

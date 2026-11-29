@@ -15,7 +15,6 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/shared/ui/card';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 import {
@@ -294,18 +293,17 @@ export function ApplicationsPage() {
               </Link>
             }
           >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 pt-2">
               <FilterGroup label="Pipeline Stage" count={statusFilter !== 'all' ? 1 : undefined}>
-                <div className="flex flex-wrap gap-1.5">
-                  {STAGE_TABS.map((stage) => (
-                    <FilterPill
-                      key={stage.id}
-                      label={stage.label}
-                      isActive={statusFilter === stage.id}
-                      onClick={() => setStatusFilter(stage.id)}
-                    />
-                  ))}
-                </div>
+                <FilterSelect
+                  aria-label="Filter candidates by pipeline stage"
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value as ApplicationStatus | 'all')}
+                  options={STAGE_TABS.map((stage) => ({
+                    value: stage.id,
+                    label: stage.label,
+                  }))}
+                />
               </FilterGroup>
 
               <FilterGroup label="Sort Candidates" count={sortBy !== 'newest' ? 1 : undefined}>

@@ -299,7 +299,7 @@ export const ApplicationDetailPanel: React.FC<ApplicationDetailPanelProps> = ({
             size="sm"
             onClick={() => handleStatusChange('rejected')}
             disabled={isPending || application.status === 'rejected'}
-            className="text-xs text-rose-600 border-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+            className="text-xs text-red-600 border-red-200 hover:bg-red-50 dark:text-red-400 dark:border-red-900/60 dark:hover:bg-red-950/40"
           >
             Reject
           </Button>

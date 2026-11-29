@@ -49,7 +49,7 @@ export function AnalyticsPage() {
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
           <AnalyticsDateRangePicker
             value={rangeDays}
             onChange={(days) => setRangeDays(days)}

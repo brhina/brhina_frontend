@@ -27,12 +27,12 @@ export function AuditChangeDiff({ changes, className = '' }: AuditChangeDiffProp
     <div className={cn('space-y-4 text-xs font-mono', className)}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Before Column */}
-        <div className="rounded-xl border border-rose-200 bg-rose-50/30 p-3 dark:border-rose-900/40 dark:bg-rose-950/20">
-          <div className="flex items-center justify-between pb-2 border-b border-rose-200/80 dark:border-rose-900/50 mb-2">
-            <span className="font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 text-[11px]">
+        <div className="rounded-xl border border-red-200 bg-red-50/30 p-3 dark:border-red-900/40 dark:bg-red-950/20">
+          <div className="flex items-center justify-between pb-2 border-b border-red-200/80 dark:border-red-900/50 mb-2">
+            <span className="font-bold uppercase tracking-wider text-red-700 dark:text-red-300 text-[11px]">
               Previous State (Before)
             </span>
-            <span className="text-[10px] text-rose-500">
+            <span className="text-[10px] text-red-500">
               {before ? `${Object.keys(before).length} fields` : 'None / New record'}
             </span>
           </div>
@@ -83,7 +83,7 @@ export function AuditChangeDiff({ changes, className = '' }: AuditChangeDiffProp
                     {key}:
                   </span>
                   <div className="flex items-center gap-2 text-right">
-                    <span className="text-rose-600 dark:text-rose-400 line-through truncate max-w-[150px]">
+                    <span className="text-red-600 dark:text-red-400 line-through truncate max-w-[150px]">
                       {valBefore !== undefined ? JSON.stringify(valBefore) : '—'}
                     </span>
                     <span>→</span>

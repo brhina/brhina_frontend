@@ -9,18 +9,18 @@ import {
 import type { LeadSourceMetric } from '../../domain/entities/analytics-event.entity';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/ui/card';
 import { cn } from '@/shared/utils/cn';
+import { VEYROO_CHART_PALETTE, useChartTheme } from '../utils/chartTheme';
 
 export interface TrafficSourcesPieChartProps {
   sources?: LeadSourceMetric[];
   className?: string;
 }
 
-const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#06b6d4', '#8b5cf6'];
-
 export function TrafficSourcesPieChart({
   sources,
   className = '',
 }: TrafficSourcesPieChartProps) {
+  const { legendColor, tooltipStyle } = useChartTheme();
   const data = (sources || []).map((s) => ({
     name: (s.source || 'Direct').replace('_', ' ').toUpperCase(),
     value: s.leadCount,
@@ -60,23 +60,15 @@ export function TrafficSourcesPieChart({
                   {data.map((_, index) => (
                     <Cell
                       key={`cell-${index}`}
-                      fill={COLORS[index % COLORS.length]}
+                      fill={VEYROO_CHART_PALETTE[index % VEYROO_CHART_PALETTE.length]}
                     />
                   ))}
                 </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#0f172a',
-                    border: '1px solid #1e293b',
-                    borderRadius: '0.75rem',
-                    fontSize: '0.75rem',
-                    color: '#f8fafc',
-                  }}
-                />
+                <Tooltip contentStyle={tooltipStyle} />
                 <Legend
                   verticalAlign="bottom"
                   iconType="circle"
-                  wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }}
+                  wrapperStyle={{ fontSize: '11px', paddingTop: '10px', color: legendColor }}
                 />
               </PieChart>
             </ResponsiveContainer>
