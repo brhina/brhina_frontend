@@ -213,7 +213,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
             control={control}
             name="budget"
             render={({ field }) => (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
                 {BUDGET_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
@@ -241,7 +241,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
             control={control}
             name="timeline"
             render={({ field }) => (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
                 {TIMELINE_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}

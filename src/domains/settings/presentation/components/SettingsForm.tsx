@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import type { SettingEntity } from '../../domain/entities/setting.entity';
 import { SettingGroup } from './SettingGroup';
 import { Button } from '@/shared/ui/button';
@@ -20,7 +20,19 @@ export interface SettingsFormProps {
   className?: string;
 }
 
+function valuesEqual(a: unknown, b: unknown): boolean {
+  if (typeof a === 'object' || typeof b === 'object') {
+    try {
+      return JSON.stringify(a) === JSON.stringify(b);
+    } catch {
+      return a === b;
+    }
+  }
+  return a === b;
+}
+
 export function SettingsForm({
+  activeCategory,
   categoryTitle,
   categoryDescription,
   categoryIcon,
@@ -34,68 +46,54 @@ export function SettingsForm({
   isSaving = false,
   className = '',
 }: SettingsFormProps) {
-  const [formValues, setFormValues] = useState<Record<string, unknown>>({});
-  const [dirtyKeys, setDirtyKeys] = useState<Set<string>>(new Set());
+  const [draftEdits, setDraftEdits] = useState<Record<string, unknown>>({});
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  useEffect(() => {
-    const initialMap: Record<string, unknown> = {};
+  const formValues = useMemo(() => {
+    const map: Record<string, unknown> = {};
     for (const s of settings) {
-      initialMap[s.key] = s.value;
+      map[s.key] = Object.prototype.hasOwnProperty.call(draftEdits, s.key)
+        ? draftEdits[s.key]
+        : s.value;
     }
-    setFormValues(initialMap);
-    setDirtyKeys(new Set());
-    setSaveSuccess(false);
-  }, [settings]);
+    return map;
+  }, [settings, draftEdits]);
 
-  const handleFieldChange = (key: string, newValue: unknown) => {
-    setFormValues((prev) => ({ ...prev, [key]: newValue }));
-
-    const originalSetting = settings.find((s) => s.key === key);
-    const isActuallyDifferent = (() => {
-      if (!originalSetting) return true;
-      if (typeof newValue === 'object') {
-        try {
-          return JSON.stringify(newValue) !== JSON.stringify(originalSetting.value);
-        } catch {
-          return newValue !== originalSetting.value;
+  const dirtyKeys = useMemo(() => {
+    const dirty = new Set<string>();
+    for (const s of settings) {
+      if (Object.prototype.hasOwnProperty.call(draftEdits, s.key)) {
+        if (!valuesEqual(draftEdits[s.key], s.value)) {
+          dirty.add(s.key);
         }
       }
-      return newValue !== originalSetting.value;
-    })();
+    }
+    return dirty;
+  }, [settings, draftEdits]);
 
-    setDirtyKeys((prev) => {
-      const next = new Set(prev);
-      if (isActuallyDifferent) {
-        next.add(key);
-      } else {
-        next.delete(key);
+  const handleFieldChange = (key: string, newValue: unknown) => {
+    const originalSetting = settings.find((s) => s.key === key);
+    setDraftEdits((prev) => {
+      if (originalSetting && valuesEqual(newValue, originalSetting.value)) {
+        const next = { ...prev };
+        delete next[key];
+        return next;
       }
-      return next;
+      return { ...prev, [key]: newValue };
     });
-
     setSaveSuccess(false);
   };
 
   const handleSingleReset = (key: string) => {
-    const originalSetting = settings.find((s) => s.key === key);
-    if (!originalSetting) return;
-
-    setFormValues((prev) => ({ ...prev, [key]: originalSetting.value }));
-    setDirtyKeys((prev) => {
-      const next = new Set(prev);
-      next.delete(key);
+    setDraftEdits((prev) => {
+      const next = { ...prev };
+      delete next[key];
       return next;
     });
   };
 
   const handleResetAll = () => {
-    const initialMap: Record<string, unknown> = {};
-    for (const s of settings) {
-      initialMap[s.key] = s.value;
-    }
-    setFormValues(initialMap);
-    setDirtyKeys(new Set());
+    setDraftEdits({});
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -109,7 +107,7 @@ export function SettingsForm({
 
     try {
       await onSave(updates);
-      setDirtyKeys(new Set());
+      setDraftEdits({});
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 4000);
     } catch {
@@ -122,6 +120,7 @@ export function SettingsForm({
   return (
     <form onSubmit={handleSubmit} className={cn('space-y-6', className)}>
       <SettingGroup
+        activeCategory={activeCategory}
         title={categoryTitle}
         description={categoryDescription}
         icon={categoryIcon}

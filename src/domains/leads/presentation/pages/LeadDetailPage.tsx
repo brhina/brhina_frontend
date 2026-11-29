@@ -104,7 +104,7 @@ export function LeadDetailPage() {
   };
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Top Action Header */}
       <div className="flex items-center justify-end pb-4 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-2">
@@ -279,7 +279,7 @@ export function LeadDetailPage() {
             <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               Change Pipeline Stage
             </h3>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
               {[LeadStatus.NEW, LeadStatus.CONTACTED, LeadStatus.QUALIFIED, LeadStatus.DISQUALIFIED].map((st) => (
                 <Button
                   key={st}

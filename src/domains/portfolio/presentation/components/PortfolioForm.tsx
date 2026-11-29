@@ -344,7 +344,7 @@ export function PortfolioForm({
               <button
                 type="button"
                 onClick={() => handleRemoveMetric(idx)}
-                className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                className="p-1.5 rounded-md text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
                 title="Remove Metric"
               >
                 <Trash2 className="h-4 w-4" />

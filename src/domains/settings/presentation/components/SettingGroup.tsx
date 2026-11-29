@@ -1,13 +1,17 @@
 import { useState, useMemo } from 'react';
 import type { SettingEntity } from '../../domain/entities/setting.entity';
+import { SettingGroupEnum, SettingType } from '../../domain/enums/setting.enums';
+import { PAGES_CONTENT_SECTIONS } from '../../domain/default-settings';
 import { SettingField } from './SettingField';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/ui/card';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
-import { Search, X, SlidersHorizontal, Plus } from 'lucide-react';
+import { Search, X, Plus } from 'lucide-react';
+import { FilterSelect } from '@/shared/ui/filter';
 import { cn } from '@/shared/utils/cn';
 
 export interface SettingGroupProps {
+  activeCategory?: string;
   title: string;
   description?: string;
   settings: SettingEntity[];
@@ -23,7 +27,26 @@ export interface SettingGroupProps {
   clusterName?: string;
 }
 
+function shouldSpanFullWidth(setting: SettingEntity, currentValue: unknown): boolean {
+  const type = (setting.type || SettingType.STRING).toLowerCase();
+  if (type === SettingType.JSON || type === SettingType.BOOLEAN) return true;
+  if (
+    setting.key.endsWith('.description') ||
+    setting.key.endsWith('.text') ||
+    setting.key.endsWith('.subtitle') ||
+    setting.key.endsWith('.emptyText') ||
+    setting.key.endsWith('.defaultDescription')
+  ) {
+    return true;
+  }
+  return (
+    typeof currentValue === 'string' &&
+    (currentValue.length > 70 || currentValue.includes('\n'))
+  );
+}
+
 export function SettingGroup({
+  activeCategory,
   title,
   description,
   settings,
@@ -91,10 +114,63 @@ export function SettingGroup({
     });
   }, [settings, searchQuery, filterMode, values]);
 
+  const pageSections = useMemo(() => {
+    if (activeCategory !== SettingGroupEnum.PAGES) return null;
+
+    const assigned = new Set<string>();
+    const sections = PAGES_CONTENT_SECTIONS.map((meta) => {
+      const items = filteredSettings.filter((s) =>
+        meta.prefixes.some((prefix) =>
+          prefix.endsWith('.') ? s.key.startsWith(prefix) : s.key === prefix,
+        ),
+      );
+      items.forEach((s) => assigned.add(s.key));
+      return { ...meta, items };
+    }).filter((sec) => sec.items.length > 0);
+
+    const remaining = filteredSettings.filter((s) => !assigned.has(s.key));
+    if (remaining.length > 0) {
+      sections.push({
+        id: 'pages-custom',
+        title: 'Custom Page Entries',
+        description: 'Additional administrator-defined page parameters.',
+        prefixes: [],
+        items: remaining,
+      });
+    }
+
+    return sections;
+  }, [activeCategory, filteredSettings]);
+
   const clearFilters = () => {
     setSearchQuery('');
     setFilterMode('all');
   };
+
+  const renderFieldGrid = (items: SettingEntity[]) => (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {items.map((setting) => {
+        const resolvedVal =
+          values[setting.key] !== undefined ? values[setting.key] : setting.value;
+        const fullWidth = shouldSpanFullWidth(setting, resolvedVal);
+
+        return (
+          <div key={setting.key} className={fullWidth ? 'md:col-span-2' : undefined}>
+            <SettingField
+              setting={setting}
+              value={resolvedVal}
+              defaultValue={defaults?.[setting.key]}
+              onChange={onChange}
+              onReset={onReset}
+              onDelete={onDelete}
+              canDelete={canDelete}
+              className="h-full"
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
 
   return (
     <Card className={cn('border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-xs', className)}>
@@ -167,61 +243,23 @@ export function SettingGroup({
               )}
             </div>
 
-            {/* Quick Filter Chips */}
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 mr-1 flex items-center gap-1">
-                <SlidersHorizontal className="w-3 h-3" /> Filter:
-              </span>
-              <button
-                type="button"
-                onClick={() => setFilterMode('all')}
-                className={cn(
-                  'px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer',
-                  filterMode === 'all'
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-300',
-                )}
-              >
-                All ({settings.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterMode('public')}
-                className={cn(
-                  'px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer',
-                  filterMode === 'public'
-                    ? 'bg-brand-500 text-white shadow-xs'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500/40',
-                )}
-              >
-                Public ({publicCount})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterMode('protected')}
-                className={cn(
-                  'px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer',
-                  filterMode === 'protected'
-                    ? 'bg-brand-500 text-white shadow-xs'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500/40',
-                )}
-              >
-                Protected ({protectedCount})
-              </button>
-              {modifiedCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setFilterMode('modified')}
-                  className={cn(
-                    'px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer',
-                    filterMode === 'modified'
-                      ? 'bg-amber-600 text-white shadow-xs'
-                      : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-300 dark:border-amber-800',
-                  )}
-                >
-                  Modified ({modifiedCount})
-                </button>
-              )}
+            {/* Visibility Filter Select */}
+            <div className="w-full sm:w-56 shrink-0">
+              <FilterSelect
+                aria-label={`Filter parameters in ${title}`}
+                value={filterMode}
+                onValueChange={(val) =>
+                  setFilterMode(val as 'all' | 'public' | 'protected' | 'modified')
+                }
+                options={[
+                  { value: 'all', label: 'All', count: settings.length },
+                  { value: 'public', label: 'Public', count: publicCount },
+                  { value: 'protected', label: 'Protected', count: protectedCount },
+                  ...(modifiedCount > 0
+                    ? [{ value: 'modified', label: 'Modified', count: modifiedCount }]
+                    : []),
+                ]}
+              />
             </div>
           </div>
         )}
@@ -265,21 +303,33 @@ export function SettingGroup({
               Reset Search & Filters
             </Button>
           </div>
-        ) : (
-          <div className="space-y-3.5">
-            {filteredSettings.map((setting) => (
-              <SettingField
-                key={setting.key}
-                setting={setting}
-                value={values[setting.key] !== undefined ? values[setting.key] : setting.value}
-                defaultValue={defaults?.[setting.key]}
-                onChange={onChange}
-                onReset={onReset}
-                onDelete={onDelete}
-                canDelete={canDelete}
-              />
+        ) : pageSections ? (
+          <div className="space-y-6">
+            {pageSections.map((section) => (
+              <section
+                key={section.id}
+                className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-4 sm:p-5 space-y-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+                  <div>
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                      {section.title}
+                    </h4>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {section.description}
+                    </p>
+                  </div>
+                  <Badge variant="brand" styleVariant="outline" size="sm" className="text-[11px]">
+                    {section.items.length} {section.items.length === 1 ? 'field' : 'fields'}
+                  </Badge>
+                </div>
+
+                {renderFieldGrid(section.items)}
+              </section>
             ))}
           </div>
+        ) : (
+          renderFieldGrid(filteredSettings)
         )}
       </CardContent>
     </Card>

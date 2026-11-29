@@ -79,12 +79,12 @@ export function PortfolioItemPage() {
   const categoryLabel = PORTFOLIO_CATEGORY_LABELS[item.category] || item.category;
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Staff Inline Control Header */}
       {canWrite && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/40 dark:bg-amber-950/20">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50/70 p-4 dark:border-brand-800/50 dark:bg-brand-950/20">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-800 dark:text-brand-300">
               Staff Controls:
             </span>
             <Badge
@@ -186,8 +186,8 @@ export function PortfolioItemPage() {
 
           {/* The Challenge */}
           {item.challenge && (
-            <div className="rounded-2xl bg-amber-500/5 border border-amber-500/20 p-6 space-y-3">
-              <h3 className="text-base font-bold text-amber-900 dark:text-amber-400">
+            <div className="rounded-2xl bg-slate-50 border border-slate-200 dark:bg-slate-900/80 dark:border-slate-800 p-6 space-y-3">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 The Engineering Challenge
               </h3>
               <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
@@ -198,8 +198,8 @@ export function PortfolioItemPage() {
 
           {/* The Solution */}
           {item.solution && (
-            <div className="rounded-2xl bg-primary-500/5 border border-primary-500/20 p-6 space-y-3">
-              <h3 className="text-base font-bold text-primary-900 dark:text-primary-400">
+            <div className="rounded-2xl bg-brand-500/5 border border-brand-500/20 p-6 space-y-3">
+              <h3 className="text-base font-bold text-brand-700 dark:text-brand-400">
                 The Architectural Solution
               </h3>
               <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">

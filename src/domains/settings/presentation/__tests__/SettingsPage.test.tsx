@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SettingsPage } from '../pages/SettingsPage';
+import { SettingGroup } from '../components/SettingGroup';
 import { queryKeys } from '@/core/cache/query-keys.factory';
 import { SettingType, SettingGroupEnum } from '../../domain/enums/setting.enums';
 import type { SettingEntity } from '../../domain/entities/setting.entity';
@@ -124,8 +125,10 @@ describe('SettingsPage Layout & Grouped Tabs', () => {
     expect(html).toContain('Veyroo Tech');
     expect(html).toContain('Company Tagline');
 
-    // In-group search and filter toolbar
+    // In-group search and select visibility filter toolbar
     expect(html).toContain('Search in Platform Brand &amp; Corporate Identity...');
+    expect(html).toContain('aria-label="Filter parameters in Platform Brand &amp; Corporate Identity"');
+    expect(html).toContain('All (2)');
     expect(html).toContain('Public (2)');
     expect(html).toContain('Protected (0)');
 
@@ -139,5 +142,76 @@ describe('SettingsPage Layout & Grouped Tabs', () => {
     expect(html).toContain('label="Organization &amp; Identity"');
     expect(html).toContain('label="Web Presence &amp; Content"');
     expect(html).toContain('label="Platform &amp; Operations"');
+  });
+
+  it('prunes retired non-editable page keys and organizes Pages & Content by section', () => {
+    queryClient.setQueryData(queryKeys.settings.group('all'), [
+      ...MOCK_SETTINGS,
+      {
+        id: 's-page-hero-title',
+        key: 'home.hero.title',
+        value: 'High-Impact Engineering',
+        type: SettingType.STRING,
+        group: SettingGroupEnum.PAGES,
+        label: 'Hero Title',
+        isPublic: true,
+      },
+      {
+        id: 's-retired-href',
+        key: 'home.hero.primaryCtaHref',
+        value: '/contact',
+        type: SettingType.STRING,
+        group: SettingGroupEnum.PAGES,
+        label: 'Hero Primary CTA Link',
+        isPublic: true,
+      },
+      {
+        id: 's-retired-process',
+        key: 'process.cta.title',
+        value: 'Dead Process CTA',
+        type: SettingType.STRING,
+        group: SettingGroupEnum.PAGES,
+        label: 'Process Page CTA Title',
+        isPublic: true,
+      },
+    ]);
+
+    const pageHtml = renderPage();
+    // Pages count badge should only include the 1 valid editable PAGES item (retired keys excluded)
+    expect(pageHtml).toContain('Pages &amp; Content (1 items)');
+    expect(pageHtml).not.toContain('Hero Primary CTA Link');
+    expect(pageHtml).not.toContain('Process Page CTA Title');
+
+    const groupHtml = renderToStaticMarkup(
+      <SettingGroup
+        activeCategory={SettingGroupEnum.PAGES}
+        title="Marketing Page Content & Live Copy"
+        settings={[
+          {
+            id: 'p1',
+            key: 'home.hero.title',
+            value: 'Veyroo Hero',
+            type: SettingType.STRING,
+            group: SettingGroupEnum.PAGES,
+            label: 'Hero Title',
+            isPublic: true,
+          },
+          {
+            id: 'p2',
+            key: 'about.banner.title',
+            value: 'Veyroo About',
+            type: SettingType.STRING,
+            group: SettingGroupEnum.PAGES,
+            label: 'About Banner Title',
+            isPublic: true,
+          },
+        ]}
+        values={{}}
+        onChange={() => {}}
+      />,
+    );
+
+    expect(groupHtml).toContain('Home — Hero &amp; Proof Points');
+    expect(groupHtml).toContain('About Page — Narrative, Stats &amp; Values');
   });
 });

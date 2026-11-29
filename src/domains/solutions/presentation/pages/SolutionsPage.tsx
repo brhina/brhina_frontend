@@ -15,7 +15,6 @@ import { HeaderBanner } from '@/layouts/components';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 
@@ -194,24 +193,21 @@ export function SolutionsPage() {
           )
         }
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           {/* Industry Filter */}
           <FilterGroup label="Industry Domain" count={availableIndustries.length + 1}>
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              <FilterPill
-                label="All Industries"
-                isSelected={selectedIndustry === 'all'}
-                onClick={() => setSelectedIndustry('all')}
-              />
-              {availableIndustries.map((ind) => (
-                <FilterPill
-                  key={ind}
-                  label={ind}
-                  isSelected={selectedIndustry === ind}
-                  onClick={() => setSelectedIndustry(ind)}
-                />
-              ))}
-            </div>
+            <FilterSelect
+              aria-label="Filter solutions by industry"
+              value={selectedIndustry}
+              onChange={(e) => setSelectedIndustry(e.target.value)}
+              options={[
+                { value: 'all', label: 'All Industries' },
+                ...availableIndustries.map((ind) => ({
+                  value: ind,
+                  label: ind,
+                })),
+              ]}
+            />
           </FilterGroup>
 
           {/* Architecture Type */}

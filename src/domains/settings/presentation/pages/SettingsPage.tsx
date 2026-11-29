@@ -16,14 +16,14 @@ import { Button } from '@/shared/ui/button';
 import { Spinner } from '@/shared/ui/spinner/Spinner';
 import { HeaderBanner } from '@/layouts/components';
 import {
-  Building2,
-  PhoneCall,
-  Share2,
-  LayoutTemplate,
-  Search,
-  Mail,
-  KeyRound,
-  Sliders,
+  SETTINGS_CLUSTERS,
+  SETTINGS_TABS,
+} from '../../domain/settings-navigation.constants';
+import {
+  DEFAULT_PUBLIC_SETTINGS,
+  RETIRED_PAGE_SETTING_KEYS,
+} from '../../domain/default-settings';
+import {
   AlertTriangle,
   RefreshCw,
   Plus,
@@ -32,120 +32,6 @@ import {
   Layers,
 } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
-
-export interface SettingTabMeta {
-  key: string;
-  label: string;
-  shortLabel: string;
-  title: string;
-  description: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
-
-export interface SettingClusterMeta {
-  id: string;
-  name: string;
-  badge: string;
-  icon: React.ComponentType<{ className?: string }>;
-  description: string;
-  tabs: SettingTabMeta[];
-}
-
-export const SETTINGS_CLUSTERS: SettingClusterMeta[] = [
-  {
-    id: 'identity',
-    name: 'Organization & Identity',
-    badge: 'General',
-    icon: Building2,
-    description: 'Corporate brand, communication channels, and official public presence',
-    tabs: [
-      {
-        key: SettingGroupEnum.COMPANY,
-        label: 'Company & Brand',
-        shortLabel: 'Company',
-        title: 'Platform Brand & Corporate Identity',
-        description: 'Core brand identity, business entity details, legal designations, and official trademark metadata.',
-        icon: Building2,
-      },
-      {
-        key: SettingGroupEnum.CONTACT,
-        label: 'Contact Coordinates',
-        shortLabel: 'Contact',
-        title: 'Physical & Digital Communications Channels',
-        description: 'Inquiry routing addresses, corporate telephone lines, office locations, and operational hours.',
-        icon: PhoneCall,
-      },
-      {
-        key: SettingGroupEnum.SOCIAL,
-        label: 'Social Profiles',
-        shortLabel: 'Social',
-        title: 'Corporate Social Profiles & Communities',
-        description: 'Public profile handles for LinkedIn, GitHub, X (Twitter), and developer community hubs.',
-        icon: Share2,
-      },
-    ],
-  },
-  {
-    id: 'content',
-    name: 'Web Presence & Content',
-    badge: 'Marketing',
-    icon: LayoutTemplate,
-    description: 'Public page copy, hero sections, and search indexing metadata',
-    tabs: [
-      {
-        key: SettingGroupEnum.PAGES,
-        label: 'Pages & Content',
-        shortLabel: 'Pages',
-        title: 'Marketing Page Content & Live Copy',
-        description: 'Hero, about, process, competencies, testimonials, newsletter, and footer copy rendered live across public pages.',
-        icon: LayoutTemplate,
-      },
-      {
-        key: SettingGroupEnum.SEO,
-        label: 'SEO & Metadata',
-        shortLabel: 'SEO',
-        title: 'Search Engine Optimization & Indexing',
-        description: 'Default title templates, meta description summaries, canonical URLs, and crawler indexing rules.',
-        icon: Search,
-      },
-    ],
-  },
-  {
-    id: 'platform',
-    name: 'Platform & Operations',
-    badge: 'System',
-    icon: Sliders,
-    description: 'Mail transports, third-party API credentials, and runtime governance',
-    tabs: [
-      {
-        key: SettingGroupEnum.EMAIL,
-        label: 'Email & SMTP',
-        shortLabel: 'Email',
-        title: 'Transactional Mail & SMTP Transport',
-        description: 'Dispatch servers, DKIM credentials, outbound sender addresses, port definitions, and relays.',
-        icon: Mail,
-      },
-      {
-        key: SettingGroupEnum.INTEGRATIONS,
-        label: 'Integrations & APIs',
-        shortLabel: 'Integrations',
-        title: 'Third-Party Services & Webhook Endpoints',
-        description: 'Telemetry trackers, payment gate keys, cloud storage endpoints, and CDN webhooks.',
-        icon: KeyRound,
-      },
-      {
-        key: SettingGroupEnum.SYSTEM,
-        label: 'System & Flags',
-        shortLabel: 'System',
-        title: 'Operational Governance & Runtime Flags',
-        description: 'Maintenance mode toggles, rate limits, access guards, caching parameters, and debugging flags.',
-        icon: Sliders,
-      },
-    ],
-  },
-];
-
-export const SETTINGS_TABS: SettingTabMeta[] = SETTINGS_CLUSTERS.flatMap((cluster) => cluster.tabs);
 
 export function SettingsPage() {
   const { user } = useAuthStore();
@@ -168,18 +54,22 @@ export function SettingsPage() {
   const bulkMutation = useBulkUpdateSettings();
   const deleteMutation = useDeleteSetting();
 
-  // Seeded default values keyed by setting key (for per-field restore)
+  // Seeded default values keyed by setting key (for per-field restore & core protection)
   const defaultValues = useMemo(() => {
-    const map: Record<string, unknown> = {};
+    const map: Record<string, unknown> = { ...DEFAULT_PUBLIC_SETTINGS };
     for (const [key, item] of Object.entries(settingDefaults || {})) {
-      map[key] = item.value;
+      if (!RETIRED_PAGE_SETTING_KEYS.has(key)) {
+        map[key] = item.value;
+      }
     }
     return map;
   }, [settingDefaults]);
 
-  // Live database settings from backend API
+  // Live database settings from backend API with retired non-editable keys pruned
   const allSettings = useMemo(() => {
-    return dbSettings || [];
+    return (dbSettings || []).filter(
+      (setting) => !RETIRED_PAGE_SETTING_KEYS.has(setting.key),
+    );
   }, [dbSettings]);
 
   // Per-category counts dictionary
@@ -265,7 +155,7 @@ export function SettingsPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0 self-end sm:self-auto">
+        <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto justify-end flex-wrap">
           <Button
             type="button"
             variant="outline"
@@ -294,7 +184,7 @@ export function SettingsPage() {
       </div>
 
       {/* Mobile / Tablet Navigation (< lg) */}
-      <div className="lg:hidden space-y-3">
+      <div className="lg:hidden">
         {/* Dropdown Jump Selector */}
         <div className="space-y-1.5">
           <label
@@ -308,7 +198,7 @@ export function SettingsPage() {
               id="mobile-settings-category"
               value={activeTabKey}
               onChange={(e) => setActiveTabKey(e.target.value)}
-              className="w-full min-h-[44px] appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 pr-10 text-sm font-semibold text-slate-900 dark:text-slate-100 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+              className="w-full min-h-[44px] appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/80 px-4 py-2.5 pr-10 text-sm font-semibold text-slate-900 dark:text-slate-100 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
             >
               {SETTINGS_CLUSTERS.map((cluster) => (
                 <optgroup key={cluster.id} label={cluster.name}>
@@ -324,39 +214,6 @@ export function SettingsPage() {
               <ChevronDown className="w-4 h-4" />
             </div>
           </div>
-        </div>
-
-        {/* Swipeable Tab Ribbon with Icons & Count Badges */}
-        <div className="flex gap-2 overflow-x-auto pb-2 pt-1 no-scrollbar snap-x">
-          {SETTINGS_TABS.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTabKey === tab.key;
-            const count = categoryCounts[tab.key] || 0;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setActiveTabKey(tab.key)}
-                className={cn(
-                  'inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 snap-start transition-all cursor-pointer active:scale-95 border',
-                  isActive
-                    ? 'bg-brand-500 text-white border-brand-500 shadow-xs ring-2 ring-brand-500/20'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500/40',
-                )}
-              >
-                <Icon className={cn('w-4 h-4', isActive ? 'text-white' : 'text-brand-500')} />
-                <span>{tab.shortLabel}</span>
-                <span
-                  className={cn(
-                    'px-1.5 py-0.5 rounded-full text-[10px] font-bold',
-                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400',
-                  )}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
         </div>
       </div>
 
@@ -375,9 +232,9 @@ export function SettingsPage() {
               );
               return (
                 <div key={cluster.id} className="space-y-2">
-                  <div className="px-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  <div className="px-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <span>{cluster.name}</span>
-                    <span className="text-[10px] font-normal text-slate-400">
+                    <span className="text-[10px] font-normal text-slate-400 dark:text-slate-500">
                       {clusterCount}
                     </span>
                   </div>
@@ -396,8 +253,8 @@ export function SettingsPage() {
                           className={cn(
                             'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer text-xs font-medium',
                             isActive
-                              ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-300 font-bold border border-brand-500/30 shadow-xs'
-                              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-850 hover:text-slate-900 dark:hover:text-white border border-transparent active:scale-[0.99]',
+                              ? 'bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 font-bold border border-brand-500/40 shadow-xs'
+                              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-850 hover:text-slate-900 dark:hover:text-white border border-transparent active:scale-[0.99]',
                           )}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -406,7 +263,7 @@ export function SettingsPage() {
                                 'p-1.5 rounded-lg shrink-0 transition-colors',
                                 isActive
                                   ? 'bg-brand-500 text-white'
-                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:text-slate-700',
+                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400',
                               )}
                             >
                               <Icon className="w-4 h-4" />
@@ -419,7 +276,7 @@ export function SettingsPage() {
                               'px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0',
                               isActive
                                 ? 'bg-brand-500/20 text-brand-700 dark:text-brand-300'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400',
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300',
                             )}
                           >
                             {count}
@@ -434,17 +291,17 @@ export function SettingsPage() {
           </nav>
 
           {/* Sidebar Auxiliary Card */}
-          <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-850 border border-slate-200/80 dark:border-slate-800 text-xs space-y-3">
-            <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-semibold">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
+          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-xs space-y-3 shadow-xs">
+            <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-semibold">
+              <ShieldCheck className="w-4 h-4 text-brand-500 dark:text-brand-400" />
               <span>Registry Status: Active</span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
               Updates saved here are immediately populated to production caches and served live to public landing pages.
             </p>
-            <div className="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
               <span>Category parameters:</span>
-              <span className="font-semibold text-slate-700 dark:text-slate-300">
+              <span className="font-semibold text-slate-800 dark:text-slate-200">
                 {filteredSettings.length} active
               </span>
             </div>
@@ -454,12 +311,13 @@ export function SettingsPage() {
         {/* Content Area (Form for selected category tab) */}
         <main className="lg:col-span-8 xl:col-span-9">
           {isLoading ? (
-            <div className="p-16 text-center text-xs text-slate-400 space-y-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
+            <div className="p-16 text-center text-xs text-slate-500 dark:text-slate-400 space-y-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
               <Spinner size="lg" className="mx-auto" />
               <p>Loading application configurations...</p>
             </div>
           ) : (
             <SettingsForm
+              key={activeTab.key}
               activeCategory={activeTab.key}
               categoryTitle={activeTab.title}
               categoryDescription={activeTab.description}

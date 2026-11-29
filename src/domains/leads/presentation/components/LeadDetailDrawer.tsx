@@ -143,7 +143,7 @@ export function LeadDetailDrawer({ lead, isOpen, onClose }: LeadDetailDrawerProp
         </div>
 
         {/* Project Parameters */}
-        <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <div>
             <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
               <DollarSign className="w-3.5 h-3.5 text-slate-400" /> Budget

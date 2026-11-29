@@ -41,7 +41,7 @@ export function TestimonialCarousel({
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       className={cn(
-        'relative overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-br from-brand-50/40 via-white to-slate-50 text-slate-900 p-8 sm:p-12 dark:border-slate-800/80 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-white w-full transition-all',
+        'relative overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-900 p-8 sm:p-12 shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:shadow-none w-full transition-all',
         className,
       )}
     >

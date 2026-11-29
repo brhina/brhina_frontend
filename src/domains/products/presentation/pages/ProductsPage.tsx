@@ -17,7 +17,6 @@ import { HeaderBanner } from '@/layouts/components';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 
@@ -194,19 +193,18 @@ export function ProductsPage() {
           )
         }
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {/* Category Tabs */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          {/* Category Filter */}
           <FilterGroup label="Product Type" count={categoryTabs.length}>
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {categoryTabs.map((tab) => (
-                <FilterPill
-                  key={tab.id}
-                  label={tab.label}
-                  isSelected={selectedCategory === tab.id}
-                  onClick={() => setSelectedCategory(tab.id)}
-                />
-              ))}
-            </div>
+            <FilterSelect
+              aria-label="Filter products by type"
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              options={categoryTabs.map((tab) => ({
+                value: tab.id,
+                label: tab.label,
+              }))}
+            />
           </FilterGroup>
 
           {/* License Filter */}

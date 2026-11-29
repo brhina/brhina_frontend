@@ -13,6 +13,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Modal } from '@/shared/ui/modal';
 import { Pagination } from '@/shared/ui/pagination';
+import { FilterSelect } from '@/shared/ui/filter';
 import { HeaderBanner } from '@/layouts/components';
 import { cn } from '@/shared/utils/cn';
 
@@ -113,31 +114,22 @@ export function MediaPage() {
       {/* Media Toolbar & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
         {/* Folder Navigation */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {FOLDER_TABS.map((tab) => {
-            const isActive = activeFolder === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => {
-                  setActiveFolder(tab.key);
-                  setPage(1);
-                }}
-                className={cn(
-                  'rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer',
-                  isActive
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white',
-                )}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        <div className="w-full sm:w-56">
+          <FilterSelect
+            aria-label="Filter media files by folder"
+            value={activeFolder}
+            onChange={(e) => {
+              setActiveFolder(e.target.value);
+              setPage(1);
+            }}
+            options={FOLDER_TABS.map((tab) => ({
+              value: tab.key,
+              label: tab.label,
+            }))}
+          />
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 shrink-0">
           {/* View mode toggle (Showcase vs Table) */}
           <div
             role="group"
@@ -347,7 +339,7 @@ export function MediaPage() {
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => setItemToDelete(item)}
-                                className="h-7 px-2 text-[11px] text-rose-600 hover:text-rose-700"
+                                className="h-7 px-2 text-[11px] text-red-600 hover:text-red-700 dark:text-red-400"
                               >
                                 Delete
                               </Button>

@@ -9,6 +9,7 @@ import { MediaUploadZone } from './MediaUploadZone';
 import { Button } from '@/shared/ui/button';
 import { Modal } from '@/shared/ui/modal';
 import { Pagination } from '@/shared/ui/pagination';
+import { FilterSelect } from '@/shared/ui/filter';
 import { cn } from '@/shared/utils/cn';
 
 export interface MediaLibraryProps {
@@ -89,31 +90,25 @@ export function MediaLibrary({
   return (
     <div className={cn('space-y-6', className)}>
       {/* Top Filter & Toolbar */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        {/* Folder filter pills */}
-        <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1">
-          {FOLDER_TABS.map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => {
-                setActiveFolder(tab.key);
-                setPage(1);
-              }}
-              className={cn(
-                'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
-                activeFolder === tab.key
-                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700',
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Folder filter select */}
+        <div className="w-full sm:w-52">
+          <FilterSelect
+            aria-label="Filter media library by folder"
+            value={activeFolder}
+            onChange={(e) => {
+              setActiveFolder(e.target.value);
+              setPage(1);
+            }}
+            options={FOLDER_TABS.map((tab) => ({
+              value: tab.key,
+              label: tab.label,
+            }))}
+          />
         </div>
 
         {/* Search input and upload button */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-2 w-full sm:w-auto">
           <input
             type="search"
             placeholder="Search filenames or alt..."
@@ -122,7 +117,7 @@ export function MediaLibrary({
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 dark:border-slate-700 dark:bg-slate-850 dark:text-slate-200 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            className="w-full sm:w-56 min-h-[38px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 dark:border-slate-700 dark:bg-slate-950/80 dark:text-slate-200 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
 
           {allowUpload && (

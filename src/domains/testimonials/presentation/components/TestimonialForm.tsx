@@ -108,11 +108,11 @@ export function TestimonialForm({
             size="lg"
             onChange={(r) => setRating(r)}
           />
-          <span className="text-sm font-bold text-amber-500">
+          <span className="text-sm font-bold text-brand-600 dark:text-brand-400">
             {rating} of 5 Stars
           </span>
         </div>
-        {errors.rating && <p className="text-xs text-rose-500 mt-1">{errors.rating}</p>}
+        {errors.rating && <p className="text-xs text-red-500 dark:text-red-400 mt-1">{errors.rating}</p>}
       </div>
 
       {/* Review Content */}

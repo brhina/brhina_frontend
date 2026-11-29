@@ -33,13 +33,13 @@ export function PortfolioCard({
             loading="lazy"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-tr from-brand-900/20 via-slate-900/40 to-indigo-900/20 p-6 text-center text-slate-400">
+          <div className="flex h-full w-full items-center justify-center bg-slate-100 dark:bg-slate-800 p-6 text-center text-slate-600 dark:text-slate-300">
             <span className="text-sm font-semibold tracking-wide uppercase text-brand-600 dark:text-brand-400">
               Veyroo Portfolio
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-80" />
+        <div className="absolute inset-0 bg-slate-950/20 pointer-events-none" />
 
         {/* Top Overlay Badges */}
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
@@ -74,7 +74,7 @@ export function PortfolioCard({
                   <button
                     type="button"
                     onClick={() => onDelete(item)}
-                    className="p-1 rounded text-slate-600 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-400 transition-colors cursor-pointer"
+                    className="p-1 rounded text-slate-600 hover:text-red-600 dark:text-slate-300 dark:hover:text-red-400 transition-colors cursor-pointer"
                     title="Delete Project"
                   >
                     <Trash2 className="h-3 w-3" />

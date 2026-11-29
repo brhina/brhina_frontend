@@ -38,7 +38,7 @@ export function TestimonialCard({
         isPending
           ? 'bg-brand-500/5 border-2 border-brand-500/30 dark:bg-brand-950/20 dark:border-brand-500/40'
           : isRejected
-            ? 'bg-rose-50/30 border border-rose-400/50 dark:bg-rose-950/20 dark:border-rose-500/40 opacity-80'
+            ? 'bg-red-50/40 border border-red-300 dark:bg-red-950/20 dark:border-red-500/40 opacity-85'
             : 'bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
       }`}
     >
@@ -60,7 +60,7 @@ export function TestimonialCard({
           )}
 
           {isRejected && (
-            <Badge variant="neutral" size="sm" className="font-semibold text-[10px] text-rose-500">
+            <Badge variant="neutral" size="sm" className="font-semibold text-[10px] border-red-200 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-300">
               Rejected
             </Badge>
           )}
@@ -81,7 +81,7 @@ export function TestimonialCard({
                 <button
                   type="button"
                   onClick={() => onDelete(testimonial)}
-                  className="p-1 rounded text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors cursor-pointer"
+                  className="p-1 rounded text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400 transition-colors cursor-pointer"
                   title="Delete Testimonial"
                 >
                   <Trash2 className="h-3 w-3" />
@@ -124,7 +124,7 @@ export function TestimonialCard({
               className="h-9 w-9 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-800"
             />
           ) : (
-            <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-brand-600 to-brand-400 text-white flex items-center justify-center font-bold text-xs uppercase">
+            <div className="h-9 w-9 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold text-xs uppercase">
               {testimonial.author.slice(0, 2)}
             </div>
           )}
@@ -168,7 +168,7 @@ export function TestimonialCard({
               variant="outline"
               size="sm"
               onClick={() => onReject?.(testimonial)}
-              className="text-xs text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+              className="text-xs text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
             >
               <span>Reject</span>
             </Button>
@@ -179,7 +179,7 @@ export function TestimonialCard({
               <button
                 type="button"
                 onClick={() => onEdit?.(testimonial)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 dark:text-slate-400 dark:hover:bg-brand-950/40 transition-colors cursor-pointer"
                 title="Edit Testimonial"
               >
                 <Edit3 className="h-3.5 w-3.5" />
@@ -189,7 +189,7 @@ export function TestimonialCard({
               <button
                 type="button"
                 onClick={() => onDelete?.(testimonial)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 dark:text-slate-400 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
                 title="Delete Testimonial"
               >
                 <Trash2 className="h-3.5 w-3.5" />

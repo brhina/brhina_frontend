@@ -15,7 +15,6 @@ import { HeaderBanner } from '@/layouts/components';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 
@@ -201,28 +200,24 @@ export function PortfolioPage() {
           )
         }
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           {/* Category Filter */}
           <FilterGroup label="Project Practice">
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              <FilterPill
-                label="All Categories"
-                isSelected={selectedCategory === 'all'}
-                count={categoryCounts['all']}
-                onClick={() => setSelectedCategory('all')}
-              />
-              {Object.keys(categoryCounts)
-                .filter((k) => k !== 'all')
-                .map((catKey) => (
-                  <FilterPill
-                    key={catKey}
-                    label={catKey}
-                    isSelected={selectedCategory === catKey}
-                    count={categoryCounts[catKey]}
-                    onClick={() => setSelectedCategory(catKey)}
-                  />
-                ))}
-            </div>
+            <FilterSelect
+              aria-label="Filter projects by practice"
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              options={[
+                { value: 'all', label: 'All Categories', count: categoryCounts['all'] },
+                ...Object.keys(categoryCounts)
+                  .filter((k) => k !== 'all')
+                  .map((catKey) => ({
+                    value: catKey,
+                    label: catKey,
+                    count: categoryCounts[catKey],
+                  })),
+              ]}
+            />
           </FilterGroup>
 
           {/* Tech Stack Filter */}

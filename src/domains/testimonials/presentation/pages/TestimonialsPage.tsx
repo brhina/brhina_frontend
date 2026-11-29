@@ -20,7 +20,6 @@ import { HeaderBanner } from '@/layouts/components';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 import { Modal } from '@/shared/ui/modal';
@@ -245,49 +244,21 @@ export function TestimonialsPage() {
         <TestimonialCarousel testimonials={featuredList} />
       )}
 
-      {/* Moderation / View Tabs (For Staff) */}
+      {/* Moderation / View Selector (For Staff) */}
       {isStaff && (
-        <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-          <button
-            type="button"
-            onClick={() => setActiveTab('wall')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'wall'
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
-          >
-            <span>Public Wall of Love</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('pending')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'pending'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
-          >
-            <span>Pending Moderation Queue</span>
-            {pendingCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-amber-700">
-                {pendingCount}
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('rejected')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'rejected'
-                ? 'bg-rose-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
-          >
-            <span>Rejected ({rejectedCount})</span>
-          </button>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="w-full sm:w-72">
+            <FilterSelect
+              label="Moderation Queue"
+              value={activeTab}
+              onChange={(e) => setActiveTab(e.target.value as 'wall' | 'pending' | 'rejected')}
+              options={[
+                { value: 'wall', label: 'Public Wall of Love' },
+                { value: 'pending', label: 'Pending Moderation Queue', count: pendingCount },
+                { value: 'rejected', label: 'Rejected', count: rejectedCount },
+              ]}
+            />
+          </div>
         </div>
       )}
 
@@ -315,24 +286,21 @@ export function TestimonialsPage() {
           </Button>
         }
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {/* Star Rating Pills */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          {/* Star Rating Filter */}
           <FilterGroup label="Client Rating">
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              <FilterPill
-                label="All Ratings"
-                isSelected={selectedRating === 'all'}
-                onClick={() => setSelectedRating('all')}
-              />
-              {[5, 4, 3].map((r) => (
-                <FilterPill
-                  key={r}
-                  label={`${r} Stars Only`}
-                  isSelected={selectedRating === r}
-                  onClick={() => setSelectedRating(r)}
-                />
-              ))}
-            </div>
+            <FilterSelect
+              value={selectedRating === 'all' ? 'all' : String(selectedRating)}
+              onChange={(e) =>
+                setSelectedRating(e.target.value === 'all' ? 'all' : Number(e.target.value))
+              }
+              options={[
+                { value: 'all', label: 'All Ratings' },
+                { value: '5', label: '5 Stars Only' },
+                { value: '4', label: '4 Stars Only' },
+                { value: '3', label: '3 Stars Only' },
+              ]}
+            />
           </FilterGroup>
 
           {/* Moderation Stage (for Staff) */}

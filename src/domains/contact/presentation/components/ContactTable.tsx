@@ -11,6 +11,7 @@ import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { Input } from '@/shared/ui/input';
 import { Drawer } from '@/shared/ui/drawer';
+import { FilterSelect } from '@/shared/ui/filter';
 import {
   Search,
   Mail,
@@ -90,28 +91,21 @@ export function ContactTable() {
 
   return (
     <div className="space-y-4">
-      {/* Tabs & Search */}
+      {/* Filter & Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
-          {STATUS_TABS.map((tab) => {
-            const isActive = selectedStatus === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  setSelectedStatus(tab.id);
-                  setCurrentPage(1);
-                }}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
-                  isActive
-                    ? 'bg-brand-600 text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        <div className="w-full md:w-56">
+          <FilterSelect
+            aria-label="Filter contacts by status"
+            value={selectedStatus}
+            onChange={(e) => {
+              setSelectedStatus(e.target.value);
+              setCurrentPage(1);
+            }}
+            options={STATUS_TABS.map((tab) => ({
+              value: tab.id,
+              label: tab.label,
+            }))}
+          />
         </div>
 
         <div className="w-full md:w-72">

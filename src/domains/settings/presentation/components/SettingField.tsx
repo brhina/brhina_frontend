@@ -1,6 +1,11 @@
 import { useState, useId } from 'react';
+import { Plus, Trash2 } from 'lucide-react';
 import type { SettingEntity } from '../../domain/entities/setting.entity';
 import { SettingType } from '../../domain/enums/setting.enums';
+import {
+  DEFAULT_PUBLIC_SETTINGS,
+  STRUCTURED_LIST_FIELDS,
+} from '../../domain/default-settings';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
 import { Checkbox } from '@/shared/ui/checkbox';
@@ -99,23 +104,65 @@ export function SettingField({
     }
   };
 
+  const structuredFields = STRUCTURED_LIST_FIELDS[setting.key];
+  const isStructuredList = Boolean(structuredFields && Array.isArray(value));
+  const isCoreSeeded =
+    defaultValue !== undefined ||
+    Object.prototype.hasOwnProperty.call(DEFAULT_PUBLIC_SETTINGS, setting.key);
+  const allowDelete = Boolean(canDelete && onDelete && !isCoreSeeded);
+
+  const structuredItems = isStructuredList
+    ? (value as Record<string, unknown>[])
+    : [];
+
+  const handleStructuredFieldUpdate = (
+    itemIndex: number,
+    fieldKey: string,
+    fieldVal: string,
+  ) => {
+    const next = structuredItems.map((item, idx) =>
+      idx === itemIndex ? { ...item, [fieldKey]: fieldVal } : item,
+    );
+    onChange(setting.key, next);
+  };
+
+  const handleAddStructuredItem = () => {
+    if (!structuredFields) return;
+    const template = structuredItems[structuredItems.length - 1] || {};
+    const newItem: Record<string, unknown> = {};
+    if (typeof template.icon === 'string') newItem.icon = template.icon;
+    if (typeof template.step === 'string') {
+      newItem.step = String(structuredItems.length + 1).padStart(2, '0');
+    }
+    for (const f of structuredFields) {
+      newItem[f.name] = '';
+    }
+    onChange(setting.key, [...structuredItems, newItem]);
+  };
+
+  const handleRemoveStructuredItem = (itemIndex: number) => {
+    if (structuredItems.length <= 1) return;
+    const next = structuredItems.filter((_, idx) => idx !== itemIndex);
+    onChange(setting.key, next);
+  };
+
   const isLongText =
     type === SettingType.STRING &&
     typeof value === 'string' &&
-    (value.length > 80 || value.includes('\n'));
+    (value.length > 70 || value.includes('\n'));
 
   return (
     <div
       className={cn(
         'group relative rounded-2xl border transition-all duration-200 p-4 sm:p-5',
         isDirty
-          ? 'border-brand-500/50 bg-brand-50/20 dark:border-brand-500/40 dark:bg-brand-950/10'
-          : 'border-slate-200/80 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-slate-700',
+          ? 'border-brand-500/60 bg-brand-50/40 dark:border-brand-500/50 dark:bg-brand-950/20'
+          : 'border-slate-200/90 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700',
         className,
       )}
     >
       {/* Field Meta Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <label
@@ -129,7 +176,7 @@ export function SettingField({
               variant="neutral"
               styleVariant="outline"
               size="sm"
-              className="font-mono text-[10px] uppercase font-semibold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50"
+              className="font-mono text-[10px] uppercase font-semibold border-slate-200 text-slate-600 bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:bg-slate-800/80"
             >
               {type}
             </Badge>
@@ -146,21 +193,21 @@ export function SettingField({
               <Badge
                 variant="neutral"
                 size="sm"
-                className="text-[10px] text-slate-500 dark:text-slate-400"
+                className="text-[10px] border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
               >
                 Protected
               </Badge>
             )}
 
             {isDirty && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-brand-100 text-brand-800 border border-brand-200 dark:bg-brand-950/70 dark:text-brand-300 dark:border-brand-700/60">
                 Modified
               </span>
             )}
           </div>
 
           {setting.description && (
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl">
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
               {setting.description}
             </p>
           )}
@@ -168,7 +215,7 @@ export function SettingField({
 
         {/* Action Controls & Key Pill */}
         <div className="flex items-center gap-2 self-start shrink-0">
-          <code className="rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          <code className="rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
             {setting.key}
           </code>
 
@@ -179,7 +226,7 @@ export function SettingField({
               size="sm"
               onClick={() => onReset(setting.key)}
               title="Reset to saved value"
-              className="h-7 px-2 text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+              className="h-7 px-2 text-xs text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
             >
               Reset
             </Button>
@@ -192,21 +239,21 @@ export function SettingField({
               size="sm"
               onClick={handleRestoreDefault}
               title="Stage the seeded default value"
-              className="h-7 px-2 text-[11px] text-slate-500 hover:text-brand-600 hover:border-brand-500 dark:hover:text-brand-400"
+              className="h-7 px-2 text-[11px] text-slate-600 hover:text-brand-600 hover:border-brand-500 dark:text-slate-300 dark:hover:text-brand-400"
             >
               Restore default
             </Button>
           )}
 
-          {canDelete && onDelete && (
+          {allowDelete && (
             <Button
               type="button"
               variant="ghost"
               size="sm"
               disabled={isDeleting}
-              onClick={() => onDelete(setting.key)}
+              onClick={() => onDelete!(setting.key)}
               title="Delete custom setting"
-              className="h-7 px-2 text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
+              className="h-7 px-2 text-xs text-slate-500 hover:text-red-600 hover:bg-red-50 dark:text-slate-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
             >
               Delete
             </Button>
@@ -298,38 +345,127 @@ export function SettingField({
         )}
 
         {/* JSON Type */}
-        {type === SettingType.JSON && (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                Structured JSON Document
-              </span>
+        {type === SettingType.JSON &&
+          (isStructuredList && structuredFields ? (
+            <div className="space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {structuredItems.map((item, idx) => (
+                  <div
+                    key={`${setting.key}-item-${idx}`}
+                    className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-950/70 p-3.5 space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center justify-center h-5 min-w-5 px-1.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-950/80 dark:text-brand-300 text-[11px] font-bold">
+                          {typeof item.step === 'string' ? item.step : idx + 1}
+                        </span>
+                        <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                          Entry {idx + 1}
+                        </span>
+                      </div>
+
+                      {structuredItems.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveStructuredItem(idx)}
+                          className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] font-medium text-slate-500 hover:text-red-600 hover:bg-red-50 dark:text-slate-400 dark:hover:text-red-400 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
+                          title="Remove entry"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                          <span>Remove</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="space-y-2.5">
+                      {structuredFields.map((fieldMeta) => {
+                        const fieldValue =
+                          typeof item[fieldMeta.name] === 'string'
+                            ? String(item[fieldMeta.name])
+                            : String(item[fieldMeta.name] ?? '');
+
+                        return fieldMeta.multiline ? (
+                          <Textarea
+                            key={fieldMeta.name}
+                            rows={2}
+                            label={fieldMeta.label}
+                            value={fieldValue}
+                            onChange={(e) =>
+                              handleStructuredFieldUpdate(
+                                idx,
+                                fieldMeta.name,
+                                e.target.value,
+                              )
+                            }
+                            placeholder={`Enter ${fieldMeta.label.toLowerCase()}...`}
+                            className="text-xs"
+                          />
+                        ) : (
+                          <Input
+                            key={fieldMeta.name}
+                            type="text"
+                            label={fieldMeta.label}
+                            value={fieldValue}
+                            onChange={(e) =>
+                              handleStructuredFieldUpdate(
+                                idx,
+                                fieldMeta.name,
+                                e.target.value,
+                              )
+                            }
+                            placeholder={`Enter ${fieldMeta.label.toLowerCase()}...`}
+                            className="text-xs"
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                onClick={formatJson}
-                className="h-6 px-2 text-[11px]"
+                size="xs"
+                leftIcon={<Plus className="h-3.5 w-3.5" />}
+                onClick={handleAddStructuredItem}
+                className="text-xs"
               >
-                Prettify JSON
+                Add Entry
               </Button>
             </div>
+          ) : (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  Structured JSON Document
+                </span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={formatJson}
+                  className="h-6 px-2 text-[11px]"
+                >
+                  Prettify JSON
+                </Button>
+              </div>
 
-            <Textarea
-              id={fieldId}
-              rows={5}
-              value={
-                typeof value === 'object' && value !== null
-                  ? JSON.stringify(value, null, 2)
-                  : String(value ?? '{}')
-              }
-              onChange={(e) => handleJsonChange(e.target.value)}
-              className="font-mono text-xs leading-relaxed"
-              error={jsonError || undefined}
-              placeholder="{\n  &quot;key&quot;: &quot;value&quot;\n}"
-            />
-          </div>
-        )}
+              <Textarea
+                id={fieldId}
+                rows={5}
+                value={
+                  typeof value === 'object' && value !== null
+                    ? JSON.stringify(value, null, 2)
+                    : String(value ?? '{}')
+                }
+                onChange={(e) => handleJsonChange(e.target.value)}
+                className="font-mono text-xs leading-relaxed"
+                error={jsonError || undefined}
+                placeholder="{\n  &quot;key&quot;: &quot;value&quot;\n}"
+              />
+            </div>
+          ))}
 
         {/* String Type (multi-line or single-line) */}
         {type !== SettingType.BOOLEAN &&

@@ -273,7 +273,7 @@ export function MediaUploadZone({
                     {(item.file.size / 1024).toFixed(1)} KB
                   </span>
                   {item.errorMessage && (
-                    <span className="text-[11px] text-rose-500 font-medium">
+                    <span className="text-[11px] text-red-500 font-medium">
                       {item.errorMessage}
                     </span>
                   )}

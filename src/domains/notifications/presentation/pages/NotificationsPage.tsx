@@ -14,8 +14,8 @@ import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Modal } from '@/shared/ui/modal';
 import { Pagination } from '@/shared/ui/pagination';
+import { FilterSelect } from '@/shared/ui/filter';
 import { HeaderBanner } from '@/layouts/components';
-import { cn } from '@/shared/utils/cn';
 
 export function NotificationsPage() {
   const { user } = useAuthStore();
@@ -80,74 +80,43 @@ export function NotificationsPage() {
       />
 
       {/* Filter Toolbar & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveFilter('all');
-              setPage(1);
-            }}
-            className={cn(
-              'rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer',
-              activeFilter === 'all'
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white',
-            )}
-          >
-            All Alerts
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveFilter('unread');
-              setPage(1);
-            }}
-            className={cn(
-              'rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer',
-              activeFilter === 'unread'
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white',
-            )}
-          >
-            Unread ({unreadCount})
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveFilter('system');
-              setPage(1);
-            }}
-            className={cn(
-              'rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer',
-              activeFilter === 'system'
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white',
-            )}
-          >
-            System Notices
-          </button>
-
-          {canBroadcast && (
-            <button
-              type="button"
-              onClick={() => {
-                setIsAdminView((prev) => !prev);
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full lg:w-auto">
+          <div className="w-full sm:w-52">
+            <FilterSelect
+              aria-label="Filter notifications by alert status"
+              value={activeFilter}
+              onChange={(e) => {
+                setActiveFilter(e.target.value as 'all' | 'unread' | 'system');
                 setPage(1);
               }}
-              className={cn(
-                'rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ml-1',
-                isAdminView
-                  ? 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 ring-1 ring-purple-500/30'
-                  : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800',
-              )}
-            >
-              {isAdminView ? 'System-Wide Feed (Admin)' : 'My Feed'}
-            </button>
+              options={[
+                { value: 'all', label: 'All Alerts' },
+                { value: 'unread', label: 'Unread', count: unreadCount },
+                { value: 'system', label: 'System Notices' },
+              ]}
+            />
+          </div>
+
+          {canBroadcast && (
+            <div className="w-full sm:w-56">
+              <FilterSelect
+                aria-label="Filter notifications feed scope"
+                value={isAdminView ? 'system' : 'personal'}
+                onChange={(e) => {
+                  setIsAdminView(e.target.value === 'system');
+                  setPage(1);
+                }}
+                options={[
+                  { value: 'personal', label: 'My Feed' },
+                  { value: 'system', label: 'System-Wide Feed (Admin)' },
+                ]}
+              />
+            </div>
           )}
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <NotificationBadge count={unreadCount} />
           {isEditMode && (
             <Badge variant="warning" size="sm">

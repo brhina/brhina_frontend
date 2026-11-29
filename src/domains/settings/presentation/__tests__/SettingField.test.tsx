@@ -93,4 +93,68 @@ describe('SettingField', () => {
 
     expect(html).toContain('Modified');
   });
+
+  it('hides delete action on core seeded settings while allowing it on custom keys', () => {
+    const coreHtml = renderToStaticMarkup(
+      <SettingField
+        setting={baseSetting}
+        value="Veyroo Tech"
+        defaultValue="Veyroo Tech"
+        onChange={vi.fn()}
+        onDelete={vi.fn()}
+        canDelete
+      />,
+    );
+    expect(coreHtml).not.toContain('>Delete<');
+
+    const customSetting: SettingEntity = {
+      ...baseSetting,
+      id: 's-custom',
+      key: 'custom.featureBanner',
+      label: 'Custom Feature Banner',
+    };
+    const customHtml = renderToStaticMarkup(
+      <SettingField
+        setting={customSetting}
+        value="Enabled"
+        onChange={vi.fn()}
+        onDelete={vi.fn()}
+        canDelete
+      />,
+    );
+    expect(customHtml).toContain('Delete');
+  });
+
+  it('renders structured card inputs without internal icon or step keys for page list settings', () => {
+    const processSetting: SettingEntity = {
+      id: 's-process',
+      key: 'company.process_steps',
+      value: [
+        {
+          step: '01',
+          title: 'Architectural Discovery',
+          description: 'Audit domain constraints and latency requirements.',
+          icon: 'Search',
+        },
+      ],
+      type: SettingType.JSON,
+      group: SettingGroupEnum.PAGES,
+      label: 'Delivery Process Steps',
+      isPublic: true,
+    };
+
+    const html = renderToStaticMarkup(
+      <SettingField
+        setting={processSetting}
+        value={processSetting.value}
+        onChange={vi.fn()}
+      />,
+    );
+
+    expect(html).toContain('Stage Title');
+    expect(html).toContain('Stage Summary');
+    expect(html).toContain('Architectural Discovery');
+    expect(html).not.toContain('Prettify JSON');
+    expect(html).not.toContain('Search');
+  });
 });

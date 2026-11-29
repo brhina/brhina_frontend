@@ -154,7 +154,7 @@ export function MediaCard({
                   e.stopPropagation();
                   onDelete(media);
                 }}
-                className="h-7 px-2 text-[11px] text-rose-600 hover:text-rose-700 dark:text-rose-400"
+                className="h-7 px-2 text-[11px] text-red-600 hover:text-red-700 dark:text-red-400"
                 title="Delete Media File"
               >
                 Delete

@@ -23,11 +23,10 @@ export function NewsletterBanner({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-slate-50 via-white to-slate-100/60 p-8 sm:p-12 text-slate-900 dark:border-slate-800 dark:bg-radial dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 dark:text-white',
+        'relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-slate-900 shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:shadow-none',
         className,
       )}
     >
-      <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 rounded-full bg-brand-500/10 dark:bg-brand-600/15 blur-3xl pointer-events-none" />
       <div className="relative z-10 max-w-3xl space-y-4">
         {content.badge && (
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-xs font-semibold text-brand-700 dark:text-brand-300">

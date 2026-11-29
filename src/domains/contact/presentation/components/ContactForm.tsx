@@ -47,8 +47,8 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
 
   if (isSubmitted) {
     return (
-      <div className={`p-8 text-center space-y-4 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800 rounded-2xl ${className}`}>
-        <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-900/60 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
+      <div className={`p-8 text-center space-y-4 bg-brand-50/70 dark:bg-brand-950/20 border border-brand-200 dark:border-brand-800 rounded-2xl ${className}`}>
+        <div className="w-14 h-14 mx-auto rounded-full bg-brand-100 dark:bg-brand-900/60 flex items-center justify-center text-brand-600 dark:text-brand-300">
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <h3 className="text-xl font-bold text-slate-900 dark:text-white">

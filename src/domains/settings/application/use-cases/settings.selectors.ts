@@ -4,9 +4,11 @@ import type {
   CompanySettings,
   CompanyValueItem,
   CompetenciesContent,
+  CompetencyItem,
   ContactPageContent,
   ContactSettings,
   FooterContent,
+  HeroActionLabels,
   HeroContent,
   HomeCtaContent,
   HomePageContent,
@@ -19,30 +21,35 @@ import type {
   TestimonialsPageContent,
   TestimonialsSectionContent,
 } from '../../domain/settings-content.types';
+import {
+  DEFAULT_COMPETENCY_FALLBACK_ITEMS,
+  DEFAULT_HERO_ACTION_LABELS,
+  DEFAULT_PUBLIC_SETTINGS,
+} from '../../domain/default-settings';
 
 export type RawSettings = Record<string, unknown>;
 
 /**
- * Structural fallbacks only — never marketing copy. All page content is
- * seeded and edited through the backend settings module.
+ * Veyroo Tech baseline fallbacks used when public settings are loading or
+ * specific keys are absent; backend overrides always take precedence.
  */
 export const EMPTY_COMPANY: CompanySettings = {
-  name: '',
-  tagline: '',
-  email: '',
-  phone: '',
-  address: '',
+  name: String(DEFAULT_PUBLIC_SETTINGS['company.name']),
+  tagline: String(DEFAULT_PUBLIC_SETTINGS['company.tagline']),
+  email: String(DEFAULT_PUBLIC_SETTINGS['company.email']),
+  phone: String(DEFAULT_PUBLIC_SETTINGS['company.phone']),
+  address: String(DEFAULT_PUBLIC_SETTINGS['company.address']),
 };
 
 export const EMPTY_SEO: SeoSettings = {
-  defaultTitle: '',
-  defaultDescription: '',
+  defaultTitle: String(DEFAULT_PUBLIC_SETTINGS['seo.defaultTitle']),
+  defaultDescription: String(DEFAULT_PUBLIC_SETTINGS['seo.defaultDescription']),
 };
 
 export const EMPTY_CONTACT: ContactSettings = {
-  supportEmail: '',
-  businessHours: '',
-  headquarters: '',
+  supportEmail: String(DEFAULT_PUBLIC_SETTINGS['contact.supportEmail']),
+  businessHours: String(DEFAULT_PUBLIC_SETTINGS['contact.businessHours']),
+  headquarters: String(DEFAULT_PUBLIC_SETTINGS['contact.headquarters']),
 };
 
 export function parseJsonSetting<T>(value: unknown, fallback: T): T {
@@ -58,16 +65,25 @@ export function parseJsonSetting<T>(value: unknown, fallback: T): T {
   return fallback;
 }
 
-export function readString(raw: RawSettings, key: string): string {
+export function readString(raw: RawSettings, key: string, fallback?: string): string {
   const value = raw[key];
-  if (value === undefined || value === null) return '';
-  if (typeof value === 'object') return '';
-  return String(value);
+  if (value !== undefined && value !== null && typeof value !== 'object') {
+    const str = String(value);
+    if (str.length > 0) return str;
+  }
+  if (fallback !== undefined) return fallback;
+  const defaultVal = DEFAULT_PUBLIC_SETTINGS[key];
+  return typeof defaultVal === 'string' ? defaultVal : '';
 }
 
-export function readList<T>(raw: RawSettings, key: string): T[] {
-  const parsed = parseJsonSetting<T[]>(raw[key], []);
-  return Array.isArray(parsed) ? parsed : [];
+export function readList<T>(raw: RawSettings, key: string, fallback?: T[]): T[] {
+  const defaultList =
+    fallback ??
+    (Array.isArray(DEFAULT_PUBLIC_SETTINGS[key])
+      ? (DEFAULT_PUBLIC_SETTINGS[key] as T[])
+      : []);
+  const parsed = parseJsonSetting<T[]>(raw[key], defaultList);
+  return Array.isArray(parsed) && parsed.length > 0 ? parsed : defaultList;
 }
 
 /**
@@ -193,19 +209,39 @@ export function selectProcessSteps(raw: RawSettings): ProcessStepItem[] {
   return readList<ProcessStepItem>(raw, 'company.process_steps');
 }
 
+function deriveTitleHighlight(title: string): string {
+  if (!title) return '';
+  const commaIdx = title.indexOf(',');
+  if (commaIdx !== -1 && commaIdx < title.length - 2) {
+    return title.slice(commaIdx + 1).trim();
+  }
+  return '';
+}
+
 export function selectHeroContent(raw: RawSettings): HeroContent {
+  const title = readString(raw, 'home.hero.title');
+  const explicitHighlight = readString(raw, 'home.hero.titleHighlight', '');
+  const actionLabels = parseJsonSetting<HeroActionLabels>(
+    raw['home.hero.actionLabels'],
+    DEFAULT_HERO_ACTION_LABELS,
+  );
+
   return {
     badge: readString(raw, 'home.hero.badge'),
     kicker: readString(raw, 'home.hero.kicker'),
-    title: readString(raw, 'home.hero.title'),
-    titleHighlight: readString(raw, 'home.hero.titleHighlight'),
+    title,
+    titleHighlight: explicitHighlight || deriveTitleHighlight(title),
     subtitle: readString(raw, 'home.hero.subtitle'),
-    loadingText: readString(raw, 'home.hero.loadingText'),
+    loadingText: readString(
+      raw,
+      'home.hero.loadingText',
+      'Loading latest platform dispatches...',
+    ),
     primaryCtaLabel: readString(raw, 'home.hero.primaryCtaLabel'),
-    primaryCtaHref: readString(raw, 'home.hero.primaryCtaHref') || '/contact',
+    primaryCtaHref: readString(raw, 'home.hero.primaryCtaHref', '/contact'),
     secondaryCtaLabel: readString(raw, 'home.hero.secondaryCtaLabel'),
-    secondaryCtaHref: readString(raw, 'home.hero.secondaryCtaHref') || '/solutions',
-    actionLabels: parseJsonSetting(raw['home.hero.actionLabels'], {}),
+    secondaryCtaHref: readString(raw, 'home.hero.secondaryCtaHref', '/solutions'),
+    actionLabels: { ...DEFAULT_HERO_ACTION_LABELS, ...actionLabels },
   };
 }
 
@@ -215,7 +251,11 @@ export function selectCompetenciesContent(raw: RawSettings): CompetenciesContent
     title: readString(raw, 'home.competencies.title'),
     description: readString(raw, 'home.competencies.description'),
     cardCtaLabel: readString(raw, 'home.competencies.cardCtaLabel'),
-    fallbackItems: readList(raw, 'home.competencies.fallbackItems'),
+    fallbackItems: readList<CompetencyItem>(
+      raw,
+      'home.competencies.fallbackItems',
+      DEFAULT_COMPETENCY_FALLBACK_ITEMS,
+    ),
   };
 }
 
@@ -231,7 +271,11 @@ export function selectTestimonialsSection(
       tagline: company.tagline,
     }),
     ctaLabel: readString(raw, 'home.testimonials.ctaLabel'),
-    loadingText: readString(raw, 'home.testimonials.loadingText'),
+    loadingText: readString(
+      raw,
+      'home.testimonials.loadingText',
+      'Loading client endorsements...',
+    ),
     emptyText: readString(raw, 'home.testimonials.emptyText'),
   };
 }
@@ -241,9 +285,9 @@ export function selectHomeCta(raw: RawSettings): HomeCtaContent {
     title: readString(raw, 'home.cta.title'),
     description: readString(raw, 'home.cta.description'),
     primaryLabel: readString(raw, 'home.cta.primaryLabel'),
-    primaryHref: readString(raw, 'home.cta.primaryHref') || '/consultations',
+    primaryHref: readString(raw, 'home.cta.primaryHref', '/consultations'),
     secondaryLabel: readString(raw, 'home.cta.secondaryLabel'),
-    secondaryHref: readString(raw, 'home.cta.secondaryHref') || '/case-studies',
+    secondaryHref: readString(raw, 'home.cta.secondaryHref', '/case-studies'),
   };
 }
 
@@ -287,7 +331,7 @@ export function selectAboutPageContent(raw: RawSettings): AboutPageContent {
       title: readString(raw, 'about.cta.title'),
       description: readString(raw, 'about.cta.description'),
       buttonLabel: readString(raw, 'about.cta.buttonLabel'),
-      buttonHref: readString(raw, 'about.cta.buttonHref') || '/contact',
+      buttonHref: readString(raw, 'about.cta.buttonHref', '/contact'),
     },
   };
 }
@@ -297,12 +341,12 @@ export function selectProcessSection(raw: RawSettings): ProcessSectionContent {
     badge: readString(raw, 'process.badge'),
     title: readString(raw, 'process.title'),
     description: readString(raw, 'process.description'),
-    sectionCtaLabel: readString(raw, 'process.sectionCtaLabel'),
+    sectionCtaLabel: readString(raw, 'process.sectionCtaLabel', ''),
     cta: {
-      title: readString(raw, 'process.cta.title'),
-      description: readString(raw, 'process.cta.description'),
-      buttonLabel: readString(raw, 'process.cta.buttonLabel'),
-      buttonHref: readString(raw, 'process.cta.buttonHref') || '/contact',
+      title: readString(raw, 'process.cta.title', ''),
+      description: readString(raw, 'process.cta.description', ''),
+      buttonLabel: readString(raw, 'process.cta.buttonLabel', ''),
+      buttonHref: readString(raw, 'process.cta.buttonHref', '/contact'),
     },
   };
 }
@@ -345,11 +389,12 @@ export function selectNewsletterContent(raw: RawSettings): NewsletterContent {
 
 export function selectFooterContent(raw: RawSettings): FooterContent {
   const company = selectCompany(raw);
+  const template = readString(raw, 'footer.aboutLinkLabel', 'About {{companyName}}');
   return {
     name: company.name,
     tagline: company.tagline,
     description: readString(raw, 'footer.description'),
-    aboutLinkLabel: interpolate(readString(raw, 'footer.aboutLinkLabel'), {
+    aboutLinkLabel: interpolate(template, {
       companyName: company.name,
       tagline: company.tagline,
     }),

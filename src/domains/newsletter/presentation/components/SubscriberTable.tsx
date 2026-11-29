@@ -9,7 +9,6 @@ import { Badge } from '@/shared/ui/badge';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 import {
@@ -185,21 +184,20 @@ export function SubscriberTable() {
           </Button>
         }
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 pt-2">
           <FilterGroup label="Subscriber Status" count={selectedStatus !== 'all' ? 1 : undefined}>
-            <div className="flex flex-wrap gap-1.5">
-              {STATUS_TABS.map((tab) => (
-                <FilterPill
-                  key={tab.id}
-                  label={tab.label}
-                  isActive={selectedStatus === tab.id}
-                  onClick={() => {
-                    setSelectedStatus(tab.id);
-                    setCurrentPage(1);
-                  }}
-                />
-              ))}
-            </div>
+            <FilterSelect
+              aria-label="Filter subscribers by status"
+              value={selectedStatus}
+              onChange={(e) => {
+                setSelectedStatus(e.target.value);
+                setCurrentPage(1);
+              }}
+              options={STATUS_TABS.map((tab) => ({
+                value: tab.id,
+                label: tab.label,
+              }))}
+            />
           </FilterGroup>
 
           <FilterGroup label="Acquisition Source" count={sourceFilter !== 'all' ? 1 : undefined}>
