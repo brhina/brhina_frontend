@@ -65,6 +65,26 @@ function hasBeenUpdated(updatedAt?: string | Date | null, originalDate?: string 
   return !isNaN(updatedTime) && !isNaN(origTime) && updatedTime > origTime;
 }
 
+const BRAND_HERO_COLORS = {
+  badgeBg: 'bg-brand-50 dark:bg-brand-950/60',
+  badgeText: 'text-brand-700 dark:text-brand-300',
+  border: 'border-brand-500/30',
+  glow: 'bg-brand-500/5',
+  iconBg: 'bg-brand-100 text-brand-600 dark:bg-brand-900/50 dark:text-brand-400',
+  iconText: 'text-brand-600 dark:text-brand-400',
+  actionText: 'text-brand-600 dark:text-brand-400 hover:text-brand-700',
+};
+
+const SLATE_HERO_COLORS = {
+  badgeBg: 'bg-slate-100 dark:bg-slate-800/80',
+  badgeText: 'text-slate-700 dark:text-slate-200',
+  border: 'border-slate-300/80 dark:border-slate-700',
+  glow: 'bg-slate-500/5',
+  iconBg: 'bg-brand-100 text-brand-600 dark:bg-brand-900/50 dark:text-brand-400',
+  iconText: 'text-brand-600 dark:text-brand-400',
+  actionText: 'text-brand-600 dark:text-brand-400 hover:text-brand-700',
+};
+
 export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) {
   const {
     refetchOnWindowFocus = true,
@@ -144,17 +164,9 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
           isUpdated,
           tag: post.categoryName || (post.tags && post.tags[0]) || 'Article',
           iconName: 'BookOpen',
-          badgeVariant: 'info',
+          badgeVariant: 'neutral',
           image: post.coverImage,
-          colorClasses: {
-            badgeBg: 'bg-sky-50 dark:bg-sky-950/60',
-            badgeText: 'text-sky-700 dark:text-sky-300',
-            border: 'border-sky-500/30',
-            glow: 'from-sky-500/10',
-            iconBg: 'bg-sky-100 text-sky-600 dark:bg-sky-900/50 dark:text-sky-400',
-            iconText: 'text-sky-600 dark:text-sky-400',
-            actionText: 'text-sky-600 dark:text-sky-400 hover:text-sky-700',
-          },
+          colorClasses: SLATE_HERO_COLORS,
         });
       }
     }
@@ -181,15 +193,7 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
           iconName: 'FolderGit2',
           badgeVariant: 'brand',
           image: item.coverImage || (item.images && item.images[0]),
-          colorClasses: {
-            badgeBg: 'bg-orange-50 dark:bg-orange-950/60',
-            badgeText: 'text-orange-700 dark:text-orange-300',
-            border: 'border-orange-500/30',
-            glow: 'from-orange-500/10',
-            iconBg: 'bg-orange-100 text-orange-600 dark:bg-orange-900/50 dark:text-orange-400',
-            iconText: 'text-orange-600 dark:text-orange-400',
-            actionText: 'text-orange-600 dark:text-orange-400 hover:text-orange-700',
-          },
+          colorClasses: BRAND_HERO_COLORS,
         });
       }
     }
@@ -216,17 +220,9 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
             isUpdated,
             tag: consultation.deliveryFormat || 'Training Workshop',
             iconName: 'GraduationCap',
-            badgeVariant: 'warning',
+            badgeVariant: 'brand',
             image: undefined,
-            colorClasses: {
-              badgeBg: 'bg-amber-50 dark:bg-amber-950/60',
-              badgeText: 'text-amber-700 dark:text-amber-300',
-              border: 'border-amber-500/30',
-              glow: 'from-amber-500/10',
-              iconBg: 'bg-amber-100 text-amber-600 dark:bg-amber-900/50 dark:text-amber-400',
-              iconText: 'text-amber-600 dark:text-amber-400',
-              actionText: 'text-amber-600 dark:text-amber-400 hover:text-amber-700',
-            },
+            colorClasses: BRAND_HERO_COLORS,
           });
         } else {
           collected.push({
@@ -241,17 +237,9 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
             isUpdated,
             tag: 'Technical Advisory',
             iconName: 'Video',
-            badgeVariant: 'success',
+            badgeVariant: 'neutral',
             image: undefined,
-            colorClasses: {
-              badgeBg: 'bg-emerald-50 dark:bg-emerald-950/60',
-              badgeText: 'text-emerald-700 dark:text-emerald-300',
-              border: 'border-emerald-500/30',
-              glow: 'from-emerald-500/10',
-              iconBg: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/50 dark:text-emerald-400',
-              iconText: 'text-emerald-600 dark:text-emerald-400',
-              actionText: 'text-emerald-600 dark:text-emerald-400 hover:text-emerald-700',
-            },
+            colorClasses: SLATE_HERO_COLORS,
           });
         }
       }
@@ -279,15 +267,7 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
           iconName: 'Package',
           badgeVariant: 'brand',
           image: (prod.screenshots && prod.screenshots[0]) || prod.logo,
-          colorClasses: {
-            badgeBg: 'bg-brand-50 dark:bg-brand-950/60',
-            badgeText: 'text-brand-700 dark:text-brand-300',
-            border: 'border-brand-500/30',
-            glow: 'from-brand-500/10',
-            iconBg: 'bg-brand-100 text-brand-600 dark:bg-brand-900/50 dark:text-brand-400',
-            iconText: 'text-brand-600 dark:text-brand-400',
-            actionText: 'text-brand-600 dark:text-brand-400 hover:text-brand-700',
-          },
+          colorClasses: BRAND_HERO_COLORS,
         });
       }
     }
@@ -312,17 +292,9 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
           isUpdated,
           tag: sol.industries?.[0] ? `${sol.industries[0]} Blueprint` : 'Enterprise Blueprint',
           iconName: sol.icon || 'Layers',
-          badgeVariant: 'info',
+          badgeVariant: 'brand',
           image: sol.coverImage,
-          colorClasses: {
-            badgeBg: 'bg-indigo-50 dark:bg-indigo-950/60',
-            badgeText: 'text-indigo-700 dark:text-indigo-300',
-            border: 'border-indigo-500/30',
-            glow: 'from-indigo-500/10',
-            iconBg: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/50 dark:text-indigo-400',
-            iconText: 'text-indigo-600 dark:text-indigo-400',
-            actionText: 'text-indigo-600 dark:text-indigo-400 hover:text-indigo-700',
-          },
+          colorClasses: BRAND_HERO_COLORS,
         });
       }
     }
@@ -348,27 +320,9 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
           isUpdated,
           tag: isTrainingService ? 'Workshop Syllabus' : 'Core Discipline',
           iconName: serv.icon || (isTrainingService ? 'GraduationCap' : 'Cpu'),
-          badgeVariant: isTrainingService ? 'warning' : 'neutral',
+          badgeVariant: isTrainingService ? 'brand' : 'neutral',
           image: serv.coverImage,
-          colorClasses: isTrainingService
-            ? {
-                badgeBg: 'bg-amber-50 dark:bg-amber-950/60',
-                badgeText: 'text-amber-700 dark:text-amber-300',
-                border: 'border-amber-500/30',
-                glow: 'from-amber-500/10',
-                iconBg: 'bg-amber-100 text-amber-600 dark:bg-amber-900/50 dark:text-amber-400',
-                iconText: 'text-amber-600 dark:text-amber-400',
-                actionText: 'text-amber-600 dark:text-amber-400 hover:text-amber-700',
-              }
-            : {
-                badgeBg: 'bg-teal-50 dark:bg-teal-950/60',
-                badgeText: 'text-teal-700 dark:text-teal-300',
-                border: 'border-teal-500/30',
-                glow: 'from-teal-500/10',
-                iconBg: 'bg-teal-100 text-teal-600 dark:bg-teal-900/50 dark:text-teal-400',
-                iconText: 'text-teal-600 dark:text-teal-400',
-                actionText: 'text-teal-600 dark:text-teal-400 hover:text-teal-700',
-              },
+          colorClasses: isTrainingService ? BRAND_HERO_COLORS : SLATE_HERO_COLORS,
         });
       }
     }

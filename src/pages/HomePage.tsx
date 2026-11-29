@@ -49,9 +49,9 @@ export function HomePage() {
       {isEditMode && (
         <aside
           aria-label="Inline authoring active"
-          className="bg-amber-500/10 border-b border-amber-500/30 px-4 py-2 text-center text-xs font-medium text-amber-800 dark:text-amber-300 flex items-center justify-center gap-2"
+          className="bg-brand-500/10 border-b border-brand-500/30 px-4 py-2 text-center text-xs font-medium text-brand-800 dark:text-brand-300 flex items-center justify-center gap-2"
         >
-          <Edit3 className="h-3.5 w-3.5 text-amber-500" />
+          <Edit3 className="h-3.5 w-3.5 text-brand-500 dark:text-brand-400" />
           <span>
             Inline Editing Mode Active: Administrative controls and inline content editors are unlocked.
           </span>
@@ -224,7 +224,7 @@ export function HomePage() {
       {!isLoadingSettings && cta.title && (
         <section className="py-20">
           <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl border border-slate-200/90 bg-gradient-to-b from-slate-50 via-white to-slate-100/60 p-8 sm:p-16 text-slate-900 text-center space-y-6 dark:border-slate-800 dark:bg-radial dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 dark:text-white">
+            <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-16 text-slate-900 text-center space-y-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:shadow-none">
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 {cta.title}
               </h2>

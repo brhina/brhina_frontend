@@ -118,7 +118,7 @@ export function AboutPage() {
 
           {/* CTA */}
           {cta.title && (
-            <section className="rounded-3xl border border-slate-200/90 bg-gradient-to-b from-slate-50 via-white to-slate-100/60 p-8 sm:p-12 text-slate-900 text-center space-y-6 dark:border-slate-800 dark:bg-radial dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 dark:text-white">
+            <section className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-slate-900 text-center space-y-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:shadow-none">
               <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                 {cta.title}
               </h2>
@@ -127,11 +127,13 @@ export function AboutPage() {
                   {cta.description}
                 </p>
               )}
-              <Link to={cta.buttonHref || '/contact'}>
-                <Button variant="primary" size="lg">
-                  <span>{cta.buttonLabel}</span>
-                </Button>
-              </Link>
+              <div className="pt-1">
+                <Link to={cta.buttonHref || '/contact'} className="inline-block">
+                  <Button variant="primary" size="lg">
+                    <span>{cta.buttonLabel}</span>
+                  </Button>
+                </Link>
+              </div>
             </section>
           )}
         </>

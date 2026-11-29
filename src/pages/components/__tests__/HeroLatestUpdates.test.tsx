@@ -219,11 +219,15 @@ describe('HeroLatestUpdates Component', () => {
     expect(html).toContain('/blog/quantum-resistant-ciphers');
     expect(html).toContain('Read Article');
 
-    // Verify image is rendered behind the post
+    // Verify image is rendered clearly behind the post (full image opacity, balanced scrim, no washed-out light veil)
     expect(html).toContain('/images/blog/quantum-ciphers.png');
     expect(html).toContain('/images/portfolio/aerocloud.png');
     expect(html).toContain('/images/products/hypermesh-dashboard.png');
     expect(html).toContain('/images/solutions/banking-core.png');
+    expect(html).toContain('opacity-100');
+    expect(html).toContain('bg-slate-950/40');
+    expect(html).not.toContain('opacity-35');
+    expect(html).not.toContain('bg-white/85');
 
     // Verify slide tabs for all 5 top dynamic items (strictly capped at 5)
     expect(html).toContain('Go to slide 1: Quantum-Resistant Distributed Ciphers in High-Throughput Pipelines');

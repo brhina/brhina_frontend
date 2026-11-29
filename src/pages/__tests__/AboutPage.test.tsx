@@ -34,9 +34,9 @@ describe('AboutPage', () => {
     const html = renderAbout();
 
     expect(html).toContain('Our Principles &amp; Mission');
-    expect(html).toContain('Engineering Perfection at Enterprise Scale');
+    expect(html).toContain('Engineering Digital Mastery at Enterprise Scale');
     expect(html).toContain('Veyroo Tech');
-    expect(html).toContain('stands for completeness, perfection, and wholeness.');
+    expect(html).toContain('resilient enterprise architecture built for longevity');
     expect(html).toContain('Engineering Digital Mastery.');
   });
 
@@ -48,7 +48,7 @@ describe('AboutPage', () => {
     expect(html).toContain('Our Story');
     expect(html).toContain('Built by Engineers, for Engineering Excellence');
     expect(html).toContain('Our Mission');
-    expect(html).toContain('uncompromising completeness');
+    expect(html).toContain('uncompromising clarity and reliability');
     expect(html).toContain('Our Vision');
     expect(html).toContain('strategic asset rather than a liability');
   });
@@ -87,7 +87,7 @@ describe('AboutPage', () => {
     expect(html).toContain('Custom Override Badge');
     expect(html).toContain('Custom Override Title');
     expect(html).toContain('Custom Story Title');
-    expect(html).not.toContain('Engineering Perfection at Enterprise Scale');
+    expect(html).not.toContain('Engineering Digital Mastery at Enterprise Scale');
     expect(html).not.toContain('Built by Engineers, for Engineering Excellence');
   });
 });

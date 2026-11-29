@@ -121,7 +121,7 @@ export function HeroLatestUpdates({ proofPoints, hero }: HeroLatestUpdatesProps)
       <div
         role="region"
         aria-label="Latest engineering dispatches and system updates"
-        className="w-full relative min-h-[620px] sm:min-h-[580px] lg:min-h-[640px] flex flex-col justify-between py-8 sm:py-10 lg:py-14 px-4 sm:px-8 lg:px-12 bg-white dark:bg-slate-950 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800"
+        className="w-full relative min-h-[480px] sm:min-h-[560px] lg:min-h-[620px] flex flex-col justify-between py-6 sm:py-10 lg:py-14 px-4 sm:px-8 lg:px-12 bg-white dark:bg-slate-950 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800"
       >
         <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 sm:px-4 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 self-center max-w-full">
           <span className="relative flex h-2 w-2 shrink-0">
@@ -186,10 +186,10 @@ export function HeroLatestUpdates({ proofPoints, hero }: HeroLatestUpdatesProps)
       aria-label="Latest engineering dispatches and system updates"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="w-full relative min-h-[620px] sm:min-h-[580px] lg:min-h-[640px] flex flex-col justify-between py-8 sm:py-10 lg:py-14 bg-white dark:bg-slate-950 text-slate-900 dark:text-white select-none border-b border-slate-200 dark:border-slate-800 overflow-hidden"
+      className="w-full relative min-h-[480px] sm:min-h-[560px] lg:min-h-[620px] flex flex-col justify-between pt-4 sm:pt-6 pb-4 sm:pb-6 bg-white dark:bg-slate-950 text-slate-900 dark:text-white select-none border-b border-slate-200 dark:border-slate-800 overflow-hidden"
     >
       {/* Top Header Row: Live indicator & branding overline */}
-      <div className="relative z-10 flex items-center justify-center sm:justify-start px-4 sm:px-8 lg:px-12 pb-4 sm:pb-6 border-b border-slate-200 dark:border-slate-800 w-full">
+      <div className="relative z-10 flex items-center justify-center sm:justify-start px-4 sm:px-8 lg:px-12 pb-4 border-b border-slate-200 dark:border-slate-800 w-full">
         {/* Brand & live dispatch badge */}
         <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 sm:px-4 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-full">
           <span className="relative flex h-2 w-2 shrink-0">
@@ -208,98 +208,154 @@ export function HeroLatestUpdates({ proofPoints, hero }: HeroLatestUpdatesProps)
       <div
         ref={scrollContainerRef}
         onScroll={handleScroll}
-        className="w-full flex overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none my-auto relative z-10"
+        className="w-full flex-1 flex overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none relative z-10"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
-        {updates.map((item) => (
-          <div
-            key={item.id}
-            className="w-full min-w-full shrink-0 snap-center snap-always relative flex flex-col justify-center items-center text-center px-4 sm:px-8 lg:px-12 py-8 sm:py-8 lg:py-10 space-y-5 sm:space-y-6 overflow-hidden"
-          >
-            {/* If the post has an image, display it clearly visible behind the titles with gradient overlay */}
-            {item.image && (
-              <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-                <img
-                  src={item.image}
-                  alt=""
-                  aria-hidden="true"
-                  className="w-full h-full object-cover object-center opacity-70 dark:opacity-60 transition-opacity duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/40 to-white/80 dark:from-slate-950/80 dark:via-slate-950/45 dark:to-slate-950/85" />
+        {updates.map((item) => {
+          const hasImage = Boolean(item.image);
+          return (
+            <div
+              key={item.id}
+              className="w-full min-w-full min-h-[290px] sm:min-h-[340px] lg:min-h-[380px] shrink-0 snap-center snap-always relative flex flex-col justify-center items-center text-center px-4 sm:px-8 lg:px-12 py-8 sm:py-10 lg:py-12 space-y-4 sm:space-y-6 overflow-hidden"
+            >
+              {/* Full-clarity cover image with balanced flat scrim for crisp foreground legibility */}
+              {hasImage && (
+                <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+                  <img
+                    src={item.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-full object-cover object-center opacity-100 transition-opacity duration-300"
+                  />
+                  <div className="absolute inset-0 bg-slate-950/40 dark:bg-slate-950/45" />
+                </div>
+              )}
+
+              {/* Category Pill Badge + Tag + Date with thin border */}
+              <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                <span
+                  className={cn(
+                    'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold border backdrop-blur-sm',
+                    hasImage
+                      ? 'border-white/25 bg-slate-950/75 text-white'
+                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200',
+                  )}
+                >
+                  {renderUpdateIcon(
+                    item.iconName,
+                    cn('w-3.5 h-3.5', hasImage ? 'text-brand-400' : 'text-brand-500'),
+                  )}
+                  <span>{item.typeLabel}</span>
+                </span>
+
+                {item.isUpdated && (
+                  <span
+                    className={cn(
+                      'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border backdrop-blur-sm',
+                      hasImage
+                        ? 'border-brand-400/50 bg-brand-600/90 text-white'
+                        : 'border-brand-500/40 bg-brand-50/90 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300',
+                    )}
+                  >
+                    Updated
+                  </span>
+                )}
+
+                {item.tag && (
+                  <span
+                    className={cn(
+                      'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border backdrop-blur-sm',
+                      hasImage
+                        ? 'border-white/20 bg-slate-950/65 text-slate-100'
+                        : 'border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 text-slate-600 dark:text-slate-400',
+                    )}
+                  >
+                    {item.tag}
+                  </span>
+                )}
+
+                {item.dateFormatted && (
+                  <span
+                    className={cn(
+                      'font-mono text-xs',
+                      hasImage
+                        ? 'text-white/90 drop-shadow-xs'
+                        : 'text-slate-400 dark:text-slate-500',
+                    )}
+                  >
+                    &bull; {item.dateFormatted}
+                  </span>
+                )}
               </div>
-            )}
 
-            {/* Category Pill Badge + Tag + Date with thin border */}
-            <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-xs text-slate-800 dark:text-slate-200">
-                {renderUpdateIcon(item.iconName, 'w-3.5 h-3.5 text-brand-500')}
-                <span>{item.typeLabel}</span>
-              </span>
-
-              {item.isUpdated && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border border-brand-500/40 bg-brand-50/90 dark:bg-brand-950/80 backdrop-blur-xs text-brand-700 dark:text-brand-300">
-                  Updated
-                </span>
-              )}
-
-              {item.tag && (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur-xs text-slate-600 dark:text-slate-400">
-                  {item.tag}
-                </span>
-              )}
-
-              {item.dateFormatted && (
-                <span className="text-slate-400 dark:text-slate-500 font-mono text-xs">
-                  &bull; {item.dateFormatted}
-                </span>
-              )}
-            </div>
-
-            {/* Grand Post Title (Just the post only, no extra descriptions) */}
-            <h1 className="relative z-10 text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 dark:text-white leading-[1.2] sm:leading-[1.15] max-w-4xl mx-auto px-2 drop-shadow-xs dark:drop-shadow-sm">
-              <Link
-                to={item.href}
-                className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+              {/* Grand Post Title (Just the post only, no extra descriptions) */}
+              <h1
+                className={cn(
+                  'relative z-10 text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-[1.2] sm:leading-[1.15] max-w-4xl mx-auto px-2',
+                  hasImage
+                    ? 'text-white drop-shadow-[0_2px_12px_rgba(2,6,23,0.75)]'
+                    : 'text-slate-950 dark:text-white',
+                )}
               >
-                {item.title}
-              </Link>
-            </h1>
-
-            {/* Action CTAs with mobile responsive layout */}
-            <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-4 pt-1 sm:pt-2 w-full max-w-xs sm:max-w-none mx-auto">
-              <Link to={item.href} className="w-full sm:w-auto">
-                <Button
-                  variant="primary"
-                  size="lg"
-                  rightIcon={<ArrowRight className="w-4 h-4 shrink-0" />}
-                  className="w-full sm:w-auto justify-center font-bold border border-brand-600"
+                <Link
+                  to={item.href}
+                  className={cn(
+                    'transition-colors',
+                    hasImage
+                      ? 'hover:text-brand-300'
+                      : 'hover:text-brand-600 dark:hover:text-brand-400',
+                  )}
                 >
-                  <span>{getActionLabel(item)}</span>
-                </Button>
-              </Link>
+                  {item.title}
+                </Link>
+              </h1>
 
-              <Link to={heroContent.primaryCtaHref} className="w-full sm:w-auto">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="w-full sm:w-auto justify-center border-slate-200 dark:border-slate-800"
-                >
-                  <span>{heroContent.primaryCtaLabel}</span>
-                </Button>
-              </Link>
+              {/* Action CTAs with mobile responsive layout */}
+              <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-4 pt-1 sm:pt-2 w-full max-w-xs sm:max-w-none mx-auto">
+                <Link to={item.href} className="w-full sm:w-auto">
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    rightIcon={<ArrowRight className="w-4 h-4 shrink-0" />}
+                    className="w-full sm:w-auto justify-center font-bold border border-brand-600 shadow-sm"
+                  >
+                    <span>{getActionLabel(item)}</span>
+                  </Button>
+                </Link>
 
-              <Link to={heroContent.secondaryCtaHref} className="w-full sm:w-auto">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="w-full sm:w-auto justify-center border border-slate-200/60 dark:border-slate-800/60"
-                >
-                  <span>{heroContent.secondaryCtaLabel}</span>
-                </Button>
-              </Link>
+                <Link to={heroContent.primaryCtaHref} className="w-full sm:w-auto">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className={cn(
+                      'w-full sm:w-auto justify-center backdrop-blur-sm',
+                      hasImage
+                        ? 'border-white/30 bg-white/95 text-slate-900 hover:bg-white shadow-sm dark:border-white/25 dark:bg-slate-900/90 dark:text-white dark:hover:bg-slate-900'
+                        : 'border-slate-300 bg-white/90 dark:border-slate-700 dark:bg-slate-900/90',
+                    )}
+                  >
+                    <span>{heroContent.primaryCtaLabel}</span>
+                  </Button>
+                </Link>
+
+                <Link to={heroContent.secondaryCtaHref} className="w-full sm:w-auto">
+                  <Button
+                    variant="ghost"
+                    size="lg"
+                    className={cn(
+                      'w-full sm:w-auto justify-center backdrop-blur-sm',
+                      hasImage
+                        ? 'border border-white/25 bg-slate-950/70 text-white hover:bg-slate-950/85 hover:text-white'
+                        : 'border border-slate-200/90 bg-white/75 dark:border-slate-800 dark:bg-slate-900/75',
+                    )}
+                  >
+                    <span>{heroContent.secondaryCtaLabel}</span>
+                  </Button>
+                </Link>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Bottom Area: Slide Indicator Dots & Technical Proof Points (with thin border-t) */}

@@ -92,15 +92,15 @@ export function Modal({
           >
             {/* Header */}
             {(title || description) && (
-              <div className="shrink-0 flex items-start justify-between border-b border-slate-200 px-6 py-4.5 dark:border-slate-800">
-                <div className="space-y-1">
+              <div className="shrink-0 flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-4 sm:px-6 sm:py-4.5 dark:border-slate-800">
+                <div className="space-y-1 min-w-0">
                   {title && (
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                    <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100">
                       {title}
                     </h3>
                   )}
                   {description && (
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                       {description}
                     </p>
                   )}
@@ -109,7 +109,7 @@ export function Modal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200 focus:outline-none"
+                  className="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200 focus:outline-none"
                   aria-label="Close modal"
                 >
                   <X className="h-5 w-5" />
@@ -122,7 +122,7 @@ export function Modal({
 
             {/* Footer */}
             {footer && (
-              <div className="shrink-0 border-t border-slate-200 bg-slate-50/70 px-6 py-3.5 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="shrink-0 border-t border-slate-200 bg-slate-50/70 px-4 py-3.5 sm:px-6 dark:border-slate-800 dark:bg-slate-900/70">
                 {footer}
               </div>
             )}

@@ -160,7 +160,7 @@ export function ImageUpload({
       )}
 
       {imgLoadError && (
-        <div className="flex items-center justify-between text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/20 p-2 rounded-lg border border-amber-200 dark:border-amber-800">
+        <div className="flex items-center justify-between text-xs text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/30 p-2 rounded-lg border border-red-200 dark:border-red-900/60">
           <div className="flex items-center gap-1.5">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" />
             <span>Image failed to load from provided URL.</span>
@@ -170,7 +170,7 @@ export function ImageUpload({
             variant="ghost"
             size="xs"
             onClick={handleRemove}
-            className="text-amber-700 hover:text-amber-800"
+            className="text-red-700 hover:text-red-800 dark:text-red-300 dark:hover:text-red-200"
           >
             Clear URL
           </Button>

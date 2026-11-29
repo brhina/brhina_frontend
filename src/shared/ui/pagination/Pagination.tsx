@@ -61,7 +61,7 @@ export function Pagination({
       )}
     >
       {/* Results Count & Page Size Selector */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-4 text-xs sm:text-sm">
         <span>
           Showing <span className="font-medium text-slate-900 dark:text-slate-100">{fromRecord}</span> to{' '}
           <span className="font-medium text-slate-900 dark:text-slate-100">{toRecord}</span> of{' '}
@@ -70,7 +70,7 @@ export function Pagination({
 
         {showPageSize && onLimitChange && (
           <div className="flex items-center gap-1.5">
-            <span className="text-xs text-slate-400">Rows per page:</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">Rows per page:</span>
             <select
               value={limit}
               onChange={(e) => onLimitChange(Number(e.target.value))}
@@ -87,7 +87,7 @@ export function Pagination({
       </div>
 
       {/* Page Navigation Controls */}
-      <nav aria-label="Pagination" className="flex items-center gap-1">
+      <nav aria-label="Pagination" className="flex flex-wrap items-center justify-center sm:justify-end gap-1">
         <button
           type="button"
           onClick={() => onPageChange(page - 1)}

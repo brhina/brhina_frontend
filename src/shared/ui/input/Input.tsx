@@ -75,9 +75,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               errorMessage ? errorId : helperText ? helperId : undefined
             }
             className={cn(
-              'block w-full min-h-[42px] rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-all placeholder:text-slate-400',
-              'focus:outline-none focus:ring-2 focus:ring-offset-0 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500',
-              'disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400 dark:disabled:bg-slate-950 dark:disabled:text-slate-600',
+              'block w-full min-h-[42px] rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs transition-all placeholder:text-slate-500 dark:placeholder:text-slate-400',
+              'focus:outline-none focus:ring-2 focus:ring-offset-0 dark:bg-slate-950/80 dark:text-slate-100',
+              'disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 dark:disabled:bg-slate-900/60 dark:disabled:text-slate-500',
               leftIcon && 'pl-10',
               rightIcon && 'pr-10',
               errorMessage

@@ -98,17 +98,17 @@ export function ThemeToggle({
         )}
       >
         {theme === 'light' ? (
-          <Sun className="h-4 w-4 text-amber-500 transition-transform hover:rotate-45" />
+          <Sun className="h-4 w-4 text-brand-500 dark:text-brand-400 transition-transform hover:rotate-45" />
         ) : theme === 'dark' ? (
-          <Moon className="h-4 w-4 text-indigo-400 transition-transform hover:-rotate-12" />
+          <Moon className="h-4 w-4 text-brand-500 dark:text-brand-400 transition-transform hover:-rotate-12" />
         ) : (
-          <Laptop className="h-4 w-4 text-brand-500 transition-transform" />
+          <Laptop className="h-4 w-4 text-brand-500 dark:text-brand-400 transition-transform" />
         )}
         {theme === 'system' && (
           <span
             className={cn(
               'absolute bottom-1 right-1 h-1.5 w-1.5 rounded-full ring-1 ring-white dark:ring-slate-900',
-              resolvedTheme === 'dark' ? 'bg-indigo-400' : 'bg-amber-500',
+              resolvedTheme === 'dark' ? 'bg-brand-400' : 'bg-brand-500',
             )}
           />
         )}

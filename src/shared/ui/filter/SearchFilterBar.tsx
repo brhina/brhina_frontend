@@ -104,21 +104,21 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
   return (
     <div className={cn('space-y-3 w-full', className)}>
       {/* Primary Toolbar Container */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-2.5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 backdrop-blur-xs transition-colors">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 backdrop-blur-xs transition-colors">
         {/* Left Side: Search & Filter Toggle */}
-        <div className="flex flex-1 flex-wrap sm:flex-nowrap items-center gap-2.5 min-w-0">
+        <div className="flex flex-1 flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 min-w-0">
           {showSearch && showFilterToggle ? (
             /* Seamlessly Joined End-to-End Input Group */
             <div
               className={cn(
-                'inline-flex items-center w-full sm:w-auto rounded-xl border border-slate-200/90 dark:border-slate-700/90 bg-slate-50 dark:bg-slate-800/70 transition-all duration-150',
+                'flex items-center w-full sm:w-auto min-w-0 rounded-xl border border-slate-200/90 dark:border-slate-700/90 bg-slate-50 dark:bg-slate-950/60 transition-all duration-150',
                 'focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:border-brand-500 dark:focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-500/20',
                 searchClassName,
               )}
             >
               {/* Search Segment */}
-              <div className="relative flex-1 sm:w-64 md:w-72 sm:flex-none">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <div className="relative flex-1 min-w-0 sm:w-64 md:w-72 sm:flex-none">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 sm:pl-3.5 text-slate-400">
                   <Search className="h-4 w-4" />
                 </div>
                 <input
@@ -126,7 +126,7 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
                   value={search}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="w-full h-10 bg-transparent pl-10 pr-8 text-xs font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 border-0 focus:outline-hidden"
+                  className="w-full h-10 bg-transparent pl-9 sm:pl-10 pr-8 text-xs font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 border-0 focus:outline-hidden"
                   aria-label={searchPlaceholder}
                 />
                 {search && (
@@ -150,7 +150,7 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
                 onClick={handleToggle}
                 aria-expanded={isExpanded}
                 className={cn(
-                  'inline-flex items-center gap-2 h-10 px-3.5 text-xs font-semibold select-none transition-colors duration-150 cursor-pointer shrink-0 rounded-r-xl',
+                  'inline-flex items-center gap-1.5 sm:gap-2 h-10 px-2.5 sm:px-3.5 text-xs font-semibold select-none transition-colors duration-150 cursor-pointer shrink-0 rounded-r-xl',
                   isExpanded
                     ? 'bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60',
@@ -250,14 +250,14 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
 
         {/* Right Side: Results Summary and Optional Actions */}
         {(resultsSummary || actions) && (
-          <div className="flex items-center gap-3 self-end md:self-auto shrink-0 flex-wrap">
+          <div className="flex items-center justify-between md:justify-end gap-2.5 w-full md:w-auto shrink-0 flex-wrap">
             {resultsSummary && (
-              <div className="hidden sm:flex items-center">
+              <div className="flex items-center">
                 {resultsSummary}
               </div>
             )}
             {actions && (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 {actions}
               </div>
             )}

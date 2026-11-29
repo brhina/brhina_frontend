@@ -45,4 +45,31 @@ describe('Navigation', () => {
     expect(html).toContain('Candidate Portal');
     expect(html).toContain('Start a Project');
   });
+
+  it('renders mobile notifications shortcut when authenticated', () => {
+    useUIStore.setState({ sidebarOpen: true });
+    useAuthStore.setState({
+      isAuthenticated: true,
+      user: {
+        id: 'usr-1',
+        firstName: 'Ada',
+        lastName: 'Lovelace',
+        fullName: 'Ada Lovelace',
+        email: 'ada@veyroo.tech',
+        status: 'active',
+        isAdmin: false,
+        permissions: [],
+      },
+    });
+
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={['/']}>
+        <Navigation />
+      </MemoryRouter>
+    );
+
+    expect(html).toContain('min-[360px]:grid-cols-2');
+    expect(html).toContain('Notifications');
+    expect(html).toContain('Dashboard');
+  });
 });

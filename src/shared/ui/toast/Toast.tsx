@@ -25,26 +25,26 @@ const typeConfig: Record<
   success: {
     icon: <CheckCircle2 className="h-5 w-5" />,
     containerClass:
-      'border-brand-500/20 bg-white dark:border-brand-500/30 dark:bg-slate-900 text-slate-800 dark:text-slate-100',
-    iconClass: 'text-brand-500',
+      'border-brand-200 bg-white dark:border-brand-500/40 dark:bg-slate-900 text-slate-800 dark:text-slate-100',
+    iconClass: 'text-brand-500 dark:text-brand-400',
   },
   error: {
     icon: <AlertCircle className="h-5 w-5" />,
     containerClass:
       'border-red-200 bg-white dark:border-red-900/60 dark:bg-slate-900 text-slate-800 dark:text-slate-100',
-    iconClass: 'text-red-500',
+    iconClass: 'text-red-500 dark:text-red-400',
   },
   warning: {
     icon: <AlertTriangle className="h-5 w-5" />,
     containerClass:
-      'border-amber-200 bg-white dark:border-amber-900/60 dark:bg-slate-900 text-slate-800 dark:text-slate-100',
-    iconClass: 'text-amber-500',
+      'border-brand-300 bg-white dark:border-brand-500/50 dark:bg-slate-900 text-slate-800 dark:text-slate-100',
+    iconClass: 'text-brand-600 dark:text-brand-400',
   },
   info: {
     icon: <Info className="h-5 w-5" />,
     containerClass:
-      'border-sky-200 bg-white dark:border-sky-900/60 dark:bg-slate-900 text-slate-800 dark:text-slate-100',
-    iconClass: 'text-sky-500',
+      'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900 text-slate-800 dark:text-slate-100',
+    iconClass: 'text-slate-600 dark:text-slate-300',
   },
 };
 
