@@ -145,7 +145,7 @@ export function UserTable({
             {
               id: 'delete',
               label: 'Delete User Account',
-              icon: <Trash2 className="h-4 w-4 text-rose-500" />,
+              icon: <Trash2 className="h-4 w-4 text-red-500" />,
               destructive: true,
               onClick: () => setUserToDelete(user),
             },
@@ -226,7 +226,7 @@ export function UserTable({
               </strong>
               ?
             </p>
-            <p className="text-xs text-rose-600 dark:text-rose-400">
+            <p className="text-xs text-red-600 dark:text-red-400">
               This action cannot be undone. All active sessions and credentials will be revoked immediately.
             </p>
           </div>

@@ -145,7 +145,7 @@ export function PublicContactDropdown({
                   : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
               )}
             >
-              <Calendar className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
+              <Calendar className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />
               <span>Consultations &amp; Trainings</span>
             </Link>
 
@@ -161,7 +161,7 @@ export function PublicContactDropdown({
                   : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
               )}
             >
-              <Sparkles className="h-4 w-4 shrink-0 text-amber-500 dark:text-amber-400" />
+              <Sparkles className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />
               <span>Leads &amp; Project Scoping</span>
             </Link>
 
@@ -177,7 +177,7 @@ export function PublicContactDropdown({
                   : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
               )}
             >
-              <Mail className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <Mail className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />
               <span>Contact Us</span>
             </Link>
           </div>

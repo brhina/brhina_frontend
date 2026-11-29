@@ -95,7 +95,7 @@ export function Header({ className = '' }: HeaderProps) {
           {
             id: 'applications',
             label: 'Candidate Status Portal',
-            icon: <Briefcase className="h-4 w-4 text-amber-500" />,
+            icon: <Briefcase className="h-4 w-4 text-brand-500 dark:text-brand-400" />,
             onClick: () => navigate('/applications'),
           },
         ]
@@ -103,7 +103,7 @@ export function Header({ className = '' }: HeaderProps) {
     {
       id: 'notifications',
       label: 'Notifications Center',
-      icon: <Bell className="h-4 w-4 text-amber-500" />,
+      icon: <Bell className="h-4 w-4 text-brand-500 dark:text-brand-400" />,
       onClick: () => navigate('/notifications'),
     },
     {
@@ -113,7 +113,7 @@ export function Header({ className = '' }: HeaderProps) {
     {
       id: 'logout',
       label: 'Sign Out',
-      icon: <LogOut className="h-4 w-4 text-rose-500" />,
+      icon: <LogOut className="h-4 w-4 text-red-500 dark:text-red-400" />,
       destructive: true,
       onClick: handleLogout,
     },
@@ -141,12 +141,12 @@ export function Header({ className = '' }: HeaderProps) {
               width={36}
               height={36}
             />
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-0">
               <span className="text-base font-black tracking-tight text-slate-900 dark:text-white leading-none">
                 VEYROO<span className="text-brand-500 ml-1">TECH</span>
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-[150px]">
-                {company?.tagline || 'Enterprise Engineering'}
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-[125px] sm:max-w-[175px]">
+                {company?.tagline || 'Engineering Digital Mastery'}
               </span>
             </div>
           </Link>
@@ -181,7 +181,7 @@ export function Header({ className = '' }: HeaderProps) {
         </div>
 
         {/* Right Action Cluster */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 ml-2 sm:ml-3">
           {/* Theme switcher (hidden in mobile view, visible on desktop) */}
           <ThemeToggle className="hidden lg:inline-block" />
 

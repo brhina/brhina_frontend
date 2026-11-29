@@ -111,7 +111,7 @@ export function Footer({ className = '' }: FooterProps) {
               <li>
                 <Link to="/careers" className="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-white transition-colors">
                   <span>Careers</span>
-                  <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200/60 dark:border-emerald-800">Hiring</span>
+                  <span className="text-[10px] font-semibold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/60 px-1.5 py-0.5 rounded border border-brand-200/80 dark:border-brand-800">Hiring</span>
                 </Link>
               </li>
               <li>

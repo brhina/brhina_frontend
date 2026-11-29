@@ -13,7 +13,6 @@ import { Spinner } from '@/shared/ui/spinner';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 import { UserCard } from '../components/UserCard';
@@ -203,18 +202,16 @@ export function UsersPage() {
             </div>
           }
         >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 pt-2">
             <FilterGroup label="Account Status" count={statusFilter !== 'all' ? 1 : undefined}>
-              <div className="flex flex-wrap gap-1.5">
-                {STATUS_TABS.map((tab) => (
-                  <FilterPill
-                    key={tab.id}
-                    label={tab.label}
-                    isActive={statusFilter === tab.id}
-                    onClick={() => setStatusFilter(tab.id)}
-                  />
-                ))}
-              </div>
+              <FilterSelect
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                options={STATUS_TABS.map((tab) => ({
+                  value: tab.id,
+                  label: tab.label,
+                }))}
+              />
             </FilterGroup>
 
             <FilterGroup label="Administrative Role" count={roleFilter !== 'all' ? 1 : undefined}>

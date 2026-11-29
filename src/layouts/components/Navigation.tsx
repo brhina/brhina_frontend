@@ -20,6 +20,7 @@ import {
   FileCheck,
   BarChart2,
   Activity,
+  Bell,
 } from 'lucide-react';
 import { useAuthStore } from '@/core/auth/auth.store';
 import { useUIStore } from '@/core/stores/ui.store';
@@ -141,13 +142,13 @@ export function Navigation({ className = '' }: NavigationProps) {
                 {user.isAdmin ? 'Admin' : 'Staff'}
               </Badge>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 pt-1 text-xs">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-1.5 pt-1 text-xs">
               <button
                 type="button"
                 onClick={() => handleNavigate('/dashboard')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <LayoutDashboard className="h-3.5 w-3.5 text-slate-500" />
+                <LayoutDashboard className="h-3.5 w-3.5 text-brand-500" />
                 <span>Dashboard</span>
               </button>
               <button
@@ -155,7 +156,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/leads')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <Layers className="h-3.5 w-3.5 text-indigo-500" />
+                <Layers className="h-3.5 w-3.5 text-brand-500" />
                 <span>CRM Leads</span>
               </button>
               <button
@@ -163,7 +164,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/consultations')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <Calendar className="h-3.5 w-3.5 text-cyan-500" />
+                <Calendar className="h-3.5 w-3.5 text-brand-500" />
                 <span>Consultations &amp; Trainings</span>
               </button>
               <button
@@ -171,7 +172,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/applications')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <Users2 className="h-3.5 w-3.5 text-amber-500" />
+                <Users2 className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
                 <span>Recruiting</span>
               </button>
               <button
@@ -179,7 +180,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/newsletter')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <Mail className="h-3.5 w-3.5 text-pink-500" />
+                <Mail className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
                 <span>Newsletter</span>
               </button>
               <button
@@ -187,7 +188,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/users')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <Shield className="h-3.5 w-3.5 text-emerald-500" />
+                <Shield className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
                 <span>Team & RBAC</span>
               </button>
               <button
@@ -195,7 +196,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/media')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <ImageIcon className="h-3.5 w-3.5 text-slate-500" />
+                <ImageIcon className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
                 <span>Media</span>
               </button>
               <button
@@ -203,7 +204,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/analytics')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <BarChart2 className="h-3.5 w-3.5 text-violet-500" />
+                <BarChart2 className="h-3.5 w-3.5 text-brand-500" />
                 <span>Analytics</span>
               </button>
               <button
@@ -211,7 +212,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/audit')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <FileText className="h-3.5 w-3.5 text-emerald-500" />
+                <FileText className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
                 <span>Audit Log</span>
               </button>
               <button
@@ -219,7 +220,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/health')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <Activity className="h-3.5 w-3.5 text-teal-500" />
+                <Activity className="h-3.5 w-3.5 text-brand-500" />
                 <span>Health</span>
               </button>
               <button
@@ -227,13 +228,21 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={() => handleNavigate('/settings')}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
               >
-                <SettingsIcon className="h-3.5 w-3.5 text-slate-500" />
+                <SettingsIcon className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
                 <span>Settings</span>
               </button>
               <button
                 type="button"
+                onClick={() => handleNavigate('/notifications')}
+                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+              >
+                <Bell className="h-3.5 w-3.5 text-brand-500" />
+                <span>Notifications</span>
+              </button>
+              <button
+                type="button"
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-lg p-2 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 transition-colors text-left"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign Out</span>
@@ -246,7 +255,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                 onClick={toggleEditMode}
                 className={`mt-2 flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
                   isEditMode
-                    ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300'
+                    ? 'bg-brand-500/20 text-brand-700 dark:text-brand-300'
                     : 'bg-slate-200/50 text-slate-700 hover:bg-slate-200 dark:bg-slate-800/60 dark:text-slate-300'
                 }`}
               >

@@ -51,7 +51,7 @@ export function UserDetailPage() {
   }
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* User Header Profile Card */}
       <Card className="border-slate-200 dark:border-slate-800">
         <CardContent className="p-6 sm:p-8">

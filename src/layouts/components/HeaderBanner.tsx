@@ -29,7 +29,7 @@ export function HeaderBanner({
     return (
       <div
         className={cn(
-          'relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-b from-slate-50 via-white to-slate-50/80 px-6 py-7 sm:px-12 sm:py-9 animate-pulse dark:border-slate-800/80 dark:bg-radial dark:from-slate-900 dark:via-slate-950 dark:to-slate-950',
+          'relative overflow-hidden rounded-3xl border border-slate-200 bg-white px-6 py-7 sm:px-12 sm:py-9 animate-pulse shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:shadow-none',
           className,
         )}
         aria-busy="true"
@@ -47,19 +47,10 @@ export function HeaderBanner({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-b from-slate-50 via-white to-slate-50/80 px-6 py-7 text-slate-900 sm:px-12 sm:py-9 dark:border-slate-800/80 dark:bg-radial dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 dark:text-white transition-colors shadow-xs',
+        'relative overflow-hidden rounded-3xl border border-slate-200 bg-white px-6 py-7 text-slate-900 sm:px-12 sm:py-9 shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:shadow-none transition-colors',
         className,
       )}
     >
-      {/* Ambient background glow orbs */}
-      {/* <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-500/10 dark:bg-brand-500/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-amber-500/5 dark:bg-cyan-500/10 blur-3xl"
-      /> */}
 
       <div className="relative z-10 max-w-3xl mx-auto text-center space-y-4">
         {badge && (

@@ -130,14 +130,14 @@ export function AdminBar({ className = '' }: AdminBarProps) {
             className={cn(
               'flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-semibold transition-all w-full sm:w-auto lg:w-full lg:py-2 cursor-pointer',
               isEditMode
-                ? 'bg-amber-500/15 text-amber-900 ring-1 ring-amber-500/40 shadow-inner dark:bg-amber-500/20 dark:text-amber-300 dark:ring-amber-500/50'
+                ? 'bg-brand-500/15 text-brand-700 ring-1 ring-brand-500/40 shadow-inner dark:bg-brand-500/20 dark:text-brand-300 dark:ring-brand-500/50'
                 : 'border border-slate-200 bg-slate-100/80 text-slate-700 hover:bg-slate-200 hover:text-slate-900 dark:border-transparent dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white',
             )}
             title={isEditMode ? 'Exit inline edit mode' : 'Enable inline edit mode'}
           >
             {isEditMode ? (
               <span>
-                Edit Mode: <strong className="text-amber-700 dark:text-amber-300">ON</strong>
+                Edit Mode: <strong className="text-brand-700 dark:text-brand-300">ON</strong>
               </span>
             ) : (
               <span>
