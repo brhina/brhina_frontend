@@ -221,7 +221,9 @@ useUIStore.getInitialState = useUIStore.getState;
 // Auto-initialize theme on client load
 if (typeof window !== 'undefined') {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.ui);
+    const raw =
+      localStorage.getItem(STORAGE_KEYS.ui) ||
+      localStorage.getItem('kanzen_ui_state');
     let themeToApply: ThemeMode = 'system';
     if (raw) {
       const parsed = JSON.parse(raw);
@@ -229,7 +231,9 @@ if (typeof window !== 'undefined') {
         themeToApply = parsed.state.theme;
       }
     } else {
-      const direct = localStorage.getItem(STORAGE_KEYS.theme);
+      const direct =
+        localStorage.getItem(STORAGE_KEYS.theme) ||
+        localStorage.getItem('kanzen_theme');
       if (direct === 'light' || direct === 'dark' || direct === 'system') {
         themeToApply = direct;
       }

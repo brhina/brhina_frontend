@@ -9,8 +9,9 @@
     <script>
       (function () {
         try {
-          var key = 'kanzen_ui_state';
-          var stored = localStorage.getItem(key);
+          var stored =
+            localStorage.getItem('veyroo_ui_state') ||
+            localStorage.getItem('kanzen_ui_state');
           var theme = 'system';
           if (stored) {
             var parsed = JSON.parse(stored);
@@ -18,7 +19,9 @@
               theme = parsed.state.theme;
             }
           } else {
-            var direct = localStorage.getItem('kanzen_theme');
+            var direct =
+              localStorage.getItem('veyroo_theme') ||
+              localStorage.getItem('kanzen_theme');
             if (direct) theme = direct;
           }
           var isDark =

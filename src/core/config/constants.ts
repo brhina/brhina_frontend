@@ -1,16 +1,16 @@
 export const APP_CONFIG = {
-  name: 'VEYROO TECH',
-  tagline: 'High-Impact Engineering, Enterprise Architecture & AI Solutions',
+  name: 'Veyroo Tech',
+  tagline: 'Engineering Digital Mastery',
   version: '1.0.0',
   defaultLocale: 'en',
   supportEmail: 'contact@veyroo.tech',
 } as const;
 
 export const STORAGE_KEYS = {
-  auth: 'kanzen_auth_session',
-  ui: 'kanzen_ui_state',
-  theme: 'kanzen_theme',
-  locale: 'kanzen_locale',
+  auth: 'veyroo_auth_session',
+  ui: 'veyroo_ui_state',
+  theme: 'veyroo_theme',
+  locale: 'veyroo_locale',
 } as const;
 
 export const PAGINATION_DEFAULTS = {

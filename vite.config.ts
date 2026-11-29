@@ -27,29 +27,36 @@ export default defineConfig({
     },
   },
   build: {
+    sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (
-              id.includes('react') ||
-              id.includes('react-dom') ||
-              id.includes('react-router')
-            ) {
+            if (/\/node_modules\/(react|react-dom|react-router|scheduler)\//.test(id)) {
               return 'vendor-react';
             }
-            if (id.includes('@tanstack/react-query')) {
+            if (id.includes('/node_modules/@tanstack/react-query/')) {
               return 'vendor-query';
             }
-            if (id.includes('lucide-react') || id.includes('motion')) {
+            if (
+              id.includes('/node_modules/lucide-react/') ||
+              id.includes('/node_modules/motion/') ||
+              id.includes('/node_modules/framer-motion/')
+            ) {
               return 'vendor-ui';
             }
             if (
-              id.includes('react-hook-form') ||
-              id.includes('@hookform') ||
-              id.includes('zod')
+              id.includes('/node_modules/react-hook-form/') ||
+              id.includes('/node_modules/@hookform/') ||
+              id.includes('/node_modules/zod/')
             ) {
               return 'vendor-form';
+            }
+            if (id.includes('/node_modules/recharts/')) {
+              return 'vendor-charts';
+            }
+            if (id.includes('/node_modules/@tiptap/')) {
+              return 'vendor-editor';
             }
           }
         },
