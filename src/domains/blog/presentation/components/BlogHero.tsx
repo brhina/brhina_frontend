@@ -23,7 +23,7 @@ export function BlogHero({ totalArticles = 0 }: BlogHeroProps) {
       title={
         <>
           Architectural Blueprints <br className="hidden sm:inline" />
-          <span className="bg-gradient-to-r from-brand-600 via-indigo-600 to-cyan-600 dark:from-brand-400 dark:via-indigo-300 dark:to-cyan-400 bg-clip-text text-transparent">
+          <span className="text-brand-600 dark:text-brand-400">
             &amp; Engineering Radar
           </span>
         </>

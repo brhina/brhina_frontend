@@ -75,7 +75,7 @@ export function JobPostingPage() {
   }
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Staff Inline Control Header */}
       {canManage && (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-500/20 bg-brand-500/10 p-4 dark:border-brand-900/40 dark:bg-brand-950/20">

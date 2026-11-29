@@ -22,7 +22,6 @@ import { Button } from '@/shared/ui/button';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 
@@ -248,45 +247,48 @@ export function BlogPage() {
           </>
         }
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {/* Categories */}
           <FilterGroup label="Categories" count={categories.length + 1}>
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              <FilterPill
-                label="All Categories"
-                isSelected={selectedCategory === 'all'}
-                onClick={() => setSelectedCategory('all')}
-              />
-              {categories.map((cat) => (
-                <FilterPill
-                  key={cat.id || cat.slug}
-                  label={cat.name}
-                  isSelected={selectedCategory === cat.id || selectedCategory === cat.slug}
-                  onClick={() => setSelectedCategory(cat.id || cat.slug)}
-                />
-              ))}
-            </div>
+            <FilterSelect
+              aria-label="Filter articles by category"
+              value={
+                selectedCategory === 'all'
+                  ? 'all'
+                  : (categories.find(
+                      (cat) => selectedCategory === cat.id || selectedCategory === cat.slug,
+                    )?.id ||
+                    categories.find(
+                      (cat) => selectedCategory === cat.id || selectedCategory === cat.slug,
+                    )?.slug ||
+                    selectedCategory)
+              }
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              options={[
+                { value: 'all', label: 'All Categories' },
+                ...categories.map((cat) => ({
+                  value: cat.id || cat.slug,
+                  label: cat.name,
+                })),
+              ]}
+            />
           </FilterGroup>
 
           {/* Status Filter (for staff) or Topic highlight */}
           {isStaff ? (
             <FilterGroup label="Publication Status" count={5}>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {[
-                  { id: 'all', label: 'All Statuses' },
-                  { id: BlogPostStatus.PUBLISHED, label: 'Published' },
-                  { id: BlogPostStatus.DRAFT, label: 'Draft' },
-                  { id: BlogPostStatus.REVIEW, label: 'In Review' },
-                  { id: BlogPostStatus.SCHEDULED, label: 'Scheduled' },
-                ].map((st) => (
-                  <FilterPill
-                    key={st.id}
-                    label={st.label}
-                    isSelected={statusFilter === st.id}
-                    onClick={() => setStatusFilter(st.id)}
-                  />
-                ))}
-              </div>
+              <FilterSelect
+                aria-label="Filter articles by publication status"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                options={[
+                  { value: 'all', label: 'All Statuses' },
+                  { value: BlogPostStatus.PUBLISHED, label: 'Published' },
+                  { value: BlogPostStatus.DRAFT, label: 'Draft' },
+                  { value: BlogPostStatus.REVIEW, label: 'In Review' },
+                  { value: BlogPostStatus.SCHEDULED, label: 'Scheduled' },
+                ]}
+              />
             </FilterGroup>
           ) : (
             <FilterGroup label="Reading Experience">

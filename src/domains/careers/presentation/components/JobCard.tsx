@@ -58,7 +58,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                   <button
                     type="button"
                     onClick={() => onDelete(job.id!)}
-                    className="p-1 rounded text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors cursor-pointer"
+                    className="p-1 rounded text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400 transition-colors cursor-pointer"
                     title="Delete Role"
                   >
                     <Trash2 className="h-3 w-3" />

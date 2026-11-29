@@ -1,4 +1,5 @@
 import type { BlogCategoryEntity } from '../../domain/entities/blog-category.entity';
+import { FilterSelect } from '@/shared/ui/filter';
 import { cn } from '@/shared/utils/cn';
 
 export interface BlogCategoryFilterProps {
@@ -14,39 +15,26 @@ export function BlogCategoryFilter({
   onSelectCategory,
   className,
 }: BlogCategoryFilterProps) {
-  return (
-    <div className={cn('flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none', className)}>
-      <button
-        type="button"
-        onClick={() => onSelectCategory('all')}
-        className={cn(
-          'inline-flex shrink-0 items-center rounded-full px-4 py-1.5 text-xs font-semibold transition-all',
-          selectedCategoryId === 'all' || !selectedCategoryId
-            ? 'bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-900'
-            : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700',
-        )}
-      >
-        All Articles
-      </button>
+  const matched = categories.find(
+    (cat) => selectedCategoryId === cat.id || selectedCategoryId === cat.slug,
+  );
+  const currentValue =
+    !selectedCategoryId || selectedCategoryId === 'all' ? 'all' : matched?.id || selectedCategoryId;
 
-      {categories.map((cat) => {
-        const isSelected = selectedCategoryId === cat.id || selectedCategoryId === cat.slug;
-        return (
-          <button
-            key={cat.id}
-            type="button"
-            onClick={() => onSelectCategory(cat.id)}
-            className={cn(
-              'inline-flex shrink-0 items-center rounded-full px-4 py-1.5 text-xs font-semibold transition-all',
-              isSelected
-                ? 'bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-900'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700',
-            )}
-          >
-            {cat.name}
-          </button>
-        );
-      })}
+  return (
+    <div className={cn('w-full sm:w-64', className)}>
+      <FilterSelect
+        aria-label="Filter articles by category"
+        value={currentValue}
+        onChange={(e) => onSelectCategory(e.target.value)}
+        options={[
+          { value: 'all', label: 'All Articles' },
+          ...categories.map((cat) => ({
+            value: cat.id,
+            label: cat.name,
+          })),
+        ]}
+      />
     </div>
   );
 }

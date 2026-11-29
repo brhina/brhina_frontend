@@ -210,7 +210,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
   return (
     <form onSubmit={handleSubmit} className={`space-y-6 ${className}`}>
       {errorMsg && (
-        <div className="p-3 text-xs rounded-lg bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300">
+        <div className="p-3 text-xs rounded-lg bg-red-50 border border-red-200 text-red-700 dark:bg-red-950/40 dark:border-red-800 dark:text-red-300">
           {errorMsg}
         </div>
       )}
@@ -460,7 +460,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
                 <button
                   type="button"
                   onClick={() => removeTech(tech)}
-                  className="hover:text-rose-500 ml-0.5"
+                  className="hover:text-red-500 ml-0.5"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -508,7 +508,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
                 <button
                   type="button"
                   onClick={() => removeRequirement(idx)}
-                  className="text-slate-400 hover:text-rose-500 shrink-0"
+                  className="text-slate-400 hover:text-red-500 shrink-0"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -556,7 +556,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
                 <button
                   type="button"
                   onClick={() => removeNiceToHave(idx)}
-                  className="text-slate-400 hover:text-rose-500 shrink-0"
+                  className="text-slate-400 hover:text-red-500 shrink-0"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -604,7 +604,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
                 <button
                   type="button"
                   onClick={() => removeBenefit(idx)}
-                  className="text-slate-400 hover:text-rose-500 shrink-0"
+                  className="text-slate-400 hover:text-red-500 shrink-0"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

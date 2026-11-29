@@ -127,11 +127,11 @@ export function BlogTable({
                   className="text-xs"
                 >
                   {isPublished ? (
-                    <span className="text-amber-600 dark:text-amber-400">
+                    <span className="text-slate-600 dark:text-slate-300">
                       <span>Draft</span>
                     </span>
                   ) : (
-                    <span className="text-emerald-600 dark:text-emerald-400">
+                    <span className="text-brand-600 dark:text-brand-400">
                       <span>Publish</span>
                     </span>
                   )}

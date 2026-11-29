@@ -22,6 +22,7 @@ import { Drawer } from '@/shared/ui/drawer';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { HeaderBanner } from '@/layouts/components';
+import { FilterSelect } from '@/shared/ui/filter';
 
 export function ConsultationsPage() {
   const { user, hasPermission } = useAuthStore();
@@ -159,7 +160,7 @@ export function ConsultationsPage() {
       {/* 4. Staff Dispatch Desk Toolbar Header (when staff with permission) */}
       {isStaff && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
               Consultations &amp; Discovery Desk
             </h2>
@@ -168,7 +169,7 @@ export function ConsultationsPage() {
             </Badge>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {/* View Switcher: Grid Showcase vs Table Dispatch Desk */}
             <div className="flex bg-white dark:bg-slate-900 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
               <button
@@ -230,44 +231,19 @@ export function ConsultationsPage() {
         />
       ) : (
         <div className="space-y-6">
-          {/* Filter Pills & Search Bar */}
+          {/* Filter Select & Search Bar */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setSelectedType('all')}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
-                  selectedType === 'all'
-                    ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white shadow-xs'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800'
-                }`}
-              >
-                All Sessions ({sessions.length})
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSelectedType(ConsultationType.TRAINING)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
-                  selectedType === ConsultationType.TRAINING
-                    ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white shadow-xs'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800'
-                }`}
-              >
-                <span>Corporate Trainings</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSelectedType(ConsultationType.CONSULTATION)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
-                  selectedType === ConsultationType.CONSULTATION
-                    ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white shadow-xs'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800'
-                }`}
-              >
-                <span>1-on-1 Consultations</span>
-              </button>
+            <div className="w-full md:w-64">
+              <FilterSelect
+                aria-label="Filter consultations by session type"
+                value={selectedType}
+                onChange={(e) => setSelectedType(e.target.value)}
+                options={[
+                  { value: 'all', label: 'All Sessions', count: sessions.length },
+                  { value: ConsultationType.TRAINING, label: 'Corporate Trainings' },
+                  { value: ConsultationType.CONSULTATION, label: '1-on-1 Consultations' },
+                ]}
+              />
             </div>
 
             {/* Quick Search */}

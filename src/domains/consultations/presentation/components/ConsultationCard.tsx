@@ -119,7 +119,7 @@ export function ConsultationCard({
         </div>
 
         {/* Logistics & Headcount Metadata Grid */}
-        <div className="grid grid-cols-2 gap-2.5 pt-3 pb-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 pt-3 pb-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300">
           <div className="flex items-center gap-2">
             <Calendar className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
             <span className="truncate font-medium">{dateFormatted}</span>
@@ -145,7 +145,7 @@ export function ConsultationCard({
             {isTraining ? (
               <Laptop className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
             ) : (
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <ShieldCheck className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
             )}
             <span className="truncate">
               {isTraining ? 'Cloud Sandbox Labs' : 'Mutual NDA Included'}

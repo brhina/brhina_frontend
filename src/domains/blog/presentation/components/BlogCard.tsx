@@ -39,7 +39,7 @@ export function BlogCard({ post, onEdit, showAdminActions = true }: BlogCardProp
             loading="lazy"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-tr from-brand-900/20 via-slate-900/40 to-cyan-900/20 p-6 text-center text-slate-400">
+          <div className="flex h-full w-full items-center justify-center bg-slate-100 dark:bg-slate-800 p-6 text-center text-slate-600 dark:text-slate-300">
             <span className="text-sm font-semibold tracking-wide uppercase text-brand-600 dark:text-brand-400">
               Veyroo Engineering
             </span>
@@ -122,7 +122,7 @@ export function BlogCard({ post, onEdit, showAdminActions = true }: BlogCardProp
               />
             ) : (
               <div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-100 text-[11px] font-bold text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                {(post.authorName || 'K')[0]}
+                {(post.authorName || 'V')[0]}
               </div>
             )}
             <span className="font-medium text-slate-800 dark:text-slate-200">

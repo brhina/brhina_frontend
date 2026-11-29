@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 import type {
@@ -104,18 +103,17 @@ export const JobFilterBar: React.FC<JobFilterBarProps> = ({
         }
         actions={actions}
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 pt-2">
           <FilterGroup label="Department" count={selectedDepartment !== 'All' ? 1 : undefined}>
-            <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
-              {departments.map((dept) => (
-                <FilterPill
-                  key={dept}
-                  label={dept}
-                  isActive={selectedDepartment === dept}
-                  onClick={() => onSelectDepartment(dept)}
-                />
-              ))}
-            </div>
+            <FilterSelect
+              aria-label="Filter job postings by department"
+              value={selectedDepartment}
+              onChange={(e) => onSelectDepartment(e.target.value)}
+              options={departments.map((dept) => ({
+                value: dept,
+                label: dept === 'All' ? 'All Departments' : dept,
+              }))}
+            />
           </FilterGroup>
 
           <FilterGroup label="Work Mode" count={selectedMode ? 1 : undefined}>

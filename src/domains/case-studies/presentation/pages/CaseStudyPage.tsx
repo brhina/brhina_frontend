@@ -77,7 +77,7 @@ export function CaseStudyPage() {
   }
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Top Controls */}
       {study.pdfUrl && (
         <div className="flex items-center justify-end">
@@ -87,9 +87,9 @@ export function CaseStudyPage() {
 
       {/* Staff Inline Control Header */}
       {canWrite && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/40 dark:bg-amber-950/20">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50/70 p-4 dark:border-brand-800/50 dark:bg-brand-950/20">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-800 dark:text-brand-300">
               Staff Controls:
             </span>
             <Badge
@@ -210,13 +210,13 @@ export function CaseStudyPage() {
           <div className="space-y-8">
             {/* The Challenge */}
             <section className="space-y-4">
-              <div className="flex items-center gap-2.5 text-amber-600 dark:text-amber-400">
-                <AlertTriangle className="h-5 w-5" />
+              <div className="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
+                <AlertTriangle className="h-5 w-5 text-brand-500" />
                 <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                   The Architecture Bottleneck &amp; Challenge
                 </h2>
               </div>
-              <div className="rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-amber-500/5 p-6 sm:p-8">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 p-6 sm:p-8">
                 <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                   {study.challenge}
                 </p>
@@ -226,13 +226,13 @@ export function CaseStudyPage() {
             {/* The Strategic Approach */}
             {study.approach && (
               <section className="space-y-4">
-                <div className="flex items-center gap-2.5 text-blue-600 dark:text-blue-400">
+                <div className="flex items-center gap-2.5 text-brand-600 dark:text-brand-400">
                   <Lightbulb className="h-5 w-5" />
                   <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                     Strategic Engineering Approach
                   </h2>
                 </div>
-                <div className="rounded-2xl border border-blue-200 dark:border-blue-900/50 bg-blue-500/5 p-6 sm:p-8">
+                <div className="rounded-2xl border border-brand-200/70 dark:border-brand-900/40 bg-brand-50/30 dark:bg-brand-950/15 p-6 sm:p-8">
                   <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                     {study.approach}
                   </p>

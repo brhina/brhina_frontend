@@ -248,14 +248,14 @@ export function ConsultationForm({
             onClick={() => handleTypeChange(ConsultationType.CONSULTATION)}
             className={`flex items-start gap-3 p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               type === ConsultationType.CONSULTATION
-                ? 'border-cyan-500 bg-cyan-50/50 dark:bg-cyan-950/30 ring-2 ring-cyan-500/20'
+                ? 'border-brand-500 bg-brand-50/60 dark:bg-brand-950/30 ring-2 ring-brand-500/20'
                 : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-900'
             }`}
           >
             <div
               className={`p-2 rounded-lg ${
                 type === ConsultationType.CONSULTATION
-                  ? 'bg-cyan-500 text-white'
+                  ? 'bg-brand-500 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
               }`}
             >

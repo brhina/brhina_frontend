@@ -13,7 +13,6 @@ import { Modal } from '@/shared/ui/modal';
 import {
   SearchFilterBar,
   FilterGroup,
-  FilterPill,
   FilterSelect,
 } from '@/shared/ui/filter';
 import {
@@ -266,37 +265,33 @@ export function ConsultationTable({
           ) : undefined)
         }
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-2">
           <FilterGroup label="Session Type" count={selectedType !== 'all' ? 1 : undefined}>
-            <div className="flex flex-wrap gap-1.5">
-              {TYPE_TABS.map((tab) => (
-                <FilterPill
-                  key={tab.id}
-                  label={tab.label}
-                  isActive={selectedType === tab.id}
-                  onClick={() => {
-                    setSelectedType(tab.id);
-                    setCurrentPage(1);
-                  }}
-                />
-              ))}
-            </div>
+            <FilterSelect
+              value={selectedType}
+              onChange={(e) => {
+                setSelectedType(e.target.value);
+                setCurrentPage(1);
+              }}
+              options={TYPE_TABS.map((tab) => ({
+                value: tab.id,
+                label: tab.label,
+              }))}
+            />
           </FilterGroup>
 
           <FilterGroup label="Appointment Status" count={selectedStatus !== 'all' ? 1 : undefined}>
-            <div className="flex flex-wrap gap-1.5">
-              {STATUS_TABS.map((tab) => (
-                <FilterPill
-                  key={tab.id}
-                  label={tab.label}
-                  isActive={selectedStatus === tab.id}
-                  onClick={() => {
-                    setSelectedStatus(tab.id);
-                    setCurrentPage(1);
-                  }}
-                />
-              ))}
-            </div>
+            <FilterSelect
+              value={selectedStatus}
+              onChange={(e) => {
+                setSelectedStatus(e.target.value);
+                setCurrentPage(1);
+              }}
+              options={STATUS_TABS.map((tab) => ({
+                value: tab.id,
+                label: tab.label,
+              }))}
+            />
           </FilterGroup>
 
           <FilterGroup label="Meeting & Delivery Format" count={formatFilter !== 'all' ? 1 : undefined}>
@@ -503,7 +498,7 @@ export function ConsultationTable({
                               onClick={() => handleCancel(item.id)}
                               isLoading={cancelConsultation.isPending}
                               title="Cancel Session"
-                              className="h-8 w-8 p-0 text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40"
+                              className="h-8 w-8 p-0 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
                             >
                               <XCircle className="w-4 h-4" />
                             </Button>
