@@ -21,7 +21,7 @@ export function PortfolioGrid({
 }: PortfolioGridProps) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {[1, 2, 3, 4, 5, 6].map((i) => (
           <div
             key={i}
@@ -52,7 +52,7 @@ export function PortfolioGrid({
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {items.map((item) => (
         <PortfolioCard
           key={item.id}

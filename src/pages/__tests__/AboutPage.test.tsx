@@ -33,11 +33,11 @@ describe('AboutPage', () => {
 
     const html = renderAbout();
 
-    expect(html).toContain('Our Principles &amp; Mission');
     expect(html).toContain('Engineering Digital Mastery at Enterprise Scale');
     expect(html).toContain('Veyroo Tech');
     expect(html).toContain('resilient enterprise architecture built for longevity');
     expect(html).toContain('Engineering Digital Mastery.');
+    expect(html).not.toContain('Our Principles &amp; Mission');
   });
 
   it('renders story, mission, and vision sections from settings', () => {
@@ -77,17 +77,18 @@ describe('AboutPage', () => {
 
   it('renders backend overrides instead of any frontend copy', () => {
     seedPublicSettings(queryClient, {
-      'about.banner.badge': 'Custom Override Badge',
       'about.banner.title': 'Custom Override Title',
+      'about.banner.description': 'Custom Override Description',
       'about.story.title': 'Custom Story Title',
     });
 
     const html = renderAbout();
 
-    expect(html).toContain('Custom Override Badge');
     expect(html).toContain('Custom Override Title');
+    expect(html).toContain('Custom Override Description');
     expect(html).toContain('Custom Story Title');
     expect(html).not.toContain('Engineering Digital Mastery at Enterprise Scale');
+    expect(html).not.toContain('resilient enterprise architecture built for longevity');
     expect(html).not.toContain('Built by Engineers, for Engineering Excellence');
   });
 });

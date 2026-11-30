@@ -106,7 +106,6 @@ export function MediaPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
       <HeaderBanner
-        badge="Digital Asset Management & Global CDN"
         title="Digital Media Library"
         description="Centralized digital asset repository for client case studies, engineering blogs, team profiles, and brand imagery."
       />

@@ -39,7 +39,6 @@ export function DashboardPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
       <HeaderBanner
-        badge="Mission Control & Operations Hub"
         title={isStaff ? 'Executive Operations Console' : 'Member Workspace'}
         description={`Welcome back, ${user?.fullName || user?.firstName || (isStaff ? 'Operator' : 'Member')}. ${
           isStaff

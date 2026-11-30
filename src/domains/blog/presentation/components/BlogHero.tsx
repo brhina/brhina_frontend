@@ -6,23 +6,12 @@ export interface BlogHeroProps {
   totalArticles?: number;
 }
 
-export function BlogHero({ totalArticles = 0 }: BlogHeroProps) {
+export function BlogHero(_props: BlogHeroProps) {
   return (
     <HeaderBanner
-      badge={
-        <>
-          <span>Engineering Insights & Architecture</span>
-          {totalArticles > 0 && (
-            <>
-              <span className="text-brand-500 mx-1.5">&bull;</span>
-              <span>{totalArticles} Articles Published</span>
-            </>
-          )}
-        </>
-      }
       title={
         <>
-          Architectural Blueprints <br className="hidden sm:inline" />
+          Architectural Blueprints{' '}
           <span className="text-brand-600 dark:text-brand-400">
             &amp; Engineering Radar
           </span>

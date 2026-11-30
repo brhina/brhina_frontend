@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MediaCard } from '../components/MediaCard';
+import { MediaGrid } from '../components/MediaGrid';
 import type { MediaFileEntity } from '../../domain/entities/media-file.entity';
 import { MediaFolder } from '../../domain/enums/media-folder.enum';
 import { StorageDriver } from '../../domain/enums/storage-driver.enum';
@@ -81,5 +82,19 @@ describe('MediaCard', () => {
     expect(html).toContain('Edit');
     expect(html).toContain('Delete');
     expect(html).toContain('Copy URL');
+  });
+
+  it('renders MediaGrid as a 2-column grid in both loading and populated states', () => {
+    const loadingHtml = renderToStaticMarkup(
+      <MediaGrid items={[]} isLoading />,
+    );
+    expect(loadingHtml).toContain('md:grid-cols-2');
+    expect(loadingHtml).not.toContain('lg:grid-cols-4');
+
+    const populatedHtml = renderToStaticMarkup(
+      <MediaGrid items={[sampleImage]} />,
+    );
+    expect(populatedHtml).toContain('md:grid-cols-2');
+    expect(populatedHtml).not.toContain('lg:grid-cols-4');
   });
 });

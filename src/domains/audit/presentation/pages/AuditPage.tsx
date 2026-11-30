@@ -53,7 +53,6 @@ export function AuditPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
       <HeaderBanner
-        badge="Compliance Trail & Operational Governance"
         title="System Audit Inspector"
         description="Tamper-evident record of administrative operations, authorization attempts, and database entity mutations."
       />

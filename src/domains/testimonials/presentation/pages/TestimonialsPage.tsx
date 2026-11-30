@@ -225,17 +225,14 @@ export function TestimonialsPage() {
       {/* Header Banner */}
       <HeaderBanner
         isLoading={isLoadingSettings}
-        badge={bannerContent.banner.badge}
         title={bannerContent.banner.title}
         description={bannerContent.banner.description}
       >
-        <div className="flex items-center justify-center gap-3 pt-2">
-          <div className="inline-flex items-center gap-2 bg-white/90 dark:bg-slate-800/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-slate-200 dark:border-slate-700">
-            <StarRating rating={5} size="sm" />
-            <span className="text-sm font-bold text-slate-900 dark:text-white">
-              {avgRating} / 5.0
-            </span>
-          </div>
+        <div className="inline-flex items-center gap-2 bg-white/90 dark:bg-slate-800/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <StarRating rating={5} size="sm" />
+          <span className="text-sm font-bold text-slate-900 dark:text-white">
+            {avgRating} / 5.0
+          </span>
         </div>
       </HeaderBanner>
 
@@ -341,7 +338,7 @@ export function TestimonialsPage() {
 
       {/* Loading Skeletons */}
       {isLoading && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
               key={i}
@@ -380,7 +377,7 @@ export function TestimonialsPage() {
 
       {/* Grid of Testimonials */}
       {!isLoading && sortedDisplayItems.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {sortedDisplayItems.map((testimonial) => (
             <TestimonialCard
               key={testimonial.id}

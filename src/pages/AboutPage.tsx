@@ -14,7 +14,6 @@ export function AboutPage() {
       {/* Hero Banner */}
       <HeaderBanner
         isLoading={isLoading}
-        badge={banner.badge}
         title={banner.title}
         description={banner.description}
       />

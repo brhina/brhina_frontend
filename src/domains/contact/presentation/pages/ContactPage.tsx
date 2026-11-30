@@ -37,7 +37,6 @@ export function ContactPage() {
       {/* Header Banner */}
       <HeaderBanner
         isLoading={!canManage && isLoadingSettings}
-        badge={canManage ? 'Inquiries & Support Desk' : contactContent.badge}
         title={canManage ? 'Inquiries & Support Desk' : contactContent.title}
         description={
           canManage

@@ -89,16 +89,18 @@ describe('ConsultationsPage', () => {
   it('renders public layout with scheduled trainings and consultations showcase', () => {
     const html = renderPage();
 
-    // Centered header & badge
-    expect(html).toContain('Consultations &amp; Corporate Training');
+    // Centered compact header
     expect(html).toContain('Book Expert Engineering Sessions');
     expect(html).toContain('Reserve a 1-on-1 architecture advisory');
+    expect(html).not.toContain('Consultations &amp; Corporate Training');
 
     // Type-differentiated public booking CTAs
     expect(html).toContain('Book a Session');
     expect(html).toContain('Book Team Training');
 
-    // Scheduled sessions showcase & cards
+    // Scheduled sessions showcase & cards (2-column grid)
+    expect(html).toContain('grid-cols-1 md:grid-cols-2');
+    expect(html).not.toContain('lg:grid-cols-3');
     expect(html).toContain('Enterprise Cloud &amp; Kubernetes Engineering Masterclass');
     expect(html).toContain('Production GenAI &amp; LLM Systems Workshop');
     expect(html).toContain('Corporate Workshop');

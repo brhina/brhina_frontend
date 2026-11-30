@@ -160,7 +160,6 @@ export function ProductsPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Hero Banner */}
       <HeaderBanner
-        badge="Proprietary Software & Open Source"
         title="Developer Platforms & Software"
         description="Production tools, open-source libraries, and SaaS engines engineered internally by Veyroo Tech to solve distributed data challenges and developer velocity bottlenecks."
       />
@@ -238,8 +237,8 @@ export function ProductsPage() {
 
       {/* Products Grid */}
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3].map((i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
               className="h-80 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800"
@@ -268,7 +267,7 @@ export function ProductsPage() {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {displayedProducts.map((product) => (
             <ProductCard
               key={product.id || product.slug}

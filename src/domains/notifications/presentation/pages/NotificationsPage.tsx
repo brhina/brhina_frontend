@@ -74,7 +74,6 @@ export function NotificationsPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
       <HeaderBanner
-        badge="Real-Time Broadcasts & Operational Alerts"
         title="Notifications & Alerts Center"
         description="System announcements, administrative security notices, and platform updates dispatch console."
       />

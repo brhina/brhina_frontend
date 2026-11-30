@@ -160,7 +160,6 @@ export function SolutionsPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Banner */}
       <HeaderBanner
-        badge="Pre-Engineered Architecture Blueprints"
         title="Industry & Enterprise Solutions"
         description="Turnkey architectural solutions designed for domain complexity — from high-compliance fintech pipelines to distributed IoT ingestion."
       />
@@ -242,8 +241,8 @@ export function SolutionsPage() {
 
       {/* Solutions Grid */}
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3].map((i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
               className="h-80 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800"
@@ -271,7 +270,7 @@ export function SolutionsPage() {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {displayedSolutions.map((solution) => (
             <SolutionCard
               key={solution.id || solution.slug}

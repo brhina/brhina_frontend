@@ -132,30 +132,25 @@ export function ConsultationsPage() {
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* 1. Header Banner */}
-      <div className="relative">
-        <HeaderBanner
-          badge="Consultations & Corporate Training"
-          title="Book Expert Engineering Sessions"
-          description="Reserve a 1-on-1 architecture advisory with a Principal Architect, or schedule hands-on corporate engineering training tailored for your team."
+      <HeaderBanner
+        title="Book Expert Engineering Sessions"
+        description="Reserve a 1-on-1 architecture advisory with a Principal Architect, or schedule hands-on corporate engineering training tailored for your team."
+      >
+        <Button
+          type="button"
+          variant="primary"
+          onClick={() => handleOpenPublicBooking('consultation')}
         >
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Button
-              type="button"
-              variant="primary"
-              onClick={() => handleOpenPublicBooking('consultation')}
-            >
-              Book a Session
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => handleOpenPublicBooking('training')}
-            >
-              Book Team Training
-            </Button>
-          </div>
-        </HeaderBanner>
-      </div>
+          Book a Session
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => handleOpenPublicBooking('training')}
+        >
+          Book Team Training
+        </Button>
+      </HeaderBanner>
 
       {/* 4. Staff Dispatch Desk Toolbar Header (when staff with permission) */}
       {isStaff && (
@@ -261,7 +256,7 @@ export function ConsultationsPage() {
 
           {/* Scheduled Sessions Showcase Grid */}
           {isLoading && sessions.length === 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <div
                   key={n}
@@ -270,7 +265,7 @@ export function ConsultationsPage() {
               ))}
             </div>
           ) : filteredSessions.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {filteredSessions.map((session) => (
                 <ConsultationCard
                   key={session.id}

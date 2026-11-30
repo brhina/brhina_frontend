@@ -167,7 +167,6 @@ export function CaseStudiesPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
       <HeaderBanner
-        badge="Empirical Engineering Verification"
         title="Enterprise Case Studies"
         description="In-depth architectural breakdowns, migration playbooks, and verified quantitative benchmarks from Tier-1 deployments."
       />
@@ -247,7 +246,7 @@ export function CaseStudiesPage() {
 
       {/* Loading Skeletons */}
       {isLoading && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
               key={i}
@@ -292,7 +291,7 @@ export function CaseStudiesPage() {
 
       {/* Grid of Studies */}
       {!isLoading && displayedStudies.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {displayedStudies.map((study) => (
             <CaseStudyCard
               key={study.id}

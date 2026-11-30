@@ -169,7 +169,6 @@ export function PortfolioPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
       <HeaderBanner
-        badge="Proven Engineering Outcomes"
         title="Engineering Portfolio"
         description="A showcase of mission-critical systems, distributed architectures, and high-performance digital platforms engineered by Veyroo Tech."
       />

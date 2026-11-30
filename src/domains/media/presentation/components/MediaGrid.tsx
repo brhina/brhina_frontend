@@ -26,7 +26,7 @@ export function MediaGrid({
 }: MediaGridProps) {
   if (isLoading) {
     return (
-      <div className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4', className)}>
+      <div className={cn('grid grid-cols-1 gap-4 md:grid-cols-2', className)}>
         {Array.from({ length: 8 }).map((_, i) => (
           <div key={i} className="flex flex-col space-y-3 rounded-xl border border-slate-200 p-3 dark:border-slate-800">
             <Skeleton className="aspect-video w-full rounded-lg" />
@@ -54,7 +54,7 @@ export function MediaGrid({
   return (
     <div
       className={cn(
-        'grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
+        'grid grid-cols-1 gap-4 md:grid-cols-2',
         className,
       )}
     >

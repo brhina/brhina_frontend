@@ -165,7 +165,6 @@ export function ServicesPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
       <HeaderBanner
-        badge="Engineering Practices & Offerings"
         title="Enterprise Engineering & Solutions"
         description="From architecture modernization to distributed systems and production AI implementations — bespoke engineering capabilities built to deliver measurable outcomes."
       />
@@ -283,7 +282,7 @@ export function ServicesPage() {
       ) : (
         <div>
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div
                   key={i}
@@ -312,7 +311,7 @@ export function ServicesPage() {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {displayedServices.map((service) => (
                 <ServiceCard
                   key={service.id || service.slug}

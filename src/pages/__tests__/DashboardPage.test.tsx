@@ -59,12 +59,14 @@ describe('DashboardPage', () => {
     const html = renderDashboard();
 
     expect(html).toContain('Member Workspace');
+    expect(html).toContain('Track your application status, saved bookings, and project collaborations.');
     expect(html).toContain('Alice Client');
     expect(html).toContain('Active Member');
     expect(html).toContain('Active Consultations');
     expect(html).toContain('Career Applications');
     expect(html).toContain('Start an Enterprise Project');
     expect(html).not.toContain('Executive Operations Console');
+    expect(html).not.toContain('Mission Control &amp; Operations Hub');
     expect(html).not.toContain('Administrative Command Center');
   });
 
@@ -85,6 +87,8 @@ describe('DashboardPage', () => {
     const html = renderDashboard();
 
     expect(html).toContain('Executive Operations Console');
+    expect(html).toContain('Unified operational overview, live telemetry metrics, and platform administration.');
+    expect(html).not.toContain('Mission Control &amp; Operations Hub');
     expect(html).toContain('Bob Admin');
     expect(html).toContain('Active Leads');
     expect(html).toContain('Pending Reviews');

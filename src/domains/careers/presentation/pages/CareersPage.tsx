@@ -102,7 +102,6 @@ export function CareersPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-10">
       {/* Header Banner */}
       <HeaderBanner
-        badge="Autonomous Engineering & High Agency"
         title="Engineering Careers at Veyroo Tech"
         description="Join a global team designing, architecting, and scaling high-throughput distributed systems. We prioritize async autonomy, clean code, and zero legacy bloat."
       />
@@ -270,7 +269,7 @@ export function CareersPage() {
         </div>
       ) : (
         /* Visitor & Public Grid View */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {jobs.map((job) => (
             <JobCard
               key={job.id || job.slug}

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { PortfolioCard } from '../components/PortfolioCard';
+import { PortfolioGrid } from '../components/PortfolioGrid';
 import { PortfolioCategory } from '../../domain/enums/portfolio-category.enum';
 import { PortfolioItemStatus } from '../../domain/enums/portfolio-status.enum';
 import type { PortfolioItemEntity } from '../../domain/entities/portfolio-item.entity';
@@ -55,5 +56,23 @@ describe('PortfolioCard', () => {
     );
 
     expect(html).toContain('NDA');
+  });
+
+  it('renders PortfolioGrid as a 2-column grid in both loading and populated states', () => {
+    const loadingHtml = renderToStaticMarkup(
+      <MemoryRouter>
+        <PortfolioGrid items={[]} isLoading />
+      </MemoryRouter>,
+    );
+    expect(loadingHtml).toContain('grid-cols-1 md:grid-cols-2');
+    expect(loadingHtml).not.toContain('lg:grid-cols-3');
+
+    const populatedHtml = renderToStaticMarkup(
+      <MemoryRouter>
+        <PortfolioGrid items={[mockItem]} />
+      </MemoryRouter>,
+    );
+    expect(populatedHtml).toContain('grid-cols-1 md:grid-cols-2');
+    expect(populatedHtml).not.toContain('lg:grid-cols-3');
   });
 });
