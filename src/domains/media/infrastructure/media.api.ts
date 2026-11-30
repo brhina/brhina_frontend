@@ -28,60 +28,52 @@ export const mediaApi = {
     if (filter.limit) searchParams.set('limit', String(filter.limit));
 
     const endpoint = isAdmin ? API_ENDPOINTS.media.adminList : API_ENDPOINTS.media.list;
-    try {
-      const raw = await apiClient
-        .get(endpoint, {
-          searchParams,
-        })
-        .json<any>();
+    const raw = await apiClient
+      .get(endpoint, {
+        searchParams,
+      })
+      .json<any>();
 
-      // Normalize various response envelopes:
-      // Case 1: Standard ApiResponse with pagination { success: true, data: [...], meta: { pagination: ... } }
-      if (raw && Array.isArray(raw.data)) {
-        return {
-          data: raw.data,
-          meta: raw.meta || {
-            pagination: {
-              total: raw.data.length,
-              page: filter.page ?? 1,
-              limit: filter.limit ?? 20,
-              totalPages: 1,
-            },
+    // Normalize various response envelopes:
+    // Case 1: Standard ApiResponse with pagination { success: true, data: [...], meta: { pagination: ... } }
+    if (raw && Array.isArray(raw.data)) {
+      return {
+        data: raw.data,
+        meta: raw.meta || {
+          pagination: {
+            total: raw.data.length,
+            page: filter.page ?? 1,
+            limit: filter.limit ?? 20,
+            totalPages: 1,
           },
-        };
-      }
-
-      // Case 2: Nested data shape { data: { data: [...], meta: ... } }
-      if (raw?.data && Array.isArray(raw.data.data)) {
-        return {
-          data: raw.data.data,
-          meta: raw.data.meta || raw.meta,
-        };
-      }
-
-      // Case 3: Raw array
-      if (Array.isArray(raw)) {
-        return {
-          data: raw,
-          meta: {
-            pagination: {
-              total: raw.length,
-              page: 1,
-              limit: raw.length,
-              totalPages: 1,
-            },
-          },
-        };
-      }
-
-      return raw as PaginatedMediaResponseDto;
-    } catch (err) {
-      // If admin list fails with 401/403 and wasn't explicitly public, try public list fallback
-      if (isAdmin) {
-        return this.list(filter, false);
-      }
-      throw err;
+        },
+      };
     }
+
+    // Case 2: Nested data shape { data: { data: [...], meta: ... } }
+    if (raw?.data && Array.isArray(raw.data.data)) {
+      return {
+        data: raw.data.data,
+        meta: raw.data.meta || raw.meta,
+      };
+    }
+
+    // Case 3: Raw array
+    if (Array.isArray(raw)) {
+      return {
+        data: raw,
+        meta: {
+          pagination: {
+            total: raw.length,
+            page: 1,
+            limit: raw.length,
+            totalPages: 1,
+          },
+        },
+      };
+    }
+
+    return raw as PaginatedMediaResponseDto;
   },
 
   /**

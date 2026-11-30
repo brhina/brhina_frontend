@@ -10,6 +10,7 @@ import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { Input } from '@/shared/ui/input';
 import { Modal } from '@/shared/ui/modal';
+import { sanitizeHref } from '@/shared/utils/url';
 import {
   SearchFilterBar,
   FilterGroup,
@@ -451,9 +452,9 @@ export function ConsultationTable({
                       <td className="py-3.5 px-4 text-xs">
                         {item.meetingLink ? (
                           <a
-                            href={item.meetingLink}
+                            href={sanitizeHref(item.meetingLink)}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-brand-600 hover:underline font-semibold"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />

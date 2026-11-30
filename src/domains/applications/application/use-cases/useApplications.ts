@@ -13,7 +13,10 @@ export interface UseApplicationsResult {
   totalPages: number;
 }
 
-export function useApplications(filters: FilterApplicationsDto = {}) {
+export function useApplications(
+  filters: FilterApplicationsDto = {},
+  options: { enabled?: boolean } = {},
+) {
   return useQuery<UseApplicationsResult>({
     queryKey: queryKeys.applications.list(filters),
     queryFn: async () => {
@@ -35,6 +38,7 @@ export function useApplications(filters: FilterApplicationsDto = {}) {
         totalPages,
       };
     },
+    enabled: options.enabled ?? true,
     staleTime: 1000 * 60 * 2,
   });
 }

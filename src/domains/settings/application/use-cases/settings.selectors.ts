@@ -12,6 +12,7 @@ import type {
   HeroContent,
   HomeCtaContent,
   HomePageContent,
+  LegalSettings,
   NewsletterContent,
   ProcessSectionContent,
   ProcessStepItem,
@@ -174,6 +175,44 @@ export function selectContact(raw: RawSettings): ContactSettings {
     supportEmail: readString(raw, 'contact.supportEmail') || company.email,
     businessHours: readString(raw, 'contact.businessHours'),
     headquarters: readString(raw, 'contact.headquarters') || company.address,
+  };
+}
+
+function readNumber(raw: RawSettings, key: string, fallback: number): number {
+  const val = raw[key];
+  if (typeof val === 'number' && Number.isFinite(val)) return val;
+  if (typeof val === 'string' && val.trim() !== '') {
+    const parsed = Number(val);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  const defaultVal = DEFAULT_PUBLIC_SETTINGS[key];
+  return typeof defaultVal === 'number' ? defaultVal : fallback;
+}
+
+function readBoolean(raw: RawSettings, key: string, fallback: boolean): boolean {
+  const val = raw[key];
+  if (typeof val === 'boolean') return val;
+  if (val === 'true') return true;
+  if (val === 'false') return false;
+  const defaultVal = DEFAULT_PUBLIC_SETTINGS[key];
+  return typeof defaultVal === 'boolean' ? defaultVal : fallback;
+}
+
+export function selectLegal(raw: RawSettings): LegalSettings {
+  const company = selectCompany(raw);
+  return {
+    entityName: readString(raw, 'legal.entityName') || company.name,
+    jurisdiction: readString(raw, 'legal.jurisdiction'),
+    privacyEmail: readString(raw, 'legal.privacyEmail') || company.email,
+    legalEmail: readString(raw, 'legal.legalEmail') || company.email,
+    securityEmail: readString(raw, 'legal.securityEmail') || company.email,
+    dpoTitle: readString(raw, 'legal.dpoTitle'),
+    effectiveDate: readString(raw, 'legal.effectiveDate'),
+    retentionLeadsDays: readNumber(raw, 'legal.retentionLeadsDays', 730),
+    retentionApplicationsDays: readNumber(raw, 'legal.retentionApplicationsDays', 365),
+    retentionAnalyticsDays: readNumber(raw, 'legal.retentionAnalyticsDays', 180),
+    retentionAuditDays: readNumber(raw, 'legal.retentionAuditDays', 365),
+    cookieConsentEnabled: readBoolean(raw, 'legal.cookieConsentEnabled', true),
   };
 }
 

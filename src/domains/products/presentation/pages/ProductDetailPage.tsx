@@ -16,6 +16,7 @@ import { Modal } from '@/shared/ui/modal';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { Card, CardHeader, CardTitle, CardContent } from '@/shared/ui/card';
+import { sanitizeHref } from '@/shared/utils/url';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -190,7 +191,7 @@ export function ProductDetailPage() {
               <div className="space-y-2 pt-2">
                 {product.demoUrl && (
                   <a
-                    href={product.demoUrl}
+                    href={sanitizeHref(product.demoUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full block"
@@ -203,7 +204,7 @@ export function ProductDetailPage() {
 
                 {product.productUrl && (
                   <a
-                    href={product.productUrl}
+                    href={sanitizeHref(product.productUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full block"
@@ -216,7 +217,7 @@ export function ProductDetailPage() {
 
                 {product.pricingUrl && (
                   <a
-                    href={product.pricingUrl}
+                    href={sanitizeHref(product.pricingUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full block"

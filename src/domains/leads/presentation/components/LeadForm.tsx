@@ -6,6 +6,7 @@ import type { CreateLeadDto } from '../../infrastructure/leads.dto';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
+import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 
 const FALLBACK_SERVICE_OPTIONS = [
@@ -271,6 +272,8 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
           {...register('message')}
         />
       </div>
+
+      <PrivacyNotice purpose="evaluating your project brief and preparing a proposal" />
 
       {/* Submit Button */}
       <div className="pt-2">

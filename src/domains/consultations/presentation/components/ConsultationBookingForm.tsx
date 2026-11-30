@@ -13,6 +13,7 @@ import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
 import { Badge } from '@/shared/ui/badge';
+import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
 import {
   CheckCircle2,
   Building2,
@@ -499,6 +500,8 @@ export function ConsultationBookingForm({
             }}
           />
         </div>
+
+        <PrivacyNotice purpose="scheduling and delivering your consultation or training session" />
 
         {/* Submit */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">

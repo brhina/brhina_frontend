@@ -10,6 +10,7 @@ import {
 } from '@/domains/settings/application/use-cases/usePublicSettings';
 import { useContactPageContent } from '@/domains/settings/application/use-cases/usePageContent';
 import { SocialIcon } from '@/shared/ui/social/SocialIcon';
+import { sanitizeHref } from '@/shared/utils/url';
 import {
   Mail,
   MapPin,
@@ -179,7 +180,7 @@ export function ContactPage() {
                   {socialLinks.map((link) => (
                     <a
                       key={link.key}
-                      href={link.url}
+                      href={sanitizeHref(link.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 hover:border-brand-500/50 hover:bg-white hover:text-brand-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-brand-400 transition-all cursor-pointer"

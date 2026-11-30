@@ -4,6 +4,7 @@ import type { BlogPostEntity } from '../../domain/entities/blog-post.entity';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { toast } from '@/shared/ui/toast/toast.store';
+import { sanitizeHtml } from '@/shared/utils/sanitize-html';
 
 export interface BlogPostContentProps {
   post: BlogPostEntity;
@@ -138,7 +139,7 @@ export function BlogPostContent({ post, onLike, isLiking = false }: BlogPostCont
       {/* Main Content Body */}
       <div
         className="prose prose-slate prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-brand-600 prose-pre:bg-slate-900 prose-pre:text-slate-100 dark:prose-pre:bg-slate-950 prose-img:rounded-xl leading-relaxed"
-        dangerouslySetInnerHTML={{ __html: post.content }}
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
       />
 
       {/* Tags section */}

@@ -4,6 +4,7 @@ import { useAuthStore } from '@/core/auth/auth.store';
 import { useApplications } from '../../application/use-cases/useApplications';
 import { useUpdateApplicationStatus } from '../../application/use-cases/useUpdateApplicationStatus';
 import { useDeleteApplication } from '../../application/use-cases/useDeleteApplication';
+import { applicationsApi } from '../../infrastructure/applications.api';
 import { ApplicationTable } from '../components/ApplicationTable';
 import { ApplicationDetailPanel } from '../components/ApplicationDetailPanel';
 import { ApplicationStatusBadge } from '../components/ApplicationStatusBadge';
@@ -57,18 +58,27 @@ export function ApplicationsPage() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   // Candidate Public Status Check State
+  const [lookupApplicationId, setLookupApplicationId] = useState('');
   const [lookupEmail, setLookupEmail] = useState('');
-  const [lookupResult, setLookupResult] = useState<JobApplicationEntity | null>(
-    null,
-  );
+  const [lookupResult, setLookupResult] = useState<{
+    applicationId: string;
+    status: ApplicationStatus;
+    submittedAt?: string;
+    updatedAt?: string;
+  } | null>(null);
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [isCheckingStatus, setIsCheckingStatus] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
 
-  // Queries & Mutations
-  const { data, isLoading, refetch } = useApplications({
-    status: statusFilter !== 'all' ? statusFilter : undefined,
-    jobId: jobIdFilter || undefined,
-    search: searchQuery || undefined,
-  });
+  // Queries & Mutations (recruiter/admin pipeline fetch strictly gated)
+  const { data, isLoading, refetch } = useApplications(
+    {
+      status: statusFilter !== 'all' ? statusFilter : undefined,
+      jobId: jobIdFilter || undefined,
+      search: searchQuery || undefined,
+    },
+    { enabled: isRecruiter },
+  );
 
   const updateStatusMutation = useUpdateApplicationStatus();
   const deleteMutation = useDeleteApplication();
@@ -184,13 +194,25 @@ export function ApplicationsPage() {
   };
 
   // Candidate public lookup handler
-  const handleLookup = (e: React.FormEvent) => {
+  const handleLookup = async (e: React.FormEvent) => {
     e.preventDefault();
     setHasSearched(true);
-    const found = applications.find(
-      (app) => app.email.toLowerCase() === lookupEmail.trim().toLowerCase(),
-    );
-    setLookupResult(found || null);
+    setLookupError(null);
+    setLookupResult(null);
+    setIsCheckingStatus(true);
+    try {
+      const result = await applicationsApi.checkStatus(
+        lookupApplicationId.trim(),
+        lookupEmail.trim(),
+      );
+      setLookupResult(result);
+    } catch {
+      setLookupError(
+        'No active application matched that Reference ID and email address.',
+      );
+    } finally {
+      setIsCheckingStatus(false);
+    }
   };
 
   return (
@@ -361,55 +383,63 @@ export function ApplicationsPage() {
                 Check Your Application Status
               </CardTitle>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Enter the email address you submitted with your application to view its current evaluation stage.
+                Enter your application Reference ID and the email address used during submission to view its current evaluation stage.
               </p>
             </CardHeader>
             <CardContent className="space-y-4 pt-2">
-              <form onSubmit={handleLookup} className="flex gap-2">
-                <Input
-                  type="email"
-                  value={lookupEmail}
-                  onChange={(e) => setLookupEmail(e.target.value)}
-                  placeholder="ada@example.com"
-                  required
-                />
+              <form onSubmit={handleLookup} className="space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <Input
+                    type="text"
+                    value={lookupApplicationId}
+                    onChange={(e) => setLookupApplicationId(e.target.value)}
+                    placeholder="Application Reference ID"
+                    aria-label="Application Reference ID"
+                    required
+                  />
+                  <Input
+                    type="email"
+                    value={lookupEmail}
+                    onChange={(e) => setLookupEmail(e.target.value)}
+                    placeholder="ada@example.com"
+                    aria-label="Application Email"
+                    required
+                  />
+                </div>
                 <Button
                   type="submit"
                   variant="primary"
-                  className="shrink-0"
+                  isLoading={isCheckingStatus}
+                  className="w-full sm:w-auto"
                 >
-                  <span>Lookup</span>
+                  <span>Check Application Status</span>
                 </Button>
               </form>
 
-              {hasSearched && (
+              {hasSearched && !isCheckingStatus && (
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
                   {lookupResult ? (
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="font-bold text-slate-900 dark:text-white text-sm">
-                          {lookupResult.fullName}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">
+                          Ref: {lookupResult.applicationId}
                         </span>
                         <ApplicationStatusBadge status={lookupResult.status} />
                       </div>
                       <p className="text-xs text-slate-500">
                         Submitted on{' '}
-                        {lookupResult.createdAt
-                          ? new Date(lookupResult.createdAt).toLocaleDateString()
+                        {lookupResult.submittedAt
+                          ? new Date(lookupResult.submittedAt).toLocaleDateString()
                           : 'Recent'}
+                        {lookupResult.updatedAt
+                          ? ` • Last updated ${new Date(lookupResult.updatedAt).toLocaleDateString()}`
+                          : ''}
                       </p>
-                      {lookupResult.interviewDate && (
-                        <div className="p-2.5 rounded-lg bg-brand-500/10 dark:bg-brand-950/50 border border-brand-500/20 dark:border-brand-800 text-xs text-brand-800 dark:text-brand-200">
-                          Scheduled Interview:{' '}
-                          <strong>
-                            {new Date(lookupResult.interviewDate).toLocaleString()}
-                          </strong>
-                        </div>
-                      )}
                     </div>
                   ) : (
                     <div className="p-4 rounded-xl bg-brand-500/10 dark:bg-brand-950/30 border border-brand-500/20 dark:border-brand-800 text-center text-xs text-brand-800 dark:text-brand-200">
-                      No active submissions found for <strong>{lookupEmail}</strong>. If you recently applied, please allow up to 1 hour for system processing.
+                      {lookupError ||
+                        'No active submission matched the provided details. Please verify your Reference ID and email address.'}
                     </div>
                   )}
                 </div>

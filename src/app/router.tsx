@@ -1,7 +1,10 @@
-import { createBrowserRouter, type RouteObject } from 'react-router';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { AppLayout } from '../layouts/AppLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { RootLayout } from '../layouts/RootLayout';
+import { AuthGuard } from '../core/auth/guards/AuthGuard';
+import { PermissionGuard } from '../core/auth/guards/PermissionGuard';
+import { PERMISSIONS } from '../core/auth/permissions.constants';
 import { Spinner } from '../shared/ui/spinner/Spinner';
 
 function RouteHydrateFallback() {
@@ -31,7 +34,15 @@ export const routes: RouteObject[] = [
       // Core Top-Level Pages
       { index: true, lazy: () => import('../pages/HomePage') },
       { path: 'about', lazy: () => import('../pages/AboutPage') },
-      { path: 'dashboard', lazy: () => import('../pages/DashboardPage') },
+
+      // Authenticated Member & Staff Portal
+      {
+        element: <AuthGuard />,
+        children: [
+          { path: 'dashboard', lazy: () => import('../pages/DashboardPage') },
+          { path: 'notifications', lazy: () => import('../domains/notifications/presentation/pages/NotificationsPage') },
+        ],
+      },
 
       // Unified Domain Offerings & Management Pages
       { path: 'blog', lazy: () => import('../domains/blog/presentation/pages/BlogPage') },
@@ -55,7 +66,12 @@ export const routes: RouteObject[] = [
 
       { path: 'testimonials', lazy: () => import('../domains/testimonials/presentation/pages/TestimonialsPage') },
       { path: 'leads', lazy: () => import('../domains/leads/presentation/pages/LeadsPage') },
-      { path: 'leads/:id', lazy: () => import('../domains/leads/presentation/pages/LeadDetailPage') },
+      {
+        element: <PermissionGuard permission={PERMISSIONS.LEADS_READ} />,
+        children: [
+          { path: 'leads/:id', lazy: () => import('../domains/leads/presentation/pages/LeadDetailPage') },
+        ],
+      },
 
       { path: 'consultations', lazy: () => import('../domains/consultations/presentation/pages/ConsultationsPage') },
       { path: 'contact', lazy: () => import('../domains/contact/presentation/pages/ContactPage') },
@@ -65,14 +81,49 @@ export const routes: RouteObject[] = [
       { path: 'applications', lazy: () => import('../domains/applications/presentation/pages/ApplicationsPage') },
 
       { path: 'newsletter', lazy: () => import('../domains/newsletter/presentation/pages/NewsletterPage') },
-      { path: 'media', lazy: () => import('../domains/media/presentation/pages/MediaPage') },
-      { path: 'notifications', lazy: () => import('../domains/notifications/presentation/pages/NotificationsPage') },
-      { path: 'analytics', lazy: () => import('../domains/analytics/presentation/pages/AnalyticsPage') },
-      { path: 'audit', lazy: () => import('../domains/audit/presentation/pages/AuditPage') },
-      { path: 'settings', lazy: () => import('../domains/settings/presentation/pages/SettingsPage') },
       { path: 'health', lazy: () => import('../domains/health/presentation/pages/HealthPage') },
-      { path: 'users', lazy: () => import('../domains/users/presentation/pages/UsersPage') },
-      { path: 'users/:id', lazy: () => import('../domains/users/presentation/pages/UserDetailPage') },
+
+      // Permission-Guarded Admin Consoles
+      {
+        element: <PermissionGuard permission={PERMISSIONS.MEDIA_READ} />,
+        children: [
+          { path: 'media', lazy: () => import('../domains/media/presentation/pages/MediaPage') },
+        ],
+      },
+      {
+        element: <PermissionGuard permission={PERMISSIONS.ANALYTICS_READ} />,
+        children: [
+          { path: 'analytics', lazy: () => import('../domains/analytics/presentation/pages/AnalyticsPage') },
+        ],
+      },
+      {
+        element: <PermissionGuard permission={PERMISSIONS.AUDIT_READ} />,
+        children: [
+          { path: 'audit', lazy: () => import('../domains/audit/presentation/pages/AuditPage') },
+        ],
+      },
+      {
+        element: <PermissionGuard permission={PERMISSIONS.SETTINGS_READ} />,
+        children: [
+          { path: 'settings', lazy: () => import('../domains/settings/presentation/pages/SettingsPage') },
+        ],
+      },
+      {
+        element: <PermissionGuard permission={PERMISSIONS.USERS_READ} />,
+        children: [
+          { path: 'users', lazy: () => import('../domains/users/presentation/pages/UsersPage') },
+          { path: 'users/:id', lazy: () => import('../domains/users/presentation/pages/UserDetailPage') },
+        ],
+      },
+
+      // Legal, Privacy & Security Compliance Routes
+      { path: 'privacy-policy', lazy: () => import('../domains/legal/presentation/pages/PrivacyPolicyPage') },
+      { path: 'privacy', element: <Navigate to="/privacy-policy" replace /> },
+      { path: 'terms-of-service', lazy: () => import('../domains/legal/presentation/pages/TermsOfServicePage') },
+      { path: 'terms', element: <Navigate to="/terms-of-service" replace /> },
+      { path: 'cookie-policy', lazy: () => import('../domains/legal/presentation/pages/CookiePolicyPage') },
+      { path: 'cookies', element: <Navigate to="/cookie-policy" replace /> },
+      { path: 'security', lazy: () => import('../domains/legal/presentation/pages/SecurityPolicyPage') },
     ],
   },
   {

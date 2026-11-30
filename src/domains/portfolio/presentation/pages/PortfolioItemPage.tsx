@@ -21,6 +21,7 @@ import { Skeleton } from '@/shared/ui/skeleton';
 import { PortfolioGallery } from '../components/PortfolioGallery';
 import { ProjectMetrics } from '../components/ProjectMetrics';
 import { PortfolioForm } from '../components/PortfolioForm';
+import { sanitizeHref } from '@/shared/utils/url';
 
 export function PortfolioItemPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -232,9 +233,9 @@ export function PortfolioItemPage() {
               <div className="space-y-2">
                 {item.liveUrl && (
                   <a
-                    href={item.liveUrl}
+                    href={sanitizeHref(item.liveUrl)}
                     target="_blank"
-                    rel="noreferrer noopener"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-between p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white hover:text-brand-600 transition-colors"
                   >
                     <span>View Live Deployment</span>
@@ -243,9 +244,9 @@ export function PortfolioItemPage() {
                 )}
                 {item.githubUrl && (
                   <a
-                    href={item.githubUrl}
+                    href={sanitizeHref(item.githubUrl)}
                     target="_blank"
-                    rel="noreferrer noopener"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-between p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white hover:text-brand-600 transition-colors"
                   >
                     <span>Inspect GitHub Repository</span>

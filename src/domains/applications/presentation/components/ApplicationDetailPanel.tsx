@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { useUpdateApplication } from '../../application/use-cases/useUpdateApplication';
 import { useUpdateApplicationStatus } from '../../application/use-cases/useUpdateApplicationStatus';
+import { applicationsApi } from '../../infrastructure/applications.api';
 import { ApplicationStatusBadge } from './ApplicationStatusBadge';
+import { toast } from '@/shared/ui/toast/toast.store';
+import { sanitizeHref } from '@/shared/utils/url';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
@@ -128,7 +131,7 @@ export const ApplicationDetailPanel: React.FC<ApplicationDetailPanelProps> = ({
         <div className="flex flex-wrap gap-2 pt-1">
           {application.linkedinUrl && (
             <a
-              href={application.linkedinUrl}
+              href={sanitizeHref(application.linkedinUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 hover:text-brand-500"
@@ -140,7 +143,7 @@ export const ApplicationDetailPanel: React.FC<ApplicationDetailPanelProps> = ({
           )}
           {application.githubUrl && (
             <a
-              href={application.githubUrl}
+              href={sanitizeHref(application.githubUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 hover:text-brand-500"
@@ -152,7 +155,7 @@ export const ApplicationDetailPanel: React.FC<ApplicationDetailPanelProps> = ({
           )}
           {application.portfolioUrl && (
             <a
-              href={application.portfolioUrl}
+              href={sanitizeHref(application.portfolioUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 hover:text-brand-500"
@@ -180,19 +183,35 @@ export const ApplicationDetailPanel: React.FC<ApplicationDetailPanelProps> = ({
             </p>
           </div>
         </div>
-        <a
-          href={application.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        {application.id && application.resumeUrl.includes('/admin/') ? (
           <Button
+            type="button"
             variant="primary"
             size="sm"
             className="text-xs shrink-0"
+            onClick={() => {
+              applicationsApi
+                .openAdminResume(application.id!, `${application.firstName}-${application.lastName}-resume`)
+                .catch(() => toast.error('Unable to download protected resume document.'));
+            }}
           >
             <span>Open Resume PDF</span>
           </Button>
-        </a>
+        ) : (
+          <a
+            href={sanitizeHref(application.resumeUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button
+              variant="primary"
+              size="sm"
+              className="text-xs shrink-0"
+            >
+              <span>Open Resume PDF</span>
+            </Button>
+          </a>
+        )}
       </div>
 
       {/* Key Candidate Metrics */}

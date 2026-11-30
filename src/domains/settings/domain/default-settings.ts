@@ -69,12 +69,12 @@ export const DEFAULT_PUBLIC_SETTINGS: Record<string, unknown> = {
   'company.name': 'Veyroo Tech',
   'company.tagline': 'Engineering Digital Mastery',
   'company.email': 'contact@veyroo.tech',
-  'company.phone': '+254 700 000 000',
-  'company.address': 'Nairobi, Kenya',
+  'company.phone': '+251 11 000 0000',
+  'company.address': 'Addis Ababa & Mekelle, Ethiopia',
 
   'contact.supportEmail': 'contact@veyroo.tech',
   'contact.businessHours': 'Monday – Friday: 08:00 – 18:00 EAT',
-  'contact.headquarters': 'Nairobi, Kenya',
+  'contact.headquarters': 'Addis Ababa & Mekelle, Ethiopia',
   'contact.badge': 'Direct Communication & Inquiries',
   'contact.title': 'Get in Touch with {{companyName}}',
   'contact.description':
@@ -222,6 +222,20 @@ export const DEFAULT_PUBLIC_SETTINGS: Record<string, unknown> = {
 
   'footer.description':
     'Architecting mission-critical digital systems, high-concurrency microservices, and enterprise AI infrastructure with uncompromising engineering rigor.',
+
+  'legal.entityName': 'Veyroo Tech',
+  'legal.jurisdiction':
+    'Federal Democratic Republic of Ethiopia (Personal Data Protection Proclamation No. 1321/2024), aligned with GDPR & UK GDPR principles',
+  'legal.privacyEmail': 'privacy@veyroo.tech',
+  'legal.legalEmail': 'legal@veyroo.tech',
+  'legal.securityEmail': 'security@veyroo.tech',
+  'legal.dpoTitle': 'Data Protection Officer (DPO)',
+  'legal.effectiveDate': '2026-11-30',
+  'legal.retentionLeadsDays': 730,
+  'legal.retentionApplicationsDays': 365,
+  'legal.retentionAnalyticsDays': 180,
+  'legal.retentionAuditDays': 365,
+  'legal.cookieConsentEnabled': true,
 };
 
 export interface PageContentSectionMeta {

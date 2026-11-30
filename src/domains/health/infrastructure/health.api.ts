@@ -28,17 +28,9 @@ export const healthApi = {
    * Subsystem detailed telemetry (DB, Redis, BullMQ queue, memory, process)
    */
   async getDetailed(): Promise<DetailedHealthResponseDto> {
-    try {
-      const res = await apiClient
-        .get(API_ENDPOINTS.health.detailed)
-        .json<ApiResponse<DetailedHealthResponseDto> | DetailedHealthResponseDto>();
-      return unwrapResponse(res);
-    } catch {
-      // Fallback probe endpoint
-      const fallback = await apiClient
-        .get(API_ENDPOINTS.health.publicDetailed)
-        .json<ApiResponse<DetailedHealthResponseDto> | DetailedHealthResponseDto>();
-      return unwrapResponse(fallback);
-    }
+    const res = await apiClient
+      .get(API_ENDPOINTS.health.detailed)
+      .json<ApiResponse<DetailedHealthResponseDto> | DetailedHealthResponseDto>();
+    return unwrapResponse(res);
   },
 };

@@ -23,12 +23,12 @@ export function DashboardPage() {
     Boolean(user?.permissions && user.permissions.length > 0);
 
   // Live telemetry & operational hooks for staff
-  const { data: leadsData } = useLeads({ limit: 1 });
-  const { data: appsData } = useApplications({ limit: 1 });
+  const { data: leadsData } = useLeads({ limit: 1 }, { enabled: isStaff });
+  const { data: appsData } = useApplications({ limit: 1 }, { enabled: isStaff });
   const { data: unreadNotifications = 0 } = useUnreadNotificationsCount(isAuthenticated);
   const { data: healthData } = useHealthStatus();
-  const { data: analyticsData } = usePageViews(30);
-  const { data: recentAudit } = useAuditLogs({ limit: 5 });
+  const { data: analyticsData } = usePageViews(30, { enabled: isStaff });
+  const { data: recentAudit } = useAuditLogs({ limit: 5 }, { enabled: isStaff });
 
   const activeLeadsCount = leadsData?.total ?? 0;
   const pendingAppsCount = appsData?.total ?? 0;

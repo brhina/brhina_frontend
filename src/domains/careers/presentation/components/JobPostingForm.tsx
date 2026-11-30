@@ -319,7 +319,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
           <Input
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            placeholder="e.g. Nairobi, Kenya or Worldwide"
+            placeholder="e.g. Addis Ababa / Mekelle, Ethiopia or Worldwide"
           />
         </div>
 

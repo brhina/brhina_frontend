@@ -61,6 +61,58 @@ export const applicationsApi = {
   },
 
   /**
+   * Check application status publicly using Reference ID + Email
+   */
+  async checkStatus(
+    applicationId: string,
+    email: string,
+  ): Promise<{
+    applicationId: string;
+    status: ApplicationStatus;
+    submittedAt?: string;
+    updatedAt?: string;
+  }> {
+    const res = await apiClient
+      .post(API_ENDPOINTS.applications.checkStatus, {
+        json: { applicationId, email },
+      })
+      .json<
+        | ApiResponse<{
+            applicationId: string;
+            status: ApplicationStatus;
+            submittedAt?: string;
+            updatedAt?: string;
+          }>
+        | {
+            applicationId: string;
+            status: ApplicationStatus;
+            submittedAt?: string;
+            updatedAt?: string;
+          }
+      >();
+    return unwrapResponse(res);
+  },
+
+  /**
+   * Open or download candidate resume securely via authenticated endpoint
+   */
+  async openAdminResume(id: string, filename = 'resume'): Promise<void> {
+    const response = await apiClient.get(API_ENDPOINTS.applications.adminResume(id));
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const popup = window.open(objectUrl, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+  },
+
+  /**
    * List all candidate job applications with filters (Admin)
    */
   async adminList(

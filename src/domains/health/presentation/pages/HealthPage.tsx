@@ -186,10 +186,10 @@ export function HealthPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <ServiceHealthCard
-            title="MongoDB Primary Cluster"
+            title="PostgreSQL Primary Cluster"
             status={detailedData?.database?.status || 'up'}
             latencyMs={detailedData?.database?.latencyMs ?? 3.8}
-            description="Document data store powering content, offerings, leads, and audit trails."
+            description="Relational data store powering content, offerings, leads, and audit trails."
             details={detailedData?.database?.details}
           />
 

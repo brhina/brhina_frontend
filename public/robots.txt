@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Allow: /privacy-policy
+Allow: /terms-of-service
+Allow: /cookie-policy
+Allow: /security
+Disallow: /dashboard
+Disallow: /login
+Disallow: /reset-password
+Disallow: /audit
+Disallow: /users
+Disallow: /settings
+Disallow: /analytics
+Disallow: /media
+Disallow: /notifications

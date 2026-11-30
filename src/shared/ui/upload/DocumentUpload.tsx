@@ -2,10 +2,12 @@ import { useState } from 'react';
 import {
   FileCheck,
   ExternalLink,
+  ShieldCheck,
 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { FileUpload } from './FileUpload';
+import { sanitizeHref } from '@/shared/utils/url';
 import { cn } from '@/shared/utils/cn';
 
 export interface DocumentUploadProps {
@@ -100,15 +102,22 @@ export function DocumentUpload({
 
               <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                 {internalSize && <span>{formatFileSize(internalSize)} &bull; </span>}
-                <a
-                  href={value}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-1 text-brand-600 hover:text-brand-700 dark:text-brand-400 hover:underline"
-                >
-                  <span>View Document</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                {value?.includes('/admin/') ? (
+                  <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                    <ShieldCheck className="h-3 w-3" />
+                    <span>Stored in private storage</span>
+                  </span>
+                ) : (
+                  <a
+                    href={sanitizeHref(value)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1 text-brand-600 hover:text-brand-700 dark:text-brand-400 hover:underline"
+                  >
+                    <span>View Document</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
               </div>
             </div>
           </div>

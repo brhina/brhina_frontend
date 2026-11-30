@@ -1,6 +1,9 @@
 import React from 'react';
 import { ApplicationStatusBadge } from './ApplicationStatusBadge';
+import { applicationsApi } from '../../infrastructure/applications.api';
 import { Button } from '@/shared/ui/button';
+import { toast } from '@/shared/ui/toast/toast.store';
+import { sanitizeHref } from '@/shared/utils/url';
 import {
   FileText,
   Star,
@@ -109,17 +112,34 @@ export const ApplicationTable: React.FC<ApplicationTableProps> = ({
 
               {/* Resume */}
               <td className="px-4 py-3.5">
-                <a
-                  href={app.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-500 transition-colors"
-                  title="View Resume PDF"
-                >
-                  <FileText className="h-3 w-3" />
-                  <span className="text-2xs">PDF</span>
-                  <ExternalLink className="h-2.5 w-2.5" />
-                </a>
+                {app.id && app.resumeUrl.includes('/admin/') ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      applicationsApi
+                        .openAdminResume(app.id!, `${app.firstName}-${app.lastName}-resume`)
+                        .catch(() => toast.error('Unable to download protected resume document.'));
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-500 transition-colors cursor-pointer"
+                    title="Open Protected Resume PDF"
+                  >
+                    <FileText className="h-3 w-3" />
+                    <span className="text-2xs">PDF</span>
+                    <ExternalLink className="h-2.5 w-2.5" />
+                  </button>
+                ) : (
+                  <a
+                    href={sanitizeHref(app.resumeUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-500 transition-colors"
+                    title="View Resume PDF"
+                  >
+                    <FileText className="h-3 w-3" />
+                    <span className="text-2xs">PDF</span>
+                    <ExternalLink className="h-2.5 w-2.5" />
+                  </a>
+                )}
               </td>
 
               {/* Status Badge */}

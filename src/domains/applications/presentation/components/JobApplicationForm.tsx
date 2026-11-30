@@ -13,6 +13,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { DocumentUpload } from '@/shared/ui/upload';
+import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
 import { applicationsApi } from '../../infrastructure/applications.api';
 import type { CreateJobApplicationDto } from '../../infrastructure/applications.dto';
 
@@ -33,6 +34,7 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
 }) => {
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submittedId, setSubmittedId] = useState<string | null>(null);
   const applyMutation = useApplyForJob();
 
   // Form Fields
@@ -132,7 +134,8 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
     };
 
     try {
-      await applyMutation.mutateAsync(payload);
+      const created = await applyMutation.mutateAsync(payload);
+      setSubmittedId(created?.id || null);
       setIsSubmitted(true);
       onSuccess?.();
     } catch (err: unknown) {
@@ -155,6 +158,14 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
             Thank you for applying to {jobTitle || 'Veyroo Tech'}. Our engineering leadership reviews applications continuously and will reach out via email.
           </p>
+          {submittedId && (
+            <div className="mx-auto max-w-sm rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300">
+              <span>Application Reference ID: </span>
+              <code className="font-mono font-bold text-slate-900 dark:text-white select-all">
+                {submittedId}
+              </code>
+            </div>
+          )}
         </div>
         <div className="pt-2">
           {onCancel && (
@@ -417,9 +428,7 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
             </div>
           </div>
 
-          <p className="text-2xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            By submitting this application, you confirm that the information provided is accurate and consent to Veyroo Tech evaluating your profile for open opportunities.
-          </p>
+          <PrivacyNotice purpose="evaluating your profile for open opportunities" />
         </div>
       )}
 

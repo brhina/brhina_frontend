@@ -7,6 +7,7 @@ import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
 import { BreadcrumbTrail } from './components/BreadcrumbTrail';
 import { ToastContainer } from '@/shared/ui/toast';
+import { CookieConsentBanner } from '@/domains/legal/presentation/components/CookieConsentBanner';
 import { cn } from '@/shared/utils/cn';
 
 export interface AppLayoutProps {
@@ -66,6 +67,9 @@ export function AppLayout({ className = '' }: AppLayoutProps) {
 
       {/* Mobile Drawer Navigation */}
       <Navigation />
+
+      {/* Cookie Consent & Privacy Preferences Banner */}
+      <CookieConsentBanner />
 
       {/* Global Toast Notifications Container */}
       <ToastContainer />

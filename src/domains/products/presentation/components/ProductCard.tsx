@@ -5,6 +5,7 @@ import { ProductStatusBadge } from './ProductStatusBadge';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { PermissionGate } from '@/core/auth/guards/PermissionGate';
+import { sanitizeHref } from '@/shared/utils/url';
 
 export interface ProductCardProps {
   product: ProductEntity;
@@ -83,7 +84,7 @@ export function ProductCard({
         <div className="flex items-center gap-2">
           {product.demoUrl && (
             <a
-              href={product.demoUrl}
+              href={sanitizeHref(product.demoUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 inline-flex items-center gap-1"

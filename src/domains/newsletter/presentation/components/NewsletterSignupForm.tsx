@@ -5,6 +5,7 @@ import { useBlogCategories } from '@/domains/blog/application/use-cases/useBlogC
 import type { SubscribeNewsletterDto } from '../../infrastructure/newsletter.dto';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
+import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 
 const FALLBACK_TOPIC_TAGS = [
@@ -125,6 +126,7 @@ export function NewsletterSignupForm({
             Subscribe
           </Button>
         </div>
+        <PrivacyNotice purpose="sending double opt-in newsletter updates (you may unsubscribe anytime)" />
       </form>
     );
   }
@@ -180,6 +182,8 @@ export function NewsletterSignupForm({
           error={errors.email?.message}
         />
       </div>
+
+      <PrivacyNotice purpose="sending double opt-in newsletter updates (you may unsubscribe anytime)" />
 
       <div className="pt-1">
         <Button

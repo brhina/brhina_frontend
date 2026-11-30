@@ -6,6 +6,7 @@ import type {
   CompanySettings,
   ContactSettings,
   CompanyValueItem,
+  LegalSettings,
   ProcessStepItem,
   ProofPointItem,
   SeoSettings,
@@ -18,6 +19,7 @@ import {
   selectCompany,
   selectCompanyValues,
   selectContact,
+  selectLegal,
   selectProcessSteps,
   selectProofPoints,
   selectSeo,
@@ -29,6 +31,7 @@ export type {
   CompanySettings,
   ContactSettings,
   CompanyValueItem,
+  LegalSettings,
   ProcessStepItem,
   ProofPointItem,
   SeoSettings,
@@ -57,6 +60,7 @@ export function usePublicSettings() {
   const company = useMemo(() => selectCompany(rawSettings), [rawSettings]);
   const seo = useMemo(() => selectSeo(rawSettings), [rawSettings]);
   const contact = useMemo(() => selectContact(rawSettings), [rawSettings]);
+  const legal = useMemo(() => selectLegal(rawSettings), [rawSettings]);
   const socialLinks = useMemo(
     () => selectSocialLinks(rawSettings),
     [rawSettings],
@@ -90,6 +94,7 @@ export function usePublicSettings() {
     company,
     seo,
     contact,
+    legal,
     socialLinks,
     proofPoints,
     values,
@@ -117,6 +122,11 @@ export function useContactSettings(): ContactSettings & { contact: ContactSettin
     ...contact,
     contact,
   };
+}
+
+export function useLegalSettings(): LegalSettings {
+  const { legal } = usePublicSettings();
+  return legal;
 }
 
 export function useProofPoints(): ProofPointItem[] {

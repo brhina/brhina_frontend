@@ -21,6 +21,9 @@ import {
   BarChart2,
   Activity,
   Bell,
+  Scale,
+  Cookie,
+  Lock,
 } from 'lucide-react';
 import { useAuthStore } from '@/core/auth/auth.store';
 import { useUIStore } from '@/core/stores/ui.store';
@@ -72,6 +75,15 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Candidate Portal', href: '/applications', icon: FileCheck },
       { label: 'Engineering Blog', href: '/blog', icon: BookOpen },
       { label: 'Client Testimonials', href: '/testimonials', icon: MessageSquareQuote },
+    ],
+  },
+  {
+    title: 'Legal & Trust',
+    items: [
+      { label: 'Privacy Policy', href: '/privacy-policy', icon: Shield },
+      { label: 'Terms of Service', href: '/terms-of-service', icon: Scale },
+      { label: 'Cookie Policy', href: '/cookie-policy', icon: Cookie },
+      { label: 'Security & Responsible Disclosure', href: '/security', icon: Lock },
     ],
   },
 ];

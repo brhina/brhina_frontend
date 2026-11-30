@@ -13,13 +13,17 @@ export interface UseLeadsResult {
   totalPages: number;
 }
 
-export function useLeads(filters: FilterLeadsDto = {}) {
+export function useLeads(
+  filters: FilterLeadsDto = {},
+  options: { enabled?: boolean } = {},
+) {
   return useQuery<UseLeadsResult>({
     queryKey: queryKeys.leads.list(filters),
     queryFn: async () => {
       const response = await leadsApi.listAdmin(filters);
       return LeadMapper.toPaginated(response);
     },
+    enabled: options.enabled ?? true,
     staleTime: 1000 * 60 * 2, // 2 minutes
   });
 }

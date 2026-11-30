@@ -146,8 +146,10 @@ export const API_ENDPOINTS = {
     submit: 'applications',
     submitForJob: (jobId: string) => `applications/job/${jobId}`,
     uploadResume: 'applications/upload-resume',
+    checkStatus: 'applications/status',
     adminList: 'admin/applications',
     adminDetail: (id: string) => `admin/applications/${id}`,
+    adminResume: (id: string) => `admin/applications/${id}/resume`,
     adminUpdate: (id: string) => `admin/applications/${id}`,
     adminUpdateStatus: (id: string) => `admin/applications/${id}/status`,
     adminDelete: (id: string) => `admin/applications/${id}`,
@@ -215,6 +217,5 @@ export const API_ENDPOINTS = {
   health: {
     status: 'health',
     detailed: 'admin/health/detail',
-    publicDetailed: 'health/detailed',
   },
 } as const;

@@ -11,6 +11,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Textarea } from '@/shared/ui/textarea';
 import { LeadStatusBadge } from './LeadStatusBadge';
 import { LeadQualificationScore } from './LeadQualificationScore';
+import { sanitizeHref } from '@/shared/utils/url';
 import {
   ExternalLink,
   Mail,
@@ -131,9 +132,13 @@ export function LeadDetailDrawer({ lead, isOpen, onClose }: LeadDetailDrawerProp
             <div className="flex items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 sm:col-span-2">
               <ExternalLink className="w-4 h-4 text-brand-600 shrink-0" />
               <a
-                href={lead.website.startsWith('http') ? lead.website : `https://${lead.website}`}
+                href={sanitizeHref(
+                  /^https?:\/\//i.test(lead.website)
+                    ? lead.website
+                    : `https://${lead.website}`,
+                )}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-brand-600 hover:underline truncate"
               >
                 {lead.website}

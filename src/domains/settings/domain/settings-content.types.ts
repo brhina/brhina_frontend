@@ -188,3 +188,18 @@ export interface FooterContent {
   description: string;
   aboutLinkLabel: string;
 }
+
+export interface LegalSettings {
+  entityName: string;
+  jurisdiction: string;
+  privacyEmail: string;
+  legalEmail: string;
+  securityEmail: string;
+  dpoTitle: string;
+  effectiveDate: string;
+  retentionLeadsDays: number;
+  retentionApplicationsDays: number;
+  retentionAnalyticsDays: number;
+  retentionAuditDays: number;
+  cookieConsentEnabled: boolean;
+}

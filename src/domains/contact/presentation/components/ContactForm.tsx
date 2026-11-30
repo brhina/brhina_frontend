@@ -7,6 +7,7 @@ import { ContactTypePicker } from './ContactTypePicker';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
+import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
 import { CheckCircle2 } from 'lucide-react';
 
 interface ContactFormProps {
@@ -139,6 +140,8 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
           error={errors.message?.message}
         />
       </div>
+
+      <PrivacyNotice purpose="responding to your inquiry" />
 
       <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-xs text-slate-500 dark:text-slate-400">

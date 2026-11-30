@@ -18,7 +18,7 @@ const TIMEZONES = [
   { value: 'America/Los_Angeles', label: 'Pacific Time (PT / San Francisco)' },
   { value: 'Europe/London', label: 'Greenwich Mean Time (GMT / London)' },
   { value: 'Europe/Berlin', label: 'Central European Time (CET / Berlin)' },
-  { value: 'Africa/Nairobi', label: 'East Africa Time (EAT / Nairobi)' },
+  { value: 'Africa/Addis_Ababa', label: 'East Africa Time (EAT / Addis Ababa & Mekelle)' },
   { value: 'Asia/Dubai', label: 'Gulf Standard Time (GST / Dubai)' },
   { value: 'Asia/Singapore', label: 'Singapore Time (SGT / Singapore)' },
   { value: 'UTC', label: 'Coordinated Universal Time (UTC)' },

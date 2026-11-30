@@ -5,6 +5,7 @@ import { PORTFOLIO_CATEGORY_LABELS } from '../../domain/enums/portfolio-category
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { ProjectMetrics } from './ProjectMetrics';
+import { sanitizeHref } from '@/shared/utils/url';
 
 export interface PortfolioCardProps {
   item: PortfolioItemEntity;
@@ -147,9 +148,9 @@ export function PortfolioCard({
           <div className="flex items-center gap-1.5">
             {item.liveUrl && (
               <a
-                href={item.liveUrl}
+                href={sanitizeHref(item.liveUrl)}
                 target="_blank"
-                rel="noreferrer noopener"
+                rel="noopener noreferrer"
                 className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                 title="Live Application"
               >
@@ -158,9 +159,9 @@ export function PortfolioCard({
             )}
             {item.githubUrl && (
               <a
-                href={item.githubUrl}
+                href={sanitizeHref(item.githubUrl)}
                 target="_blank"
-                rel="noreferrer noopener"
+                rel="noopener noreferrer"
                 className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                 title="Source Repository"
               >

@@ -13,7 +13,10 @@ export interface UseAuditLogsResult {
   totalPages: number;
 }
 
-export function useAuditLogs(filters: FilterAuditDto = {}) {
+export function useAuditLogs(
+  filters: FilterAuditDto = {},
+  options: { enabled?: boolean } = {},
+) {
   return useQuery<UseAuditLogsResult>({
     queryKey: queryKeys.audit.list(filters as Record<string, unknown>),
     queryFn: async () => {
@@ -26,6 +29,7 @@ export function useAuditLogs(filters: FilterAuditDto = {}) {
         totalPages: response.meta?.pagination?.totalPages ?? 1,
       };
     },
+    enabled: options.enabled ?? true,
     staleTime: 1000 * 30, // 30 seconds
   });
 }

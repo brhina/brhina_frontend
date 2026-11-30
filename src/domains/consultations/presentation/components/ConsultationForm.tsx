@@ -58,7 +58,7 @@ const TIMEZONE_OPTIONS = [
   { value: 'America/Los_Angeles', label: 'America/Los_Angeles (PST/PDT)' },
   { value: 'Europe/London', label: 'Europe/London (GMT/BST)' },
   { value: 'Europe/Paris', label: 'Europe/Paris (CET/CEST)' },
-  { value: 'Africa/Nairobi', label: 'Africa/Nairobi (EAT)' },
+  { value: 'Africa/Addis_Ababa', label: 'Africa/Addis_Ababa (EAT)' },
   { value: 'Asia/Dubai', label: 'Asia/Dubai (GST)' },
   { value: 'Asia/Kolkata', label: 'Asia/Kolkata (IST)' },
   { value: 'Asia/Singapore', label: 'Asia/Singapore (SGT)' },

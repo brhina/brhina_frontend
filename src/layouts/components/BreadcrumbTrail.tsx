@@ -31,6 +31,13 @@ const SEGMENT_LABELS: Record<string, string> = {
   users: 'Team & Permissions',
   login: 'Sign In',
   'reset-password': 'Reset Password',
+  'privacy-policy': 'Privacy Policy',
+  privacy: 'Privacy Policy',
+  'terms-of-service': 'Terms of Service',
+  terms: 'Terms of Service',
+  'cookie-policy': 'Cookie Policy',
+  cookies: 'Cookie Policy',
+  security: 'Security & Trust',
 };
 
 function formatSegment(segment: string): string {

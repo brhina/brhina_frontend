@@ -14,6 +14,7 @@ export const SettingGroupEnum = {
   SEO: 'seo',
   SOCIAL: 'social',
   CONTACT: 'contact',
+  LEGAL: 'legal',
   PAGES: 'pages',
   EMAIL: 'email',
   INTEGRATIONS: 'integrations',

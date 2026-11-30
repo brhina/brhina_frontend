@@ -62,11 +62,25 @@ export function AuthLayout({ className = '' }: AuthLayoutProps) {
       </main>
 
       {/* Minimal Footer */}
-      <footer className="relative z-10 py-6 text-center text-xs text-slate-500 dark:text-slate-500">
+      <footer className="relative z-10 py-6 text-center text-xs text-slate-500 dark:text-slate-500 space-y-2">
         <div className="flex items-center justify-center gap-2">
           <ShieldCheck className="h-3.5 w-3.5 text-brand-500" />
           <span>Enterprise End-to-End Encryption & RBAC Guarded</span>
         </div>
+        <nav
+          aria-label="Auth legal links"
+          className="flex items-center justify-center gap-4 text-[11px] text-slate-400 dark:text-slate-500"
+        >
+          <Link to="/privacy-policy" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            Privacy Policy
+          </Link>
+          <Link to="/terms-of-service" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            Terms of Service
+          </Link>
+          <Link to="/security" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            Security
+          </Link>
+        </nav>
       </footer>
 
       {/* Toast Notifications */}

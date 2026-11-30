@@ -11,6 +11,7 @@ export const STORAGE_KEYS = {
   ui: 'veyroo_ui_state',
   theme: 'veyroo_theme',
   locale: 'veyroo_locale',
+  consent: 'veyroo_cookie_consent',
 } as const;
 
 export const PAGINATION_DEFAULTS = {

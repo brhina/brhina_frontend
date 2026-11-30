@@ -11,6 +11,7 @@ import { LeadQualificationScore } from '../components/LeadQualificationScore';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { Textarea } from '@/shared/ui/textarea';
+import { sanitizeHref } from '@/shared/utils/url';
 import {
   Building2,
   Mail,
@@ -243,9 +244,13 @@ export function LeadDetailPage() {
                 <div className="flex items-center gap-3">
                   <ExternalLink className="w-4 h-4 text-brand-600 shrink-0" />
                   <a
-                    href={lead.website.startsWith('http') ? lead.website : `https://${lead.website}`}
+                    href={sanitizeHref(
+                      /^https?:\/\//i.test(lead.website)
+                        ? lead.website
+                        : `https://${lead.website}`,
+                    )}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-brand-600 hover:underline truncate"
                   >
                     {lead.website}
