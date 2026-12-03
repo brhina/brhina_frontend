@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { Cookie, ShieldCheck, SlidersHorizontal } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { useConsentStore } from '@/core/consent/consent.store';
 import { useLegalSettings } from '@/domains/settings/application/use-cases/usePublicSettings';
 import { Button } from '@/shared/ui/button';
@@ -115,32 +115,27 @@ export function CookieConsentBanner() {
           className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-4xl rounded-2xl border border-slate-200/95 bg-white/95 p-4 sm:p-5 shadow-2xl backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 dark:bg-brand-500/20 dark:text-brand-400">
-                <Cookie className="h-5 w-5" />
-              </div>
-              <div className="space-y-1 text-xs">
-                <p className="font-bold text-slate-900 dark:text-white text-sm">
-                  Privacy &amp; Telemetry Preferences
-                </p>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  We use strictly necessary browser storage for theme preferences and authenticated sessions. Optional first-party product telemetry is disabled unless you consent. See our{' '}
-                  <Link
-                    to="/cookie-policy"
-                    className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
-                  >
-                    Cookie Policy
-                  </Link>{' '}
-                  and{' '}
-                  <Link
-                    to="/privacy-policy"
-                    className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
-                  >
-                    Privacy Policy
-                  </Link>
-                  .
-                </p>
-              </div>
+            <div className="space-y-1 text-xs">
+              <p className="font-bold text-slate-900 dark:text-white text-sm">
+                Privacy &amp; Telemetry Preferences
+              </p>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                We use strictly necessary browser storage for theme preferences and authenticated sessions. Optional first-party product telemetry is disabled unless you consent. See our{' '}
+                <Link
+                  to="/cookie-policy"
+                  className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+                >
+                  Cookie Policy
+                </Link>{' '}
+                and{' '}
+                <Link
+                  to="/privacy-policy"
+                  className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+                >
+                  Privacy Policy
+                </Link>
+                .
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0 justify-end">
@@ -149,10 +144,9 @@ export function CookieConsentBanner() {
                 variant="ghost"
                 size="sm"
                 onClick={openPreferences}
-                className="text-xs gap-1.5"
+                className="text-xs"
               >
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                <span>Customize</span>
+                Customize
               </Button>
               <Button
                 type="button"

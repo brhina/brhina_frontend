@@ -7,8 +7,11 @@ import { useUpdateMediaMeta } from '../../application/use-cases/useUpdateMediaMe
 import { MediaGrid } from './MediaGrid';
 import { MediaUploadZone } from './MediaUploadZone';
 import { Button } from '@/shared/ui/button';
+import { Form, FormGrid, FormActions } from '@/shared/ui/form';
+import { Input } from '@/shared/ui/input';
 import { Modal } from '@/shared/ui/modal';
 import { Pagination } from '@/shared/ui/pagination';
+import { Select } from '@/shared/ui/select';
 import { FilterSelect } from '@/shared/ui/filter';
 import { cn } from '@/shared/utils/cn';
 
@@ -173,68 +176,55 @@ export function MediaLibrary({
           isOpen={Boolean(editingItem)}
           onClose={() => setEditingItem(null)}
           title="Edit Media Metadata"
+          size="lg"
         >
-          <div className="space-y-4 text-xs">
-            <div>
-              <label htmlFor="meta-filename-display" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Filename
-              </label>
-              <input
+          <Form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleSaveMeta();
+            }}
+            className="space-y-4"
+          >
+            <FormGrid>
+              <Input
                 id="meta-filename-display"
+                label="Filename"
                 type="text"
                 disabled
                 value={editingItem.filename}
-                className="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-slate-500 dark:border-slate-700 dark:bg-slate-800"
               />
-            </div>
 
-            <div>
-              <label htmlFor="meta-alt-input" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Alternative Text (Alt)
-              </label>
-              <input
-                id="meta-alt-input"
-                type="text"
-                value={editAlt}
-                onChange={(e) => setEditAlt(e.target.value)}
-                placeholder="Descriptive text for accessibility"
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-800 dark:border-slate-700 dark:bg-slate-850 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="meta-caption-input" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Caption
-              </label>
-              <input
-                id="meta-caption-input"
-                type="text"
-                value={editCaption}
-                onChange={(e) => setEditCaption(e.target.value)}
-                placeholder="Visible caption under the figure"
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-800 dark:border-slate-700 dark:bg-slate-850 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="meta-folder-select" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Folder Category
-              </label>
-              <select
+              <Select
                 id="meta-folder-select"
+                label="Folder Category"
                 value={editFolder}
                 onChange={(e) => setEditFolder(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-800 dark:border-slate-700 dark:bg-slate-850 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
-              >
-                {FOLDER_TABS.filter((f) => f.key !== 'all').map((folder) => (
-                  <option key={folder.key} value={folder.key}>
-                    {folder.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+                options={FOLDER_TABS.filter((f) => f.key !== 'all').map((folder) => ({
+                  value: folder.key,
+                  label: folder.label,
+                }))}
+              />
+            </FormGrid>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <Input
+              id="meta-alt-input"
+              label="Alternative Text (Alt)"
+              type="text"
+              value={editAlt}
+              onChange={(e) => setEditAlt(e.target.value)}
+              placeholder="Descriptive text for accessibility"
+            />
+
+            <Input
+              id="meta-caption-input"
+              label="Caption"
+              type="text"
+              value={editCaption}
+              onChange={(e) => setEditCaption(e.target.value)}
+              placeholder="Visible caption under the figure"
+            />
+
+            <FormActions>
               <Button
                 type="button"
                 variant="ghost"
@@ -244,16 +234,15 @@ export function MediaLibrary({
                 Cancel
               </Button>
               <Button
-                type="button"
+                type="submit"
                 variant="primary"
                 size="sm"
-                onClick={handleSaveMeta}
                 disabled={updateMutation.isPending}
               >
                 {updateMutation.isPending ? 'Saving...' : 'Save Metadata'}
               </Button>
-            </div>
-          </div>
+            </FormActions>
+          </Form>
         </Modal>
       )}
 

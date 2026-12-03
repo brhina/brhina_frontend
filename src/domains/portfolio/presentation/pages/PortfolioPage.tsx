@@ -260,16 +260,14 @@ export function PortfolioPage() {
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
         title={editingItem ? `Edit: ${editingItem.title}` : 'Add New Portfolio Project'}
-        size="lg"
+        size="xl"
       >
-        <div className="p-6">
-          <PortfolioForm
-            initialData={editingItem}
-            onSubmit={handleFormSubmit}
-            onCancel={() => setIsDrawerOpen(false)}
-            isLoading={createMutation.isPending || updateMutation.isPending}
-          />
-        </div>
+        <PortfolioForm
+          initialData={editingItem}
+          onSubmit={handleFormSubmit}
+          onCancel={() => setIsDrawerOpen(false)}
+          isLoading={createMutation.isPending || updateMutation.isPending}
+        />
       </Drawer>
 
       {/* Delete Confirmation Modal */}
@@ -278,7 +276,7 @@ export function PortfolioPage() {
         onClose={() => setItemToDelete(null)}
         title="Delete Portfolio Project"
       >
-        <div className="p-6 space-y-4">
+        <div className="space-y-4">
           <p className="text-sm text-slate-600 dark:text-slate-300">
             Are you sure you want to permanently delete{' '}
             <strong className="text-slate-900 dark:text-white">"{itemToDelete?.title}"</strong>? This action cannot be undone.

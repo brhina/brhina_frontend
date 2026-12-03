@@ -4,6 +4,7 @@ import { useSubscribeNewsletter } from '../../application/use-cases/useSubscribe
 import { useBlogCategories } from '@/domains/blog/application/use-cases/useBlogCategories';
 import type { SubscribeNewsletterDto } from '../../infrastructure/newsletter.dto';
 import { Button } from '@/shared/ui/button';
+import { Form, FormGrid } from '@/shared/ui/form';
 import { Input } from '@/shared/ui/input';
 import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
 import { CheckCircle2, Sparkles } from 'lucide-react';
@@ -102,13 +103,13 @@ export function NewsletterSignupForm({
 
   if (compact) {
     return (
-      <form onSubmit={handleSubmit(onSubmit)} className={`space-y-3 ${className}`}>
+      <Form onSubmit={handleSubmit(onSubmit)} className={`space-y-3 ${className}`}>
         {subscribe.isError && (
           <div className="text-xs text-red-600 dark:text-red-400">
             {subscribe.error?.message || 'Subscription failed. Please retry.'}
           </div>
         )}
-        <div className="flex flex-col sm:flex-row gap-2">
+        <div className="flex flex-col @sm:flex-row items-stretch @sm:items-start gap-2">
           <Input
             placeholder="engineering-lead@company.com"
             type="email"
@@ -121,18 +122,18 @@ export function NewsletterSignupForm({
             type="submit"
             variant="primary"
             isLoading={subscribe.isPending}
-            className="shrink-0"
+            className="shrink-0 min-h-[42px]"
           >
             Subscribe
           </Button>
         </div>
         <PrivacyNotice purpose="sending double opt-in newsletter updates (you may unsubscribe anytime)" />
-      </form>
+      </Form>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={`space-y-5 ${className}`}>
+    <Form onSubmit={handleSubmit(onSubmit)} className={`space-y-5 ${className}`}>
       {subscribe.isError && (
         <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-xs text-red-700 dark:text-red-300">
           {subscribe.error?.message || 'Subscription failed. Please verify email and try again.'}
@@ -166,7 +167,7 @@ export function NewsletterSignupForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <FormGrid>
         <Input
           label="First Name"
           placeholder="e.g. David"
@@ -181,7 +182,7 @@ export function NewsletterSignupForm({
           {...register('email', { required: 'Please enter your work email' })}
           error={errors.email?.message}
         />
-      </div>
+      </FormGrid>
 
       <PrivacyNotice purpose="sending double opt-in newsletter updates (you may unsubscribe anytime)" />
 
@@ -191,11 +192,11 @@ export function NewsletterSignupForm({
           variant="primary"
           size="lg"
           isLoading={subscribe.isPending}
-          className="w-full sm:w-auto"
+          className="w-full @sm:w-auto"
         >
           Subscribe to Architecture Dispatch
         </Button>
       </div>
-    </form>
+    </Form>
   );
 }

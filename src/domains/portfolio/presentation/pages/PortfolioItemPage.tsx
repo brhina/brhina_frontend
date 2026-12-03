@@ -343,16 +343,14 @@ export function PortfolioItemPage() {
         isOpen={isEditDrawerOpen}
         onClose={() => setIsEditDrawerOpen(false)}
         title={`Edit: ${item.title}`}
-        size="lg"
+        size="xl"
       >
-        <div className="p-6">
-          <PortfolioForm
-            initialData={item}
-            onSubmit={handleUpdate}
-            onCancel={() => setIsEditDrawerOpen(false)}
-            isLoading={updateMutation.isPending}
-          />
-        </div>
+        <PortfolioForm
+          initialData={item}
+          onSubmit={handleUpdate}
+          onCancel={() => setIsEditDrawerOpen(false)}
+          isLoading={updateMutation.isPending}
+        />
       </Drawer>
     </div>
   );

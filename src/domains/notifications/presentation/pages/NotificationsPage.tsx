@@ -12,8 +12,12 @@ import { NotificationList } from '../components/NotificationList';
 import { NotificationBadge } from '../components/NotificationBadge';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
+import { Form, FormGrid, FormActions } from '@/shared/ui/form';
+import { Input } from '@/shared/ui/input';
 import { Modal } from '@/shared/ui/modal';
 import { Pagination } from '@/shared/ui/pagination';
+import { Select } from '@/shared/ui/select';
+import { Textarea } from '@/shared/ui/textarea';
 import { FilterSelect } from '@/shared/ui/filter';
 import { HeaderBanner } from '@/layouts/components';
 
@@ -181,75 +185,60 @@ export function NotificationsPage() {
           isOpen={isBroadcastModalOpen}
           onClose={() => setIsBroadcastModalOpen(false)}
           title="System Notification Broadcast"
+          size="lg"
         >
-          <form onSubmit={handleBroadcast} className="space-y-4 text-xs">
-            <p className="text-slate-500 dark:text-slate-400">
+          <Form onSubmit={handleBroadcast} className="space-y-4">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Broadcast an immediate notification or system announcement to all active users.
             </p>
 
-            <div>
-              <label htmlFor="broadcast-subject-input" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Subject
-              </label>
-              <input
-                id="broadcast-subject-input"
-                type="text"
-                value={broadcastSubject}
-                onChange={(e) => setBroadcastSubject(e.target.value)}
-                placeholder="e.g. Scheduled Maintenance Notice"
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-800 dark:border-slate-700 dark:bg-slate-850 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
-              />
-            </div>
+            <Input
+              id="broadcast-subject-input"
+              label="Subject"
+              type="text"
+              value={broadcastSubject}
+              onChange={(e) => setBroadcastSubject(e.target.value)}
+              placeholder="e.g. Scheduled Maintenance Notice"
+            />
 
-            <div>
-              <label htmlFor="broadcast-channel-select" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Channel
-              </label>
-              <select
+            <FormGrid>
+              <Select
                 id="broadcast-channel-select"
+                label="Channel"
                 value={broadcastChannel}
                 onChange={(e) => setBroadcastChannel(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-800 dark:border-slate-700 dark:bg-slate-850 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
-              >
-                <option value={NotificationChannel.IN_APP}>In-App Notification</option>
-                <option value={NotificationChannel.EMAIL}>Email Broadcast</option>
-                <option value={NotificationChannel.PUSH}>Push Notification</option>
-                <option value={NotificationChannel.SMS}>SMS Dispatch</option>
-              </select>
-            </div>
+                options={[
+                  { value: NotificationChannel.IN_APP, label: 'In-App Notification' },
+                  { value: NotificationChannel.EMAIL, label: 'Email Broadcast' },
+                  { value: NotificationChannel.PUSH, label: 'Push Notification' },
+                  { value: NotificationChannel.SMS, label: 'SMS Dispatch' },
+                ]}
+              />
 
-            <div>
-              <label htmlFor="broadcast-type-select" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Notification Type
-              </label>
-              <select
+              <Select
                 id="broadcast-type-select"
+                label="Notification Type"
                 value={broadcastType}
                 onChange={(e) => setBroadcastType(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-800 dark:border-slate-700 dark:bg-slate-850 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
-              >
-                <option value={NotificationType.IN_APP}>Standard Alert</option>
-                <option value={NotificationType.SYSTEM}>System / Operational Notice</option>
-                <option value={NotificationType.EMAIL}>Transactional Email</option>
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="broadcast-body-input" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Message Body *
-              </label>
-              <textarea
-                id="broadcast-body-input"
-                rows={4}
-                required
-                value={broadcastBody}
-                onChange={(e) => setBroadcastBody(e.target.value)}
-                placeholder="Compose the announcement details for all recipients..."
-                className="w-full rounded-lg border border-slate-200 bg-white p-3 text-slate-800 dark:border-slate-700 dark:bg-slate-850 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                options={[
+                  { value: NotificationType.IN_APP, label: 'Standard Alert' },
+                  { value: NotificationType.SYSTEM, label: 'System / Operational Notice' },
+                  { value: NotificationType.EMAIL, label: 'Transactional Email' },
+                ]}
               />
-            </div>
+            </FormGrid>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <Textarea
+              id="broadcast-body-input"
+              label="Message Body *"
+              rows={4}
+              required
+              value={broadcastBody}
+              onChange={(e) => setBroadcastBody(e.target.value)}
+              placeholder="Compose the announcement details for all recipients..."
+            />
+
+            <FormActions>
               <Button
                 type="button"
                 variant="ghost"
@@ -266,8 +255,8 @@ export function NotificationsPage() {
               >
                 {broadcastMutation.isPending ? 'Broadcasting...' : 'Broadcast Notification'}
               </Button>
-            </div>
-          </form>
+            </FormActions>
+          </Form>
         </Modal>
       )}
     </div>

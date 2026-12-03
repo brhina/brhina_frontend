@@ -96,8 +96,10 @@ describe('Legal & Privacy Compliance Domain', () => {
     seedPublicSettings(queryClient);
     const enabledHtml = renderWithProviders(<CookieConsentBanner />);
     expect(enabledHtml).toContain('Privacy &amp; Telemetry Preferences');
+    expect(enabledHtml).toContain('Customize');
     expect(enabledHtml).toContain('Essential Only');
     expect(enabledHtml).toContain('Accept All');
+    expect(enabledHtml).not.toContain('<svg');
 
     queryClient.setQueryData(queryKeys.settings.public(), {
       ...PUBLIC_SETTINGS_FIXTURE,

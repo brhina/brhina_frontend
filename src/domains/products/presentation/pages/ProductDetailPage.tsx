@@ -243,7 +243,7 @@ export function ProductDetailPage() {
         onClose={() => setIsEditDrawerOpen(false)}
         title="Edit Product"
         description={`Updating "${product.name}"`}
-        size="lg"
+        size="xl"
       >
         <ProductForm
           initialData={product}

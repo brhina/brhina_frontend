@@ -289,7 +289,7 @@ export function ProductsPage() {
             ? `Editing "${editingProduct.name}"`
             : 'Configure proprietary software specifications, lifecycle status, and repositories.'
         }
-        size="lg"
+        size="xl"
       >
         <ProductForm
           initialData={editingProduct}

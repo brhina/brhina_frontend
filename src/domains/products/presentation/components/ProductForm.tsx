@@ -8,6 +8,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { Select } from '@/shared/ui/select';
 import { Button } from '@/shared/ui/button';
 import { Checkbox } from '@/shared/ui/checkbox';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 import { MediaPicker } from '@/domains/media/presentation/components/MediaPicker';
 import { MediaFolder } from '@/domains/media/domain/enums/media-folder.enum';
 
@@ -89,133 +90,101 @@ export function ProductForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <Form onSubmit={handleSubmit} noValidate>
       {/* Basic info */}
-      <div className="space-y-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Product Name <span className="text-red-500">*</span>
-          </label>
+      <FormSection>
+        <Input
+          label="Product Name"
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="e.g. Veyroo Radar CLI"
+          error={errors.name}
+        />
+
+        <FormGrid>
+          <Select
+            label="Category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value as ProductCategory)}
+            options={[
+              { value: ProductCategory.SAAS, label: 'SaaS Platform' },
+              { value: ProductCategory.TOOL, label: 'Developer Tool / CLI' },
+              { value: ProductCategory.LIBRARY, label: 'Open Source Library' },
+              { value: ProductCategory.TEMPLATE, label: 'Production Template' },
+            ]}
+          />
+
           <Input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Veyroo Radar CLI"
-            required
+            label="Custom Slug (optional)"
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            placeholder="e.g. veyroo-radar"
           />
-          {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
-        </div>
+        </FormGrid>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Category
-            </label>
-            <Select
-              value={category}
-              onChange={(e) => setCategory(e.target.value as ProductCategory)}
-              options={[
-                { value: ProductCategory.SAAS, label: 'SaaS Platform' },
-                { value: ProductCategory.TOOL, label: 'Developer Tool / CLI' },
-                { value: ProductCategory.LIBRARY, label: 'Open Source Library' },
-                { value: ProductCategory.TEMPLATE, label: 'Production Template' },
-              ]}
-            />
-          </div>
+        <Input
+          label="Tagline"
+          required
+          value={tagline}
+          onChange={(e) => setTagline(e.target.value)}
+          placeholder="Autonomous distributed performance profiler and tracing daemon"
+          error={errors.tagline}
+        />
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Custom Slug (optional)
-            </label>
-            <Input
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder="e.g. veyroo-radar"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Tagline <span className="text-red-500">*</span>
-          </label>
-          <Input
-            value={tagline}
-            onChange={(e) => setTagline(e.target.value)}
-            placeholder="Autonomous distributed performance profiler and tracing daemon"
-            required
-          />
-          {errors.tagline && <p className="text-xs text-red-500 mt-1">{errors.tagline}</p>}
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Description <span className="text-red-500">*</span>
-          </label>
-          <Textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Detailed overview of product capabilities, architecture, and value proposition..."
-            rows={4}
-            required
-          />
-          {errors.description && (
-            <p className="text-xs text-red-500 mt-1">{errors.description}</p>
-          )}
-        </div>
-      </div>
+        <Textarea
+          label="Description"
+          required
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="Detailed overview of product capabilities, architecture, and value proposition..."
+          rows={4}
+          error={errors.description}
+        />
+      </FormSection>
 
       {/* URLs */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Demo / Interactive URL
-          </label>
+      <FormSection title="Product Links">
+        <FormGrid>
           <Input
+            label="Demo / Interactive URL"
             value={demoUrl}
             onChange={(e) => setDemoUrl(e.target.value)}
             placeholder="https://demo.veyroo.tech"
           />
-        </div>
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Live Product URL
-          </label>
           <Input
+            label="Live Product URL"
             value={productUrl}
             onChange={(e) => setProductUrl(e.target.value)}
             placeholder="https://radar.veyroo.tech"
           />
-        </div>
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Pricing URL
-          </label>
           <Input
+            label="Pricing URL"
+            wrapperClassName="@md:col-span-2"
             value={pricingUrl}
             onChange={(e) => setPricingUrl(e.target.value)}
             placeholder="https://radar.veyroo.tech/pricing"
           />
-        </div>
-      </div>
+        </FormGrid>
+      </FormSection>
 
       {/* Tech stack & screenshots */}
-      <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Tech Stack (comma separated)
-          </label>
-          <Input
-            value={techStackStr}
-            onChange={(e) => setTechStackStr(e.target.value)}
-            placeholder="Rust, WebAssembly, React, ClickHouse"
-          />
-        </div>
+      <FormSection variant="surface" title="Tech Stack & Media">
+        <Input
+          label="Tech Stack (comma separated)"
+          value={techStackStr}
+          onChange={(e) => setTechStackStr(e.target.value)}
+          placeholder="Rust, WebAssembly, React, ClickHouse"
+        />
 
         <div>
-          <div className="flex items-center justify-between mb-1">
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <div className="flex items-center justify-between mb-1.5">
+            <label
+              htmlFor="product-screenshots"
+              className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200"
+            >
               Screenshot URLs (one per line)
             </label>
             <Button
@@ -229,6 +198,7 @@ export function ProductForm({
             </Button>
           </div>
           <Textarea
+            id="product-screenshots"
             value={screenshotsStr}
             onChange={(e) => setScreenshotsStr(e.target.value)}
             placeholder="https://cdn.veyroo.tech/products/radar-1.png&#10;https://cdn.veyroo.tech/products/radar-2.png"
@@ -246,15 +216,13 @@ export function ProductForm({
             title="Select Product Screenshot from Media Library"
           />
         </div>
-      </div>
+      </FormSection>
 
       {/* Lifecycle Status & Spotlight */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-slate-50/60 p-4 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Lifecycle Status
-          </label>
+      <FormSection variant="surface">
+        <FormGrid className="items-center">
           <Select
+            label="Lifecycle Status"
             value={status}
             onChange={(e) => setStatus(e.target.value as ProductStatus)}
             options={[
@@ -264,28 +232,28 @@ export function ProductForm({
               { value: ProductStatus.RETIRED, label: 'Retired / Archived' },
             ]}
           />
-        </div>
 
-        <div className="pt-4">
-          <Checkbox
-            id="isFeaturedProduct"
-            checked={isFeatured}
-            onChange={(e) => setIsFeatured(e.target.checked)}
-            label="Spotlight on Homepage"
-          />
-        </div>
-      </div>
+          <div className="@md:pt-6">
+            <Checkbox
+              id="isFeaturedProduct"
+              checked={isFeatured}
+              onChange={(e) => setIsFeatured(e.target.checked)}
+              label="Spotlight on Homepage"
+            />
+          </div>
+        </FormGrid>
+      </FormSection>
 
       {/* Action Buttons */}
-      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
           Cancel
         </Button>
         <Button type="submit" variant="primary" isLoading={isLoading}>
           {initialData ? 'Save Product Changes' : 'Create Product'}
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 }
 
