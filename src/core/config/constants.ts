@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
   theme: 'veyroo_theme',
   locale: 'veyroo_locale',
   consent: 'veyroo_cookie_consent',
+  assistant: 'veyroo_assistant_state',
 } as const;
 
 export const PAGINATION_DEFAULTS = {

@@ -218,4 +218,17 @@ export const API_ENDPOINTS = {
     status: 'health',
     detailed: 'admin/health/detail',
   },
+  assistant: {
+    chat: 'assistant/chat',
+    stream: 'assistant/chat/stream',
+    suggestions: 'assistant/suggestions',
+    session: (id: string) => `assistant/sessions/${id}`,
+    feedback: 'assistant/feedback',
+    submitLead: 'assistant/actions/lead',
+    bookConsultation: 'assistant/actions/consultation',
+    adminDocuments: 'admin/assistant/documents',
+    adminMetrics: 'admin/assistant/metrics',
+    adminSessions: 'admin/assistant/sessions',
+    adminReindex: 'admin/assistant/reindex',
+  },
 } as const;

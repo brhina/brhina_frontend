@@ -85,6 +85,12 @@ export const routes: RouteObject[] = [
 
       // Permission-Guarded Admin Consoles
       {
+        element: <PermissionGuard permission={PERMISSIONS.ASSISTANT_READ} />,
+        children: [
+          { path: 'assistant/knowledge', lazy: () => import('../domains/assistant/presentation/pages/AdminAssistantPage') },
+        ],
+      },
+      {
         element: <PermissionGuard permission={PERMISSIONS.MEDIA_READ} />,
         children: [
           { path: 'media', lazy: () => import('../domains/media/presentation/pages/MediaPage') },

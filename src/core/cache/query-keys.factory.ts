@@ -172,4 +172,17 @@ export const queryKeys = {
     recentActivity: () =>
       [...queryKeys.dashboard.all, 'recent-activity'] as const,
   },
+  assistant: {
+    all: ['assistant'] as const,
+    suggestions: (route?: string, isStaff?: boolean) =>
+      [...queryKeys.assistant.all, 'suggestions', route, isStaff] as const,
+    session: (id: string) =>
+      [...queryKeys.assistant.all, 'session', id] as const,
+    adminDocuments: (filters?: Record<string, unknown>) =>
+      [...queryKeys.assistant.all, 'admin', 'documents', filters] as const,
+    adminMetrics: () =>
+      [...queryKeys.assistant.all, 'admin', 'metrics'] as const,
+    adminSessions: (filters?: Record<string, unknown>) =>
+      [...queryKeys.assistant.all, 'admin', 'sessions', filters] as const,
+  },
 } as const;

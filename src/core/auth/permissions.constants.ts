@@ -73,6 +73,9 @@ export const PERMISSION_MATRIX = [
   // Notifications
   'notifications:read',
   'notifications:write',
+  // AI Assistant & Knowledge Base
+  'assistant:read',
+  'assistant:manage',
 ] as const;
 
 export type Permission = (typeof PERMISSION_MATRIX)[number];
@@ -152,6 +155,9 @@ export const PERMISSIONS = {
   // Notifications
   NOTIFICATIONS_READ: 'notifications:read',
   NOTIFICATIONS_WRITE: 'notifications:write',
+  // AI Assistant & Knowledge Base
+  ASSISTANT_READ: 'assistant:read',
+  ASSISTANT_MANAGE: 'assistant:manage',
 } as const satisfies Record<string, Permission>;
 
 export function isValidPermission(permission: string): permission is Permission {
