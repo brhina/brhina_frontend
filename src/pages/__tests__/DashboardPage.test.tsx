@@ -4,7 +4,6 @@ import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DashboardPage } from '../DashboardPage';
 import { useAuthStore } from '@/core/auth/auth.store';
-import { useUIStore } from '@/core/stores/ui.store';
 
 describe('DashboardPage', () => {
   let queryClient: QueryClient;
@@ -25,10 +24,6 @@ describe('DashboardPage', () => {
       user: null,
       isAuthenticated: false,
       isLoading: false,
-    });
-
-    useUIStore.setState({
-      isEditMode: false,
     });
   });
 
@@ -99,25 +94,6 @@ describe('DashboardPage', () => {
     expect(html).toContain('/settings');
     expect(html).toContain('/health');
     expect(html).toContain('/audit');
-  });
-
-  it('displays Edit Mode badge when UI edit mode is enabled', () => {
-    useAuthStore.setState({
-      isAuthenticated: true,
-      user: {
-        firstName: 'Bob',
-        lastName: 'Admin',
-        fullName: 'Bob Admin',
-        email: 'bob@veyroo.tech',
-        isAdmin: true,
-        permissions: [],
-        status: 'active',
-      },
-    });
-    useUIStore.setState({ isEditMode: true });
-
-    const html = renderDashboard();
-
-    expect(html).toContain('Edit Mode');
+    expect(html).not.toContain('Edit Mode');
   });
 });
