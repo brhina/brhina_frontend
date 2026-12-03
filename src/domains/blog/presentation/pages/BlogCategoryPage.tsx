@@ -7,6 +7,7 @@ import { useUpdateBlogCategory } from '../../application/use-cases/useCategoryMu
 import { BlogCard } from '../components/BlogCard';
 import { PermissionGate } from '@/core/auth/guards/PermissionGate';
 import { Button } from '@/shared/ui/button';
+import { Form, FormActions } from '@/shared/ui/form';
 import { Modal } from '@/shared/ui/modal';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
@@ -243,31 +244,29 @@ export function BlogCategoryPage() {
         title="Edit Category"
         description="Update category name and public description."
       >
-        <div className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Category Name
-            </label>
-            <Input
-              value={editName}
-              onChange={(e) => setEditName(e.target.value)}
-              placeholder="Category Name"
-            />
-          </div>
+        <Form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void handleSaveCategory();
+          }}
+          className="space-y-4"
+        >
+          <Input
+            label="Category Name"
+            value={editName}
+            onChange={(e) => setEditName(e.target.value)}
+            placeholder="Category Name"
+          />
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Description
-            </label>
-            <Textarea
-              value={editDescription}
-              onChange={(e) => setEditDescription(e.target.value)}
-              placeholder="Category description..."
-              rows={3}
-            />
-          </div>
+          <Textarea
+            label="Description"
+            value={editDescription}
+            onChange={(e) => setEditDescription(e.target.value)}
+            placeholder="Category description..."
+            rows={3}
+          />
 
-          <div className="flex items-center justify-end gap-3 pt-2">
+          <FormActions>
             <Button
               type="button"
               variant="outline"
@@ -278,16 +277,15 @@ export function BlogCategoryPage() {
               Cancel
             </Button>
             <Button
-              type="button"
+              type="submit"
               variant="primary"
               size="sm"
-              onClick={handleSaveCategory}
               isLoading={updateCategoryMutation.isPending}
             >
               Save Changes
             </Button>
-          </div>
-        </div>
+          </FormActions>
+        </Form>
       </Modal>
     </div>
   );

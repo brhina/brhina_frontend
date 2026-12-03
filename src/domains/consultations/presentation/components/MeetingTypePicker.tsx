@@ -30,40 +30,42 @@ const MEETING_TYPES = [
 
 export function MeetingTypePicker({ value, onChange, className = '' }: MeetingTypePickerProps) {
   return (
-    <div className={`grid grid-cols-1 sm:grid-cols-3 gap-3 ${className}`}>
-      {MEETING_TYPES.map((item) => {
-        const isSelected = value === item.type;
-        const Icon = item.icon;
+    <div className={`@container ${className}`}>
+      <div className="grid grid-cols-1 @lg:grid-cols-3 gap-3">
+        {MEETING_TYPES.map((item) => {
+          const isSelected = value === item.type;
+          const Icon = item.icon;
 
-        return (
-          <button
-            key={item.type}
-            type="button"
-            onClick={() => onChange(item.type)}
-            className={`p-4 rounded-2xl border text-left transition-all ${
-              isSelected
-                ? 'border-brand-600 bg-brand-50/60 dark:bg-brand-950/40 ring-2 ring-brand-500/20 shadow-sm'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
-            }`}
-          >
-            <div
-              className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 transition-colors ${
+          return (
+            <button
+              key={item.type}
+              type="button"
+              onClick={() => onChange(item.type)}
+              className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-brand-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  ? 'border-brand-600 bg-brand-50/60 dark:bg-brand-950/40 ring-2 ring-brand-500/20 shadow-sm'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
-              <Icon className="w-5 h-5" />
-            </div>
-            <div className="font-bold text-sm text-slate-900 dark:text-white">
-              {item.label}
-            </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-              {item.description}
-            </div>
-          </button>
-        );
-      })}
+              <div
+                className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 transition-colors ${
+                  isSelected
+                    ? 'bg-brand-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                <Icon className="w-5 h-5" />
+              </div>
+              <div className="font-bold text-sm text-slate-900 dark:text-white">
+                {item.label}
+              </div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                {item.description}
+              </div>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApplyForJob } from '../../application/use-cases/useApplyForJob';
 import { Button } from '@/shared/ui/button';
+import { FormContainer, FormGrid } from '@/shared/ui/form';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
 import { Select } from '@/shared/ui/select';
@@ -179,7 +180,7 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
   }
 
   return (
-    <div className={`space-y-6 ${className}`}>
+    <FormContainer className={className}>
       {/* Steps Indicator */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
         {[
@@ -211,7 +212,7 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
               >
                 {isDone ? <CheckCircle2 className="h-4 w-4" /> : <Icon className="h-3.5 w-3.5" />}
               </div>
-              <span className="hidden sm:inline">{label}</span>
+              <span className="hidden @md:inline">{label}</span>
             </div>
           );
         })}
@@ -227,7 +228,7 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
       {/* Step 1: Candidate Basics */}
       {currentStep === 1 && (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormGrid>
             <Input
               label="First Name"
               required
@@ -242,9 +243,9 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
               onChange={(e) => setLastName(e.target.value)}
               placeholder="e.g. Lovelace"
             />
-          </div>
+          </FormGrid>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormGrid>
             <Input
               label="Email Address"
               type="email"
@@ -260,9 +261,9 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
               placeholder="e.g. +1 (415) 555-0199"
               helperText="Optional — for fast recruiter scheduling"
             />
-          </div>
+          </FormGrid>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <FormGrid>
             <Input
               label="LinkedIn URL"
               value={linkedinUrl}
@@ -277,18 +278,19 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
             />
             <Input
               label="Portfolio / Website"
+              wrapperClassName="@md:col-span-2"
               value={portfolioUrl}
               onChange={(e) => setPortfolioUrl(e.target.value)}
               placeholder="https://ada.dev"
             />
-          </div>
+          </FormGrid>
         </div>
       )}
 
       {/* Step 2: Experience & Expectations */}
       {currentStep === 2 && (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormGrid>
             <Input
               label="Years of Relevant Experience"
               type="number"
@@ -303,9 +305,9 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
               onChange={(e) => setCurrentCompany(e.target.value)}
               placeholder="e.g. Distributed Labs Inc."
             />
-          </div>
+          </FormGrid>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <FormGrid>
             <Input
               label="Expected Monthly Salary (USD)"
               type="number"
@@ -327,11 +329,12 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
             />
             <Input
               label="Referred By (Optional)"
+              wrapperClassName="@md:col-span-2"
               value={referredBy}
               onChange={(e) => setReferredBy(e.target.value)}
               placeholder="Colleague or friend at Veyroo"
             />
-          </div>
+          </FormGrid>
         </div>
       )}
 
@@ -393,7 +396,7 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
             <h4 className="font-bold uppercase tracking-wider text-2xs text-brand-600 dark:text-brand-400">
               Application Summary
             </h4>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 @sm:grid-cols-2 gap-3">
               <div>
                 <span className="text-slate-500">Applicant:</span>{' '}
                 <strong className="text-slate-800 dark:text-slate-200">
@@ -402,7 +405,7 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
               </div>
               <div>
                 <span className="text-slate-500">Email:</span>{' '}
-                <strong className="text-slate-800 dark:text-slate-200">
+                <strong className="text-slate-800 dark:text-slate-200 break-all">
                   {email}
                 </strong>
               </div>
@@ -422,7 +425,7 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
 
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
               <span className="text-slate-500">Resume Attached:</span>{' '}
-              <span className="font-mono text-2xs text-brand-600 dark:text-brand-400">
+              <span className="font-mono text-2xs text-brand-600 dark:text-brand-400 break-all">
                 {resumeFileName || resumeUrl}
               </span>
             </div>
@@ -433,7 +436,7 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
       )}
 
       {/* Navigation & Submission Controls */}
-      <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
           {currentStep > 1 && (
             <Button
@@ -478,6 +481,6 @@ export const JobApplicationForm: React.FC<JobApplicationFormProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </FormContainer>
   );
 };

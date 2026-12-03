@@ -13,6 +13,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { Select } from '@/shared/ui/select';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 import {
   Video,
   GraduationCap,
@@ -205,13 +206,13 @@ export function ConsultationForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <Form onSubmit={handleSubmit} noValidate>
       {/* 1. Offering Type Selection */}
       <div className="space-y-2">
         <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
           Offering Type *
         </label>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <FormGrid className="gap-3">
           <button
             type="button"
             onClick={() => handleTypeChange(ConsultationType.TRAINING)}
@@ -222,7 +223,7 @@ export function ConsultationForm({
             }`}
           >
             <div
-              className={`p-2 rounded-lg ${
+              className={`p-2 rounded-lg shrink-0 ${
                 type === ConsultationType.TRAINING
                   ? 'bg-brand-500 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -231,7 +232,7 @@ export function ConsultationForm({
               <GraduationCap className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <div className="text-sm font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5">
                 <span>Corporate Training</span>
                 <Badge variant="brand" size="sm" className="text-[10px]">
                   Team Cohort
@@ -253,7 +254,7 @@ export function ConsultationForm({
             }`}
           >
             <div
-              className={`p-2 rounded-lg ${
+              className={`p-2 rounded-lg shrink-0 ${
                 type === ConsultationType.CONSULTATION
                   ? 'bg-brand-500 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -262,7 +263,7 @@ export function ConsultationForm({
               <Video className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <div className="text-sm font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5">
                 <span>1-on-1 Consultation</span>
                 <Badge variant="info" size="sm" className="text-[10px]">
                   Advisory
@@ -273,52 +274,46 @@ export function ConsultationForm({
               </p>
             </div>
           </button>
-        </div>
+        </FormGrid>
       </div>
 
       {/* 2. Session Lifecycle Status */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <Select
-            label="Lifecycle Status *"
-            value={status}
-            onChange={(e) => setStatus(e.target.value as ConsultationStatus)}
-            options={[
-              { value: ConsultationStatus.SCHEDULED, label: 'Scheduled & Confirmed (Active)' },
-              { value: ConsultationStatus.PENDING, label: 'Pending Discovery' },
-              { value: ConsultationStatus.COMPLETED, label: 'Completed' },
-              { value: ConsultationStatus.CANCELLED, label: 'Cancelled' },
-            ]}
-          />
-        </div>
+      <FormGrid>
+        <Select
+          label="Lifecycle Status *"
+          value={status}
+          onChange={(e) => setStatus(e.target.value as ConsultationStatus)}
+          options={[
+            { value: ConsultationStatus.SCHEDULED, label: 'Scheduled & Confirmed (Active)' },
+            { value: ConsultationStatus.PENDING, label: 'Pending Discovery' },
+            { value: ConsultationStatus.COMPLETED, label: 'Completed' },
+            { value: ConsultationStatus.CANCELLED, label: 'Cancelled' },
+          ]}
+        />
 
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            {type === ConsultationType.TRAINING ? 'Cohort Headcount *' : 'Attendees Headcount *'}
-          </label>
-          <div className="relative">
-            <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input
-              type="number"
-              min="1"
-              max="200"
-              value={attendeesCount}
-              onChange={(e) => setAttendeesCount(Math.max(1, parseInt(e.target.value) || 1))}
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-              placeholder={type === ConsultationType.TRAINING ? '15 engineers' : '1'}
-            />
-          </div>
-        </div>
-      </div>
+        <Input
+          label={type === ConsultationType.TRAINING ? 'Cohort Headcount *' : 'Attendees Headcount *'}
+          type="number"
+          min={1}
+          max={200}
+          value={attendeesCount}
+          onChange={(e) => setAttendeesCount(Math.max(1, parseInt(e.target.value) || 1))}
+          placeholder={type === ConsultationType.TRAINING ? '15 engineers' : '1'}
+          leftIcon={<Users className="w-4 h-4 text-slate-400" />}
+        />
+      </FormGrid>
 
       {/* 3. Client & Attendee Contact Profile */}
-      <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
-        <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-          <Building2 className="w-3.5 h-3.5 text-brand-500" />
-          <span>Client &amp; Organization Details</span>
-        </h3>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <FormSection
+        variant="surface"
+        title={
+          <span className="flex items-center gap-1.5">
+            <Building2 className="w-3.5 h-3.5 text-brand-500" />
+            <span>Client &amp; Organization Details</span>
+          </span>
+        }
+      >
+        <FormGrid>
           <Input
             label="Client / Contact Name *"
             placeholder="e.g. Sarah Jenkins"
@@ -341,9 +336,7 @@ export function ConsultationForm({
             }}
             error={errors.email}
           />
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
             label="Company / Enterprise"
             placeholder="e.g. DataMetric Labs"
@@ -357,17 +350,15 @@ export function ConsultationForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
           />
-        </div>
-      </div>
+        </FormGrid>
+      </FormSection>
 
       {/* 4. Offering Specifics (Training Curriculum or Consultation Practice) */}
-      <div className="space-y-4">
+      <FormSection>
         {type === ConsultationType.TRAINING && (
           <div className="space-y-3">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-              Curriculum Track / Training Topic *
-            </label>
             <Select
+              label="Curriculum Track / Training Topic *"
               value={PRESET_TRAINING_TOPICS.includes(trainingTopic) ? trainingTopic : 'custom'}
               onChange={(e) => {
                 if (e.target.value !== 'custom') {
@@ -393,72 +384,63 @@ export function ConsultationForm({
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <Select
-              label="Delivery & Meeting Format *"
-              value={deliveryFormat}
-              onChange={(e) => {
-                setDeliveryFormat(e.target.value);
-                if (e.target.value === 'on_site_intensive') {
-                  setMeetingType(MeetingType.IN_PERSON);
-                } else if (e.target.value === 'phone') {
-                  setMeetingType(MeetingType.PHONE);
-                } else {
-                  setMeetingType(MeetingType.VIDEO);
-                }
-              }}
-              options={
-                type === ConsultationType.TRAINING
-                  ? [
-                      {
-                        value: DeliveryFormat.VIRTUAL_INTERACTIVE,
-                        label: 'Virtual Interactive Lab (Zoom / Meet + Web Sandboxes)',
-                      },
-                      {
-                        value: DeliveryFormat.ON_SITE_INTENSIVE,
-                        label: 'On-Site Intensive (Instructor Dispatched)',
-                      },
-                      {
-                        value: DeliveryFormat.HYBRID,
-                        label: 'Hybrid Cohort (On-Site Kickoff + Virtual Labs)',
-                      },
-                      {
-                        value: 'phone',
-                        label: 'Phone / Audio Masterclass',
-                      },
-                    ]
-                  : [
-                      { value: MeetingType.VIDEO, label: 'Virtual Video Conference' },
-                      { value: MeetingType.PHONE, label: 'Direct Phone Call' },
-                      { value: MeetingType.IN_PERSON, label: 'In-Person Executive Advisory' },
-                    ]
+        <FormGrid>
+          <Select
+            label="Delivery & Meeting Format *"
+            value={deliveryFormat}
+            onChange={(e) => {
+              setDeliveryFormat(e.target.value);
+              if (e.target.value === 'on_site_intensive') {
+                setMeetingType(MeetingType.IN_PERSON);
+              } else if (e.target.value === 'phone') {
+                setMeetingType(MeetingType.PHONE);
+              } else {
+                setMeetingType(MeetingType.VIDEO);
               }
-            />
-          </div>
+            }}
+            options={
+              type === ConsultationType.TRAINING
+                ? [
+                    {
+                      value: DeliveryFormat.VIRTUAL_INTERACTIVE,
+                      label: 'Virtual Interactive Lab (Zoom / Meet + Web Sandboxes)',
+                    },
+                    {
+                      value: DeliveryFormat.ON_SITE_INTENSIVE,
+                      label: 'On-Site Intensive (Instructor Dispatched)',
+                    },
+                    {
+                      value: DeliveryFormat.HYBRID,
+                      label: 'Hybrid Cohort (On-Site Kickoff + Virtual Labs)',
+                    },
+                    {
+                      value: 'phone',
+                      label: 'Phone / Audio Masterclass',
+                    },
+                  ]
+                : [
+                    { value: MeetingType.VIDEO, label: 'Virtual Video Conference' },
+                    { value: MeetingType.PHONE, label: 'Direct Phone Call' },
+                    { value: MeetingType.IN_PERSON, label: 'In-Person Executive Advisory' },
+                  ]
+            }
+          />
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Estimated Budget (USD)
-            </label>
-            <div className="relative">
-              <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="number"
-                min="0"
-                step="500"
-                placeholder={type === ConsultationType.TRAINING ? '25000' : '5000'}
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-              />
-            </div>
-          </div>
-        </div>
+          <Input
+            label="Estimated Budget (USD)"
+            type="number"
+            min={0}
+            step={500}
+            placeholder={type === ConsultationType.TRAINING ? '25000' : '5000'}
+            value={budget}
+            onChange={(e) => setBudget(e.target.value)}
+            leftIcon={<DollarSign className="w-4 h-4 text-slate-400" />}
+          />
+        </FormGrid>
 
         {/* Practice Areas / Service Interest Tags */}
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+          <label className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 text-slate-400" />
             <span>Associated Practice &amp; Technology Tags</span>
           </label>
@@ -500,56 +482,44 @@ export function ConsultationForm({
           }}
           error={errors.projectDescription}
         />
-      </div>
+      </FormSection>
 
       {/* 5. Schedule & Logistics Bridge */}
-      <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
-        <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-          <Calendar className="w-3.5 h-3.5 text-brand-500" />
-          <span>Schedule &amp; Virtual Bridge Logistics</span>
-        </h3>
+      <FormSection
+        variant="surface"
+        title={
+          <span className="flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-brand-500" />
+            <span>Schedule &amp; Virtual Bridge Logistics</span>
+          </span>
+        }
+      >
+        <FormGrid>
+          <Input
+            label="Scheduled Date *"
+            type="date"
+            value={preferredDate}
+            onChange={(e) => setPreferredDate(e.target.value)}
+            leftIcon={<Calendar className="w-4 h-4 text-slate-400" />}
+          />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Scheduled Date *
-            </label>
-            <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="date"
-                value={preferredDate}
-                onChange={(e) => setPreferredDate(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-              />
-            </div>
-          </div>
+          <Input
+            label="Time Slot *"
+            type="text"
+            placeholder="14:00 UTC"
+            value={preferredTime}
+            onChange={(e) => setPreferredTime(e.target.value)}
+            leftIcon={<Clock className="w-4 h-4 text-slate-400" />}
+          />
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Time Slot *
-            </label>
-            <div className="relative">
-              <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="14:00 UTC"
-                value={preferredTime}
-                onChange={(e) => setPreferredTime(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-              />
-            </div>
-          </div>
-
-          <div>
-            <Select
-              label="Operating Timezone"
-              value={timezone}
-              onChange={(e) => setTimezone(e.target.value)}
-              options={TIMEZONE_OPTIONS}
-            />
-          </div>
-        </div>
+          <Select
+            label="Operating Timezone"
+            wrapperClassName="@md:col-span-2"
+            value={timezone}
+            onChange={(e) => setTimezone(e.target.value)}
+            options={TIMEZONE_OPTIONS}
+          />
+        </FormGrid>
 
         <Input
           label="Meeting Link / Sandbox Lab Portal URL"
@@ -566,10 +536,10 @@ export function ConsultationForm({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
         />
-      </div>
+      </FormSection>
 
       {/* Form Action Buttons */}
-      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <FormActions>
         <Button
           type="button"
           variant="outline"
@@ -587,7 +557,7 @@ export function ConsultationForm({
             {isEditing ? 'Save Changes' : type === ConsultationType.TRAINING ? 'Schedule Corporate Training' : 'Schedule Consultation'}
           </span>
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 }

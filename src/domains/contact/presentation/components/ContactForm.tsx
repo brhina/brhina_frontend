@@ -5,6 +5,7 @@ import type { CreateContactDto } from '../../infrastructure/contact.dto';
 import { ContactType } from '../../domain/enums/contact-type.enum';
 import { ContactTypePicker } from './ContactTypePicker';
 import { Button } from '@/shared/ui/button';
+import { Form, FormGrid } from '@/shared/ui/form';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
 import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
@@ -75,7 +76,7 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={`space-y-6 ${className}`}>
+    <Form onSubmit={handleSubmit(onSubmit)} className={className}>
       {sendContact.isError && (
         <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
           {sendContact.error?.message || 'Failed to submit inquiry. Please try again.'}
@@ -95,7 +96,7 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
       />
 
       {/* Sender Details */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <FormGrid>
         <Input
           label="Full Name"
           required
@@ -111,9 +112,6 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
           {...register('email', { required: 'Please enter a valid work email' })}
           error={errors.email?.message}
         />
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
           label="Phone Number"
           type="tel"
@@ -128,22 +126,20 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
           {...register('subject', { required: 'Please specify the subject or topic' })}
           error={errors.subject?.message}
         />
-      </div>
+      </FormGrid>
 
-      <div>
-        <Textarea
-          label="How can we help?"
-          required
-          rows={4}
-          placeholder="Tell us about your team, tech stack, timeline, or current technical bottlenecks..."
-          {...register('message', { required: 'Please provide some details so we can best assist you' })}
-          error={errors.message?.message}
-        />
-      </div>
+      <Textarea
+        label="How can we help?"
+        required
+        rows={4}
+        placeholder="Tell us about your team, tech stack, timeline, or current technical bottlenecks..."
+        {...register('message', { required: 'Please provide some details so we can best assist you' })}
+        error={errors.message?.message}
+      />
 
       <PrivacyNotice purpose="responding to your inquiry" />
 
-      <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="pt-2 flex flex-col @md:flex-row items-stretch @md:items-center justify-between gap-4">
         <p className="text-xs text-slate-500 dark:text-slate-400">
           Our engineering team typically responds within 24 business hours.
         </p>
@@ -152,11 +148,11 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
           variant="primary"
           size="lg"
           isLoading={sendContact.isPending}
-          className="w-full sm:w-auto"
+          className="w-full @md:w-auto shrink-0"
         >
           Send Inquiry
         </Button>
       </div>
-    </form>
+    </Form>
   );
 }

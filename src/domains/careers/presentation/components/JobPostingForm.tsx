@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import { useCreateJobPosting } from '../../application/use-cases/useCreateJobPosting';
 import { useUpdateJobPosting } from '../../application/use-cases/useUpdateJobPosting';
 import { Button } from '@/shared/ui/button';
+import { Checkbox } from '@/shared/ui/checkbox';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 import { Input } from '@/shared/ui/input';
+import { Select } from '@/shared/ui/select';
 import { Textarea } from '@/shared/ui/textarea';
 import { slugify } from '@/shared/utils/string';
 import { X } from 'lucide-react';
@@ -20,6 +23,76 @@ interface JobPostingFormProps {
   onSuccess?: () => void;
   onCancel?: () => void;
   className?: string;
+}
+
+interface BulletListInputProps {
+  label: string;
+  inputValue: string;
+  onInputChange: (val: string) => void;
+  onAdd: () => void;
+  items: string[];
+  onRemove: (idx: number) => void;
+  placeholder: string;
+}
+
+function BulletListInput({
+  label,
+  inputValue,
+  onInputChange,
+  onAdd,
+  items,
+  onRemove,
+  placeholder,
+}: BulletListInputProps) {
+  return (
+    <div className="space-y-2">
+      <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+        {label}
+      </label>
+      <div className="flex items-start gap-2">
+        <Input
+          value={inputValue}
+          onChange={(e) => onInputChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              onAdd();
+            }
+          }}
+          placeholder={placeholder}
+        />
+        <Button
+          type="button"
+          variant="outline"
+          size="md"
+          onClick={onAdd}
+          className="shrink-0 h-[42px]"
+        >
+          Add
+        </Button>
+      </div>
+      {items.length > 0 && (
+        <ul className="space-y-1.5 pt-1">
+          {items.map((item, idx) => (
+            <li
+              key={idx}
+              className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300"
+            >
+              <span>{item}</span>
+              <button
+                type="button"
+                onClick={() => onRemove(idx)}
+                className="text-slate-400 hover:text-red-500 shrink-0 cursor-pointer"
+                aria-label={`Remove item ${idx + 1}`}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 export const JobPostingForm: React.FC<JobPostingFormProps> = ({
@@ -208,7 +281,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className={`space-y-6 ${className}`}>
+    <Form onSubmit={handleSubmit} noValidate className={className}>
       {errorMsg && (
         <div className="p-3 text-xs rounded-lg bg-red-50 border border-red-200 text-red-700 dark:bg-red-950/40 dark:border-red-800 dark:text-red-300">
           {errorMsg}
@@ -216,218 +289,148 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
       )}
 
       {/* Row 1: Title & Slug */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Role Title *
-          </label>
+      <FormGrid>
+        <Input
+          label="Role Title *"
+          value={title}
+          onChange={(e) => handleTitleChange(e.target.value)}
+          placeholder="e.g. Senior Distributed Systems Engineer"
+          required
+        />
+        <Input
+          label="URL Slug"
+          value={slug}
+          onChange={(e) => setSlug(e.target.value)}
+          placeholder="senior-distributed-systems-engineer"
+        />
+      </FormGrid>
+
+      {/* Role Classification & Logistics */}
+      <FormGrid>
+        <Select
+          label="Department *"
+          value={department}
+          onChange={(e) => setDepartment(e.target.value)}
+          options={[
+            { value: 'Engineering', label: 'Engineering' },
+            { value: 'Design', label: 'Design & UX' },
+            { value: 'DevOps', label: 'DevOps & Cloud' },
+            { value: 'Product', label: 'Product Management' },
+            { value: 'Operations', label: 'Operations' },
+            { value: 'Security', label: 'Cybersecurity' },
+          ]}
+        />
+
+        <Select
+          label="Experience Level *"
+          value={experienceLevel}
+          onChange={(e) => setExperienceLevel(e.target.value as ExperienceLevel)}
+          options={[
+            { value: 'junior', label: 'Junior (1-3 yrs)' },
+            { value: 'mid', label: 'Mid-Level (3-5 yrs)' },
+            { value: 'senior', label: 'Senior (5-8 yrs)' },
+            { value: 'lead', label: 'Lead / Principal (8+ yrs)' },
+          ]}
+        />
+
+        <Select
+          label="Work Mode *"
+          value={mode}
+          onChange={(e) => setMode(e.target.value as WorkMode)}
+          options={[
+            { value: 'remote', label: 'Remote' },
+            { value: 'hybrid', label: 'Hybrid' },
+            { value: 'on-site', label: 'On-Site' },
+          ]}
+        />
+
+        <Select
+          label="Job Type *"
+          value={type}
+          onChange={(e) => setType(e.target.value as JobType)}
+          options={[
+            { value: 'full-time', label: 'Full-Time' },
+            { value: 'part-time', label: 'Part-Time' },
+            { value: 'contract', label: 'Contract' },
+            { value: 'internship', label: 'Internship' },
+          ]}
+        />
+
+        <Input
+          label="Location"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          placeholder="e.g. Addis Ababa / Mekelle, Ethiopia or Worldwide"
+        />
+
+        <Select
+          label="Publication Status *"
+          value={status}
+          onChange={(e) => setStatus(e.target.value as JobPostingStatus)}
+          options={[
+            { value: 'open', label: 'Open (Active)' },
+            { value: 'draft', label: 'Draft' },
+            { value: 'paused', label: 'Paused' },
+            { value: 'closed', label: 'Closed' },
+          ]}
+        />
+      </FormGrid>
+
+      {/* Compensation & Timeline */}
+      <FormSection variant="surface" title="Compensation & Timeline">
+        <FormGrid>
           <Input
-            value={title}
-            onChange={(e) => handleTitleChange(e.target.value)}
-            placeholder="e.g. Senior Distributed Systems Engineer"
-            required
-          />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            URL Slug
-          </label>
-          <Input
-            value={slug}
-            onChange={(e) => setSlug(e.target.value)}
-            placeholder="senior-distributed-systems-engineer"
-          />
-        </div>
-      </div>
-
-      {/* Row 2: Department, Experience Level, Work Mode */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Department *
-          </label>
-          <select
-            value={department}
-            onChange={(e) => setDepartment(e.target.value)}
-            className="w-full h-10 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-          >
-            <option value="Engineering">Engineering</option>
-            <option value="Design">Design & UX</option>
-            <option value="DevOps">DevOps & Cloud</option>
-            <option value="Product">Product Management</option>
-            <option value="Operations">Operations</option>
-            <option value="Security">Cybersecurity</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Experience Level *
-          </label>
-          <select
-            value={experienceLevel}
-            onChange={(e) =>
-              setExperienceLevel(e.target.value as ExperienceLevel)
-            }
-            className="w-full h-10 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-          >
-            <option value="junior">Junior (1-3 yrs)</option>
-            <option value="mid">Mid-Level (3-5 yrs)</option>
-            <option value="senior">Senior (5-8 yrs)</option>
-            <option value="lead">Lead / Principal (8+ yrs)</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Work Mode *
-          </label>
-          <select
-            value={mode}
-            onChange={(e) => setMode(e.target.value as WorkMode)}
-            className="w-full h-10 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-          >
-            <option value="remote">Remote</option>
-            <option value="hybrid">Hybrid</option>
-            <option value="on-site">On-Site</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Row 3: Employment Type, Location, Status */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Job Type *
-          </label>
-          <select
-            value={type}
-            onChange={(e) => setType(e.target.value as JobType)}
-            className="w-full h-10 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-          >
-            <option value="full-time">Full-Time</option>
-            <option value="part-time">Part-Time</option>
-            <option value="contract">Contract</option>
-            <option value="internship">Internship</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Location
-          </label>
-          <Input
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            placeholder="e.g. Addis Ababa / Mekelle, Ethiopia or Worldwide"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Publication Status *
-          </label>
-          <select
-            value={status}
-            onChange={(e) =>
-              setStatus(e.target.value as JobPostingStatus)
-            }
-            className="w-full h-10 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
-          >
-            <option value="open">Open (Active)</option>
-            <option value="draft">Draft</option>
-            <option value="paused">Paused</option>
-            <option value="closed">Closed</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Row 4: Compensation */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Minimum Salary
-          </label>
-          <Input
+            label="Minimum Salary"
             type="number"
             value={salaryMin}
             onChange={(e) => setSalaryMin(e.target.value)}
             placeholder="4500"
           />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Maximum Salary
-          </label>
           <Input
+            label="Maximum Salary"
             type="number"
             value={salaryMax}
             onChange={(e) => setSalaryMax(e.target.value)}
             placeholder="7500"
           />
-        </div>
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Currency
-          </label>
           <Input
+            label="Currency"
             value={salaryCurrency}
             onChange={(e) => setSalaryCurrency(e.target.value)}
             placeholder="USD"
           />
-        </div>
-      </div>
-
-      {/* Urgent hiring & Closing date */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Closing Date (Optional)
-          </label>
           <Input
+            label="Closing Date (Optional)"
             type="date"
             value={closingDate}
             onChange={(e) => setClosingDate(e.target.value)}
           />
-        </div>
+        </FormGrid>
 
-        <div className="flex items-center gap-2 pt-5">
-          <input
-            type="checkbox"
-            id="isUrgent"
-            checked={isUrgent}
-            onChange={(e) => setIsUrgent(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
-          />
-          <label
-            htmlFor="isUrgent"
-            className="text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer"
-          >
-            Flag as Urgent Hiring Priority 🔥
-          </label>
-        </div>
-      </div>
+        <Checkbox
+          id="isUrgent"
+          checked={isUrgent}
+          onChange={(e) => setIsUrgent(e.target.checked)}
+          label="Flag as Urgent Hiring Priority 🔥"
+        />
+      </FormSection>
 
       {/* Description */}
-      <div>
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-          Role Overview & Mission *
-        </label>
-        <Textarea
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          placeholder="Detailed description of the role, challenges, impact, and day-to-day responsibilities..."
-          rows={5}
-          required
-        />
-      </div>
+      <Textarea
+        label="Role Overview & Mission *"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        placeholder="Detailed description of the role, challenges, impact, and day-to-day responsibilities..."
+        rows={5}
+        required
+      />
 
       {/* Technologies Tag Adder */}
       <div className="space-y-2">
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
           Required Tech Stack & Tools
         </label>
-        <div className="flex gap-2">
+        <div className="flex items-start gap-2">
           <Input
             value={techInput}
             onChange={(e) => setTechInput(e.target.value)}
@@ -442,9 +445,9 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
           <Button
             type="button"
             variant="outline"
-            size="sm"
+            size="md"
             onClick={addTech}
-            className="shrink-0"
+            className="shrink-0 h-[42px]"
           >
             Add
           </Button>
@@ -460,7 +463,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
                 <button
                   type="button"
                   onClick={() => removeTech(tech)}
-                  className="hover:text-red-500 ml-0.5"
+                  className="hover:text-red-500 ml-0.5 cursor-pointer"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -470,152 +473,38 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
         )}
       </div>
 
-      {/* Requirements List Adder */}
-      <div className="space-y-2">
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-          Requirements & Qualifications
-        </label>
-        <div className="flex gap-2">
-          <Input
-            value={reqInput}
-            onChange={(e) => setReqInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                addRequirement();
-              }
-            }}
-            placeholder="Add key qualification bullet point..."
-          />
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={addRequirement}
-            className="shrink-0"
-          >
-            Add
-          </Button>
-        </div>
-        {requirements.length > 0 && (
-          <ul className="space-y-1.5 pt-1">
-            {requirements.map((req, idx) => (
-              <li
-                key={idx}
-                className="flex items-center justify-between gap-2 p-2 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300"
-              >
-                <span>{req}</span>
-                <button
-                  type="button"
-                  onClick={() => removeRequirement(idx)}
-                  className="text-slate-400 hover:text-red-500 shrink-0"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <BulletListInput
+        label="Requirements & Qualifications"
+        inputValue={reqInput}
+        onInputChange={setReqInput}
+        onAdd={addRequirement}
+        items={requirements}
+        onRemove={removeRequirement}
+        placeholder="Add key qualification bullet point..."
+      />
 
-      {/* Nice To Have Adder */}
-      <div className="space-y-2">
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-          Nice-to-Have Skills
-        </label>
-        <div className="flex gap-2">
-          <Input
-            value={niceInput}
-            onChange={(e) => setNiceInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                addNiceToHave();
-              }
-            }}
-            placeholder="Add bonus / nice-to-have skill..."
-          />
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={addNiceToHave}
-            className="shrink-0"
-          >
-            Add
-          </Button>
-        </div>
-        {niceToHave.length > 0 && (
-          <ul className="space-y-1.5 pt-1">
-            {niceToHave.map((item, idx) => (
-              <li
-                key={idx}
-                className="flex items-center justify-between gap-2 p-2 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300"
-              >
-                <span>{item}</span>
-                <button
-                  type="button"
-                  onClick={() => removeNiceToHave(idx)}
-                  className="text-slate-400 hover:text-red-500 shrink-0"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <BulletListInput
+        label="Nice-to-Have Skills"
+        inputValue={niceInput}
+        onInputChange={setNiceInput}
+        onAdd={addNiceToHave}
+        items={niceToHave}
+        onRemove={removeNiceToHave}
+        placeholder="Add bonus / nice-to-have skill..."
+      />
 
-      {/* Benefits Adder */}
-      <div className="space-y-2">
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-          Perks & Benefits
-        </label>
-        <div className="flex gap-2">
-          <Input
-            value={benefitInput}
-            onChange={(e) => setBenefitInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                addBenefit();
-              }
-            }}
-            placeholder="Add perk / benefit bullet point..."
-          />
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={addBenefit}
-            className="shrink-0"
-          >
-            Add
-          </Button>
-        </div>
-        {benefits.length > 0 && (
-          <ul className="space-y-1.5 pt-1">
-            {benefits.map((item, idx) => (
-              <li
-                key={idx}
-                className="flex items-center justify-between gap-2 p-2 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300"
-              >
-                <span>{item}</span>
-                <button
-                  type="button"
-                  onClick={() => removeBenefit(idx)}
-                  className="text-slate-400 hover:text-red-500 shrink-0"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <BulletListInput
+        label="Perks & Benefits"
+        inputValue={benefitInput}
+        onInputChange={setBenefitInput}
+        onAdd={addBenefit}
+        items={benefits}
+        onRemove={removeBenefit}
+        placeholder="Add perk / benefit bullet point..."
+      />
 
       {/* Form Submission Buttons */}
-      <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3">
+      <FormActions>
         {onCancel && (
           <Button
             type="button"
@@ -638,7 +527,7 @@ export const JobPostingForm: React.FC<JobPostingFormProps> = ({
               ? 'Update Role'
               : 'Publish Role'}
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 };

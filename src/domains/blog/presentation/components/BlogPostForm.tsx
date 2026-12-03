@@ -10,6 +10,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { Button } from '@/shared/ui/button';
 import { Select } from '@/shared/ui/select';
 import { Checkbox } from '@/shared/ui/checkbox';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 import { MediaImageUpload } from '@/domains/media/presentation/components/MediaImageUpload';
 import { MediaFolder } from '@/domains/media/domain/enums/media-folder.enum';
 import type { SeoMeta } from '../../domain/value-objects/seo-meta.vo';
@@ -88,81 +89,65 @@ export function BlogPostForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <Form onSubmit={handleSubmit} noValidate>
       {/* Title & Slug */}
-      <div className="space-y-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Article Title <span className="text-red-500">*</span>
-          </label>
+      <FormSection>
+        <Input
+          label="Article Title"
+          required
+          value={title}
+          onChange={(e) => {
+            setTitle(e.target.value);
+            if (!initialData && !slug) {
+              // Auto slug preview
+            }
+          }}
+          placeholder="e.g. Scaling Distributed Kafka Pipelines at Enterprise Scale"
+          error={errors.title}
+        />
+
+        <FormGrid>
           <Input
-            value={title}
-            onChange={(e) => {
-              setTitle(e.target.value);
-              if (!initialData && !slug) {
-                // Auto slug preview
-              }
-            }}
-            placeholder="e.g. Scaling Distributed Kafka Pipelines at Enterprise Scale"
-            required
+            label="Custom Slug (optional)"
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            placeholder="e.g. scaling-distributed-kafka-pipelines"
           />
-          {errors.title && <p className="text-xs text-red-500 mt-1">{errors.title}</p>}
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Custom Slug (optional)
-            </label>
-            <Input
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder="e.g. scaling-distributed-kafka-pipelines"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Category
-            </label>
-            <Select
-              value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              options={[
-                { value: '', label: 'Select a Category' },
-                ...categories.map((c) => ({ value: c.id, label: c.name })),
-              ]}
-            />
-          </div>
-        </div>
+          <Select
+            label="Category"
+            value={categoryId}
+            onChange={(e) => setCategoryId(e.target.value)}
+            options={[
+              { value: '', label: 'Select a Category' },
+              ...categories.map((c) => ({ value: c.id, label: c.name })),
+            ]}
+          />
+        </FormGrid>
 
         {/* Excerpt */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Summary Excerpt <span className="text-red-500">*</span>
-          </label>
-          <Textarea
-            value={excerpt}
-            onChange={(e) => setExcerpt(e.target.value)}
-            placeholder="A compelling 1-2 sentence overview shown in feeds, previews, and meta cards..."
-            rows={2}
-            required
-          />
-          {errors.excerpt && <p className="text-xs text-red-500 mt-1">{errors.excerpt}</p>}
-        </div>
-      </div>
+        <Textarea
+          label="Summary Excerpt"
+          required
+          value={excerpt}
+          onChange={(e) => setExcerpt(e.target.value)}
+          placeholder="A compelling 1-2 sentence overview shown in feeds, previews, and meta cards..."
+          rows={2}
+          error={errors.excerpt}
+        />
+      </FormSection>
 
       {/* Rich Article Content Editor */}
       <div>
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-          Article Body Content <span className="text-red-500">*</span>
+        <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+          Article Body Content <span className="ml-1 text-brand-500 font-bold" aria-hidden="true">*</span>
         </label>
         <BlogEditor value={content} onChange={setContent} />
-        {errors.content && <p className="text-xs text-red-500 mt-1">{errors.content}</p>}
+        {errors.content && <p className="text-xs text-red-600 dark:text-red-400 font-medium mt-1">{errors.content}</p>}
       </div>
 
       {/* Visual & Metadata */}
-      <div className="space-y-4">
+      <FormSection>
         <MediaImageUpload
           value={coverImage}
           onChange={setCoverImage}
@@ -172,50 +157,37 @@ export function BlogPostForm({
           aspectRatio="video"
         />
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Tags (comma separated)
-          </label>
-          <Input
-            value={tagsString}
-            onChange={(e) => setTagsString(e.target.value)}
-            placeholder="Architecture, Distributed Systems, Cloud"
-          />
-        </div>
-      </div>
+        <Input
+          label="Tags (comma separated)"
+          value={tagsString}
+          onChange={(e) => setTagsString(e.target.value)}
+          placeholder="Architecture, Distributed Systems, Cloud"
+        />
+      </FormSection>
 
       {/* Author info */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Author Name
-          </label>
-          <Input
-            value={authorName}
-            onChange={(e) => setAuthorName(e.target.value)}
-            placeholder="e.g. Elena Rostova"
-          />
-        </div>
+      <FormGrid>
+        <Input
+          label="Author Name"
+          value={authorName}
+          onChange={(e) => setAuthorName(e.target.value)}
+          placeholder="e.g. Elena Rostova"
+        />
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Author Avatar URL
-          </label>
-          <Input
-            value={authorAvatar}
-            onChange={(e) => setAuthorAvatar(e.target.value)}
-            placeholder="https://cdn.veyroo.tech/avatars/..."
-          />
-        </div>
-      </div>
+        <Input
+          label="Author Avatar URL"
+          value={authorAvatar}
+          onChange={(e) => setAuthorAvatar(e.target.value)}
+          placeholder="https://cdn.veyroo.tech/avatars/..."
+        />
+      </FormGrid>
 
       {/* Publication Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg bg-slate-50/60 p-4 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Lifecycle Status
-          </label>
+      <FormSection variant="surface">
+        <FormGrid>
           <Select
+            label="Lifecycle Status"
+            wrapperClassName={status === BlogPostStatus.SCHEDULED ? undefined : '@md:col-span-2'}
             value={status}
             onChange={(e) => setStatus(e.target.value as BlogPostStatus)}
             options={[
@@ -226,22 +198,18 @@ export function BlogPostForm({
               { value: BlogPostStatus.ARCHIVED, label: 'Archived' },
             ]}
           />
-        </div>
 
-        {status === BlogPostStatus.SCHEDULED && (
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Scheduled Date & Time
-            </label>
+          {status === BlogPostStatus.SCHEDULED && (
             <Input
+              label="Scheduled Date & Time"
               type="datetime-local"
               value={scheduledAt}
               onChange={(e) => setScheduledAt(e.target.value)}
             />
-          </div>
-        )}
+          )}
+        </FormGrid>
 
-        <div className="sm:col-span-2 flex flex-wrap items-center gap-6 pt-1">
+        <FormGrid>
           <Checkbox
             id="isFeatured"
             checked={isFeatured}
@@ -254,22 +222,22 @@ export function BlogPostForm({
             onChange={(e) => setAllowComments(e.target.checked)}
             label="Enable Public Comments"
           />
-        </div>
-      </div>
+        </FormGrid>
+      </FormSection>
 
       {/* SEO Drawer / Component */}
       <SeoMetaForm value={seo} onChange={setSeo} />
 
       {/* Action Buttons */}
-      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
           Cancel
         </Button>
         <Button type="submit" variant="primary" isLoading={isLoading}>
           {initialData ? 'Save Changes' : 'Create Article'}
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 }
 

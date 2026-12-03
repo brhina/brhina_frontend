@@ -10,6 +10,7 @@ import { MeetingTypePicker } from './MeetingTypePicker';
 import { ServiceInterestSelect } from './ServiceInterestSelect';
 import { ConsultationCalendar } from './ConsultationCalendar';
 import { Button } from '@/shared/ui/button';
+import { Form, FormGrid } from '@/shared/ui/form';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
 import { Badge } from '@/shared/ui/badge';
@@ -201,7 +202,7 @@ export function ConsultationBookingForm({
 
   return (
     <div className={className}>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+      <Form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         {bookConsultation.isError && (
           <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
             {bookConsultation.error?.message || 'Failed to complete booking. Please verify required fields.'}
@@ -243,7 +244,7 @@ export function ConsultationBookingForm({
               <Users className="w-3.5 h-3.5 text-brand-500" />
               Target Engineering Team Size
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+            <div className="grid grid-cols-1 @sm:grid-cols-2 gap-2.5 pt-1">
               {[
                 { value: 5, label: 'Small Team (1-5)' },
                 { value: 12, label: 'Core Team (6-15)' },
@@ -270,7 +271,7 @@ export function ConsultationBookingForm({
         {/* Contact Details */}
         <div className="space-y-4">
           <h4 className={SECTION_LABEL_CLASS}>Contact Details</h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormGrid>
             <Input
               label="Your Full Name"
               required
@@ -286,8 +287,6 @@ export function ConsultationBookingForm({
               {...register('email', { required: 'Please enter a valid work email' })}
               error={errors.email?.message}
             />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Company / Organization"
               required={isTraining}
@@ -304,7 +303,7 @@ export function ConsultationBookingForm({
               helperText="Optional — for urgent coordination"
               {...register('phone')}
             />
-          </div>
+          </FormGrid>
         </div>
 
         {/* Technical Scope or Training Curriculum */}
@@ -411,7 +410,7 @@ export function ConsultationBookingForm({
           </div>
 
           {isTraining ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 @lg:grid-cols-3 gap-3">
               {[
                 {
                   format: DeliveryFormat.VIRTUAL_INTERACTIVE,
@@ -504,8 +503,8 @@ export function ConsultationBookingForm({
         <PrivacyNotice purpose="scheduling and delivering your consultation or training session" />
 
         {/* Submit */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
-          <p className="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
+        <div className="pt-4 flex flex-col @md:flex-row items-stretch @md:items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
+          <p className="text-xs text-slate-500 dark:text-slate-400 text-center @md:text-left">
             Confirmation coordinates and calendar invite dispatched upon booking.
           </p>
           <Button
@@ -513,12 +512,12 @@ export function ConsultationBookingForm({
             variant="primary"
             size="lg"
             isLoading={bookConsultation.isPending}
-            className="w-full sm:w-auto"
+            className="w-full @md:w-auto shrink-0"
           >
             {isTraining ? 'Confirm & Reserve Training Workshop' : 'Confirm & Reserve Consultation'}
           </Button>
         </div>
-      </form>
+      </Form>
     </div>
   );
 }

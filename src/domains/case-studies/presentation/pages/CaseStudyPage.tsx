@@ -331,16 +331,14 @@ export function CaseStudyPage() {
         isOpen={isEditDrawerOpen}
         onClose={() => setIsEditDrawerOpen(false)}
         title={`Edit: ${study.title}`}
-        size="lg"
+        size="xl"
       >
-        <div className="p-6">
-          <CaseStudyForm
-            initialData={study}
-            onSubmit={handleUpdate}
-            onCancel={() => setIsEditDrawerOpen(false)}
-            isLoading={updateMutation.isPending}
-          />
-        </div>
+        <CaseStudyForm
+          initialData={study}
+          onSubmit={handleUpdate}
+          onCancel={() => setIsEditDrawerOpen(false)}
+          isLoading={updateMutation.isPending}
+        />
       </Drawer>
     </div>
   );

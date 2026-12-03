@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Globe, Clock } from 'lucide-react';
+import { Select } from '@/shared/ui/select';
 
 const TIME_SLOTS = [
   '09:00',
@@ -68,24 +69,19 @@ export function ConsultationCalendar({
   const [availableDates] = useState(generateUpcomingDates);
 
   return (
-    <div className={`space-y-6 ${className}`}>
+    <div className={`@container space-y-6 ${className}`}>
       {/* Timezone Selector */}
       <div className="space-y-1.5">
         <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
           <Globe className="w-3.5 h-3.5 text-brand-600" />
           Your Local Timezone
         </label>
-        <select
+        <Select
+          aria-label="Your Local Timezone"
           value={timezone}
           onChange={(e) => onTimezoneChange(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-        >
-          {TIMEZONES.map((tz) => (
-            <option key={tz.value} value={tz.value}>
-              {tz.label}
-            </option>
-          ))}
-        </select>
+          options={TIMEZONES}
+        />
       </div>
 
       {/* Date Picker Ribbon */}
@@ -93,7 +89,7 @@ export function ConsultationCalendar({
         <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
           Select Preferred Date
         </label>
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none snap-x sm:grid sm:grid-cols-5 sm:gap-2.5 sm:overflow-visible sm:pb-0">
+        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none snap-x @lg:grid @lg:grid-cols-5 @lg:gap-2.5 @lg:overflow-visible @lg:pb-0">
           {availableDates.map((item) => {
             const isSelected = selectedDate === item.dateString;
             return (
@@ -101,7 +97,7 @@ export function ConsultationCalendar({
                 key={item.dateString}
                 type="button"
                 onClick={() => onSelectDate(item.dateString)}
-                className={`min-w-[76px] sm:min-w-0 snap-start py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer active:scale-95 shrink-0 sm:shrink ${
+                className={`min-w-[76px] @lg:min-w-0 snap-start py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer active:scale-95 shrink-0 @lg:shrink ${
                   isSelected
                     ? 'bg-brand-500 text-white border-brand-500 shadow-md ring-2 ring-brand-500/20'
                     : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500/50'
@@ -128,7 +124,7 @@ export function ConsultationCalendar({
           <Clock className="w-3.5 h-3.5 text-brand-500" />
           Select Preferred Slot ({timezone.split('/')[1]?.replace('_', ' ') || timezone})
         </label>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 @md:grid-cols-4 gap-2">
           {TIME_SLOTS.map((time) => {
             const isSelected = selectedTime === time;
             return (

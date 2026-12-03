@@ -328,25 +328,23 @@ export function ConsultationsPage() {
         }
         size="xl"
       >
-        <div className="p-6">
-          {isAdminFormOpen ? (
-            <ConsultationForm
-              initialData={editingItem}
-              defaultType={drawerMode}
-              onSubmit={handleAdminFormSubmit}
-              onCancel={handleCloseDrawer}
-              isLoading={createConsultation.isPending || updateConsultation.isPending}
-            />
-          ) : (
-            <ConsultationBookingForm
-              initialType={drawerMode}
-              onSuccess={() => {
-                setIsDrawerOpen(false);
-                refetch();
-              }}
-            />
-          )}
-        </div>
+        {isAdminFormOpen ? (
+          <ConsultationForm
+            initialData={editingItem}
+            defaultType={drawerMode}
+            onSubmit={handleAdminFormSubmit}
+            onCancel={handleCloseDrawer}
+            isLoading={createConsultation.isPending || updateConsultation.isPending}
+          />
+        ) : (
+          <ConsultationBookingForm
+            initialType={drawerMode}
+            onSuccess={() => {
+              setIsDrawerOpen(false);
+              refetch();
+            }}
+          />
+        )}
       </Drawer>
     </div>
   );

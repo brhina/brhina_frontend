@@ -7,6 +7,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { Select } from '@/shared/ui/select';
 import { Button } from '@/shared/ui/button';
 import { Checkbox } from '@/shared/ui/checkbox';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 import { Trash2 } from 'lucide-react';
 import { MediaImageUpload } from '@/domains/media/presentation/components/MediaImageUpload';
 import { DocumentUpload } from '@/shared/ui/upload';
@@ -139,154 +140,105 @@ export function CaseStudyForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <Form onSubmit={handleSubmit} noValidate>
       {/* Client & Scope */}
-      <div className="space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
-          Enterprise Client & Scope
-        </h3>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Case Study Title *
-            </label>
-            <Input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Instant-Settlement Banking Engine Transformation"
-              error={errors.title}
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              URL Slug (Optional)
-            </label>
-            <Input
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder="leave blank to auto-generate"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Client Name *
-            </label>
-            <Input
-              value={client}
-              onChange={(e) => setClient(e.target.value)}
-              placeholder="e.g. PaySwift Financial"
-              error={errors.client}
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Client Industry *
-            </label>
-            <Input
-              value={clientIndustry}
-              onChange={(e) => setClientIndustry(e.target.value)}
-              placeholder="e.g. FinTech, Healthcare, Logistics"
-              error={errors.clientIndustry}
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Client Scale / Size
-            </label>
-            <Input
-              value={clientSize}
-              onChange={(e) => setClientSize(e.target.value)}
-              placeholder="e.g. Series B (180 employees)"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            Executive Summary *
-          </label>
-          <Textarea
-            rows={3}
-            value={summary}
-            onChange={(e) => setSummary(e.target.value)}
-            placeholder="High-level narrative of the client engagement and architectural victory..."
-            error={errors.summary}
+      <FormSection title="Enterprise Client & Scope">
+        <FormGrid>
+          <Input
+            label="Case Study Title *"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="e.g. Instant-Settlement Banking Engine Transformation"
+            error={errors.title}
           />
-        </div>
-      </div>
+
+          <Input
+            label="URL Slug (Optional)"
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            placeholder="leave blank to auto-generate"
+          />
+        </FormGrid>
+
+        <FormGrid>
+          <Input
+            label="Client Name *"
+            value={client}
+            onChange={(e) => setClient(e.target.value)}
+            placeholder="e.g. PaySwift Financial"
+            error={errors.client}
+          />
+
+          <Input
+            label="Client Industry *"
+            value={clientIndustry}
+            onChange={(e) => setClientIndustry(e.target.value)}
+            placeholder="e.g. FinTech, Healthcare, Logistics"
+            error={errors.clientIndustry}
+          />
+
+          <Input
+            label="Client Scale / Size"
+            wrapperClassName="@md:col-span-2"
+            value={clientSize}
+            onChange={(e) => setClientSize(e.target.value)}
+            placeholder="e.g. Series B (180 employees)"
+          />
+        </FormGrid>
+
+        <Textarea
+          label="Executive Summary *"
+          rows={3}
+          value={summary}
+          onChange={(e) => setSummary(e.target.value)}
+          placeholder="High-level narrative of the client engagement and architectural victory..."
+          error={errors.summary}
+        />
+      </FormSection>
 
       {/* Engineering Deep-Dive Narrative */}
-      <div className="space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
-          Technical Narrative
-        </h3>
+      <FormSection title="Technical Narrative">
+        <Textarea
+          label="The Bottleneck & Challenge *"
+          rows={3}
+          value={challenge}
+          onChange={(e) => setChallenge(e.target.value)}
+          placeholder="Explain the technical constraints, legacy architecture, or failure modes..."
+          error={errors.challenge}
+        />
 
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            The Bottleneck & Challenge *
-          </label>
-          <Textarea
-            rows={3}
-            value={challenge}
-            onChange={(e) => setChallenge(e.target.value)}
-            placeholder="Explain the technical constraints, legacy architecture, or failure modes..."
-            error={errors.challenge}
-          />
-        </div>
+        <Textarea
+          label="Strategic Approach & Methodology *"
+          rows={2}
+          value={approach}
+          onChange={(e) => setApproach(e.target.value)}
+          placeholder="How we structured sprints, automated integration testing, and migrated live data..."
+          error={errors.approach}
+        />
 
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            Strategic Approach & Methodology *
-          </label>
-          <Textarea
-            rows={2}
-            value={approach}
-            onChange={(e) => setApproach(e.target.value)}
-            placeholder="How we structured sprints, automated integration testing, and migrated live data..."
-            error={errors.approach}
-          />
-        </div>
+        <Textarea
+          label="The Architectural Solution *"
+          rows={3}
+          value={solution}
+          onChange={(e) => setSolution(e.target.value)}
+          placeholder="Detailed distributed design, data pipelines, caching layers, and microservices..."
+          error={errors.solution}
+        />
 
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            The Architectural Solution *
-          </label>
-          <Textarea
-            rows={3}
-            value={solution}
-            onChange={(e) => setSolution(e.target.value)}
-            placeholder="Detailed distributed design, data pipelines, caching layers, and microservices..."
-            error={errors.solution}
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            Verified Outcomes & Results *
-          </label>
-          <Textarea
-            rows={3}
-            value={results}
-            onChange={(e) => setResults(e.target.value)}
-            placeholder="Quantified business results, latency drops, throughput leaps..."
-            error={errors.results}
-          />
-        </div>
-      </div>
+        <Textarea
+          label="Verified Outcomes & Results *"
+          rows={3}
+          value={results}
+          onChange={(e) => setResults(e.target.value)}
+          placeholder="Quantified business results, latency drops, throughput leaps..."
+          error={errors.results}
+        />
+      </FormSection>
 
       {/* Dynamic Measurable Metrics */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
-            Outcome Metrics & Proof Points
-          </h3>
+      <FormSection
+        title="Outcome Metrics & Proof Points"
+        action={
           <Button
             type="button"
             variant="outline"
@@ -296,206 +248,164 @@ export function CaseStudyForm({
           >
             Add Metric
           </Button>
-        </div>
-
+        }
+      >
         <div className="space-y-3">
           {metrics.map((m, idx) => (
             <div
               key={idx}
-              className="flex items-center gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800"
+              className="grid grid-cols-1 @sm:grid-cols-2 @lg:grid-cols-[9.5rem_8rem_minmax(0,1fr)_auto] items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800"
             >
-              <div className="w-40">
+              <Input
+                aria-label={`Metric ${idx + 1} label`}
+                value={m.label}
+                onChange={(e) => handleUpdateMetric(idx, 'label', e.target.value)}
+                placeholder="Metric (e.g. Latency)"
+              />
+              <Input
+                aria-label={`Metric ${idx + 1} value`}
+                value={m.value}
+                onChange={(e) => handleUpdateMetric(idx, 'value', e.target.value)}
+                placeholder="Value (e.g. < 40ms)"
+              />
+              <div className="flex items-center gap-2 @sm:col-span-2 @lg:col-span-1 @lg:contents">
                 <Input
-                  value={m.label}
-                  onChange={(e) => handleUpdateMetric(idx, 'label', e.target.value)}
-                  placeholder="Metric (e.g. Latency)"
-                />
-              </div>
-              <div className="w-32">
-                <Input
-                  value={m.value}
-                  onChange={(e) => handleUpdateMetric(idx, 'value', e.target.value)}
-                  placeholder="Value (e.g. < 40ms)"
-                />
-              </div>
-              <div className="flex-1">
-                <Input
+                  aria-label={`Metric ${idx + 1} description`}
+                  wrapperClassName="flex-1"
                   value={m.description || ''}
                   onChange={(e) => handleUpdateMetric(idx, 'description', e.target.value)}
                   placeholder="Short context (e.g. p99 settlement)"
                 />
+                <button
+                  type="button"
+                  onClick={() => handleRemoveMetric(idx)}
+                  className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer shrink-0"
+                  title="Remove Metric"
+                  aria-label={`Remove metric ${idx + 1}`}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => handleRemoveMetric(idx)}
-                className="p-1.5 rounded-md text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
-                title="Remove Metric"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
             </div>
           ))}
         </div>
-      </div>
+      </FormSection>
 
       {/* Stack & Project Parameters */}
-      <div className="space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
-          Technologies & Deliverable Parameters
-        </h3>
+      <FormSection title="Technologies & Deliverable Parameters">
+        <FormGrid>
+          <Input
+            label="Technologies (comma-separated)"
+            value={technologiesStr}
+            onChange={(e) => setTechnologiesStr(e.target.value)}
+            placeholder="Go, TypeScript, PostgreSQL, Redis, Docker"
+          />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Technologies (comma-separated)
-            </label>
-            <Input
-              value={technologiesStr}
-              onChange={(e) => setTechnologiesStr(e.target.value)}
-              placeholder="Go, TypeScript, PostgreSQL, Redis, Docker"
-            />
-          </div>
+          <Input
+            label="Services Used (comma-separated)"
+            value={servicesUsedStr}
+            onChange={(e) => setServicesUsedStr(e.target.value)}
+            placeholder="Custom Software, Cloud Architecture, AI"
+          />
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Services Used (comma-separated)
-            </label>
-            <Input
-              value={servicesUsedStr}
-              onChange={(e) => setServicesUsedStr(e.target.value)}
-              placeholder="Custom Software, Cloud Architecture, AI"
-            />
-          </div>
-        </div>
+          <Input
+            label="Duration"
+            value={duration}
+            onChange={(e) => setDuration(e.target.value)}
+            placeholder="e.g. 8 months"
+          />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Duration
-            </label>
-            <Input
-              value={duration}
-              onChange={(e) => setDuration(e.target.value)}
-              placeholder="e.g. 8 months"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Team Size
-            </label>
-            <Input
-              type="number"
-              value={teamSize}
-              onChange={(e) => setTeamSize(e.target.value)}
-              placeholder="e.g. 6"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Status *
-            </label>
-            <Select
-              value={status}
-              onChange={(e) => setStatus(e.target.value as CaseStudyStatus)}
-              options={Object.values(CaseStudyStatus).map((st) => ({
-                value: st,
-                label: CASE_STUDY_STATUS_LABELS[st],
-              }))}
-            />
-          </div>
-        </div>
-      </div>
+          <Input
+            label="Team Size"
+            type="number"
+            value={teamSize}
+            onChange={(e) => setTeamSize(e.target.value)}
+            placeholder="e.g. 6"
+          />
+        </FormGrid>
+      </FormSection>
 
       {/* Media & Whitepaper PDF */}
-      <div className="space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
-          Media & Whitepaper PDF
-        </h3>
+      <FormSection title="Media & Whitepaper PDF">
+        <MediaImageUpload
+          value={coverImage}
+          onChange={(url) => {
+            setCoverImage(url);
+            if (errors.coverImage) setErrors((prev) => ({ ...prev, coverImage: '' }));
+          }}
+          folder={MediaFolder.PORTFOLIO}
+          label="Case Study Cover Image *"
+          description="Hero imagery showcased on case study lists and header banner (16:9 recommended)"
+          error={errors.coverImage}
+          aspectRatio="video"
+        />
 
-        <div>
-          <MediaImageUpload
-            value={coverImage}
-            onChange={(url) => {
-              setCoverImage(url);
-              if (errors.coverImage) setErrors((prev) => ({ ...prev, coverImage: '' }));
-            }}
-            folder={MediaFolder.PORTFOLIO}
-            label="Case Study Cover Image *"
-            description="Hero imagery showcased on case study lists and header banner (16:9 recommended)"
-            error={errors.coverImage}
-            aspectRatio="video"
-          />
-        </div>
+        <DocumentUpload
+          value={pdfUrl}
+          onChange={(url) => setPdfUrl(url)}
+          uploadFn={async (file) => {
+            const res = await mediaApi.upload(file, {
+              folder: MediaFolder.GENERAL,
+              alt: `Case Study Whitepaper - ${file.name}`,
+            });
+            return { url: res.url, filename: res.filename, size: res.size };
+          }}
+          label="Downloadable Whitepaper PDF"
+          description="Attach an in-depth whitepaper or report PDF for readers to download"
+        />
 
-        <div className="space-y-4">
-          <div>
-            <DocumentUpload
-              value={pdfUrl}
-              onChange={(url) => setPdfUrl(url)}
-              uploadFn={async (file) => {
-                const res = await mediaApi.upload(file, { folder: MediaFolder.GENERAL, alt: `Case Study Whitepaper - ${file.name}` });
-                return { url: res.url, filename: res.filename, size: res.size };
-              }}
-              label="Downloadable Whitepaper PDF"
-              description="Attach an in-depth whitepaper or report PDF for readers to download"
-            />
-          </div>
+        <Input
+          label="Video Walkthrough URL"
+          value={videoUrl}
+          onChange={(e) => setVideoUrl(e.target.value)}
+          placeholder="https://youtube.com/watch?v=..."
+        />
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Video Walkthrough URL
-            </label>
-            <Input
-              value={videoUrl}
-              onChange={(e) => setVideoUrl(e.target.value)}
-              placeholder="https://youtube.com/watch?v=..."
-            />
-          </div>
-        </div>
+        <Textarea
+          label="Supporting Architecture Diagrams / Images (one per line)"
+          rows={2}
+          value={imagesStr}
+          onChange={(e) => setImagesStr(e.target.value)}
+          placeholder="https://images.veyroo.tech/diagram1.png&#10;https://images.veyroo.tech/diagram2.png"
+        />
+      </FormSection>
 
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            Supporting Architecture Diagrams / Images (one per line)
-          </label>
-          <Textarea
-            rows={2}
-            value={imagesStr}
-            onChange={(e) => setImagesStr(e.target.value)}
-            placeholder="https://images.veyroo.tech/diagram1.png&#10;https://images.veyroo.tech/diagram2.png"
-          />
-        </div>
-      </div>
+      {/* Publication & Distribution */}
+      <FormSection variant="surface" title="Publication & Distribution">
+        <Select
+          label="Status *"
+          value={status}
+          onChange={(e) => setStatus(e.target.value as CaseStudyStatus)}
+          options={Object.values(CaseStudyStatus).map((st) => ({
+            value: st,
+            label: CASE_STUDY_STATUS_LABELS[st],
+          }))}
+        />
 
-      {/* Checkboxes */}
-      <div className="flex flex-wrap items-center gap-6 pt-2">
-        <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+        <FormGrid>
           <Checkbox
             checked={downloadable}
             onChange={(e) => setDownloadable(e.target.checked)}
+            label="Enable Whitepaper PDF Download"
           />
-          <span>Enable Whitepaper PDF Download</span>
-        </label>
 
-        <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
           <Checkbox
             checked={isFeatured}
             onChange={(e) => setIsFeatured(e.target.checked)}
+            label="Featured Spotlight on Homepage & Case Studies Feed"
           />
-          <span>Featured Spotlight on Homepage & Case Studies Feed</span>
-        </label>
-      </div>
+        </FormGrid>
+      </FormSection>
 
       {/* Buttons */}
-      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
           Cancel
         </Button>
         <Button type="submit" variant="primary" isLoading={isLoading}>
           {initialData ? 'Update Case Study' : 'Create Case Study'}
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 }

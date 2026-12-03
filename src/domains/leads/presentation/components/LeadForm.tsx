@@ -4,6 +4,7 @@ import { useSubmitLead } from '../../application/use-cases/useSubmitLead';
 import { useServices } from '@/domains/services/application/use-cases/useServices';
 import type { CreateLeadDto } from '../../infrastructure/leads.dto';
 import { Button } from '@/shared/ui/button';
+import { Form, FormGrid } from '@/shared/ui/form';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
 import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
@@ -111,7 +112,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={`space-y-6 ${className}`}>
+    <Form onSubmit={handleSubmit(onSubmit)} className={className}>
       {submitLead.isError && (
         <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
           {submitLead.error?.message || 'Failed to submit inquiry. Please try again.'}
@@ -157,55 +158,44 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
       </div>
 
       {/* Contact Details Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <Input
-            label="Full Name"
-            required
-            placeholder="e.g. Jane Doe"
-            {...register('name', { required: 'Please enter your name' })}
-            error={errors.name?.message}
-          />
-        </div>
-        <div>
-          <Input
-            label="Work Email"
-            type="email"
-            required
-            placeholder="e.g. jane@company.com"
-            {...register('email', {
-              required: 'Please enter your work email',
-              pattern: {
-                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: 'Invalid email address',
-              },
-            })}
-            error={errors.email?.message}
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <Input
-            label="Company / Organization"
-            placeholder="e.g. Acme Global Inc."
-            {...register('company')}
-          />
-        </div>
-        <div>
-          <Input
-            label="Phone Number"
-            type="tel"
-            placeholder="e.g. +1 (555) 019-2831"
-            helperText="Optional — for fast proposal coordination"
-            {...register('phone')}
-          />
-        </div>
-      </div>
+      <FormGrid>
+        <Input
+          label="Full Name"
+          required
+          placeholder="e.g. Jane Doe"
+          {...register('name', { required: 'Please enter your name' })}
+          error={errors.name?.message}
+        />
+        <Input
+          label="Work Email"
+          type="email"
+          required
+          placeholder="e.g. jane@company.com"
+          {...register('email', {
+            required: 'Please enter your work email',
+            pattern: {
+              value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+              message: 'Invalid email address',
+            },
+          })}
+          error={errors.email?.message}
+        />
+        <Input
+          label="Company / Organization"
+          placeholder="e.g. Acme Global Inc."
+          {...register('company')}
+        />
+        <Input
+          label="Phone Number"
+          type="tel"
+          placeholder="e.g. +1 (555) 019-2831"
+          helperText="Optional — for fast proposal coordination"
+          {...register('phone')}
+        />
+      </FormGrid>
 
       {/* Budget & Timeline Selectors */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+      <div className="grid grid-cols-1 @lg:grid-cols-2 gap-6 pt-1">
         <div className="space-y-2">
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
             Estimated Budget (USD)
@@ -282,11 +272,11 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
           variant="primary"
           size="lg"
           isLoading={submitLead.isPending}
-          className="w-full sm:w-auto"
+          className="w-full @sm:w-auto"
         >
           Request Proposal & Scoping Review
         </Button>
       </div>
-    </form>
+    </Form>
   );
 }

@@ -309,16 +309,14 @@ export function CaseStudiesPage() {
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
         title={editingStudy ? `Edit: ${editingStudy.title}` : 'Create Enterprise Case Study'}
-        size="lg"
+        size="xl"
       >
-        <div className="p-6">
-          <CaseStudyForm
-            initialData={editingStudy}
-            onSubmit={handleFormSubmit}
-            onCancel={() => setIsDrawerOpen(false)}
-            isLoading={createMutation.isPending || updateMutation.isPending}
-          />
-        </div>
+        <CaseStudyForm
+          initialData={editingStudy}
+          onSubmit={handleFormSubmit}
+          onCancel={() => setIsDrawerOpen(false)}
+          isLoading={createMutation.isPending || updateMutation.isPending}
+        />
       </Drawer>
 
       {/* Delete Confirmation Modal */}
@@ -327,7 +325,7 @@ export function CaseStudiesPage() {
         onClose={() => setStudyToDelete(null)}
         title="Delete Case Study"
       >
-        <div className="p-6 space-y-4">
+        <div className="space-y-4">
           <p className="text-sm text-slate-600 dark:text-slate-300">
             Are you sure you want to permanently delete case study{' '}
             <strong className="text-slate-900 dark:text-white">"{studyToDelete?.title}"</strong>? This will remove all associated metrics and reports.
