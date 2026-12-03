@@ -1,6 +1,4 @@
 import { Link } from 'react-router';
-import { Edit3 } from 'lucide-react';
-import { useUIStore } from '@/core/stores/ui.store';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { NewsletterBanner } from '@/domains/newsletter';
@@ -16,7 +14,6 @@ import { DynamicIcon } from '@/shared/ui/icon/DynamicIcon';
 import { HeroLatestUpdates } from './components/HeroLatestUpdates';
 
 export function HomePage() {
-  const { isEditMode } = useUIStore();
   const { data: featuredTestimonials, isLoading: isLoadingFeatured } = useFeaturedTestimonials();
   const { data: publicTestimonials, isLoading: isLoadingPublic } = useTestimonials();
   const { data: featuredSolutions } = useFeaturedSolutions();
@@ -45,19 +42,6 @@ export function HomePage() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* Inline Edit Mode Notice if enabled */}
-      {isEditMode && (
-        <aside
-          aria-label="Inline authoring active"
-          className="bg-brand-500/10 border-b border-brand-500/30 px-4 py-2 text-center text-xs font-medium text-brand-800 dark:text-brand-300 flex items-center justify-center gap-2"
-        >
-          <Edit3 className="h-3.5 w-3.5 text-brand-500 dark:text-brand-400" />
-          <span>
-            Inline Editing Mode Active: Administrative controls and inline content editors are unlocked.
-          </span>
-        </aside>
-      )}
-
       {/* Hero Section */}
       <section className="relative overflow-hidden w-full bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
         <HeroLatestUpdates />

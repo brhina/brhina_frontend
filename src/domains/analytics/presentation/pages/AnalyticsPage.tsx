@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useUIStore } from '@/core/stores/ui.store';
 import { useAnalyticsDashboard } from '../../application/use-cases/useAnalyticsDashboard';
 import { AnalyticsDateRangePicker } from '../components/AnalyticsDateRangePicker';
 import { OverviewMetricCard } from '../components/OverviewMetricCard';
@@ -13,7 +12,6 @@ import { Button } from '@/shared/ui/button';
 import { HeaderBanner } from '@/layouts/components';
 
 export function AnalyticsPage() {
-  const { isEditMode } = useUIStore();
   const [rangeDays, setRangeDays] = useState<number>(30);
 
   const { data, isLoading, refetch } = useAnalyticsDashboard(rangeDays);
@@ -38,11 +36,6 @@ export function AnalyticsPage() {
           <Badge variant="brand" size="sm">
             Real-Time
           </Badge>
-          {isEditMode && (
-            <Badge variant="brand" size="sm">
-              Edit Mode
-            </Badge>
-          )}
           <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
             Aggregated real-time clickstream &amp; funnel telemetry.
           </span>

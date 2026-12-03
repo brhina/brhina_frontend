@@ -1,6 +1,5 @@
 import { Link } from 'react-router';
 import { useAuthStore } from '@/core/auth/auth.store';
-import { useUIStore } from '@/core/stores/ui.store';
 import { useLeads } from '@/domains/leads/application/use-cases/useLeads';
 import { useApplications } from '@/domains/applications/application/use-cases/useApplications';
 import { useUnreadNotificationsCount } from '@/domains/notifications/application/use-cases/useNotifications';
@@ -16,7 +15,6 @@ import { HeaderBanner } from '@/layouts/components';
 
 export function DashboardPage() {
   const { user, isAuthenticated } = useAuthStore();
-  const { isEditMode } = useUIStore();
 
   const isStaff =
     Boolean(user?.isAdmin) ||
@@ -53,11 +51,6 @@ export function DashboardPage() {
           <Badge variant="brand" size="sm">
             Live
           </Badge>
-          {isEditMode && (
-            <Badge variant="warning" size="sm">
-              Edit Mode
-            </Badge>
-          )}
           <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
             {isStaff
               ? 'Real-time telemetry and administration controls.'

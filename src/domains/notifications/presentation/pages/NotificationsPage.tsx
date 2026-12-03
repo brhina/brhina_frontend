@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useAuthStore } from '@/core/auth/auth.store';
-import { useUIStore } from '@/core/stores/ui.store';
 import { NotificationType, NotificationChannel } from '../../domain/enums/notification-type.enum';
 import {
   useNotifications,
@@ -10,7 +9,6 @@ import {
 import { useMarkNotificationRead } from '../../application/use-cases/useMarkNotificationRead';
 import { NotificationList } from '../components/NotificationList';
 import { NotificationBadge } from '../components/NotificationBadge';
-import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Form, FormGrid, FormActions } from '@/shared/ui/form';
 import { Input } from '@/shared/ui/input';
@@ -23,7 +21,6 @@ import { HeaderBanner } from '@/layouts/components';
 
 export function NotificationsPage() {
   const { user } = useAuthStore();
-  const { isEditMode } = useUIStore();
 
   const [activeFilter, setActiveFilter] = useState<'all' | 'unread' | 'system'>('all');
   const [isAdminView, setIsAdminView] = useState(false);
@@ -121,11 +118,6 @@ export function NotificationsPage() {
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <NotificationBadge count={unreadCount} />
-          {isEditMode && (
-            <Badge variant="warning" size="sm">
-              Edit Mode
-            </Badge>
-          )}
           {unreadCount > 0 && (
             <Button
               type="button"

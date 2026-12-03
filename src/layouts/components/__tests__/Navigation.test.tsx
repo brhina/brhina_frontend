@@ -71,5 +71,32 @@ describe('Navigation', () => {
     expect(html).toContain('min-[360px]:grid-cols-2');
     expect(html).toContain('Notifications');
     expect(html).toContain('Dashboard');
+    expect(html).not.toContain('Edit Mode');
+  });
+
+  it('omits Edit Mode toggle for authenticated administrators in mobile drawer', () => {
+    useUIStore.setState({ sidebarOpen: true });
+    useAuthStore.setState({
+      isAuthenticated: true,
+      user: {
+        id: 'usr-admin',
+        firstName: 'Jane',
+        lastName: 'Admin',
+        fullName: 'Jane Admin',
+        email: 'admin@veyroo.tech',
+        status: 'active',
+        isAdmin: true,
+        permissions: [],
+      },
+    });
+
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={['/']}>
+        <Navigation />
+      </MemoryRouter>
+    );
+
+    expect(html).toContain('Jane Admin');
+    expect(html).not.toContain('Edit Mode');
   });
 });

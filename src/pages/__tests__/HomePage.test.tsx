@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HomePage } from '../HomePage';
-import { useUIStore } from '@/core/stores/ui.store';
 import { seedPublicSettings } from '@/test/settings.fixture';
 
 describe('HomePage', () => {
@@ -48,10 +47,6 @@ describe('HomePage', () => {
         order: 2,
       },
     ]);
-
-    useUIStore.setState({
-      isEditMode: false,
-    });
   });
 
   const renderHome = () => {
@@ -127,14 +122,7 @@ describe('HomePage', () => {
     // Link to all client endorsements
     expect(html).toContain('View All Client Endorsements');
     expect(html).toContain('/testimonials');
-  });
-
-  it('renders inline edit banner when isEditMode is true', () => {
-    useUIStore.setState({ isEditMode: true });
-
-    const html = renderHome();
-
-    expect(html).toContain('Inline Editing Mode Active');
+    expect(html).not.toContain('Inline Editing Mode Active');
   });
 
   it('renders delivery process framework section with steps for public visitors', () => {

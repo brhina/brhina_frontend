@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useUIStore } from '@/core/stores/ui.store';
 import type { AuditLogEntity } from '../../domain/entities/audit-log.entity';
 import { useAuditLogs } from '../../application/use-cases/useAuditLogs';
 import { AuditLogTable } from '../components/AuditLogTable';
@@ -33,8 +32,6 @@ const ACTION_OPTIONS = [
 ];
 
 export function AuditPage() {
-  const { isEditMode } = useUIStore();
-
   const [resource, setResource] = useState('all');
   const [action, setAction] = useState('all');
   const [status, setStatus] = useState('all');
@@ -64,11 +61,6 @@ export function AuditPage() {
             <Badge variant="brand" size="sm">
               Compliance Trail
             </Badge>
-            {isEditMode && (
-              <Badge variant="brand" size="sm">
-                Edit Mode
-              </Badge>
-            )}
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">

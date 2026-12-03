@@ -11,7 +11,6 @@ describe('UI Store - Theme Management', () => {
     useUIStore.setState({
       theme: 'system',
       resolvedTheme: 'light',
-      isEditMode: false,
       viewMode: 'grid',
       sidebarOpen: false,
       activeDrawer: null,

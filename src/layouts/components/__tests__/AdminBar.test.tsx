@@ -15,7 +15,6 @@ describe('AdminBar', () => {
       isLoading: false,
     });
     useUIStore.setState({
-      isEditMode: false,
       viewMode: 'grid',
       adminBarMinimized: false,
     });
@@ -54,7 +53,7 @@ describe('AdminBar', () => {
     expect(html).toBe('');
   });
 
-  it('renders for administrator with Super Admin badge and edit mode controls', () => {
+  it('renders for administrator with Super Admin badge and quick access links without mode controls', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -77,7 +76,8 @@ describe('AdminBar', () => {
     expect(html).toContain('Super Admin');
     expect(html).not.toContain('Jane Admin');
     expect(html).not.toContain('admin@veyroo.tech');
-    expect(html).toContain('Edit Mode:');
+    expect(html).not.toContain('Mode Controls');
+    expect(html).not.toContain('Edit Mode');
     expect(html).toContain('/dashboard');
     expect(html).toContain('/leads');
     expect(html).toContain('/applications');
@@ -108,30 +108,8 @@ describe('AdminBar', () => {
     expect(html).toContain('Staff Editor');
     expect(html).not.toContain('Editor One');
     expect(html).not.toContain('editor@veyroo.tech');
-  });
-
-  it('reflects active Edit Mode ON state', () => {
-    useAuthStore.setState({
-      isAuthenticated: true,
-      user: {
-        firstName: 'Jane',
-        lastName: 'Admin',
-        fullName: 'Jane Admin',
-        email: 'admin@veyroo.tech',
-        isAdmin: true,
-        permissions: [],
-        status: 'active',
-      },
-    });
-    useUIStore.setState({ isEditMode: true });
-
-    const html = renderToStaticMarkup(
-      <MemoryRouter>
-        <AdminBar />
-      </MemoryRouter>
-    );
-
-    expect(html).toContain('ON');
+    expect(html).not.toContain('Mode Controls');
+    expect(html).not.toContain('Edit Mode');
   });
 
   it('renders right-side sidebar layout classes on lg viewports', () => {
@@ -220,6 +198,7 @@ describe('AdminBar', () => {
 
     expect(html).toContain('hidden lg:block');
     expect(html).toContain('Admin Bar');
+    expect(html).not.toContain('Edit Mode');
     expect(html).toContain('top-20');
     expect(html).not.toContain('bottom-4');
     expect(html).not.toContain('<svg');

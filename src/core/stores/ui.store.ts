@@ -93,7 +93,6 @@ export function applyTheme(theme: ThemeMode): 'light' | 'dark' {
 export interface UIState {
   theme: ThemeMode;
   resolvedTheme: 'light' | 'dark';
-  isEditMode: boolean;
   viewMode: ViewMode;
   sidebarOpen: boolean;
   activeDrawer: string | null;
@@ -101,8 +100,6 @@ export interface UIState {
 
   setTheme: (theme: ThemeMode) => void;
   cycleTheme: () => void;
-  toggleEditMode: () => void;
-  setEditMode: (enabled: boolean) => void;
   setViewMode: (viewMode: ViewMode) => void;
   toggleViewMode: () => void;
   setSidebarOpen: (open: boolean) => void;
@@ -122,7 +119,6 @@ export const useUIStore = create<UIState>()(
       return {
         theme: 'system',
         resolvedTheme: typeof window !== 'undefined' ? resolveTheme('system') : 'light',
-        isEditMode: false,
         viewMode: 'grid',
         sidebarOpen: false,
         activeDrawer: null,
@@ -140,14 +136,6 @@ export const useUIStore = create<UIState>()(
           const resolved = applyTheme(next);
           set({ theme: next, resolvedTheme: resolved });
         },
-
-      toggleEditMode: () => {
-        set((state) => ({ isEditMode: !state.isEditMode }));
-      },
-
-      setEditMode: (isEditMode) => {
-        set({ isEditMode });
-      },
 
       setViewMode: (viewMode) => {
         set({ viewMode });
@@ -197,7 +185,6 @@ export const useUIStore = create<UIState>()(
       ),
       partialize: (state) => ({
         theme: state.theme,
-        isEditMode: state.isEditMode,
         viewMode: state.viewMode,
         adminBarMinimized: state.adminBarMinimized,
       }),

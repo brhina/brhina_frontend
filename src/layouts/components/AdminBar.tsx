@@ -33,7 +33,7 @@ const NAV_LINKS = [
 export function AdminBarCollapsedButton({ className }: { className?: string }) {
   const { user } = useAuthStore();
   const isElevated = useIsElevated();
-  const { isEditMode, adminBarMinimized, setAdminBarMinimized } = useUIStore();
+  const { adminBarMinimized, setAdminBarMinimized } = useUIStore();
 
   if (!isElevated || !user || !adminBarMinimized) {
     return null;
@@ -51,11 +51,6 @@ export function AdminBarCollapsedButton({ className }: { className?: string }) {
       aria-expanded={false}
     >
       <span>Admin Bar</span>
-      {isEditMode && (
-        <Badge variant="brand" size="sm" className="ml-0.5 text-[10px]">
-          Edit Mode
-        </Badge>
-      )}
     </button>
   );
 }
@@ -75,8 +70,6 @@ export function AdminBar({
   const { user } = useAuthStore();
   const isElevated = useIsElevated();
   const {
-    isEditMode,
-    toggleEditMode,
     adminBarMinimized,
     setAdminBarMinimized,
   } = useUIStore();
@@ -141,36 +134,7 @@ export function AdminBar({
           </div>
         </div>
 
-        {/* Section 2: Inline Edit Mode Control */}
-        <div className="flex flex-col items-stretch gap-2 border-b border-slate-200 pb-3 dark:border-slate-800/80 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-stretch lg:gap-3 lg:pb-4">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Mode Controls
-          </div>
-          <button
-            type="button"
-            onClick={toggleEditMode}
-            aria-pressed={isEditMode}
-            className={cn(
-              'flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-semibold transition-all w-full sm:w-auto lg:w-full lg:py-2 cursor-pointer',
-              isEditMode
-                ? 'bg-brand-500/15 text-brand-700 ring-1 ring-brand-500/40 shadow-inner dark:bg-brand-500/20 dark:text-brand-300 dark:ring-brand-500/50'
-                : 'border border-slate-200 bg-slate-100/80 text-slate-700 hover:bg-slate-200 hover:text-slate-900 dark:border-transparent dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white',
-            )}
-            title={isEditMode ? 'Exit inline edit mode' : 'Enable inline edit mode'}
-          >
-            {isEditMode ? (
-              <span>
-                Edit Mode: <strong className="text-brand-700 dark:text-brand-300">ON</strong>
-              </span>
-            ) : (
-              <span>
-                Edit Mode: <span className="text-slate-500 dark:text-slate-400">OFF</span>
-              </span>
-            )}
-          </button>
-        </div>
-
-        {/* Section 3: Quick Action Links (Stacked vertically, never side-by-side) */}
+        {/* Section 2: Quick Action Links (Stacked vertically, never side-by-side) */}
         <div className="flex flex-col items-stretch gap-1.5 w-full">
           <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Quick Access

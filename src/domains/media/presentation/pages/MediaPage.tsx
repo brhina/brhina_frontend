@@ -40,7 +40,7 @@ function formatBytes(bytes: number): string {
 
 export function MediaPage() {
   const { user, isAuthenticated } = useAuthStore();
-  const { isEditMode, viewMode, setViewMode } = useUIStore();
+  const { viewMode, setViewMode } = useUIStore();
 
   const [activeFolder, setActiveFolder] = useState<string>('all');
   const [search] = useState<string>('');
@@ -165,12 +165,6 @@ export function MediaPage() {
               <span>Manage</span>
             </button>
           </div>
-
-          {isEditMode && (
-            <Badge variant="warning" size="sm">
-              Edit Mode
-            </Badge>
-          )}
 
           {(canWrite || isAuthenticated) && (
             <Button

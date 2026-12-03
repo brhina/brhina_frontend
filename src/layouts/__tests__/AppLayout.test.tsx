@@ -67,7 +67,8 @@ describe('Layouts', () => {
       const html = renderWithProviders(<AppLayout />);
 
       expect(html).toContain('Super Admin');
-      expect(html).toContain('Edit Mode:');
+      expect(html).not.toContain('Mode Controls');
+      expect(html).not.toContain('Edit Mode');
       expect(html).toContain('Admin User');
       expect(html).toContain('lg:pr-64');
       expect(html).toContain('top-20');

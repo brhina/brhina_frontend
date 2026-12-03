@@ -91,8 +91,7 @@ const NAV_GROUPS: NavGroup[] = [
 export function Navigation({ className = '' }: NavigationProps) {
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuthStore();
-  const { sidebarOpen, setSidebarOpen, isEditMode, toggleEditMode } =
-    useUIStore();
+  const { sidebarOpen, setSidebarOpen } = useUIStore();
 
   const handleClose = () => {
     setSidebarOpen(false);
@@ -260,21 +259,6 @@ export function Navigation({ className = '' }: NavigationProps) {
                 <span>Sign Out</span>
               </button>
             </div>
-
-            {(user.isAdmin || (user.permissions && user.permissions.length > 0)) && (
-              <button
-                type="button"
-                onClick={toggleEditMode}
-                className={`mt-2 flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                  isEditMode
-                    ? 'bg-brand-500/20 text-brand-700 dark:text-brand-300'
-                    : 'bg-slate-200/50 text-slate-700 hover:bg-slate-200 dark:bg-slate-800/60 dark:text-slate-300'
-                }`}
-              >
-                <span>Edit Mode</span>
-                <span className="font-semibold">{isEditMode ? 'ON' : 'OFF'}</span>
-              </button>
-            )}
           </div>
         )}
 

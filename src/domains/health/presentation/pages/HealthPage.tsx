@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useAuthStore } from '@/core/auth/auth.store';
-import { useUIStore } from '@/core/stores/ui.store';
 import {
   useHealthStatus,
   useDetailedHealthStatus,
@@ -29,7 +28,6 @@ function formatUptime(seconds: number): string {
 
 export function HealthPage() {
   const { user } = useAuthStore();
-  const { isEditMode } = useUIStore();
 
   const [pollInterval, setPollInterval] = useState<number>(0); // 0 = off, 10000 = 10s, 30000 = 30s
 
@@ -74,11 +72,6 @@ export function HealthPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2">
           <HealthStatusBadge status={currentStatus} />
-          {isEditMode && (
-            <Badge variant="warning" size="sm">
-              Edit Mode
-            </Badge>
-          )}
           <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
             Active health telemetry &amp; heartbeat polling.
           </span>
