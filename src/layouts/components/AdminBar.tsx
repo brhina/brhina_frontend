@@ -1,11 +1,14 @@
 import { NavLink } from 'react-router';
 import { useAuthStore } from '@/core/auth/auth.store';
+import { useIsElevated } from '@/core/auth/useIsElevated';
 import { useUIStore } from '@/core/stores/ui.store';
 import { Badge } from '@/shared/ui/badge';
 import { cn } from '@/shared/utils/cn';
 
 export interface AdminBarProps {
   className?: string;
+  /** Whether to render the standalone fixed trigger pill when minimized. */
+  showMinimizedTrigger?: boolean;
 }
 
 const NAV_LINKS = [
@@ -18,9 +21,44 @@ const NAV_LINKS = [
   { to: '/analytics', label: 'Analytics', title: 'Performance Analytics' },
   { to: '/audit', label: 'Audit', title: 'Security Audit Log' },
   { to: '/health', label: 'Health', title: 'System Health & Services' },
+  { to: '/assistant/knowledge', label: 'AI Knowledge', title: 'RAG Knowledge Base & Metrics' },
   { to: '/users', label: 'Users', title: 'Manage Team & Permissions' },
   { to: '/settings', label: 'Settings', title: 'System Settings' },
 ];
+
+/**
+ * Floating trigger pill that expands the minimized Administrative Control Bar.
+ * Hidden below lg viewports where mobile navigation exposes admin controls.
+ */
+export function AdminBarCollapsedButton({ className }: { className?: string }) {
+  const { user } = useAuthStore();
+  const isElevated = useIsElevated();
+  const { isEditMode, adminBarMinimized, setAdminBarMinimized } = useUIStore();
+
+  if (!isElevated || !user || !adminBarMinimized) {
+    return null;
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => setAdminBarMinimized(false)}
+      className={cn(
+        'pointer-events-auto hidden lg:inline-flex h-9 items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-4 text-xs font-semibold text-slate-800 shadow-lg shadow-slate-900/10 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-slate-50 hover:border-slate-300 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700/90 dark:bg-slate-900/95 dark:text-slate-100 dark:shadow-black/40 dark:hover:bg-slate-800 dark:hover:border-slate-600 cursor-pointer',
+        className,
+      )}
+      title="Expand Administrative Control Bar"
+      aria-expanded={false}
+    >
+      <span>Admin Bar</span>
+      {isEditMode && (
+        <Badge variant="brand" size="sm" className="ml-0.5 text-[10px]">
+          Edit Mode
+        </Badge>
+      )}
+    </button>
+  );
+}
 
 /**
  * Administrative Control Toolbar & Sidebar.
@@ -30,8 +68,12 @@ const NAV_LINKS = [
  * - On desktop (lg+): Renders as a dedicated right-side sidebar.
  * All icons beside and within buttons have been removed for a clean, typographic interface.
  */
-export function AdminBar({ className = '' }: AdminBarProps) {
-  const { user, isAuthenticated } = useAuthStore();
+export function AdminBar({
+  className = '',
+  showMinimizedTrigger = true,
+}: AdminBarProps) {
+  const { user } = useAuthStore();
+  const isElevated = useIsElevated();
   const {
     isEditMode,
     toggleEditMode,
@@ -42,13 +84,7 @@ export function AdminBar({ className = '' }: AdminBarProps) {
   const isMinimized = Boolean(adminBarMinimized);
   const setIsMinimized = (minimized: boolean) => setAdminBarMinimized(minimized);
 
-  // Mounts strictly for staff with administrative capabilities
-  const isElevated =
-    isAuthenticated &&
-    user &&
-    (user.isAdmin || (Array.isArray(user.permissions) && user.permissions.length > 0));
-
-  if (!isElevated) {
+  if (!isElevated || !user) {
     return null;
   }
 
@@ -56,29 +92,16 @@ export function AdminBar({ className = '' }: AdminBarProps) {
 
   // Minimized floating trigger pill (hidden on mobile, visible on lg+)
   if (isMinimized) {
+    if (!showMinimizedTrigger) {
+      return null;
+    }
+
     return (
       <aside
         aria-label="Administrative controls collapsed"
-        className="hidden lg:block fixed top-20 right-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+        className="hidden lg:block fixed top-20 right-4 z-30 animate-in fade-in slide-in-from-top-2 duration-200"
       >
-        <button
-          type="button"
-          onClick={() => setIsMinimized(false)}
-          className="flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-4 py-2 text-xs font-semibold text-slate-800 shadow-xl shadow-slate-200/50 backdrop-blur-md transition-all hover:bg-slate-50 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-100 dark:shadow-2xl dark:hover:bg-slate-850 dark:hover:border-slate-700 cursor-pointer"
-          title="Expand Administrative Control Bar"
-          aria-expanded={false}
-        >
-          <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
-          </span>
-          <span>Admin Bar</span>
-          {isEditMode && (
-            <Badge variant="brand" size="sm" className="ml-1 text-[10px]">
-              Edit Mode
-            </Badge>
-          )}
-        </button>
+        <AdminBarCollapsedButton />
       </aside>
     );
   }

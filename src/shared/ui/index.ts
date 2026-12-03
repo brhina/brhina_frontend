@@ -7,6 +7,7 @@ export * from './card';
 export * from './checkbox';
 export * from './drawer';
 export * from './dropdown';
+export * from './form';
 export * from './input';
 export * from './modal';
 export * from './pagination';

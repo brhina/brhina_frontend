@@ -1,13 +1,14 @@
 import { Outlet } from 'react-router';
-import { useAuthStore } from '@/core/auth/auth.store';
+import { useIsElevated } from '@/core/auth/useIsElevated';
 import { useUIStore } from '@/core/stores/ui.store';
-import { AdminBar } from './components/AdminBar';
+import { AdminBar, AdminBarCollapsedButton } from './components/AdminBar';
 import { Header } from './components/Header';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
 import { BreadcrumbTrail } from './components/BreadcrumbTrail';
 import { ToastContainer } from '@/shared/ui/toast';
 import { CookieConsentBanner } from '@/domains/legal/presentation/components/CookieConsentBanner';
+import { AssistantWidget } from '@/domains/assistant';
 import { cn } from '@/shared/utils/cn';
 
 export interface AppLayoutProps {
@@ -23,13 +24,8 @@ export interface AppLayoutProps {
  * The content area below the navbar is offset via lg:pr-64 to clear the sidebar.
  */
 export function AppLayout({ className = '' }: AppLayoutProps) {
-  const { user, isAuthenticated } = useAuthStore();
+  const isElevated = useIsElevated();
   const { adminBarMinimized } = useUIStore();
-
-  const isElevated =
-    isAuthenticated &&
-    user &&
-    (user.isAdmin || (Array.isArray(user.permissions) && user.permissions.length > 0));
 
   const hasRightAdminSidebar = isElevated && !adminBarMinimized;
 
@@ -44,7 +40,18 @@ export function AppLayout({ className = '' }: AppLayoutProps) {
       <Header />
 
       {/* Dynamic Administrative Control Bar (mounts under navbar) */}
-      <AdminBar />
+      <AdminBar showMinimizedTrigger={false} />
+
+      {/* Top-Right Floating Triggers (Veyroo AI launcher alongside minimized Admin Bar) */}
+      <div
+        className={cn(
+          'pointer-events-none fixed top-20 z-30 flex items-center gap-2 right-4',
+          hasRightAdminSidebar ? 'lg:right-72' : 'lg:right-6',
+        )}
+      >
+        <AssistantWidget mode="launcher" />
+        <AdminBarCollapsedButton />
+      </div>
 
       {/* Page Content Shell below navbar (offset on lg when AdminBar sidebar is active) */}
       <div
@@ -70,6 +77,9 @@ export function AppLayout({ className = '' }: AppLayoutProps) {
 
       {/* Cookie Consent & Privacy Preferences Banner */}
       <CookieConsentBanner />
+
+      {/* Veyroo AI Assistant Docked Chat Dialog */}
+      <AssistantWidget mode="dialog" />
 
       {/* Global Toast Notifications Container */}
       <ToastContainer />

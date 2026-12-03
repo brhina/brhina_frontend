@@ -223,6 +223,8 @@ describe('AdminBar', () => {
     expect(html).toContain('top-20');
     expect(html).not.toContain('bottom-4');
     expect(html).not.toContain('<svg');
+    expect(html).not.toContain('animate-ping');
+    expect(html).not.toContain('h-2 w-2 rounded-full');
   });
 
   it('renders Quick Access links stacked vertically and not side-by-side', () => {

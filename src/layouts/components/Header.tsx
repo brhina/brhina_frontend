@@ -6,6 +6,7 @@ import {
   Bell,
 } from 'lucide-react';
 import { useAuthStore } from '@/core/auth/auth.store';
+import { useIsElevated } from '@/core/auth/useIsElevated';
 import { useUIStore } from '@/core/stores/ui.store';
 import { Avatar } from '@/shared/ui/avatar';
 import { Dropdown, type DropdownItem } from '@/shared/ui/dropdown';
@@ -54,14 +55,9 @@ const ADMIN_BAR_PATHS = new Set([
 export function Header({ className = '' }: HeaderProps) {
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuthStore();
+  const isElevated = useIsElevated();
   const { toggleSidebar } = useUIStore();
   const { company } = useCompanySettings();
-
-  const isElevated = Boolean(
-    isAuthenticated &&
-      user &&
-      (user.isAdmin || (Array.isArray(user.permissions) && user.permissions.length > 0)),
-  );
 
   // If a route is in the Admin Bar, it should not appear in the header navigation for admins
   const visibleNavItems = isElevated

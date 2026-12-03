@@ -70,9 +70,12 @@ describe('Layouts', () => {
       expect(html).toContain('Edit Mode:');
       expect(html).toContain('Admin User');
       expect(html).toContain('lg:pr-64');
+      expect(html).toContain('top-20');
+      expect(html).toContain('Ask Veyroo');
+      expect(html).toContain('lg:right-72');
     });
 
-    it('omits lg:pr-64 right offset when AdminBar is minimized', () => {
+    it('omits lg:pr-64 right offset and docks Ask Veyroo alongside Admin Bar at top-20 when AdminBar is minimized', () => {
       useAuthStore.setState({
         isAuthenticated: true,
         user: {
@@ -90,6 +93,11 @@ describe('Layouts', () => {
       const html = renderWithProviders(<AppLayout />);
 
       expect(html).not.toContain('lg:pr-64');
+      expect(html).toContain('top-20');
+      expect(html).not.toContain('bottom-5');
+      expect(html).toContain('Ask Veyroo');
+      expect(html).toContain('Admin Bar');
+      expect(html).toContain('lg:right-6');
     });
 
     it('renders navbar at full width without right offset, while content shell receives offset', () => {
