@@ -397,15 +397,14 @@ export function TestimonialsPage() {
         isOpen={isSubmitModalOpen}
         onClose={() => setIsSubmitModalOpen(false)}
         title="Submit Your Client Review"
+        size="xl"
       >
-        <div className="p-6">
-          <TestimonialForm
-            onSubmit={handlePublicSubmit}
-            onCancel={() => setIsSubmitModalOpen(false)}
-            isLoading={submitMutation.isPending}
-            isAdminMode={false}
-          />
-        </div>
+        <TestimonialForm
+          onSubmit={handlePublicSubmit}
+          onCancel={() => setIsSubmitModalOpen(false)}
+          isLoading={submitMutation.isPending}
+          isAdminMode={false}
+        />
       </Modal>
 
       {/* Staff Edit Drawer */}
@@ -413,17 +412,15 @@ export function TestimonialsPage() {
         isOpen={isEditDrawerOpen}
         onClose={() => setIsEditDrawerOpen(false)}
         title={`Edit Review: ${editingTestimonial?.author || 'Testimonial'}`}
-        size="md"
+        size="xl"
       >
-        <div className="p-6">
-          <TestimonialForm
-            initialData={editingTestimonial}
-            onSubmit={handleAdminSubmit}
-            onCancel={() => setIsEditDrawerOpen(false)}
-            isLoading={updateMutation.isPending}
-            isAdminMode={true}
-          />
-        </div>
+        <TestimonialForm
+          initialData={editingTestimonial}
+          onSubmit={handleAdminSubmit}
+          onCancel={() => setIsEditDrawerOpen(false)}
+          isLoading={updateMutation.isPending}
+          isAdminMode={true}
+        />
       </Drawer>
 
       {/* Delete Confirmation Modal */}
@@ -432,7 +429,7 @@ export function TestimonialsPage() {
         onClose={() => setTestimonialToDelete(null)}
         title="Delete Testimonial"
       >
-        <div className="p-6 space-y-4">
+        <div className="space-y-4">
           <p className="text-sm text-slate-600 dark:text-slate-300">
             Are you sure you want to permanently delete the review by{' '}
             <strong className="text-slate-900 dark:text-white">

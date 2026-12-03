@@ -7,6 +7,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { Select } from '@/shared/ui/select';
 import { Button } from '@/shared/ui/button';
 import { Checkbox } from '@/shared/ui/checkbox';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 import { MediaImageUpload } from '@/domains/media/presentation/components/MediaImageUpload';
 import { MediaFolder } from '@/domains/media/domain/enums/media-folder.enum';
 
@@ -79,91 +80,67 @@ export function SolutionForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <Form onSubmit={handleSubmit} noValidate>
       {/* Basic info */}
-      <div className="space-y-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Solution Blueprint Name <span className="text-red-500">*</span>
-          </label>
+      <FormSection>
+        <Input
+          label="Solution Blueprint Name"
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="e.g. Distributed Real-Time Financial Ledger"
+          error={errors.name}
+        />
+
+        <FormGrid>
           <Input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Distributed Real-Time Financial Ledger"
-            required
+            label="Custom Slug (optional)"
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            placeholder="e.g. financial-ledger-solution"
           />
-          {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Custom Slug (optional)
-            </label>
-            <Input
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder="e.g. financial-ledger-solution"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Target Industries (comma separated)
-            </label>
-            <Input
-              value={industriesStr}
-              onChange={(e) => setIndustriesStr(e.target.value)}
-              placeholder="Fintech, Banking, Enterprise"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Tagline <span className="text-red-500">*</span>
-          </label>
           <Input
-            value={tagline}
-            onChange={(e) => setTagline(e.target.value)}
-            placeholder="Ultra-low latency, double-entry immutable transaction system"
-            required
+            label="Target Industries (comma separated)"
+            value={industriesStr}
+            onChange={(e) => setIndustriesStr(e.target.value)}
+            placeholder="Fintech, Banking, Enterprise"
           />
-          {errors.tagline && <p className="text-xs text-red-500 mt-1">{errors.tagline}</p>}
-        </div>
+        </FormGrid>
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Solution Overview &amp; Architecture Description <span className="text-red-500">*</span>
-          </label>
-          <Textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Detailed architectural breakdown, business challenges solved, and technical specifications..."
-            rows={4}
-            required
-          />
-          {errors.description && (
-            <p className="text-xs text-red-500 mt-1">{errors.description}</p>
-          )}
-        </div>
-      </div>
+        <Input
+          label="Tagline"
+          required
+          value={tagline}
+          onChange={(e) => setTagline(e.target.value)}
+          placeholder="Ultra-low latency, double-entry immutable transaction system"
+          error={errors.tagline}
+        />
+
+        <Textarea
+          label="Solution Overview & Architecture Description"
+          required
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="Detailed architectural breakdown, business challenges solved, and technical specifications..."
+          rows={4}
+          error={errors.description}
+        />
+      </FormSection>
 
       {/* Features & Architecture Elements */}
-      <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-          Architectural Features &amp; Components (one per line)
-        </label>
+      <FormSection variant="surface">
         <Textarea
+          label="Architectural Features & Components (one per line)"
           value={featuresStr}
           onChange={(e) => setFeaturesStr(e.target.value)}
           placeholder="Zero Data Loss Raft Consensus&#10;Sub-millisecond Transaction Ingestion&#10;Automated Regulatory Audit Trail"
           rows={4}
         />
-      </div>
+      </FormSection>
 
       {/* Visual & Status */}
-      <div className="space-y-4">
+      <FormSection>
         <MediaImageUpload
           value={coverImage}
           onChange={setCoverImage}
@@ -173,42 +150,42 @@ export function SolutionForm({
           aspectRatio="video"
         />
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Lifecycle Status
-          </label>
-          <Select
-            value={status}
-            onChange={(e) => setStatus(e.target.value as SolutionStatus)}
-            options={[
-              { value: SolutionStatus.ACTIVE, label: 'Active (Showcased)' },
-              { value: SolutionStatus.DRAFT, label: 'Draft' },
-              { value: SolutionStatus.INACTIVE, label: 'Inactive' },
-              { value: SolutionStatus.ARCHIVED, label: 'Archived' },
-            ]}
-          />
-        </div>
-      </div>
+        <FormSection variant="surface">
+          <FormGrid className="items-center">
+            <Select
+              label="Lifecycle Status"
+              value={status}
+              onChange={(e) => setStatus(e.target.value as SolutionStatus)}
+              options={[
+                { value: SolutionStatus.ACTIVE, label: 'Active (Showcased)' },
+                { value: SolutionStatus.DRAFT, label: 'Draft' },
+                { value: SolutionStatus.INACTIVE, label: 'Inactive' },
+                { value: SolutionStatus.ARCHIVED, label: 'Archived' },
+              ]}
+            />
 
-      <div className="pt-2">
-        <Checkbox
-          id="isFeaturedSolution"
-          checked={isFeatured}
-          onChange={(e) => setIsFeatured(e.target.checked)}
-          label="Feature in Solutions Spotlight"
-        />
-      </div>
+            <div className="@md:pt-6">
+              <Checkbox
+                id="isFeaturedSolution"
+                checked={isFeatured}
+                onChange={(e) => setIsFeatured(e.target.checked)}
+                label="Feature in Solutions Spotlight"
+              />
+            </div>
+          </FormGrid>
+        </FormSection>
+      </FormSection>
 
       {/* Action Buttons */}
-      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
           Cancel
         </Button>
         <Button type="submit" variant="primary" isLoading={isLoading}>
           {initialData ? 'Save Solution Changes' : 'Create Solution Blueprint'}
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 }
 

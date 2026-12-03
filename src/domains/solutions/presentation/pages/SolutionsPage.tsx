@@ -292,7 +292,7 @@ export function SolutionsPage() {
             ? `Editing "${editingSolution.name}"`
             : 'Configure architectural specifications, features, and targeted industries.'
         }
-        size="lg"
+        size="xl"
       >
         <SolutionForm
           initialData={editingSolution}

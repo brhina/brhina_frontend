@@ -227,7 +227,7 @@ export function SolutionDetailPage() {
         onClose={() => setIsEditDrawerOpen(false)}
         title="Edit Solution Blueprint"
         description={`Updating "${solution.name}"`}
-        size="lg"
+        size="xl"
       >
         <SolutionForm
           initialData={solution}

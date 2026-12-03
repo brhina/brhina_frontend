@@ -335,7 +335,7 @@ export function ServicesPage() {
             ? `Editing "${editingService.name}"`
             : 'Configure deliverable specs, pricing model, and capabilities.'
         }
-        size="lg"
+        size="xl"
       >
         <ServiceForm
           initialData={editingService}

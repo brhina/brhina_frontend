@@ -10,6 +10,7 @@ import { Input } from '@/shared/ui/input';
 import { Select } from '@/shared/ui/select';
 import { Checkbox } from '@/shared/ui/checkbox';
 import { Button } from '@/shared/ui/button';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 import { MediaImageUpload } from '@/domains/media/presentation/components/MediaImageUpload';
 import { MediaFolder } from '@/domains/media/domain/enums/media-folder.enum';
 
@@ -134,25 +135,19 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
+    <Form onSubmit={handleSubmit(onSubmit)} noValidate>
       {/* Basic Profile Details */}
-      <div className="space-y-4">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-          Account Information
-        </h4>
+      <FormSection title="Account Information">
+        <MediaImageUpload
+          value={avatar}
+          onChange={(url) => setValue('avatar', url, { shouldDirty: true })}
+          folder={MediaFolder.TEAM}
+          label="Profile Avatar"
+          description="Upload or choose a team portrait photo (square aspect recommended)"
+          aspectRatio="square"
+        />
 
-        <div>
-          <MediaImageUpload
-            value={avatar}
-            onChange={(url) => setValue('avatar', url, { shouldDirty: true })}
-            folder={MediaFolder.TEAM}
-            label="Profile Avatar"
-            description="Upload or choose a team portrait photo (square aspect recommended)"
-            aspectRatio="square"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <FormGrid>
           <Input
             label="First Name"
             required
@@ -167,9 +162,6 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
             error={errors.lastName?.message}
             {...register('lastName')}
           />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
             label="Email Address"
             type="email"
@@ -185,7 +177,7 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
             error={errors.phone?.message}
             {...register('phone')}
           />
-        </div>
+        </FormGrid>
 
         <Input
           label={isEditing ? 'New Password' : 'Initial Password'}
@@ -196,20 +188,14 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
           {...register('password')}
           leftIcon={<KeyRound className="h-4 w-4 text-slate-400" />}
         />
-      </div>
+      </FormSection>
 
       {/* Role & Status */}
-      <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-          Governance & Permissions
-        </h4>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Account Status
-            </label>
+      <FormSection title="Governance & Permissions">
+        <FormSection variant="surface">
+          <FormGrid className="items-center">
             <Select
+              label="Account Status"
               options={[
                 { value: 'active', label: 'Active (Permitted)' },
                 { value: 'inactive', label: 'Inactive' },
@@ -220,16 +206,16 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
                 setValue('status', e.target.value as 'active' | 'inactive' | 'suspended')
               }
             />
-          </div>
 
-          <div className="pt-5">
-            <Checkbox
-              label="Super Administrator (Bypass all checks)"
-              checked={isAdmin}
-              onChange={(e) => setValue('isAdmin', e.target.checked)}
-            />
-          </div>
-        </div>
+            <div className="@md:pt-6">
+              <Checkbox
+                label="Super Administrator (Bypass all checks)"
+                checked={isAdmin}
+                onChange={(e) => setValue('isAdmin', e.target.checked)}
+              />
+            </div>
+          </FormGrid>
+        </FormSection>
 
         {isAdmin ? (
           <div className="rounded-xl border border-brand-500/20 bg-brand-50/50 p-4 dark:border-brand-500/30 dark:bg-brand-950/20 text-xs text-brand-800 dark:text-brand-300 flex items-center gap-3">
@@ -258,13 +244,13 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
                       <button
                         type="button"
                         onClick={() => handleSelectAllGroup(perms, !allInGroup)}
-                        className="text-[11px] font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400"
+                        className="text-[11px] font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 cursor-pointer"
                       >
                         {allInGroup ? 'Clear Group' : 'Select All'}
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 @md:grid-cols-2 gap-2">
                       {perms.map((perm) => (
                         <Checkbox
                           key={perm}
@@ -280,18 +266,18 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
             </div>
           </div>
         )}
-      </div>
+      </FormSection>
 
       {/* Action Footer */}
-      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel} disabled={isPending}>
           Cancel
         </Button>
         <Button type="submit" variant="primary" isLoading={isPending}>
           <span>{isEditing ? 'Save Changes' : 'Create User'}</span>
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 }
 

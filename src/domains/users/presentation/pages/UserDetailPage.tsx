@@ -177,7 +177,7 @@ export function UserDetailPage() {
       <Drawer
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
-        size="lg"
+        size="xl"
         title="Configure User Account"
         description={`Modify capabilities and credentials for ${user.fullName}`}
       >

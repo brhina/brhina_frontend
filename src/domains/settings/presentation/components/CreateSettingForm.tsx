@@ -6,6 +6,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { Select } from '@/shared/ui/select';
 import { Checkbox } from '@/shared/ui/checkbox';
 import { Button } from '@/shared/ui/button';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 
 export interface CreateSettingFormProps {
   initialGroup?: string;
@@ -107,75 +108,57 @@ export function CreateSettingForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <Form onSubmit={handleSubmit} noValidate>
       {/* Classification Group & Type */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Setting Group <span className="text-red-500">*</span>
-          </label>
-          <Select
-            value={group}
-            onChange={(e) => handleGroupChange(e.target.value)}
-            options={GROUP_OPTIONS}
-          />
-        </div>
+      <FormGrid>
+        <Select
+          label="Setting Group"
+          required
+          value={group}
+          onChange={(e) => handleGroupChange(e.target.value)}
+          options={GROUP_OPTIONS}
+        />
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Data Type <span className="text-red-500">*</span>
-          </label>
-          <Select
-            value={type}
-            onChange={(e) => setType(e.target.value as SettingType)}
-            options={TYPE_OPTIONS}
-          />
-        </div>
-      </div>
+        <Select
+          label="Data Type"
+          required
+          value={type}
+          onChange={(e) => setType(e.target.value as SettingType)}
+          options={TYPE_OPTIONS}
+        />
+      </FormGrid>
 
       {/* Key & Label */}
       <div className="space-y-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Setting Key (dot-notated) <span className="text-red-500">*</span>
-          </label>
-          <Input
-            value={key}
-            onChange={(e) => {
-              setKey(e.target.value);
-              if (errors.key) setErrors((prev) => ({ ...prev, key: '' }));
-            }}
-            placeholder="e.g. company.registrationNumber"
-            className="font-mono text-xs"
-            error={errors.key}
-            helperText="Unique machine identifier used by APIs and application code."
-            required
-          />
-        </div>
+        <Input
+          label="Setting Key (dot-notated)"
+          required
+          value={key}
+          onChange={(e) => {
+            setKey(e.target.value);
+            if (errors.key) setErrors((prev) => ({ ...prev, key: '' }));
+          }}
+          placeholder="e.g. company.registrationNumber"
+          className="font-mono text-xs"
+          error={errors.key}
+          helperText="Unique machine identifier used by APIs and application code."
+        />
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Display Label <span className="text-red-500">*</span>
-          </label>
-          <Input
-            value={label}
-            onChange={(e) => {
-              setLabel(e.target.value);
-              if (errors.label) setErrors((prev) => ({ ...prev, label: '' }));
-            }}
-            placeholder="e.g. VAT Registration Number"
-            error={errors.label}
-            required
-          />
-        </div>
+        <Input
+          label="Display Label"
+          required
+          value={label}
+          onChange={(e) => {
+            setLabel(e.target.value);
+            if (errors.label) setErrors((prev) => ({ ...prev, label: '' }));
+          }}
+          placeholder="e.g. VAT Registration Number"
+          error={errors.label}
+        />
       </div>
 
       {/* Dynamic Initial Value Input */}
-      <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-900/50 space-y-3">
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-          Initial Value
-        </label>
-
+      <FormSection variant="surface" title="Initial Value">
         {type === SettingType.BOOLEAN && (
           <div className="pt-1">
             <Checkbox
@@ -232,23 +215,19 @@ export function CreateSettingForm({
             placeholder="Enter configuration text value..."
           />
         )}
-      </div>
+      </FormSection>
 
       {/* Description & Public Exposure Toggle */}
       <div className="space-y-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Description &amp; Operational Notes (optional)
-          </label>
-          <Textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Explain where this setting is utilized and what behavior it alters..."
-            rows={2}
-          />
-        </div>
+        <Textarea
+          label="Description & Operational Notes (optional)"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="Explain where this setting is utilized and what behavior it alters..."
+          rows={2}
+        />
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
+        <FormSection variant="surface">
           <Checkbox
             id="create-is-public"
             checked={isPublic}
@@ -256,19 +235,19 @@ export function CreateSettingForm({
             label="Expose via Public API (/settings/public)"
             description="When checked, client applications can retrieve this key-value pair without administrative authorization."
           />
-        </div>
+        </FormSection>
       </div>
 
       {/* Action Buttons */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
           Cancel
         </Button>
         <Button type="submit" variant="primary" isLoading={isLoading}>
           Create Configuration
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 }
 

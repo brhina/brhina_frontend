@@ -9,6 +9,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { Select } from '@/shared/ui/select';
 import { Button } from '@/shared/ui/button';
 import { Checkbox } from '@/shared/ui/checkbox';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 import { MediaImageUpload } from '@/domains/media/presentation/components/MediaImageUpload';
 import { MediaFolder } from '@/domains/media/domain/enums/media-folder.enum';
 
@@ -111,178 +112,127 @@ export function ServiceForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <Form onSubmit={handleSubmit} noValidate>
       {/* Basic Info */}
-      <div className="space-y-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Service Name <span className="text-red-500">*</span>
-          </label>
+      <FormSection>
+        <Input
+          label="Service Name"
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="e.g. Enterprise Cloud Migration & Architecture"
+          error={errors.name}
+        />
+
+        <FormGrid>
+          <Select
+            label="Category"
+            required
+            value={category}
+            onChange={(e) => setCategory(e.target.value as ServiceCategory)}
+            options={[
+              { value: ServiceCategory.CUSTOM_SOFTWARE, label: 'Custom Software' },
+              { value: ServiceCategory.SAAS, label: 'SaaS Engineering' },
+              { value: ServiceCategory.WEB_APP, label: 'Web Applications' },
+              { value: ServiceCategory.MOBILE, label: 'Mobile Engineering' },
+              { value: ServiceCategory.AI, label: 'AI & Machine Learning' },
+              { value: ServiceCategory.CLOUD, label: 'Cloud & Infrastructure' },
+              { value: ServiceCategory.DESIGN, label: 'UI/UX Design' },
+              { value: ServiceCategory.CONSULTING, label: 'Technical Consulting' },
+              { value: ServiceCategory.MAINTENANCE, label: 'Maintenance & SRE' },
+              { value: ServiceCategory.TRAINING, label: 'Trainings & Corporate Workshops' },
+            ]}
+          />
+
           <Input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Enterprise Cloud Migration & Architecture"
-            required
+            label="Custom Slug (optional)"
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            placeholder="e.g. enterprise-cloud-migration"
           />
-          {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
-        </div>
+        </FormGrid>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Category <span className="text-red-500">*</span>
-            </label>
-            <Select
-              value={category}
-              onChange={(e) => setCategory(e.target.value as ServiceCategory)}
-              options={[
-                { value: ServiceCategory.CUSTOM_SOFTWARE, label: 'Custom Software' },
-                { value: ServiceCategory.SAAS, label: 'SaaS Engineering' },
-                { value: ServiceCategory.WEB_APP, label: 'Web Applications' },
-                { value: ServiceCategory.MOBILE, label: 'Mobile Engineering' },
-                { value: ServiceCategory.AI, label: 'AI & Machine Learning' },
-                { value: ServiceCategory.CLOUD, label: 'Cloud & Infrastructure' },
-                { value: ServiceCategory.DESIGN, label: 'UI/UX Design' },
-                { value: ServiceCategory.CONSULTING, label: 'Technical Consulting' },
-                { value: ServiceCategory.MAINTENANCE, label: 'Maintenance & SRE' },
-                { value: ServiceCategory.TRAINING, label: 'Trainings & Corporate Workshops' },
-              ]}
-            />
-          </div>
+        <Input
+          label="Tagline"
+          required
+          value={tagline}
+          onChange={(e) => setTagline(e.target.value)}
+          placeholder="High-velocity cloud migrations with zero downtime guarantees"
+          error={errors.tagline}
+        />
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Custom Slug (optional)
-            </label>
-            <Input
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder="e.g. enterprise-cloud-migration"
-            />
-          </div>
-        </div>
+        <Textarea
+          label="Short Description"
+          required
+          value={shortDescription}
+          onChange={(e) => setShortDescription(e.target.value)}
+          placeholder="Concise 1-2 sentence overview shown in cards and summaries..."
+          rows={2}
+          error={errors.shortDescription}
+        />
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Tagline <span className="text-red-500">*</span>
-          </label>
-          <Input
-            value={tagline}
-            onChange={(e) => setTagline(e.target.value)}
-            placeholder="High-velocity cloud migrations with zero downtime guarantees"
-            required
-          />
-          {errors.tagline && <p className="text-xs text-red-500 mt-1">{errors.tagline}</p>}
-        </div>
+        <Textarea
+          label="Full Detailed Description"
+          required
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="Comprehensive description of engineering capabilities, approach, and methodologies..."
+          rows={4}
+          error={errors.description}
+        />
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Short Description <span className="text-red-500">*</span>
-          </label>
-          <Textarea
-            value={shortDescription}
-            onChange={(e) => setShortDescription(e.target.value)}
-            placeholder="Concise 1-2 sentence overview shown in cards and summaries..."
-            rows={2}
-            required
-          />
-          {errors.shortDescription && (
-            <p className="text-xs text-red-500 mt-1">{errors.shortDescription}</p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Full Detailed Description <span className="text-red-500">*</span>
-          </label>
-          <Textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Comprehensive description of engineering capabilities, approach, and methodologies..."
-            rows={4}
-            required
-          />
-          {errors.description && (
-            <p className="text-xs text-red-500 mt-1">{errors.description}</p>
-          )}
-        </div>
-
-        <div>
-          <MediaImageUpload
-            value={coverImage}
-            onChange={setCoverImage}
-            folder={MediaFolder.PORTFOLIO}
-            label="Service Offering Cover Image"
-            description="Visual graphic or banner representing this engineering service (16:9 recommended)"
-            aspectRatio="video"
-          />
-        </div>
-      </div>
+        <MediaImageUpload
+          value={coverImage}
+          onChange={setCoverImage}
+          folder={MediaFolder.PORTFOLIO}
+          label="Service Offering Cover Image"
+          description="Visual graphic or banner representing this engineering service (16:9 recommended)"
+          aspectRatio="video"
+        />
+      </FormSection>
 
       {/* Scope: Features & Deliverables */}
-      <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-          Scope &amp; Deliverables
-        </h4>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Key Features (one per line)
-            </label>
-            <Textarea
-              value={featuresStr}
-              onChange={(e) => setFeaturesStr(e.target.value)}
-              placeholder="Microservices Deconstruction&#10;Kubernetes Deployment&#10;Zero Downtime Cutover"
-              rows={4}
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Deliverables (one per line)
-            </label>
-            <Textarea
-              value={deliverablesStr}
-              onChange={(e) => setDeliverablesStr(e.target.value)}
-              placeholder="Production Infrastructure Code&#10;Architecture Blueprint&#10;Runbooks &amp; Observability Dashboards"
-              rows={4}
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Technologies &amp; Tools (comma separated)
-          </label>
-          <Input
-            value={technologiesStr}
-            onChange={(e) => setTechnologiesStr(e.target.value)}
-            placeholder="AWS, Terraform, Docker, Kubernetes, Prometheus"
+      <FormSection variant="surface" title="Scope & Deliverables">
+        <FormGrid>
+          <Textarea
+            label="Key Features (one per line)"
+            value={featuresStr}
+            onChange={(e) => setFeaturesStr(e.target.value)}
+            placeholder="Microservices Deconstruction&#10;Kubernetes Deployment&#10;Zero Downtime Cutover"
+            rows={4}
           />
-        </div>
-      </div>
+
+          <Textarea
+            label="Deliverables (one per line)"
+            value={deliverablesStr}
+            onChange={(e) => setDeliverablesStr(e.target.value)}
+            placeholder="Production Infrastructure Code&#10;Architecture Blueprint&#10;Runbooks &amp; Observability Dashboards"
+            rows={4}
+          />
+        </FormGrid>
+
+        <Input
+          label="Technologies & Tools (comma separated)"
+          value={technologiesStr}
+          onChange={(e) => setTechnologiesStr(e.target.value)}
+          placeholder="AWS, Terraform, Docker, Kubernetes, Prometheus"
+        />
+      </FormSection>
 
       {/* Commercials & Pricing */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Starting Price ($)
-          </label>
+      <FormSection title="Commercials & Pricing">
+        <FormGrid>
           <Input
+            label="Starting Price ($)"
             type="number"
             value={startingPrice}
             onChange={(e) => setStartingPrice(e.target.value)}
             placeholder="5000"
             min={0}
           />
-        </div>
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Pricing Model
-          </label>
           <Select
+            label="Pricing Model"
             value={pricingModel}
             onChange={(e) => setPricingModel(e.target.value as PricingModel)}
             options={[
@@ -292,27 +242,22 @@ export function ServiceForm({
               { value: PricingModel.CUSTOM, label: 'Custom Quote' },
             ]}
           />
-        </div>
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Estimated Timeline
-          </label>
           <Input
+            label="Estimated Timeline"
+            wrapperClassName="@md:col-span-2"
             value={estimatedTimeline}
             onChange={(e) => setEstimatedTimeline(e.target.value)}
             placeholder="e.g. 4-8 weeks"
           />
-        </div>
-      </div>
+        </FormGrid>
+      </FormSection>
 
       {/* Lifecycle & Status */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-slate-50/60 p-4 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Service Status
-          </label>
+      <FormSection variant="surface">
+        <FormGrid className="items-center">
           <Select
+            label="Service Status"
             value={status}
             onChange={(e) => setStatus(e.target.value as ServiceItemStatus)}
             options={[
@@ -322,28 +267,28 @@ export function ServiceForm({
               { value: ServiceItemStatus.ARCHIVED, label: 'Archived' },
             ]}
           />
-        </div>
 
-        <div className="pt-4">
-          <Checkbox
-            id="isFeaturedService"
-            checked={isFeatured}
-            onChange={(e) => setIsFeatured(e.target.checked)}
-            label="Feature on Homepage / Offerings Spotlight"
-          />
-        </div>
-      </div>
+          <div className="@md:pt-6">
+            <Checkbox
+              id="isFeaturedService"
+              checked={isFeatured}
+              onChange={(e) => setIsFeatured(e.target.checked)}
+              label="Feature on Homepage / Offerings Spotlight"
+            />
+          </div>
+        </FormGrid>
+      </FormSection>
 
       {/* Action Buttons */}
-      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
           Cancel
         </Button>
         <Button type="submit" variant="primary" isLoading={isLoading}>
           {initialData ? 'Save Offering Changes' : 'Create Service Offering'}
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 }
 

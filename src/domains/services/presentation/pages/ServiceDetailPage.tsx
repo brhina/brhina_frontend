@@ -298,7 +298,7 @@ export function ServiceDetailPage() {
         onClose={() => setIsEditDrawerOpen(false)}
         title="Edit Service Offering"
         description={`Updating "${service.name}"`}
-        size="lg"
+        size="xl"
       >
         <ServiceForm
           initialData={service}

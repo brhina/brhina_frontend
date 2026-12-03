@@ -8,6 +8,7 @@ import { Textarea } from '@/shared/ui/textarea';
 import { Select } from '@/shared/ui/select';
 import { Button } from '@/shared/ui/button';
 import { Checkbox } from '@/shared/ui/checkbox';
+import { Form, FormSection, FormGrid, FormActions } from '@/shared/ui/form';
 import { MediaImageUpload } from '@/domains/media/presentation/components/MediaImageUpload';
 import { MediaFolder } from '@/domains/media/domain/enums/media-folder.enum';
 
@@ -95,10 +96,10 @@ export function TestimonialForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <Form onSubmit={handleSubmit} noValidate>
       {/* Interactive Rating */}
       <div className="space-y-1.5">
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
           Your Rating *
         </label>
         <div className="flex items-center gap-3">
@@ -116,58 +117,49 @@ export function TestimonialForm({
       </div>
 
       {/* Review Content */}
-      <div>
-        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-          Review / Endorsement *
-        </label>
-        <Textarea
-          rows={4}
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          placeholder="Share your experience working with Veyroo Tech's engineering teams..."
-          error={errors.content}
-        />
-      </div>
+      <Textarea
+        label="Review / Endorsement *"
+        rows={4}
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+        placeholder="Share your experience working with Veyroo Tech's engineering teams..."
+        error={errors.content}
+      />
 
       {/* Author & Professional Info */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            Your Full Name *
-          </label>
+      <FormSection title="Author & Organization">
+        <FormGrid>
           <Input
+            label="Your Full Name *"
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
             placeholder="e.g. David Sterling"
             error={errors.author}
           />
-        </div>
 
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            Job Title / Role
-          </label>
           <Input
+            label="Job Title / Role"
             value={role}
             onChange={(e) => setRole(e.target.value)}
             placeholder="e.g. Chief Technology Officer"
           />
-        </div>
-      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-            Company / Organization
-          </label>
           <Input
+            label="Company / Organization"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="e.g. PaySwift Financial"
           />
-        </div>
 
-        <div>
+          <Input
+            label="Video Review Link (Optional)"
+            value={videoUrl}
+            onChange={(e) => setVideoUrl(e.target.value)}
+            placeholder="https://youtube.com/watch?v=..."
+          />
+        </FormGrid>
+
+        <div className="grid grid-cols-1 @lg:grid-cols-2 gap-4">
           <MediaImageUpload
             value={companyLogo}
             onChange={setCompanyLogo}
@@ -176,9 +168,7 @@ export function TestimonialForm({
             description="Brand mark or SVG/PNG vector icon"
             aspectRatio="auto"
           />
-        </div>
 
-        <div>
           <MediaImageUpload
             value={avatar}
             onChange={setAvatar}
@@ -188,83 +178,53 @@ export function TestimonialForm({
             aspectRatio="square"
           />
         </div>
-      </div>
-
-      <div>
-        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-          Video Review Link (Optional)
-        </label>
-        <Input
-          value={videoUrl}
-          onChange={(e) => setVideoUrl(e.target.value)}
-          placeholder="https://youtube.com/watch?v=..."
-        />
-      </div>
+      </FormSection>
 
       {/* Admin specific controls */}
       {isAdminMode && (
-        <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
-            Moderation & Placement Settings
-          </h4>
+        <FormSection variant="surface" title="Moderation & Placement Settings">
+          <FormGrid>
+            <Select
+              label="Moderation Status"
+              wrapperClassName="@md:col-span-2"
+              value={status}
+              onChange={(e) => setStatus(e.target.value as TestimonialStatus)}
+              options={Object.values(TestimonialStatus).map((st) => ({
+                value: st,
+                label: TESTIMONIAL_STATUS_LABELS[st],
+              }))}
+            />
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Moderation Status
-              </label>
-              <Select
-                value={status}
-                onChange={(e) => setStatus(e.target.value as TestimonialStatus)}
-                options={Object.values(TestimonialStatus).map((st) => ({
-                  value: st,
-                  label: TESTIMONIAL_STATUS_LABELS[st],
-                }))}
-              />
-            </div>
+            <Input
+              label="Display Order"
+              type="number"
+              value={order}
+              onChange={(e) => setOrder(e.target.value)}
+              placeholder="0"
+            />
 
-            <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Display Order
-              </label>
-              <Input
-                type="number"
-                value={order}
-                onChange={(e) => setOrder(e.target.value)}
-                placeholder="0"
-              />
-            </div>
+            <Input
+              label="Review Source"
+              value={source}
+              onChange={(e) => setSource(e.target.value)}
+              placeholder="direct, clutch, linkedin"
+            />
+          </FormGrid>
 
-            <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Review Source
-              </label>
-              <Input
-                value={source}
-                onChange={(e) => setSource(e.target.value)}
-                placeholder="direct, clutch, linkedin"
-              />
-            </div>
-          </div>
+          <FormGrid>
+            <Checkbox
+              checked={isVerified}
+              onChange={(e) => setIsVerified(e.target.checked)}
+              label="Mark as Verified Client"
+            />
 
-          <div className="flex flex-wrap items-center gap-6 pt-1">
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
-              <Checkbox
-                checked={isVerified}
-                onChange={(e) => setIsVerified(e.target.checked)}
-              />
-              <span>Mark as Verified Client</span>
-            </label>
-
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
-              <Checkbox
-                checked={isFeatured}
-                onChange={(e) => setIsFeatured(e.target.checked)}
-              />
-              <span>Feature in Top Carousel</span>
-            </label>
-          </div>
-        </div>
+            <Checkbox
+              checked={isFeatured}
+              onChange={(e) => setIsFeatured(e.target.checked)}
+              label="Feature in Top Carousel"
+            />
+          </FormGrid>
+        </FormSection>
       )}
 
       {/* Feedback notice for public mode */}
@@ -275,7 +235,7 @@ export function TestimonialForm({
       )}
 
       {/* Form Buttons */}
-      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <FormActions>
         <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
           Cancel
         </Button>
@@ -286,7 +246,7 @@ export function TestimonialForm({
               : 'Save Testimonial'
             : 'Submit Review'}
         </Button>
-      </div>
-    </form>
+      </FormActions>
+    </Form>
   );
 }
