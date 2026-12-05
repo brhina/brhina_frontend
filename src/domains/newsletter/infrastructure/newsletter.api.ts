@@ -24,9 +24,13 @@ export const newsletterApi = {
   async subscribe(
     data: SubscribeNewsletterDto,
   ): Promise<{ message: string; subscriber: NewsletterSubscriberResponseDto }> {
-    return apiClient
+    const res = await apiClient
       .post(API_ENDPOINTS.newsletter.subscribe, { json: data })
-      .json<{ message: string; subscriber: NewsletterSubscriberResponseDto }>();
+      .json<
+        | ApiResponse<{ message: string; subscriber: NewsletterSubscriberResponseDto }>
+        | { message: string; subscriber: NewsletterSubscriberResponseDto }
+      >();
+    return unwrapResponse(res);
   },
 
   /**
@@ -35,9 +39,13 @@ export const newsletterApi = {
   async confirm(
     token: string,
   ): Promise<{ message: string; subscriber: NewsletterSubscriberResponseDto }> {
-    return apiClient
+    const res = await apiClient
       .get(API_ENDPOINTS.newsletter.confirm(token))
-      .json<{ message: string; subscriber: NewsletterSubscriberResponseDto }>();
+      .json<
+        | ApiResponse<{ message: string; subscriber: NewsletterSubscriberResponseDto }>
+        | { message: string; subscriber: NewsletterSubscriberResponseDto }
+      >();
+    return unwrapResponse(res);
   },
 
   /**
@@ -46,9 +54,10 @@ export const newsletterApi = {
   async unsubscribe(
     data: UnsubscribeNewsletterDto,
   ): Promise<{ message: string }> {
-    return apiClient
+    const res = await apiClient
       .post(API_ENDPOINTS.newsletter.unsubscribe, { json: data })
-      .json<{ message: string }>();
+      .json<ApiResponse<{ message: string }> | { message: string }>();
+    return unwrapResponse(res);
   },
 
   /**
@@ -97,9 +106,13 @@ export const newsletterApi = {
    * Remove subscriber permanently (Admin)
    */
   async delete(id: string): Promise<{ success: boolean; message?: string }> {
-    return apiClient
+    const res = await apiClient
       .delete(API_ENDPOINTS.newsletter.adminDelete(id))
-      .json<{ success: boolean; message?: string }>();
+      .json<
+        | ApiResponse<{ success: boolean; message?: string }>
+        | { success: boolean; message?: string }
+      >();
+    return unwrapResponse(res);
   },
 
   /**

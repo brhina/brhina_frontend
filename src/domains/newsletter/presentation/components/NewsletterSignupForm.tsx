@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSubscribeNewsletter } from '../../application/use-cases/useSubscribeNewsletter';
+import { NewsletterSubscriberStatus } from '../../domain/enums/newsletter-status.enum';
 import { useBlogCategories } from '@/domains/blog/application/use-cases/useBlogCategories';
 import type { SubscribeNewsletterDto } from '../../infrastructure/newsletter.dto';
 import { Button } from '@/shared/ui/button';
@@ -76,16 +77,20 @@ export function NewsletterSignupForm({
   };
 
   if (isSubscribed) {
+    const isAlreadyActive =
+      subscribe.data?.subscriber?.status === NewsletterSubscriberStatus.ACTIVE;
+
     return (
       <div className="p-6 text-center space-y-3 bg-brand-500/10 dark:bg-brand-950/20 border border-brand-500/20 dark:border-brand-800/40 rounded-2xl">
         <div className="w-12 h-12 mx-auto rounded-full bg-brand-500/20 dark:bg-brand-900/60 flex items-center justify-center text-brand-500 dark:text-brand-400">
           <CheckCircle2 className="w-6 h-6" />
         </div>
         <h4 className="text-base font-bold text-slate-900 dark:text-white">
-          Check Your Inbox!
+          {isAlreadyActive ? 'Already Subscribed' : 'Check Your Inbox!'}
         </h4>
         <p className="text-xs text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
-          We have sent a confirmation link to your email. Click it to confirm your subscription to the Veyroo Architecture Dispatch.
+          {subscribe.data?.message ||
+            'We have sent a confirmation link to your email. Click it to confirm your subscription to the Veyroo Architecture Dispatch.'}
         </p>
         <Button
           variant="outline"
