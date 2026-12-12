@@ -72,7 +72,7 @@ export function LoginForm({ onForgotPasswordClick, className = '' }: LoginFormPr
         label="Work Email"
         required
         type="email"
-        placeholder="engineer@veyroo.tech"
+        placeholder="you@example.com"
         autoComplete="email"
         error={errors.email?.message}
         {...register('email')}

@@ -51,7 +51,7 @@ describe('PublicContactDropdown', () => {
     const html = renderDropdown();
 
     expect(html).not.toContain('Mutual NDA Protected');
-    expect(html).not.toContain('hello@veyroo.tech');
+    expect(html).not.toContain('hello@veyrootech.com');
     expect(html).not.toContain('Fast Response');
     expect(html).not.toContain('Contact &amp; Engagement');
   });

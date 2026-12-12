@@ -12,6 +12,8 @@ import { consentStore } from '@/core/consent/consent.store';
 import { analyticsTracker } from '@/core/analytics/tracker';
 import { PUBLIC_SETTINGS_FIXTURE, seedPublicSettings } from '@/test/settings.fixture';
 import { queryKeys } from '@/core/cache/query-keys.factory';
+import { ContactPage } from '@/domains/contact/presentation/pages/ContactPage';
+import { selectContact, selectLegal } from '@/domains/settings/application/use-cases/settings.selectors';
 
 describe('Legal & Privacy Compliance Domain', () => {
   let queryClient: QueryClient;
@@ -41,13 +43,46 @@ describe('Legal & Privacy Compliance Domain', () => {
       </QueryClientProvider>,
     );
 
+  it.each([
+    ['Contact', ContactPage],
+    ['Privacy', PrivacyPolicyPage],
+    ['Terms', TermsOfServicePage],
+    ['Cookies', CookiePolicyPage],
+    ['Security', SecurityPolicyPage],
+  ] as const)('uses the public inbox for all %s email links', (_, Page) => {
+    seedPublicSettings(queryClient);
+    const html = renderWithProviders(<Page />);
+    const links = [...html.matchAll(/href="mailto:([^"?]+)[^"]*"/g)];
+
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.every(([, address]) => address === 'hello@veyrootech.com')).toBe(true);
+    expect(html).toContain('>hello@veyrootech.com</a>');
+  });
+
+  it('uses the company inbox for missing settings while allowing explicit contact overrides', () => {
+    expect(selectContact({}).supportEmail).toBe('hello@veyrootech.com');
+    expect(selectLegal({})).toMatchObject({
+      privacyEmail: 'hello@veyrootech.com',
+      legalEmail: 'hello@veyrootech.com',
+      securityEmail: 'hello@veyrootech.com',
+    });
+
+    const settings = { 'company.email': 'team@example.com', 'legal.privacyEmail': 'rights@example.com' };
+    expect(selectContact(settings).supportEmail).toBe('team@example.com');
+    expect(selectLegal(settings)).toMatchObject({
+      privacyEmail: 'rights@example.com',
+      legalEmail: 'team@example.com',
+      securityEmail: 'team@example.com',
+    });
+  });
+
   it('renders PrivacyPolicyPage from legal CMS settings', () => {
     seedPublicSettings(queryClient);
     const html = renderWithProviders(<PrivacyPolicyPage />);
 
     expect(html).toContain('Privacy Policy');
     expect(html).toContain('Veyroo Tech');
-    expect(html).toContain('privacy@veyroo.tech');
+    expect(html).toContain('mailto:hello@veyrootech.com?subject=Privacy%20Rights%20Request');
     expect(html).toContain('Data Protection Officer (DPO)');
     expect(html).toContain('Personal Data We Collect');
   });
@@ -87,7 +122,7 @@ describe('Legal & Privacy Compliance Domain', () => {
     seedPublicSettings(queryClient);
     const html = renderWithProviders(<SecurityPolicyPage />);
 
-    expect(html).toContain('security@veyroo.tech');
+    expect(html).toContain('mailto:hello@veyrootech.com?subject=Security%20Vulnerability%20Report');
     expect(html).toContain('/.well-known/security.txt');
     expect(html).toContain('Responsible Vulnerability Disclosure');
   });

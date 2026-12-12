@@ -44,7 +44,7 @@ describe('URL Utilities', () => {
 
   it('sanitizes href URLs against unsafe protocols while permitting safe origins', () => {
     expect(sanitizeHref('https://veyroo.tech/docs')).toBe('https://veyroo.tech/docs');
-    expect(sanitizeHref('mailto:privacy@veyroo.tech')).toBe('mailto:privacy@veyroo.tech');
+    expect(sanitizeHref('mailto:hello@veyrootech.com')).toBe('mailto:hello@veyrootech.com');
     expect(sanitizeHref('tel:+251110000000')).toBe('tel:+251110000000');
     expect(sanitizeHref('/privacy-policy')).toBe('/privacy-policy');
     expect(sanitizeHref('#section-1')).toBe('#section-1');

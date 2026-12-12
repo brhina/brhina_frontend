@@ -1,4 +1,4 @@
-Contact: mailto:security@veyroo.tech
+Contact: mailto:hello@veyrootech.com
 Preferred-Languages: en
 Policy: /security
 Expires: 2027-11-30T23:59:59Z

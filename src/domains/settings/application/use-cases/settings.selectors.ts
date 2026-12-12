@@ -172,7 +172,7 @@ export function selectSeo(raw: RawSettings): SeoSettings {
 export function selectContact(raw: RawSettings): ContactSettings {
   const company = selectCompany(raw);
   return {
-    supportEmail: readString(raw, 'contact.supportEmail') || company.email,
+    supportEmail: readString(raw, 'contact.supportEmail', company.email),
     businessHours: readString(raw, 'contact.businessHours'),
     headquarters: readString(raw, 'contact.headquarters') || company.address,
   };
@@ -203,9 +203,9 @@ export function selectLegal(raw: RawSettings): LegalSettings {
   return {
     entityName: readString(raw, 'legal.entityName') || company.name,
     jurisdiction: readString(raw, 'legal.jurisdiction'),
-    privacyEmail: readString(raw, 'legal.privacyEmail') || company.email,
-    legalEmail: readString(raw, 'legal.legalEmail') || company.email,
-    securityEmail: readString(raw, 'legal.securityEmail') || company.email,
+    privacyEmail: readString(raw, 'legal.privacyEmail', company.email),
+    legalEmail: readString(raw, 'legal.legalEmail', company.email),
+    securityEmail: readString(raw, 'legal.securityEmail', company.email),
     dpoTitle: readString(raw, 'legal.dpoTitle'),
     effectiveDate: readString(raw, 'legal.effectiveDate'),
     retentionLeadsDays: readNumber(raw, 'legal.retentionLeadsDays', 730),

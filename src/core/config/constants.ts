@@ -3,7 +3,7 @@ export const APP_CONFIG = {
   tagline: 'Engineering Digital Mastery',
   version: '1.0.0',
   defaultLocale: 'en',
-  supportEmail: 'contact@veyroo.tech',
+  supportEmail: 'hello@veyrootech.com',
 } as const;
 
 export const STORAGE_KEYS = {

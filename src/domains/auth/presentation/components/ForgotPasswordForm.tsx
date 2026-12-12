@@ -89,7 +89,7 @@ export function ForgotPasswordForm({
         label="Work Email"
         required
         type="email"
-        placeholder="engineer@veyroo.tech"
+        placeholder="you@example.com"
         autoComplete="email"
         disabled={isPending}
         error={errors.email?.message}

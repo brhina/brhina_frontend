@@ -166,7 +166,7 @@ export function UserForm({ user, onSuccess, onCancel }: UserFormProps) {
             label="Email Address"
             type="email"
             required
-            placeholder="email@veyroo.tech"
+            placeholder="you@example.com"
             error={errors.email?.message}
             {...register('email')}
           />

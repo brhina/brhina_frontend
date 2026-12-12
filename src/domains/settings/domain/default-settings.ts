@@ -1,3 +1,4 @@
+import { APP_CONFIG } from '@/core/config/constants';
 import type {
   CompetencyItem,
   HeroActionLabels,
@@ -65,11 +66,11 @@ export const DEFAULT_COMPETENCY_FALLBACK_ITEMS: CompetencyItem[] = [
 export const DEFAULT_PUBLIC_SETTINGS: Record<string, unknown> = {
   'company.name': 'Veyroo Tech',
   'company.tagline': 'Engineering Digital Mastery',
-  'company.email': 'contact@veyroo.tech',
+  'company.email': APP_CONFIG.supportEmail,
   'company.phone': '+251 11 000 0000',
   'company.address': 'Addis Ababa & Mekelle, Ethiopia',
 
-  'contact.supportEmail': 'contact@veyroo.tech',
+  'contact.supportEmail': APP_CONFIG.supportEmail,
   'contact.businessHours': 'Monday – Friday: 08:00 – 18:00 EAT',
   'contact.headquarters': 'Addis Ababa & Mekelle, Ethiopia',
   'contact.badge': 'Questions and project requests',
@@ -221,9 +222,9 @@ export const DEFAULT_PUBLIC_SETTINGS: Record<string, unknown> = {
   'legal.entityName': 'Veyroo Tech',
   'legal.jurisdiction':
     'Federal Democratic Republic of Ethiopia (Personal Data Protection Proclamation No. 1321/2024), aligned with GDPR & UK GDPR principles',
-  'legal.privacyEmail': 'privacy@veyroo.tech',
-  'legal.legalEmail': 'legal@veyroo.tech',
-  'legal.securityEmail': 'security@veyroo.tech',
+  'legal.privacyEmail': APP_CONFIG.supportEmail,
+  'legal.legalEmail': APP_CONFIG.supportEmail,
+  'legal.securityEmail': APP_CONFIG.supportEmail,
   'legal.dpoTitle': 'Data Protection Officer (DPO)',
   'legal.effectiveDate': '2026-11-30',
   'legal.retentionLeadsDays': 730,
