@@ -15,140 +15,126 @@ export const PUBLIC_SETTINGS_FIXTURE: Record<string, unknown> = {
   "contact.supportEmail": "contact@veyroo.tech",
   "contact.businessHours": "Monday – Friday: 08:00 – 18:00 EAT",
   "contact.headquarters": "Addis Ababa & Mekelle, Ethiopia",
-  "contact.badge": "Direct Communication & Inquiries",
+  "contact.badge": "Questions and project requests",
   "contact.title": "Get in Touch with {{companyName}}",
-  "contact.description": "Have questions about our engineering capabilities, consulting engagements, or partnership programs? We are here to help.",
-  "seo.defaultTitle": "Veyroo Tech | Premium Product Engineering & SaaS Solutions",
-  "seo.defaultDescription": "Veyroo Tech engineers high-performance web systems, cloud architectures, and modern product experiences.",
+  "contact.description": "Tell us what you want to change and who it would help. We can talk through options, timing and cost, even if you’re still working out the details.",
+  "seo.defaultTitle": "Veyroo Tech | Business Websites, Apps and Software",
+  "seo.defaultDescription": "Veyroo Tech builds websites, mobile apps and tools for everyday work. Get help with online bookings, payments, staff approvals and more.",
   "social.github": "https://github.com/veyroo-tech",
   "social.linkedin": "https://linkedin.com/company/veyroo-tech",
   "social.twitter": "https://twitter.com/veyrootech",
-  "home.hero.badge": "Next-Generation Digital Infrastructure",
-  "home.hero.kicker": "High-Impact Engineering, Architecture & AI",
-  "home.hero.title": "High-Impact Engineering, Architecture & AI",
-  "home.hero.subtitle": "Enterprise cloud microservices, mission-critical distributed systems, and AI infrastructure.",
-  "home.hero.primaryCtaLabel": "Start an Engagement",
-  "home.hero.secondaryCtaLabel": "Explore Solutions",
-  "home.competencies.badge": "Core Competencies",
-  "home.competencies.title": "Architectural Rigor Meets High Performance",
-  "home.competencies.description": "From resilient cloud microservices to fine-tuned neural models, we deliver full-lifecycle engineering.",
+  "home.hero.badge": "Veyroo Tech",
+  "home.hero.kicker": "Websites, apps and business software",
+  "home.hero.title": "Make everyday work easier for your team and customers",
+  "home.hero.subtitle": "Let customers book online, help staff track orders or bring scattered records together. Tell us what takes too much time today.",
+  "home.hero.primaryCtaLabel": "Discuss your project",
+  "home.hero.secondaryCtaLabel": "See what we build",
+  "home.competencies.badge": "Examples by industry",
+  "home.competencies.title": "What would you like to make easier?",
+  "home.competencies.description": "See how a shop can track deliveries, a clinic can offer video visits and a finance team can match payments to orders.",
   "home.competencies.cardCtaLabel": "Learn more",
-  "process.badge": "Engineering Discipline",
-  "process.title": "The Veyroo Delivery Framework",
-  "process.description": "A predictable, milestone-driven engineering cycle designed to eliminate architectural debt and deliver high-velocity stability.",
-  "home.testimonials.badge": "Client Endorsements",
-  "home.testimonials.title": "Trusted by High-Velocity Engineering Teams",
-  "home.testimonials.description": "Read how engineering leadership and architectural teams partner with {{companyName}} to design, modernize, and scale mission-critical systems.",
-  "home.testimonials.ctaLabel": "View All Client Endorsements",
+  "process.badge": "Working with us",
+  "process.title": "From the first conversation to launch",
+  "process.description": "You bring an example of the problem. We agree on a plan and show you the work as it takes shape.",
+  "home.testimonials.badge": "Client stories",
+  "home.testimonials.title": "What our clients say",
+  "home.testimonials.description": "Hear from people who worked with {{companyName}} to change how their teams and customers use software.",
+  "home.testimonials.ctaLabel": "Read client stories",
   "home.testimonials.emptyText": "Client endorsements and partner reviews will appear here once published.",
-  "home.cta.title": "Ready to Build Scalable, Resilient Software?",
-  "home.cta.description": "Schedule an architecture consultation with our principal engineering team to evaluate your roadmap and system bottlenecks.",
-  "home.cta.primaryLabel": "Book Consultation",
+  "home.cta.title": "Unsure which service fits?",
+  "home.cta.description": "Tell us about a task that takes too long or a problem customers keep reporting. We’ll help you choose a practical next step.",
+  "home.cta.primaryLabel": "Request a consultation",
   "home.cta.secondaryLabel": "View Case Studies",
-  "about.banner.badge": "Our Principles & Mission",
-  "about.banner.title": "Engineering Digital Mastery at Enterprise Scale",
-  "about.banner.description": "{{companyName}} — {{tagline}}. We approach digital systems engineering not as ad-hoc software development, but as resilient enterprise architecture built for longevity.",
-  "about.story.badge": "Our Story",
-  "about.story.title": "Built by Engineers, for Engineering Excellence",
-  "about.story.description": "{{companyName}} was founded on a simple conviction: enterprise software deserves the same rigor as bridges and aircraft. What began as a small group of principal architects taking on the industry's hardest reliability problems has grown into a full-spectrum engineering firm delivering cloud platforms, distributed systems, and applied AI for teams that cannot afford to fail.",
-  "about.mission.title": "Our Mission",
-  "about.mission.text": "To engineer digital systems of uncompromising clarity and reliability — shipping resilient, secure, and measurable software that elevates our clients' technical standard and compounds their competitive advantage.",
-  "about.vision.title": "Our Vision",
-  "about.vision.text": "A world where enterprise software is a strategic asset rather than a liability — where every platform we touch is observable, scalable, and built to outlast the trends that shaped it.",
+  "about.banner.badge": "About {{companyName}}",
+  "about.banner.title": "We love solving everyday problems.",
+  "about.banner.description": "We build websites, mobile apps and business software around the way you work. You know where the day gets complicated. That’s where we start.",
+  "about.story.badge": "Our story",
+  "about.story.title": "The idea that got us started",
+  "about.story.description": "We started {{companyName}} to give people more time for the work they enjoy. Picture a shop owner finding an order without scrolling through messages, or a customer booking a visit after closing time. Those are the moments that get us excited to build.",
+  "about.mission.title": "Our mission",
+  "about.mission.text": "Make everyday tasks easier by building software with the people who use it.",
+  "about.vision.title": "Our vision",
+  "about.vision.text": "We want every business, from a local shop to a growing company, to have a say in how its software works.",
   "about.stats": [
     {
-      "value": "120+",
-      "label": "Projects Delivered",
-      "icon": "FolderGit2"
-    },
-    {
-      "value": "99.99%",
-      "label": "Platform Uptime",
-      "icon": "ShieldCheck"
-    },
-    {
-      "value": "40+",
-      "label": "Senior Engineers",
-      "icon": "Users"
-    },
-    {
-      "value": "8",
-      "label": "Years in Operation",
-      "icon": "Activity"
+      "value": "Ethiopia",
+      "label": "Based in",
+      "icon": "MapPin"
     }
   ],
-  "about.cta.title": "Ready to elevate your engineering standard?",
-  "about.cta.description": "Schedule an architectural deep dive with our principal engineering team.",
-  "about.cta.buttonLabel": "Consult With Us",
+  "about.values.title": "What it’s like to work with us",
+  "about.cta.title": "What would you like to make easier?",
+  "about.cta.description": "Tell us about one task that takes too long. A few sentences are enough to start a conversation.",
+  "about.cta.buttonLabel": "Talk to us",
   "company.values": [
     {
-      "title": "Architectural Rigor",
-      "description": "We favor deterministic, type-safe, and formally verified patterns over fragile abstractions.",
-      "icon": "Target"
-    },
-    {
-      "title": "Zero-Trust Security",
-      "description": "Every API, data store, and network boundary is audited with end-to-end RBAC and encryption.",
-      "icon": "Shield"
-    },
-    {
-      "title": "Senior Engineers Only",
-      "description": "Our engagements are executed exclusively by principal architects and staff software engineers.",
+      "title": "Can I start with just an idea?",
+      "description": "Yes. Tell us who you want to help and walk us through what they do today. We’ll ask questions and sketch a first version together.",
       "icon": "Users"
     },
     {
-      "title": "Measured Outcomes",
-      "description": "We tie engineering deliverables directly to measurable business KPIs, SLA benchmarks, and ROI.",
-      "icon": "Award"
+      "title": "How will I know what it costs?",
+      "description": "We explain what each option includes, what it costs and how long it could take. You choose what to build first and what can wait.",
+      "icon": "FileCheck"
+    },
+    {
+      "title": "Can my team try it before launch?",
+      "description": "Yes. We share working versions so your team can try real tasks, point out anything confusing and see how their feedback changes the design.",
+      "icon": "Compass"
+    },
+    {
+      "title": "What happens when we go live?",
+      "description": "We check the main tasks with you, show your team how to use the new tools and agree on who will handle updates and support.",
+      "icon": "Rocket"
     }
   ],
   "company.proof_points": [
     {
-      "label": "99.99% Guaranteed SLA",
+      "label": "Clear project costs",
       "icon": "CheckCircle2"
     },
     {
-      "label": "Zero-Trust Security",
+      "label": "Access controls for staff",
       "icon": "ShieldCheck"
     },
     {
-      "label": "Sub-50ms Global Latency",
+      "label": "Updates as we build",
       "icon": "Zap"
     }
   ],
   "company.process_steps": [
     {
       "step": "01",
-      "title": "Architectural Discovery",
-      "description": "We audit domain constraints, concurrency bottlenecks, threat models, and latency requirements.",
+      "title": "Show us the problem",
+      "description": "Walk us through a real task. We ask who does it, where work gets stuck and what a better result would look like.",
       "icon": "Search"
     },
     {
       "step": "02",
-      "title": "Domain Modeling & Blueprinting",
-      "description": "We draft formal DDD models, bounded contexts, API contracts, and infrastructure topologies.",
+      "title": "Agree on a plan",
+      "description": "We outline what to build first, how long it could take and what it will cost. You decide what to include.",
       "icon": "Compass"
     },
     {
       "step": "03",
-      "title": "Precision Implementation",
-      "description": "Iterative delivery in production-grade TypeScript/NestJS, clean architecture, and exhaustive test coverage.",
+      "title": "Try it as we build",
+      "description": "Your team tries the main tasks on a working version. We use your feedback to fix problems and refine the details.",
       "icon": "Code2"
     },
     {
       "step": "04",
-      "title": "Observability & Global Deployment",
-      "description": "Zero-downtime rolling deploys, distributed tracing, telemetry alerts, and automated autoscaling.",
+      "title": "Launch with your team",
+      "description": "We check the finished work together, help you go live and show staff how to use the new tools.",
       "icon": "Rocket"
     }
   ],
   "testimonials.banner.badge": "Client Endorsements & Proof",
   "testimonials.banner.title": "Wall of Verified Client Love",
   "testimonials.banner.description": "Honest assessments, technical feedback, and engineering endorsements from leadership teams across the globe.",
-  "newsletter.badge": "The Veyroo Architecture Dispatch",
-  "newsletter.title": "Stay Ahead of Architectural Shifts",
-  "newsletter.description": "Join 12,000+ engineering leaders receiving our weekly architectural breakdowns, production post-mortems, and scalable patterns.",
-  "footer.description": "Architecting mission-critical digital systems, high-concurrency microservices, and enterprise AI infrastructure with uncompromising engineering rigor.",
+  "newsletter.badge": "Veyroo Tech newsletter",
+  "newsletter.title": "Practical ideas for your business",
+  "newsletter.description": "Get tips on making your website easier to use, cutting down on paperwork and choosing software that fits your team. Unsubscribe anytime.",
+  "footer.description": "We build websites, mobile apps and business software to help customers book services, teams track work and owners see how things are going.",
   "legal.entityName": "Veyroo Tech",
   "legal.jurisdiction": "Federal Democratic Republic of Ethiopia (Personal Data Protection Proclamation No. 1321/2024), aligned with GDPR & UK GDPR principles",
   "legal.privacyEmail": "privacy@veyroo.tech",

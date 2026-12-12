@@ -47,10 +47,10 @@ describe('HeroLatestUpdates Component', () => {
 
     // Main region and heading without static fake posts
     expect(html).toContain('Latest engineering dispatches and system updates');
-    expect(html).toContain('Next-Generation Digital Infrastructure');
-    expect(html).toContain('High-Impact Engineering, Architecture &amp; AI');
-    expect(html).toContain('Start an Engagement');
-    expect(html).toContain('Explore Solutions');
+    expect(html).toContain('Veyroo Tech');
+    expect(html).toContain('Websites, apps and business software');
+    expect(html).toContain('Discuss your project');
+    expect(html).toContain('See what we build');
 
     // No static fake post items rendered
     expect(html).not.toContain('fallback-blog-1');
@@ -246,8 +246,8 @@ describe('HeroLatestUpdates Component', () => {
     expect(html).not.toContain('Refresh latest updates');
 
     // CTAs and navigation rendered cleanly
-    expect(html).toContain('Start an Engagement');
-    expect(html).toContain('Explore Solutions');
+    expect(html).toContain('Discuss your project');
+    expect(html).toContain('See what we build');
   });
 
   it('correctly fetches and surfaces updated/edited products and portfolios to the top with Updated badge', () => {

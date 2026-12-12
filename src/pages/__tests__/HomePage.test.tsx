@@ -62,11 +62,11 @@ describe('HomePage', () => {
   it('renders hero section and core competencies', () => {
     const html = renderHome();
 
-    expect(html).toContain('High-Impact Engineering');
-    expect(html).toContain('Architecture &amp; AI');
-    expect(html).toContain('Core Competencies');
-    expect(html).toContain('Enterprise Solutions');
-    expect(html).toContain('AI &amp; Deep Learning');
+    expect(html).toContain('Make everyday work easier');
+    expect(html).toContain('Websites, apps and business software');
+    expect(html).toContain('Examples by industry');
+    expect(html).toContain('Payment Tracking and Reconciliation');
+    expect(html).toContain('Online Clinic Visits and Patient Records');
   });
 
   it('renders hero section with full-width horizontal latest updates feed from blogs, portfolio, consultations, products, solutions, and services', () => {
@@ -89,10 +89,10 @@ describe('HomePage', () => {
 
     const html = renderHome();
 
-    expect(html).toContain('Next-Generation Digital Infrastructure');
-    expect(html).toContain('High-Impact Engineering, Architecture &amp; AI');
-    expect(html).toContain('Start an Engagement');
-    expect(html).toContain('Explore Solutions');
+    expect(html).toContain('Veyroo Tech');
+    expect(html).toContain('Websites, apps and business software');
+    expect(html).toContain('Discuss your project');
+    expect(html).toContain('See what we build');
 
     // Full-width horizontal latest updates feed with dynamic post and background image
     expect(html).toContain('Latest engineering dispatches and system updates');
@@ -107,8 +107,8 @@ describe('HomePage', () => {
     const html = renderHome();
 
     // Section title & badge
-    expect(html).toContain('Client Endorsements');
-    expect(html).toContain('Trusted by High-Velocity Engineering Teams');
+    expect(html).toContain('Client stories');
+    expect(html).toContain('What our clients say');
 
     // First slide author and company in full-width single carousel
     expect(html).toContain('Sarah Connor');
@@ -120,7 +120,7 @@ describe('HomePage', () => {
     expect(html).toContain('Go to slide 1');
 
     // Link to all client endorsements
-    expect(html).toContain('View All Client Endorsements');
+    expect(html).toContain('Read client stories');
     expect(html).toContain('/testimonials');
     expect(html).not.toContain('Inline Editing Mode Active');
   });
@@ -128,20 +128,22 @@ describe('HomePage', () => {
   it('renders delivery process framework section with steps for public visitors', () => {
     const html = renderHome();
 
-    expect(html).toContain('The Veyroo Delivery Framework');
-    expect(html).toContain('Engineering Discipline');
-    expect(html).toContain('Architectural Discovery');
-    expect(html).toContain('Domain Modeling &amp; Blueprinting');
-    expect(html).toContain('Precision Implementation');
-    expect(html).toContain('Observability &amp; Global Deployment');
+    expect(html).toContain('From the first conversation to launch');
+    expect(html).toContain('Working with us');
+    expect(html).toContain('Show us the problem');
+    expect(html).toContain('Agree on a plan');
+    expect(html).toContain('Try it as we build');
+    expect(html).toContain('Launch with your team');
   });
 
   it('renders newsletter subscription section for public visitors', () => {
     const html = renderHome();
 
-    expect(html).toContain('The Veyroo Architecture Dispatch');
-    expect(html).toContain('Stay Ahead of Architectural Shifts');
+    expect(html).toContain('Veyroo Tech newsletter');
+    expect(html).toContain('Practical ideas for your business');
+    expect(html).toContain('Unsubscribe anytime.');
+    expect(html).not.toMatch(/12,000|weekly architectural|engineering leaders/i);
     expect(html).toContain('Subscribe');
-    expect(html).toContain('engineering-lead@company.com');
+    expect(html).toContain('you@example.com');
   });
 });

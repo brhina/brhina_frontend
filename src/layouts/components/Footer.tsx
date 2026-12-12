@@ -50,18 +50,14 @@ export function Footer({ className = '' }: FooterProps) {
               {content.description || content.tagline}
             </p>
 
-            {/* System Health Badge */}
+            {/* System status */}
             <div className="pt-2">
               <Link
                 to="/health"
                 className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-brand-600 transition-colors hover:bg-brand-500/20 dark:border-brand-500/30 dark:bg-brand-500/15 dark:text-brand-400 dark:hover:bg-brand-500/25"
               >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
-                </span>
                 <Activity className="h-3.5 w-3.5 text-brand-500 dark:text-brand-400" />
-                <span>All Systems Operational</span>
+                <span>Check system status</span>
               </Link>
             </div>
           </div>
@@ -74,12 +70,12 @@ export function Footer({ className = '' }: FooterProps) {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/services" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Engineering Services
+                  Our services
                 </Link>
               </li>
               <li>
                 <Link to="/solutions" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Enterprise Solutions
+                  Business solutions
                 </Link>
               </li>
               <li>
@@ -158,7 +154,7 @@ export function Footer({ className = '' }: FooterProps) {
               </li>
               <li>
                 <Link to="/newsletter" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Tech Radar Newsletter
+                  Newsletter
                 </Link>
               </li>
             </ul>

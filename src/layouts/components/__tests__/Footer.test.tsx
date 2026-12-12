@@ -29,16 +29,18 @@ function renderWithProviders(
 }
 
 describe('Footer', () => {
-  it('renders default company name, offerings, and operational status', () => {
+  it('renders default company name, offerings, and a link to system status', () => {
     const html = renderWithProviders(<Footer />, seedPublicSettings);
 
     expect(html).toContain('VEYROO');
     expect(html).toContain('TECH');
-    expect(html).toContain('Engineering Services');
-    expect(html).toContain('Enterprise Solutions');
+    expect(html).toContain('Our services');
+    expect(html).toContain('Business solutions');
     expect(html).toContain('Book Technical Consultation');
     expect(html).toContain('Scope &amp; Budget Estimator');
-    expect(html).toContain('All Systems Operational');
+    expect(html).toContain('Check system status');
+    expect(html).toContain('href="/health"');
+    expect(html).not.toContain('All Systems Operational');
     expect(html).toContain('All rights reserved.');
     expect(html).not.toContain('Executive Dashboard');
     expect(html).not.toContain('Platform &amp; Ops');

@@ -45,7 +45,7 @@ describe('Layouts', () => {
 
       expect(html).toContain('VEYROO');
       expect(html).toContain('TECH');
-      expect(html).toContain('All Systems Operational');
+      expect(html).toContain('Check system status');
       expect(html).not.toContain('Super Admin');
       expect(html).not.toContain('Staff Editor');
     });

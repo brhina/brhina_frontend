@@ -63,7 +63,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Consultations & Trainings', href: '/consultations', icon: Calendar },
       { label: 'Scope & Estimator', href: '/leads', icon: Sparkles },
-      { label: 'Tech Radar Newsletter', href: '/newsletter', icon: Mail },
+      { label: 'Newsletter', href: '/newsletter', icon: Mail },
       { label: 'Direct Inquiry', href: '/contact', icon: Mail },
     ],
   },

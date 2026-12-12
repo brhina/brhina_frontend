@@ -1,4 +1,6 @@
 import { useLocation } from 'react-router';
+import { useService } from '@/domains/services/application/use-cases/useService';
+import { useSolution } from '@/domains/solutions/application/use-cases/useSolution';
 import { Breadcrumb, type BreadcrumbItem } from '@/shared/ui/breadcrumb';
 
 export interface BreadcrumbTrailProps {
@@ -55,6 +57,15 @@ function formatSegment(segment: string): string {
   }
 }
 
+// These share the detail page query so the original link can keep its slug.
+function ServiceName({ slug }: { slug: string }) {
+  return useService(slug).data?.name || 'Service details';
+}
+
+function SolutionName({ slug }: { slug: string }) {
+  return useSolution(slug).data?.name || 'Solution details';
+}
+
 /**
  * Dynamic breadcrumb trail component that extracts route segments
  * from the active URL path and renders an accessible navigation trail.
@@ -76,7 +87,11 @@ export function BreadcrumbTrail({ className = '' }: BreadcrumbTrailProps) {
     const isLast = index === segments.length - 1;
 
     items.push({
-      label: formatSegment(segment),
+      label: isLast && index === 1 && segments[0] === 'services'
+        ? <ServiceName slug={segment} />
+        : isLast && index === 1 && segments[0] === 'solutions'
+          ? <SolutionName slug={segment} />
+          : formatSegment(segment),
       href: isLast ? undefined : currentPath,
     });
   });

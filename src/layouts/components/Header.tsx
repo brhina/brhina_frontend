@@ -141,7 +141,7 @@ export function Header({ className = '' }: HeaderProps) {
               <span className="text-base font-black tracking-tight text-slate-900 dark:text-white leading-none">
                 VEYROO<span className="text-brand-500 ml-1">TECH</span>
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-[125px] sm:max-w-[175px]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5 hidden truncate sm:block sm:max-w-[175px]">
                 {company?.tagline || 'Engineering Digital Mastery'}
               </span>
             </div>
