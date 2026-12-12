@@ -46,7 +46,7 @@ export function SolutionDetailPage() {
     return (
       <div className="w-full px-4 py-16 text-center">
         <div className="inline-block h-8 w-8 animate-spin rounded-full border-3 border-brand-500 border-t-transparent" />
-        <p className="mt-3 text-sm text-slate-500">Loading solution architecture...</p>
+        <p className="mt-3 text-sm text-slate-500">Loading solution…</p>
       </div>
     );
   }
@@ -55,10 +55,10 @@ export function SolutionDetailPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-          Solution Blueprint Not Found
+          Solution not found
         </h2>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          The requested architecture solution may have been renamed or removed.
+          This solution may have been renamed or removed.
         </p>
         <div className="mt-6">
           <Link to="/solutions">
@@ -123,7 +123,7 @@ export function SolutionDetailPage() {
           ))}
           {solution.isFeatured && (
             <Badge variant="warning" size="sm">
-              Spotlight Architecture
+              Featured solution
             </Badge>
           )}
         </div>
@@ -154,7 +154,7 @@ export function SolutionDetailPage() {
           {/* Overview */}
           <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Architectural Breakdown &amp; System Design
+              How it works
             </h2>
             <div className="prose prose-slate dark:prose-invert max-w-none text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
               {solution.description}
@@ -166,7 +166,7 @@ export function SolutionDetailPage() {
             <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5 text-brand-500" />
-                <span>Components &amp; Architectural Guarantees</span>
+                <span>What you can do</span>
               </h2>
               <div className="space-y-2.5 pt-2">
                 {solution.features.map((feat, idx) => (
@@ -191,30 +191,30 @@ export function SolutionDetailPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-brand-500" />
-                <span>Implement This Architecture</span>
+                <span>Could this work for you?</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Work with Veyroo's principal systems architects to adapt, customize, and deploy this blueprint inside your cloud environment.
+                Tell us how your team works today. We can discuss how this could fit your business and the tools you already use.
               </p>
 
               <div className="space-y-2 pt-2">
-                <Link to="/consultations" className="w-full block">
+                <Link to="/consultations?book=true" className="w-full block">
                   <Button variant="primary" size="md" className="w-full flex items-center justify-center">
-                    <span>Schedule Architecture Review</span>
+                    <span>Request a consultation</span>
                   </Button>
                 </Link>
 
                 <Link to="/leads" className="w-full block">
                   <Button variant="outline" size="md" className="w-full flex items-center justify-center gap-2">
-                    <span>Contact Enterprise Sales</span>
+                    <span>Ask a question</span>
                   </Button>
                 </Link>
               </div>
 
               <div className="rounded-lg bg-slate-50 p-3 text-[11px] text-slate-500 dark:text-slate-400 dark:bg-slate-800/50">
-                Typical implementation: 6 - 12 weeks with zero legacy regression guarantees.
+                We’ll discuss costs and timing once we understand what you need.
               </div>
             </CardContent>
           </Card>

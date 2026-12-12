@@ -212,6 +212,6 @@ describe('SettingsPage Layout & Grouped Tabs', () => {
     );
 
     expect(groupHtml).toContain('Home — Hero &amp; Proof Points');
-    expect(groupHtml).toContain('About Page — Narrative, Stats &amp; Values');
+    expect(groupHtml).toContain('About Page — Story and Working Together');
   });
 });

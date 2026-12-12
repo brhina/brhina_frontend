@@ -347,7 +347,7 @@ export function selectAboutPageContent(raw: RawSettings): AboutPageContent {
 
   return {
     banner: {
-      badge: readString(raw, 'about.banner.badge'),
+      badge: interpolate(readString(raw, 'about.banner.badge'), vars),
       title: readString(raw, 'about.banner.title'),
       description: interpolate(readString(raw, 'about.banner.description'), vars),
     },
@@ -365,6 +365,7 @@ export function selectAboutPageContent(raw: RawSettings): AboutPageContent {
       text: interpolate(readString(raw, 'about.vision.text'), vars),
     },
     stats: readList<AboutStatItem>(raw, 'about.stats'),
+    valuesTitle: readString(raw, 'about.values.title'),
     values: selectCompanyValues(raw),
     cta: {
       title: readString(raw, 'about.cta.title'),

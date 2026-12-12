@@ -92,12 +92,12 @@ export function SolutionCard({
       <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div className="flex items-center gap-1 text-xs text-slate-400">
           <Building2 className="h-3.5 w-3.5" />
-          <span>Proven Architecture</span>
+          <span>Business solution</span>
         </div>
 
         <Link to={`/solutions/${solution.slug}`}>
           <Button variant="outline" size="xs" className="group-hover:border-brand-500 group-hover:text-brand-600 dark:group-hover:text-brand-400">
-            <span>Explore Blueprint</span>
+            <span>See how it works</span>
           </Button>
         </Link>
       </div>

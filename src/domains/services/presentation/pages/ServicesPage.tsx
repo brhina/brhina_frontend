@@ -5,7 +5,7 @@ import { useServices } from '../../application/use-cases/useServices';
 import { useCreateService } from '../../application/use-cases/useCreateService';
 import { useUpdateService } from '../../application/use-cases/useUpdateService';
 import { useDeleteService } from '../../application/use-cases/useDeleteService';
-import { ServiceCategory } from '../../domain/enums/service-category.enum';
+import { serviceCategoryLabels } from '../../domain/enums/service-category.enum';
 import type { ServiceEntity } from '../../domain/entities/service.entity';
 import type { CreateServiceDto, UpdateServiceDto } from '../../infrastructure/services.dto';
 import { ServiceCard } from '../components/ServiceCard';
@@ -23,12 +23,7 @@ import {
 
 const categoryTabs = [
   { id: 'all', label: 'All Services' },
-  { id: ServiceCategory.CUSTOM_SOFTWARE, label: 'Custom Software' },
-  { id: ServiceCategory.SAAS, label: 'SaaS Engineering' },
-  { id: ServiceCategory.CLOUD, label: 'Cloud & DevOps' },
-  { id: ServiceCategory.AI, label: 'AI & Data Systems' },
-  { id: ServiceCategory.CONSULTING, label: 'Advisory & Strategy' },
-  { id: ServiceCategory.TRAINING, label: 'Trainings & Workshops' },
+  ...Object.entries(serviceCategoryLabels).map(([id, label]) => ({ id, label })),
 ];
 
 export function ServicesPage() {
@@ -120,6 +115,9 @@ export function ServicesPage() {
     if (pricingTier !== 'all') {
       list = list.filter((s) => s.pricingModel?.toLowerCase() === pricingTier.toLowerCase());
     }
+    if (sortBy === 'newest') {
+      list.sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''));
+    }
     if (sortBy === 'name') {
       list.sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -165,15 +163,15 @@ export function ServicesPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
       <HeaderBanner
-        title="Enterprise Engineering & Solutions"
-        description="From architecture modernization to distributed systems and production AI implementations — bespoke engineering capabilities built to deliver measurable outcomes."
+        title="Services for your business"
+        description="Start with what you need to do. Compare services, see what you’ll receive and check the starting price and estimated time."
       />
 
       {/* Unified Search & Advanced Filters Bar */}
       <SearchFilterBar
         search={searchQuery}
         onSearchChange={setSearchQuery}
-        searchPlaceholder="Search services, deliverables, or capabilities..."
+        searchPlaceholder="Search for booking, mobile apps, backup…"
         isExpanded={isFilterExpanded}
         onToggleExpanded={setIsFilterExpanded}
         activeFilterCount={activeFilterCount}
@@ -181,7 +179,7 @@ export function ServicesPage() {
         onReset={handleResetFilters}
         totalCount={services.length}
         filteredCount={displayedServices.length}
-        resultsLabel="service offerings"
+        resultsLabel="services"
         activeChips={activeChips}
         actions={
           <>
@@ -230,9 +228,9 @@ export function ServicesPage() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           {/* Category Filter */}
-          <FilterGroup label="Service Practice" count={categoryTabs.length}>
+          <FilterGroup label="Type of service" count={categoryTabs.length}>
             <FilterSelect
-              aria-label="Filter services by practice"
+              aria-label="Filter by type of service"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               options={categoryTabs.map((tab) => ({
@@ -243,27 +241,28 @@ export function ServicesPage() {
           </FilterGroup>
 
           {/* Pricing Model Filter */}
-          <FilterGroup label="Engagement & Pricing">
+          <FilterGroup label="How you pay">
             <FilterSelect
               value={pricingTier}
               onChange={(e) => setPricingTier(e.target.value)}
               options={[
-                { value: 'all', label: 'All Pricing Models' },
-                { value: 'fixed', label: 'Fixed Scope' },
-                { value: 'dedicated', label: 'Dedicated Engineering Team' },
-                { value: 'advisory', label: 'Advisory Retainer' },
+                { value: 'all', label: 'All pricing options' },
+                { value: 'fixed', label: 'Fixed project price' },
+                { value: 'hourly', label: 'Hourly rate' },
+                { value: 'retainer', label: 'Monthly fee' },
+                { value: 'custom', label: 'Custom quote' },
               ]}
             />
           </FilterGroup>
 
           {/* Sort Order */}
-          <FilterGroup label="Sort Offerings">
+          <FilterGroup label="Sort services">
             <FilterSelect
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'featured' | 'name' | 'newest')}
               options={[
-                { value: 'featured', label: 'Featured Practices' },
-                { value: 'name', label: 'Practice Name (A-Z)' },
+                { value: 'featured', label: 'Featured services' },
+                { value: 'name', label: 'Service name (A-Z)' },
                 { value: 'newest', label: 'Recently Added' },
               ]}
             />
@@ -293,10 +292,10 @@ export function ServicesPage() {
           ) : displayedServices.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 p-12 text-center dark:border-slate-800">
               <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-                No service offerings found
+                No matching services
               </h3>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Try selecting a different category or clearing search parameters.
+                Try a different word or clear the filters.
               </p>
               {canWrite && (
                 <Button

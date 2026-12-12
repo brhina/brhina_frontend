@@ -26,7 +26,7 @@ export function SolutionsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedIndustry, setSelectedIndustry] = useState<string>('all');
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
-  const [architectureType, setArchitectureType] = useState<string>('all');
+  const [businessNeed, setBusinessNeed] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'name' | 'newest'>('featured');
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -58,10 +58,10 @@ export function SolutionsPage() {
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (selectedIndustry !== 'all') count++;
-    if (architectureType !== 'all') count++;
+    if (businessNeed !== 'all') count++;
     if (sortBy !== 'featured') count++;
     return count;
-  }, [selectedIndustry, architectureType, sortBy]);
+  }, [selectedIndustry, businessNeed, sortBy]);
 
   // Active filter chips
   const activeChips = useMemo(() => {
@@ -80,11 +80,11 @@ export function SolutionsPage() {
         onRemove: () => setSelectedIndustry('all'),
       });
     }
-    if (architectureType !== 'all') {
+    if (businessNeed !== 'all') {
       chips.push({
         id: 'arch',
-        label: `Architecture: ${architectureType}`,
-        onRemove: () => setArchitectureType('all'),
+        label: `Need: ${businessNeed}`,
+        onRemove: () => setBusinessNeed('all'),
       });
     }
     if (sortBy !== 'featured') {
@@ -95,31 +95,34 @@ export function SolutionsPage() {
       });
     }
     return chips;
-  }, [searchQuery, selectedIndustry, architectureType, sortBy]);
+  }, [searchQuery, selectedIndustry, businessNeed, sortBy]);
 
   const handleResetFilters = () => {
     setSearchQuery('');
     setSelectedIndustry('all');
-    setArchitectureType('all');
+    setBusinessNeed('all');
     setSortBy('featured');
   };
 
   // Filtered and sorted solutions
   const displayedSolutions = useMemo(() => {
     let list = [...solutions];
-    if (architectureType !== 'all') {
+    if (businessNeed !== 'all') {
       list = list.filter((s) =>
-        s.description?.toLowerCase().includes(architectureType.toLowerCase()) ||
-        s.tagline?.toLowerCase().includes(architectureType.toLowerCase()) ||
-        s.name?.toLowerCase().includes(architectureType.toLowerCase()) ||
-        s.features?.some((f) => f.toLowerCase().includes(architectureType.toLowerCase())),
+        s.description?.toLowerCase().includes(businessNeed.toLowerCase()) ||
+        s.tagline?.toLowerCase().includes(businessNeed.toLowerCase()) ||
+        s.name?.toLowerCase().includes(businessNeed.toLowerCase()) ||
+        s.features?.some((f) => f.toLowerCase().includes(businessNeed.toLowerCase())),
       );
+    }
+    if (sortBy === 'newest') {
+      list.sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''));
     }
     if (sortBy === 'name') {
       list.sort((a, b) => a.name.localeCompare(b.name));
     }
     return list;
-  }, [solutions, architectureType, sortBy]);
+  }, [solutions, businessNeed, sortBy]);
 
   const handleOpenCreate = () => {
     setEditingSolution(null);
@@ -160,15 +163,15 @@ export function SolutionsPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Banner */}
       <HeaderBanner
-        title="Industry & Enterprise Solutions"
-        description="Turnkey architectural solutions designed for domain complexity — from high-compliance fintech pipelines to distributed IoT ingestion."
+        title="Software for everyday business needs"
+        description="See how businesses use software to match payments, arrange clinic visits, track deliveries and manage customer accounts."
       />
 
       {/* Unified Search & Advanced Filters Bar */}
       <SearchFilterBar
         search={searchQuery}
         onSearchChange={setSearchQuery}
-        searchPlaceholder="Search solution blueprints, domain patterns..."
+        searchPlaceholder="Search payments, stock, clinics…"
         isExpanded={isFilterExpanded}
         onToggleExpanded={setIsFilterExpanded}
         activeFilterCount={activeFilterCount}
@@ -176,7 +179,7 @@ export function SolutionsPage() {
         onReset={handleResetFilters}
         totalCount={solutions.length}
         filteredCount={displayedSolutions.length}
-        resultsLabel="solution architectures"
+        resultsLabel="solutions"
         activeChips={activeChips}
         actions={
           canWrite && (
@@ -209,17 +212,17 @@ export function SolutionsPage() {
             />
           </FilterGroup>
 
-          {/* Architecture Type */}
-          <FilterGroup label="System Architecture">
+          {/* Business need */}
+          <FilterGroup label="What you need">
             <FilterSelect
-              value={architectureType}
-              onChange={(e) => setArchitectureType(e.target.value)}
+              value={businessNeed}
+              onChange={(e) => setBusinessNeed(e.target.value)}
               options={[
-                { value: 'all', label: 'All Architectures' },
-                { value: 'cloud', label: 'Cloud-Native & Serverless' },
-                { value: 'distributed', label: 'Distributed Event-Driven' },
-                { value: 'ai', label: 'AI & Inference Systems' },
-                { value: 'fintech', label: 'High-Compliance & Security' },
+                { value: 'all', label: 'All needs' },
+                { value: 'payment', label: 'Track payments' },
+                { value: 'clinic', label: 'Run online clinic visits' },
+                { value: 'delivery', label: 'Track deliveries' },
+                { value: 'subscription', label: 'Manage subscriptions' },
               ]}
             />
           </FilterGroup>
@@ -230,9 +233,9 @@ export function SolutionsPage() {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'featured' | 'name' | 'newest')}
               options={[
-                { value: 'featured', label: 'Featured Blueprints' },
-                { value: 'name', label: 'Blueprint Name (A-Z)' },
-                { value: 'newest', label: 'Recently Architected' },
+                { value: 'featured', label: 'Featured solutions' },
+                { value: 'name', label: 'Solution name (A-Z)' },
+                { value: 'newest', label: 'Recently added' },
               ]}
             />
           </FilterGroup>

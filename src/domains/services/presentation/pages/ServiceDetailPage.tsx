@@ -143,7 +143,7 @@ export function ServiceDetailPage() {
           {/* Overview */}
           <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Overview &amp; Architecture Approach
+              How this helps
             </h2>
             <div className="prose prose-slate dark:prose-invert max-w-none text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
               {service.description}
@@ -155,7 +155,7 @@ export function ServiceDetailPage() {
             <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5 text-brand-500" />
-                <span>Scope of Work &amp; Capabilities</span>
+                <span>What’s included</span>
               </h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {service.features.map((feat, idx) => (
@@ -176,7 +176,7 @@ export function ServiceDetailPage() {
             <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Package className="h-5 w-5 text-brand-500" />
-                <span>Concrete Deliverables</span>
+                <span>What you’ll receive</span>
               </h2>
               <div className="space-y-2 pt-2">
                 {service.deliverables.map((deliv, idx) => (
@@ -194,11 +194,11 @@ export function ServiceDetailPage() {
 
           {/* Tech Stack */}
           {service.technologies && service.technologies.length > 0 && (
-            <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Code2 className="h-5 w-5 text-brand-500" />
-                <span>Recommended Stack &amp; Technologies</span>
-              </h2>
+            <details className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <summary className="cursor-pointer text-base font-bold text-slate-900 dark:text-white">
+                <Code2 aria-hidden="true" className="mx-2 inline h-5 w-5 text-brand-500" />
+                <span>Technical details for your team</span>
+              </summary>
               <div className="flex flex-wrap gap-2 pt-2">
                 {service.technologies.map((tech) => (
                   <span
@@ -209,7 +209,7 @@ export function ServiceDetailPage() {
                   </span>
                 ))}
               </div>
-            </section>
+            </details>
           )}
         </div>
 
@@ -217,21 +217,24 @@ export function ServiceDetailPage() {
         <div className="space-y-6">
           <Card className="sticky top-20 border-slate-200 dark:border-slate-800">
             <CardHeader className="pb-4">
-              <CardTitle className="text-base">Engagement Parameters</CardTitle>
+              <CardTitle className="text-base">Cost and timing</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               {/* Pricing breakdown */}
               <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60 space-y-2">
                 <span className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">
-                  Investment
+                  Starting price
                 </span>
                 <div className="text-2xl font-black text-slate-900 dark:text-white">
                   {service.startingPrice
                     ? `$${service.startingPrice.toLocaleString()}`
-                    : 'Custom Quote'}
+                    : 'Ask for a quote'}
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Model: <span className="capitalize font-semibold text-slate-700 dark:text-slate-300">{service.pricingModel || 'Fixed or Milestone-based'}</span>
+                  {service.pricingModel === 'hourly' ? 'Per hour'
+                    : service.pricingModel === 'retainer' ? 'Per month'
+                    : service.pricingModel === 'fixed' ? 'Fixed price for the agreed work'
+                    : 'Final price depends on what you need'}
                 </div>
               </div>
 
@@ -239,7 +242,7 @@ export function ServiceDetailPage() {
               {service.estimatedTimeline && (
                 <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
                   <Clock className="h-4 w-4 text-brand-500" />
-                  <span>Estimated timeline: <strong className="text-slate-900 dark:text-white">{service.estimatedTimeline}</strong></span>
+                  <span>Estimated time <strong className="text-slate-900 dark:text-white">{service.estimatedTimeline}</strong></span>
                 </div>
               )}
 
@@ -248,34 +251,34 @@ export function ServiceDetailPage() {
                 {service.category === 'training' ? (
                   <>
                     <Link
-                      to={`/consultations?type=training&topic=${encodeURIComponent(service.name)}&service=${service.slug}`}
+                      to={`/consultations?book=true&type=training&topic=${encodeURIComponent(service.name)}&service=${service.slug}`}
                       className="w-full block"
                     >
                       <Button variant="primary" size="md" className="w-full">
-                        <span>Book Team Training Workshop</span>
+                        <span>Request team training</span>
                       </Button>
                     </Link>
 
                     <Link
-                      to={`/contact?subject=${encodeURIComponent('Corporate Training Syllabus: ' + service.name)}`}
+                      to={`/contact?subject=${encodeURIComponent('Training request for ' + service.name)}`}
                       className="w-full block"
                     >
                       <Button variant="outline" size="md" className="w-full">
-                        <span>Request Custom Syllabus</span>
+                        <span>Ask about training topics</span>
                       </Button>
                     </Link>
                   </>
                 ) : (
                   <>
-                    <Link to="/consultations" className="w-full block">
+                    <Link to={`/consultations?book=true&service=${encodeURIComponent(service.slug)}`} className="w-full block">
                       <Button variant="primary" size="md" className="w-full">
-                        <span>Book Strategy Session</span>
+                        <span>Discuss your project</span>
                       </Button>
                     </Link>
 
-                    <Link to="/leads" className="w-full block">
+                    <Link to={`/leads?service=${encodeURIComponent(service.slug)}`} className="w-full block">
                       <Button variant="outline" size="md" className="w-full">
-                        <span>Request Proposal</span>
+                        <span>Request a quote</span>
                       </Button>
                     </Link>
                   </>
@@ -284,8 +287,8 @@ export function ServiceDetailPage() {
 
               <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
                 {service.category === 'training'
-                  ? 'Interactive sandbox labs &bull; Hands-on architecture reviews &bull; Post-training certification'
-                  : '100% IP ownership transferred upon completion &bull; Production SLA guarantees'}
+                  ? 'Tell us how many people will attend and what they want to learn.'
+                  : 'Tell us what you want to change. We’ll discuss the work, price and timing with you.'}
               </p>
             </CardContent>
           </Card>

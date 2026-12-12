@@ -13,3 +13,16 @@ export const ServiceCategory = {
 
 export type ServiceCategory = (typeof ServiceCategory)[keyof typeof ServiceCategory];
 export type ServiceCategoryType = ServiceCategory;
+
+export const serviceCategoryLabels: Record<ServiceCategory, string> = {
+  'custom-software': 'Business software',
+  'web-app': 'Websites and portals',
+  mobile: 'Mobile apps',
+  design: 'Website and app design',
+  saas: 'Subscription software',
+  cloud: 'Hosting and backups',
+  ai: 'AI and automation',
+  consulting: 'Advice and reviews',
+  maintenance: 'Ongoing support',
+  training: 'Team training',
+};

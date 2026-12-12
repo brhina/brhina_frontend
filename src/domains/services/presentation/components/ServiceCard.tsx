@@ -92,7 +92,7 @@ export function ServiceCard({
 
         <Link to={`/services/${service.slug}`}>
           <Button variant="outline" size="xs" className="group-hover:border-brand-500 group-hover:text-brand-600 dark:group-hover:text-brand-400">
-            <span>Explore</span>
+            <span>View details</span>
           </Button>
         </Link>
       </div>

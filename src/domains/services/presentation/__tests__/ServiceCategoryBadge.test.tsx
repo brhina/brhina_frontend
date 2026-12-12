@@ -4,31 +4,31 @@ import { ServiceCategoryBadge } from '../components/ServiceCategoryBadge';
 import { ServiceCategory } from '../../domain/enums/service-category.enum';
 
 describe('ServiceCategoryBadge', () => {
-  it('renders Custom Software label correctly', () => {
+  it('renders Business software label correctly', () => {
     const html = renderToStaticMarkup(
       <ServiceCategoryBadge category={ServiceCategory.CUSTOM_SOFTWARE} />,
     );
-    expect(html).toContain('Custom Software');
+    expect(html).toContain('Business software');
   });
 
-  it('renders SaaS Engineering label correctly', () => {
+  it('renders Subscription software label correctly', () => {
     const html = renderToStaticMarkup(
       <ServiceCategoryBadge category={ServiceCategory.SAAS} />,
     );
-    expect(html).toContain('SaaS Engineering');
+    expect(html).toContain('Subscription software');
   });
 
-  it('renders Cloud & DevOps label correctly', () => {
+  it('renders Hosting and backups label correctly', () => {
     const html = renderToStaticMarkup(
       <ServiceCategoryBadge category={ServiceCategory.CLOUD} />,
     );
-    expect(html).toContain('Cloud &amp; DevOps');
+    expect(html).toContain('Hosting and backups');
   });
 
-  it('renders Trainings & Workshops label correctly', () => {
+  it('renders Team training label correctly', () => {
     const html = renderToStaticMarkup(
       <ServiceCategoryBadge category={ServiceCategory.TRAINING} />,
     );
-    expect(html).toContain('Trainings &amp; Workshops');
+    expect(html).toContain('Team training');
   });
 });

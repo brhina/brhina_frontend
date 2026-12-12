@@ -150,6 +150,7 @@ export interface AboutPageContent {
   mission: { title: string; text: string };
   vision: { title: string; text: string };
   stats: AboutStatItem[];
+  valuesTitle: string;
   values: CompanyValueItem[];
   cta: AboutCtaContent;
 }

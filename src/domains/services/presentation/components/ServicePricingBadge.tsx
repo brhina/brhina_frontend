@@ -17,10 +17,10 @@ export function ServicePricingBadge({
   let text = '';
   if (startingPrice) {
     text = `From $${startingPrice.toLocaleString()}`;
-    if (pricingModel === 'hourly') text += ' / hr';
-    else if (pricingModel === 'retainer') text += ' / mo';
+    if (pricingModel === 'hourly') text += ' per hour';
+    else if (pricingModel === 'retainer') text += ' per month';
   } else if (pricingModel) {
-    text = pricingModel === 'custom' ? 'Custom Scope' : `${pricingModel} pricing`;
+    text = pricingModel === 'custom' ? 'Custom quote' : `${pricingModel} pricing`;
   }
 
   return (
