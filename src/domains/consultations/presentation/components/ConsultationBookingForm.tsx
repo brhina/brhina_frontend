@@ -1,6 +1,8 @@
+import { useServices } from '@/domains/services/application/use-cases/useServices';
+import { additionalTrainingOptions, serviceOptionsFor } from '@/domains/services/domain/service-options';
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, useWatch } from 'react-hook-form';
 import { useBookConsultation } from '../../application/use-cases/useBookConsultation';
 import type { CreateConsultationDto } from '../../infrastructure/consultations.dto';
 import { MeetingType } from '../../domain/enums/meeting-type.enum';
@@ -39,39 +41,6 @@ function getDefaultPreferredDate(): string {
   return d.toISOString().slice(0, 10);
 }
 
-const TRAINING_TRACKS = [
-  {
-    id: 'k8s-cloud',
-    name: 'Enterprise Cloud & Kubernetes Engineering Masterclass',
-    serviceSlug: 'enterprise-cloud-kubernetes-training',
-    description: 'Multi-tenant Kubernetes, Helm, ArgoCD GitOps, and zero-downtime blue-green deployments.',
-  },
-  {
-    id: 'genai-llm',
-    name: 'Production GenAI & LLM Architecture Workshop',
-    serviceSlug: 'production-genai-llm-workshop',
-    description: 'Enterprise RAG pipelines, pgvector search, semantic Redis caching, and guardrail evaluation.',
-  },
-  {
-    id: 'dist-sys',
-    name: 'Distributed Systems & Event-Driven Architecture Bootcamp',
-    serviceSlug: 'distributed-systems-bootcamp',
-    description: 'Microservices decomposition, transactional outbox pattern, BullMQ streams, and idempotency.',
-  },
-  {
-    id: 'devsecops',
-    name: 'DevSecOps & Zero-Trust Cloud Infrastructure',
-    serviceSlug: 'cloud-architecture-devops',
-    description: 'CI/CD pipeline hardening, automated vulnerability scans, IAM policy drift, and secret management.',
-  },
-  {
-    id: 'custom',
-    name: 'Custom Corporate Curriculum & Architectural Review',
-    serviceSlug: 'technical-consulting-architecture',
-    description: 'Bespoke syllabus tailored directly to your team’s stack, legacy code, and tech goals.',
-  },
-];
-
 const SECTION_LABEL_CLASS = 'text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider';
 
 export function ConsultationBookingForm({
@@ -87,8 +56,16 @@ export function ConsultationBookingForm({
   const queryService = searchParams.get('service') || undefined;
 
   const defaultType = initialType || queryType || ConsultationType.CONSULTATION;
-  const defaultTopic = initialTopic || queryTopic || '';
   const defaultService = initialService || queryService;
+  const { data: catalog } = useServices({ enabled: defaultType === ConsultationType.TRAINING });
+  const trainingTracks = [
+    ...serviceOptionsFor(catalog?.services).filter((option) => option.training),
+    ...additionalTrainingOptions,
+  ];
+  const linkedTopic = trainingTracks.find((track) => track.id === defaultService)?.label;
+  const defaultTopic = defaultType === ConsultationType.TRAINING
+    ? linkedTopic || initialTopic || queryTopic || ''
+    : '';
 
   const [isBooked, setIsBooked] = useState<boolean>(false);
   const bookConsultation = useBookConsultation();
@@ -97,9 +74,7 @@ export function ConsultationBookingForm({
     register,
     handleSubmit,
     control,
-    watch,
     setValue,
-    getValues,
     reset,
     formState: { errors },
   } = useForm<CreateConsultationDto>({
@@ -113,8 +88,7 @@ export function ConsultationBookingForm({
       trainingTopic: defaultTopic,
       deliveryFormat: DeliveryFormat.VIRTUAL_INTERACTIVE,
       projectDescription: '',
-      serviceInterest: defaultService ? [defaultService] : ['cloud-architecture-devops'],
-      budget: defaultType === ConsultationType.TRAINING ? 15000 : 50000,
+      serviceInterest: defaultService ? [defaultService] : [],
       preferredDate: getDefaultPreferredDate(),
       preferredTime: '14:00',
       timezone: 'America/New_York',
@@ -123,16 +97,17 @@ export function ConsultationBookingForm({
     },
   });
 
-  const selectedAttendees = watch('attendeesCount');
-  const selectedTopic = watch('trainingTopic');
-  const selectedDeliveryFormat = watch('deliveryFormat');
-  const formValues = getValues();
+  const formValues = useWatch({ control });
+  const selectedAttendees = formValues.attendeesCount;
+  const selectedTopic = formValues.trainingTopic;
+  const selectedService = formValues.serviceInterest?.[0];
+  const selectedDeliveryFormat = formValues.deliveryFormat;
 
   useEffect(() => {
-    if (queryTopic && !selectedTopic) {
-      setValue('trainingTopic', queryTopic);
+    if (defaultTopic && selectedService === defaultService && defaultTopic !== selectedTopic) {
+      setValue('trainingTopic', defaultTopic);
     }
-  }, [queryTopic, selectedTopic, setValue]);
+  }, [defaultService, defaultTopic, selectedService, selectedTopic, setValue]);
 
   const onSubmit = async (data: CreateConsultationDto) => {
     try {
@@ -206,13 +181,13 @@ export function ConsultationBookingForm({
             <div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white">
                 {isTraining
-                  ? 'Reserve Corporate Team Training'
-                  : 'Book Your 1-on-1 Architecture Consultation'}
+                  ? 'Plan training for your team'
+                  : 'Tell us about your project'}
               </h3>
               <p className="text-xs text-slate-500 mt-1">
                 {isTraining
-                  ? 'Hands-on engineering masterclasses and live sandbox labs, tailored for your team.'
-                  : '45 minutes of direct technical collaboration with a Principal Architect.'}
+                  ? 'Choose a topic and tell us what your team wants to learn.'
+                  : 'Use this 45-minute call to discuss your goals and ask questions.'}
               </p>
             </div>
           </div>
@@ -226,7 +201,7 @@ export function ConsultationBookingForm({
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-2">
             <label className={`${SECTION_LABEL_CLASS} flex items-center gap-1.5`}>
               <Users className="w-3.5 h-3.5 text-brand-500" />
-              Target Engineering Team Size
+              How many people will attend?
             </label>
             <div className="grid grid-cols-1 @sm:grid-cols-2 gap-2.5 pt-1">
               {[
@@ -290,33 +265,32 @@ export function ConsultationBookingForm({
           </FormGrid>
         </div>
 
-        {/* Technical Scope or Training Curriculum */}
+        {/* What you need or Training topic */}
         <div className="space-y-4">
           <div>
             <h4 className={SECTION_LABEL_CLASS}>
-              {isTraining ? 'Training Curriculum' : 'Technical Scope'}
+              {isTraining ? 'Training topic' : 'What you need'}
             </h4>
             <p className="text-xs text-slate-500 mt-1">
               {isTraining
-                ? 'Choose one of our production-grade training masterclasses, or propose a custom syllabus.'
-                : 'Help us select the right Principal Architect for your technical domain.'}
+                ? 'Pick a workshop or suggest a topic of your own.'
+                : 'Choose a service if you know which one fits. Otherwise, tell us what you need help with.'}
             </p>
           </div>
 
           {isTraining ? (
             <>
               <div className="space-y-2.5">
-                {TRAINING_TRACKS.map((track) => {
-                  const isSelected = selectedTopic === track.name;
+                {trainingTracks.map((track) => {
+                  const isSelected = selectedTopic === track.label;
                   return (
                     <button
                       key={track.id}
+                      aria-pressed={isSelected}
                       type="button"
                       onClick={() => {
-                        setValue('trainingTopic', track.name);
-                        if (track.serviceSlug) {
-                          setValue('serviceInterest', [track.serviceSlug]);
-                        }
+                        setValue('trainingTopic', track.label);
+                        setValue('serviceInterest', [track.id]);
                       }}
                       className={`w-full p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                         isSelected
@@ -326,11 +300,11 @@ export function ConsultationBookingForm({
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-sm text-slate-900 dark:text-white">
-                          {track.name}
+                          {track.label}
                         </span>
                         {isSelected && (
                           <Badge variant="brand" size="sm">
-                            Selected Track
+                            Selected
                           </Badge>
                         )}
                       </div>
@@ -343,12 +317,12 @@ export function ConsultationBookingForm({
               </div>
 
               <Textarea
-                label="Team Skill Gaps & Specific Learning Goals"
+                label="What should your team learn?"
                 required
                 rows={4}
-                placeholder="Describe your engineers' current proficiency, specific technologies, architecture challenges, or specific scenarios you want covered in live sandbox labs..."
+                placeholder="For example, our team wants to learn how to get our store back online after a failed update."
                 {...register('projectDescription', {
-                  required: 'Please describe your team’s learning goals or technical scope.',
+                  required: 'Please describe what your team wants to learn.',
                 })}
                 error={errors.projectDescription?.message}
               />
@@ -367,10 +341,10 @@ export function ConsultationBookingForm({
               />
 
               <Textarea
-                label="Project Objectives & Technical Scope"
+                label="What would you like to change?"
                 required
                 rows={4}
-                placeholder="Describe your current software platform, target cloud infrastructure, scaling challenges, or tech stack requirements..."
+                placeholder="For example, customers call us to book visits. We’d like them to see open times and book online."
                 {...register('projectDescription', {
                   required: 'Project description is required',
                 })}
@@ -388,8 +362,8 @@ export function ConsultationBookingForm({
             </h4>
             <p className="text-xs text-slate-500 mt-1">
               {isTraining
-                ? 'Select your preferred start date, time window, and interactive delivery medium.'
-                : 'All consultation sessions are 45 minutes of direct technical collaboration.'}
+                ? 'Choose when and how you would like to meet.'
+                : 'Choose a time for a 45-minute conversation.'}
             </p>
           </div>
 
@@ -399,20 +373,20 @@ export function ConsultationBookingForm({
                 {
                   format: DeliveryFormat.VIRTUAL_INTERACTIVE,
                   icon: Laptop,
-                  label: 'Virtual Interactive Lab',
-                  desc: 'Live instructor-led sandbox exercises with split rooms',
+                  label: 'Online workshop',
+                  desc: 'Practice together online with an instructor',
                 },
                 {
                   format: DeliveryFormat.ON_SITE_INTENSIVE,
                   icon: Building2,
-                  label: 'On-Site Intensive',
-                  desc: 'In-person hands-on bootcamp at your corporate offices',
+                  label: 'At your workplace',
+                  desc: 'Work through examples together in person',
                 },
                 {
                   format: DeliveryFormat.HYBRID,
                   icon: Sparkles,
-                  label: 'Hybrid Cohort',
-                  desc: 'Self-paced sandboxes + weekly live architecture debriefs',
+                  label: 'Online and self-paced',
+                  desc: 'Practice on your own and meet weekly to ask questions',
                 },
               ].map((item) => {
                 const isSelected = selectedDeliveryFormat === item.format;
@@ -498,7 +472,7 @@ export function ConsultationBookingForm({
             isLoading={bookConsultation.isPending}
             className="w-full @md:w-auto shrink-0"
           >
-            {isTraining ? 'Confirm & Reserve Training Workshop' : 'Confirm & Reserve Consultation'}
+            {isTraining ? 'Request team training' : 'Request a consultation'}
           </Button>
         </div>
       </Form>

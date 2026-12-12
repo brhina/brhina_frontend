@@ -1,3 +1,4 @@
+import { serviceOptionsFor } from '@/domains/services/domain/service-options';
 import { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useSubmitLead } from '../../application/use-cases/useSubmitLead';
@@ -10,16 +11,9 @@ import { Textarea } from '@/shared/ui/textarea';
 import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 
-const FALLBACK_SERVICE_OPTIONS = [
-  { id: 'custom-software', label: 'Custom Software' },
-  { id: 'saas-engineering', label: 'SaaS Platforms' },
-  { id: 'cloud-devops', label: 'Cloud & DevOps' },
-  { id: 'ai-automation', label: 'AI & Automation' },
-  { id: 'architecture-review', label: 'Architecture Review' },
-  { id: 'modernization', label: 'Legacy Modernization' },
-];
-
 const BUDGET_OPTIONS = [
+  { value: undefined, label: 'I’m not sure yet' },
+  { value: 5000, label: 'Under $10k' },
   { value: 15000, label: '$10k – $25k' },
   { value: 35000, label: '$25k – $50k' },
   { value: 75000, label: '$50k – $100k' },
@@ -34,22 +28,17 @@ const TIMELINE_OPTIONS = [
 ];
 
 interface LeadFormProps {
+  initialService?: string;
   onSuccess?: () => void;
   className?: string;
 }
 
-export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
+export function LeadForm({ initialService, onSuccess, className = '' }: LeadFormProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const submitLead = useSubmitLead();
   const { data: servicesData } = useServices();
 
-  const serviceOptions =
-    (servicesData?.services || []).length > 0
-      ? (servicesData?.services || []).map((s) => ({
-          id: s.slug || s.id,
-          label: s.name,
-        }))
-      : FALLBACK_SERVICE_OPTIONS;
+  const serviceOptions = serviceOptionsFor(servicesData?.services);
 
   const {
     register,
@@ -65,8 +54,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
       company: '',
       website: '',
       message: '',
-      serviceInterest: ['custom-software'],
-      budget: 35000,
+      serviceInterest: initialService ? [initialService] : [],
       budgetCurrency: 'USD',
       timeline: '1-3months',
       source: 'website',
@@ -93,7 +81,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
           Inquiry Received Successfully!
         </h3>
         <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
-          Thank you for reaching out. Our engineering solutions team will review your requirements and respond with an architectural proposal within 24 hours.
+          Thanks for telling us about your project. Our team will review your request and follow up about the next steps.
         </p>
         <div className="pt-2">
           <Button
@@ -123,7 +111,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
       <div className="space-y-2">
         <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
           <Sparkles className="w-4 h-4 text-brand-600" />
-          Primary Technical Focus
+          What would you like help with?
         </label>
         <Controller
           control={control}
@@ -135,6 +123,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
                 return (
                   <button
                     key={srv.id}
+                    aria-pressed={isSelected}
                     type="button"
                     onClick={() => {
                       const next = isSelected
@@ -189,7 +178,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
           label="Phone Number"
           type="tel"
           placeholder="e.g. +1 (555) 019-2831"
-          helperText="Optional — for fast proposal coordination"
+          helperText="Optional, if you prefer a call"
           {...register('phone')}
         />
       </FormGrid>
@@ -198,7 +187,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
       <div className="grid grid-cols-1 @lg:grid-cols-2 gap-6 pt-1">
         <div className="space-y-2">
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-            Estimated Budget (USD)
+            Estimated budget in US dollars
           </label>
           <Controller
             control={control}
@@ -207,7 +196,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
                 {BUDGET_OPTIONS.map((opt) => (
                   <button
-                    key={opt.value}
+                    key={opt.label}
                     type="button"
                     onClick={() => field.onChange(opt.value)}
                     className={`py-2 px-3 text-xs font-semibold rounded-xl border text-center transition-all cursor-pointer active:scale-95 ${
@@ -226,7 +215,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
 
         <div className="space-y-2">
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-            Target Delivery Timeline
+            When would you like to start?
           </label>
           <Controller
             control={control}
@@ -235,7 +224,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
                 {TIMELINE_OPTIONS.map((opt) => (
                   <button
-                    key={opt.value}
+                    key={opt.label}
                     type="button"
                     onClick={() => field.onChange(opt.value)}
                     className={`py-2 px-3 text-xs font-semibold rounded-xl border text-center transition-all cursor-pointer active:scale-95 ${
@@ -256,9 +245,9 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
       {/* Project Description */}
       <div>
         <Textarea
-          label="Project Brief & Technical Scope"
+          label="What do you want to change?"
           rows={4}
-          placeholder="Describe your current challenge, target architecture, or desired business outcomes..."
+          placeholder="For example, we track stock in three spreadsheets and want one place to see what’s available."
           {...register('message')}
         />
       </div>
@@ -274,7 +263,7 @@ export function LeadForm({ onSuccess, className = '' }: LeadFormProps) {
           isLoading={submitLead.isPending}
           className="w-full @sm:w-auto"
         >
-          Request Proposal & Scoping Review
+          Request a quote
         </Button>
       </div>
     </Form>

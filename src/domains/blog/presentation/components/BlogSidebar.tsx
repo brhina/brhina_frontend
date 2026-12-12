@@ -3,7 +3,7 @@ import { TrendingUp, Tag, Mail } from 'lucide-react';
 import type { BlogPostEntity } from '../../domain/entities/blog-post.entity';
 import type { BlogCategoryEntity } from '../../domain/entities/blog-category.entity';
 import { Card, CardHeader, CardTitle, CardContent } from '@/shared/ui/card';
-import { Button } from '@/shared/ui/button';
+import { useNewsletterContent } from '@/domains/settings/application/use-cases/usePageContent';
 
 export interface BlogSidebarProps {
   featuredPosts?: BlogPostEntity[];
@@ -11,6 +11,8 @@ export interface BlogSidebarProps {
 }
 
 export function BlogSidebar({ featuredPosts = [], categories = [] }: BlogSidebarProps) {
+  const { content: newsletter } = useNewsletterContent();
+
   return (
     <aside className="space-y-6">
       {/* Featured Articles Widget */}
@@ -71,15 +73,16 @@ export function BlogSidebar({ featuredPosts = [], categories = [] }: BlogSidebar
       <div className="rounded-2xl border border-brand-200 bg-brand-50/50 p-5 dark:border-brand-800/60 dark:bg-slate-900 space-y-3">
         <div className="flex items-center gap-2 text-brand-600 dark:text-brand-400 font-bold text-xs uppercase tracking-wider">
           <Mail className="h-4 w-4" />
-          <span>Engineering Dispatch</span>
+          <span>{newsletter.badge}</span>
         </div>
         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          Bi-weekly architecture breakdowns, distributed systems patterns, and cloud cost engineering.
+          {newsletter.description}
         </p>
-        <Link to="/newsletter">
-          <Button variant="primary" size="xs" className="w-full mt-1">
-            Subscribe Free
-          </Button>
+        <Link
+          to="/newsletter"
+          className="block rounded-lg bg-brand-700 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-brand-800"
+        >
+          Subscribe
         </Link>
       </div>
     </aside>

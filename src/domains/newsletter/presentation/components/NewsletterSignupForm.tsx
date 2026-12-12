@@ -10,13 +10,6 @@ import { Input } from '@/shared/ui/input';
 import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 
-const FALLBACK_TOPIC_TAGS = [
-  { id: 'architecture', label: 'Distributed Systems' },
-  { id: 'cloud-devops', label: 'Cloud & Kubernetes' },
-  { id: 'fintech', label: 'FinTech & Banking' },
-  { id: 'ai-automation', label: 'AI Engineering' },
-];
-
 interface NewsletterSignupFormProps {
   source?: string;
   compact?: boolean;
@@ -30,17 +23,12 @@ export function NewsletterSignupForm({
   onSuccess,
   className = '',
 }: NewsletterSignupFormProps) {
-  const [selectedTags, setSelectedTags] = useState<string[]>(['architecture']);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const subscribe = useSubscribeNewsletter();
   const { data: blogCategories } = useBlogCategories();
 
   const availableTags =
-    blogCategories && blogCategories.length > 0
-      ? blogCategories.map((c) => ({
-          id: c.slug || c.id,
-          label: c.name,
-        }))
-      : FALLBACK_TOPIC_TAGS;
+    blogCategories?.map((c) => ({ id: c.slug || c.id, label: c.name })) ?? [];
 
   const {
     register,
@@ -100,6 +88,7 @@ export function NewsletterSignupForm({
           onClick={() => {
             subscribe.reset();
             reset();
+            setSelectedTags([]);
           }}
         >
           Subscribe Another Email
@@ -118,7 +107,9 @@ export function NewsletterSignupForm({
         )}
         <div className="flex flex-col @sm:flex-row items-stretch @sm:items-start gap-2">
           <Input
-            placeholder="engineering-lead@company.com"
+            aria-label="Email address"
+            autoComplete="email"
+            placeholder="you@example.com"
             type="email"
             {...register('email', { required: 'Email is required' })}
             error={errors.email?.message}
@@ -129,12 +120,12 @@ export function NewsletterSignupForm({
             type="submit"
             variant="primary"
             isLoading={subscribe.isPending}
-            className="shrink-0 min-h-[42px]"
+            className="min-h-[42px] shrink-0 bg-brand-700 hover:bg-brand-800 dark:bg-brand-700 dark:hover:bg-brand-800"
           >
             Subscribe
           </Button>
         </div>
-        <PrivacyNotice purpose="sending double opt-in newsletter updates (you may unsubscribe anytime)" />
+        <PrivacyNotice purpose="sending a confirmation link and the newsletter you sign up for" />
       </Form>
     );
   }
@@ -147,51 +138,55 @@ export function NewsletterSignupForm({
         </div>
       )}
 
-      {/* Topic Tag Selector */}
-      <div className="space-y-1.5">
-        <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-brand-500" />
-          Technical Focus Areas
-        </label>
-        <div className="flex flex-wrap gap-2 pt-1">
-          {availableTags.map((t) => {
-            const isSelected = selectedTags.includes(t.id);
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => toggleTag(t.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border cursor-pointer active:scale-95 ${
-                  isSelected
-                    ? 'bg-brand-500 text-white border-brand-500 shadow-xs'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-400'
-                }`}
-              >
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
       <FormGrid>
         <Input
-          label="First Name"
+          label="First name"
+          autoComplete="given-name"
           placeholder="e.g. David"
           helperText="Optional"
           {...register('firstName')}
         />
         <Input
-          label="Work Email"
+          label="Email address"
+          autoComplete="email"
           type="email"
           required
-          placeholder="e.g. david@company.com"
-          {...register('email', { required: 'Please enter your work email' })}
+          placeholder="you@example.com"
+          {...register('email', { required: 'Please enter your email address' })}
           error={errors.email?.message}
         />
       </FormGrid>
 
-      <PrivacyNotice purpose="sending double opt-in newsletter updates (you may unsubscribe anytime)" />
+      {availableTags.length > 0 && (
+        <fieldset className="space-y-1.5">
+          <legend className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-brand-500" />
+            Topics you’re interested in (optional)
+          </legend>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {availableTags.map((t) => {
+              const isSelected = selectedTags.includes(t.id);
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => toggleTag(t.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border cursor-pointer active:scale-95 ${
+                    isSelected
+                      ? 'bg-brand-700 text-white border-brand-700 shadow-xs'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-400'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
+
+      <PrivacyNotice purpose="sending a confirmation link and the newsletter you sign up for" />
 
       <div className="pt-1">
         <Button
@@ -199,9 +194,9 @@ export function NewsletterSignupForm({
           variant="primary"
           size="lg"
           isLoading={subscribe.isPending}
-          className="w-full @sm:w-auto"
+          className="w-full bg-brand-700 hover:bg-brand-800 @sm:w-auto dark:bg-brand-700 dark:hover:bg-brand-800"
         >
-          Subscribe to Architecture Dispatch
+          Subscribe to the newsletter
         </Button>
       </div>
     </Form>

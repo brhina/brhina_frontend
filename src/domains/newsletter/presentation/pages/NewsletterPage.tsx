@@ -6,31 +6,14 @@ import { useUnsubscribe } from '../../application/use-cases/useUnsubscribe';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
-import {
-  CheckCircle2,
-  BookOpen,
-  Server,
-  Cpu,
-  Layers,
-} from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+import { useNewsletterContent } from '@/domains/settings/application/use-cases/usePageContent';
 
 export function NewsletterPage() {
   const { user, hasPermission } = useAuthStore();
   const canManage = Boolean(user?.isAdmin || hasPermission('newsletter:read'));
 
   const [activeAdminView, setActiveAdminView] = useState<'table' | 'public'>('table');
-  const [publicTab, setPublicTab] = useState<'subscribe' | 'unsubscribe'>('subscribe');
-
-  // Unsubscribe form state
-  const [unsubEmail, setUnsubEmail] = useState('');
-  const [unsubReason, setUnsubReason] = useState('');
-  const unsubscribe = useUnsubscribe();
-
-  const handleUnsubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (unsubEmail.trim()) unsubscribe.mutate({ email: unsubEmail.trim(), reason: unsubReason });
-  };
-
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* AUTHORIZED STAFF AUDIENCE DESK */}
@@ -51,7 +34,7 @@ export function NewsletterPage() {
               </p>
             </div>
 
-            {/* View Switcher: Table vs Public Dispatch Preview */}
+            {/* View Switcher: Table vs Public preview */}
             <div className="flex items-center gap-3">
               <div className="flex bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
                 <button
@@ -74,7 +57,7 @@ export function NewsletterPage() {
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  Public Dispatch Preview
+                  Public preview
                 </button>
               </div>
             </div>
@@ -85,143 +68,95 @@ export function NewsletterPage() {
           ) : (
             <div className="max-w-3xl mx-auto py-4">
               <div className="mb-6 p-4 rounded-xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-xs text-brand-800 dark:text-brand-300 flex items-center justify-between">
-                <span>Displaying public newsletter preference center as seen by readers.</span>
+                <span>This preview uses the live subscription forms.</span>
                 <Button size="sm" variant="ghost" onClick={() => setActiveAdminView('table')}>
                   Back to Table
                 </Button>
               </div>
-              <div className="bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800">
-                <NewsletterSignupForm />
-              </div>
+              <NewsletterPreferences preview />
             </div>
           )}
         </div>
       ) : (
-        /* PUBLIC VISITOR ARCHITECTURE DISPATCH & PREFERENCE CENTER */
-        <div className="max-w-4xl mx-auto py-4 space-y-12">
-          {/* Hero */}
-          <div className="text-center space-y-4">
-            <Badge variant="brand" size="md" className="mx-auto">
-              Weekly Technical Publication
-            </Badge>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-              The Veyroo Architecture Dispatch
-            </h1>
-            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Curated engineering analysis, distributed systems patterns, database performance reviews, and cloud cost optimization delivered straight to your inbox.
-            </p>
-          </div>
-
-          {/* Core Focus Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
-              <div className="w-9 h-9 mx-auto rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 flex items-center justify-center">
-                <Server className="w-4 h-4" />
-              </div>
-              <h3 className="font-bold text-xs text-slate-900 dark:text-white">Distributed Core</h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Event brokers & consensus</p>
-            </div>
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
-              <div className="w-9 h-9 mx-auto rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 flex items-center justify-center">
-                <Layers className="w-4 h-4" />
-              </div>
-              <h3 className="font-bold text-xs text-slate-900 dark:text-white">Multi-Tenancy</h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">SaaS isolation models</p>
-            </div>
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
-              <div className="w-9 h-9 mx-auto rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 flex items-center justify-center">
-                <Cpu className="w-4 h-4" />
-              </div>
-              <h3 className="font-bold text-xs text-slate-900 dark:text-white">AI Systems</h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Low-latency agent flows</p>
-            </div>
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
-              <div className="w-9 h-9 mx-auto rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 flex items-center justify-center">
-                <BookOpen className="w-4 h-4" />
-              </div>
-              <h3 className="font-bold text-xs text-slate-900 dark:text-white">Post-Mortems</h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Real outage teardowns</p>
-            </div>
-          </div>
-
-          {/* Preference Center Container */}
-          <div className="bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6">
-            {/* Tab switch between Subscribe vs Unsubscribe */}
-            <div className="flex border-b border-slate-200 dark:border-slate-800 pb-3 gap-6">
-              <button
-                type="button"
-                onClick={() => setPublicTab('subscribe')}
-                className={`pb-1 text-sm font-bold transition-all border-b-2 ${
-                  publicTab === 'subscribe'
-                    ? 'border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400'
-                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                }`}
-              >
-                Join Architecture Dispatch
-              </button>
-              <button
-                type="button"
-                onClick={() => setPublicTab('unsubscribe')}
-                className={`pb-1 text-sm font-bold transition-all border-b-2 ${
-                  publicTab === 'unsubscribe'
-                    ? 'border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400'
-                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                }`}
-              >
-                Manage Preferences / Unsubscribe
-              </button>
-            </div>
-
-            {publicTab === 'subscribe' ? (
-              <NewsletterSignupForm source="newsletter_page" />
-            ) : (
-              <div className="max-w-md mx-auto py-2 space-y-4">
-                {unsubscribe.isSuccess ? (
-                  <div className="p-6 text-center space-y-2 bg-slate-50 dark:bg-slate-800 rounded-2xl">
-                    <CheckCircle2 className="w-8 h-8 mx-auto text-brand-500" />
-                    <h3 className="font-bold text-slate-900 dark:text-white">
-                      Request processed
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      {unsubscribe.data.message}
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleUnsubscribe} className="space-y-4">
-                    {unsubscribe.error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{unsubscribe.error.message}</p>}
-                    <p className="text-xs text-slate-500">
-                      Enter the email address you wish to unsubscribe from our weekly dispatch.
-                    </p>
-                    <Input
-                      label="Email Address *"
-                      type="email"
-                      placeholder="engineer@company.com"
-                      value={unsubEmail}
-                      onChange={(e) => setUnsubEmail(e.target.value)}
-                      required
-                    />
-                    <Input
-                      label="Feedback (Optional)"
-                      placeholder="Too frequent, content no longer relevant..."
-                      value={unsubReason}
-                      onChange={(e) => setUnsubReason(e.target.value)}
-                    />
-                    <Button
-                      type="submit"
-                      variant="danger"
-                      size="md"
-                      isLoading={unsubscribe.isPending}
-                      className="w-full"
-                    >
-                      Confirm Unsubscribe
-                    </Button>
-                  </form>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
+        <NewsletterPreferences />
       )}
+    </div>
+  );
+}
+
+function NewsletterPreferences({ preview = false }: { preview?: boolean }) {
+  const { content } = useNewsletterContent();
+  const Heading = preview ? 'h2' : 'h1';
+  const [publicTab, setPublicTab] = useState<'subscribe' | 'unsubscribe'>('subscribe');
+
+  // Unsubscribe form state
+  const [unsubEmail, setUnsubEmail] = useState('');
+  const [unsubReason, setUnsubReason] = useState('');
+  const unsubscribe = useUnsubscribe();
+
+  const handleUnsubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (unsubEmail.trim()) unsubscribe.mutate({ email: unsubEmail.trim(), reason: unsubReason });
+  };
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-8 py-4">
+      <header className="space-y-4 text-center">
+        <Badge variant="brand" size="md">{content.badge}</Badge>
+        <Heading className="text-3xl font-black tracking-tight text-balance text-slate-900 sm:text-4xl dark:text-white">
+          {content.title}
+        </Heading>
+        <p className="mx-auto max-w-2xl leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          {content.description}
+        </p>
+      </header>
+
+      <div className="space-y-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-9 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex gap-6 border-b border-slate-200 dark:border-slate-800">
+          {(['subscribe', 'unsubscribe'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              aria-pressed={publicTab === tab}
+              onClick={() => setPublicTab(tab)}
+              className="border-b-2 border-transparent pb-3 text-sm font-semibold text-slate-600 aria-pressed:border-brand-600 aria-pressed:text-brand-700 dark:text-slate-300 dark:aria-pressed:text-brand-300"
+            >
+              {tab === 'subscribe' ? 'Subscribe' : 'Unsubscribe'}
+            </button>
+          ))}
+        </div>
+
+        {publicTab === 'subscribe' ? (
+          <NewsletterSignupForm source="newsletter_page" />
+        ) : unsubscribe.isSuccess ? (
+          <div role="status" className="space-y-2 rounded-2xl bg-slate-50 p-6 text-center dark:bg-slate-800">
+            <CheckCircle2 aria-hidden="true" className="mx-auto size-8 text-brand-500" />
+            <p className="text-sm text-slate-700 dark:text-slate-300">{unsubscribe.data.message}</p>
+          </div>
+        ) : (
+          <form onSubmit={handleUnsubscribe} className="space-y-4">
+            {unsubscribe.error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{unsubscribe.error.message}</p>}
+            <Input
+              label="Email address to unsubscribe"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={unsubEmail}
+              onChange={(e) => setUnsubEmail(e.target.value)}
+              required
+            />
+            <Input
+              label="Why are you leaving? (optional)"
+              value={unsubReason}
+              maxLength={500}
+              onChange={(e) => setUnsubReason(e.target.value)}
+            />
+            <Button type="submit" variant="danger" isLoading={unsubscribe.isPending}>
+              Confirm unsubscribe
+            </Button>
+          </form>
+        )}
+      </div>
     </div>
   );
 }

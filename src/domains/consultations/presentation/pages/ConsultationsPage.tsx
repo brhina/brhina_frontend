@@ -40,6 +40,7 @@ export function ConsultationsPage() {
 
   // Drawer & Form state
   const [isDrawerOpen, setIsDrawerOpen] = useState(initialOpen);
+  const [similarSession, setSimilarSession] = useState<ConsultationEntity | null>(null);
   const [drawerMode, setDrawerMode] = useState<'consultation' | 'training'>(initialMode);
   const [isAdminFormOpen, setIsAdminFormOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<ConsultationEntity | null>(null);
@@ -104,11 +105,13 @@ export function ConsultationsPage() {
 
   const handleCloseDrawer = () => {
     setIsDrawerOpen(false);
+    setSimilarSession(null);
     setIsAdminFormOpen(false);
     setEditingItem(null);
   };
 
   const handleBookSimilar = (consultation: ConsultationEntity) => {
+    setSimilarSession(consultation);
     setDrawerMode(consultation.type === ConsultationType.TRAINING ? 'training' : 'consultation');
     setIsAdminFormOpen(false);
     setIsDrawerOpen(true);
@@ -133,8 +136,8 @@ export function ConsultationsPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* 1. Header Banner */}
       <HeaderBanner
-        title="Book Expert Engineering Sessions"
-        description="Reserve a 1-on-1 architecture advisory with a Principal Architect, or schedule hands-on corporate engineering training tailored for your team."
+        title="Talk to us or arrange team training"
+        description="Ask us about a project, get advice on your current software or tell us what your team wants to learn."
       >
         <Button
           type="button"
@@ -283,7 +286,7 @@ export function ConsultationsPage() {
                 No matching sessions found
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
-                No scheduled consultations match your query. You can schedule a bespoke corporate workshop or advisory session directly.
+                No sessions match your search. You can still request a time that works for you.
               </p>
               <div className="mt-4">
                 <Button
@@ -314,17 +317,17 @@ export function ConsultationsPage() {
               ? `Edit Session: ${editingItem.company || editingItem.name}`
               : drawerMode === 'training'
                 ? 'Schedule Corporate Team Training Cohort'
-                : 'Schedule 1-on-1 Architecture Consultation'
+                : 'Request a consultation'
             : drawerMode === 'training'
-              ? 'Schedule Corporate Team Training Workshop'
-              : 'Schedule 1-on-1 Architecture Consultation'
+              ? 'Request team training'
+              : 'Request a consultation'
         }
         description={
           isAdminFormOpen
             ? 'Administrative Session Dispatch: Configure curriculum topic, cohort headcount, meeting links, and cloud sandbox notes.'
             : drawerMode === 'training'
-              ? 'Reserve a hands-on corporate engineering workshop. Tell us about your team, pick a curriculum track, and we will tailor the labs to your stack.'
-              : 'Reserve a 1-on-1 technical advisory session with a Principal Architect. Choose a preferred time for our team to review.'
+              ? 'Choose a topic and tell us what your team would like to practice.'
+              : 'Choose a time that works for you. We’ll follow up to confirm availability.'
         }
         size="xl"
       >
@@ -339,6 +342,8 @@ export function ConsultationsPage() {
         ) : (
           <ConsultationBookingForm
             initialType={drawerMode}
+            initialService={similarSession?.serviceInterest?.[0]}
+            initialTopic={similarSession?.trainingTopic}
             onSuccess={() => { void refetch(); }}
           />
         )}

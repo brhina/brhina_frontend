@@ -12,11 +12,12 @@ import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNo
 import { CheckCircle2 } from 'lucide-react';
 
 interface ContactFormProps {
+  initialSubject?: string;
   onSuccess?: () => void;
   className?: string;
 }
 
-export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
+export function ContactForm({ initialSubject = '', onSuccess, className = '' }: ContactFormProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const sendContact = useSendContact();
 
@@ -31,7 +32,7 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
       name: '',
       email: '',
       phone: '',
-      subject: '',
+      subject: initialSubject,
       message: '',
       type: ContactType.GENERAL,
     },
@@ -122,7 +123,7 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
         <Input
           label="Subject / Topic"
           required
-          placeholder="e.g. Enterprise Cloud Architecture Consultation"
+          placeholder="For example, a website for my shop"
           {...register('subject', { required: 'Please specify the subject or topic' })}
           error={errors.subject?.message}
         />
@@ -132,7 +133,7 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
         label="How can we help?"
         required
         rows={4}
-        placeholder="Tell us about your team, tech stack, timeline, or current technical bottlenecks..."
+        placeholder="What are you trying to do? Tell us what is getting in the way and when you need help."
         {...register('message', { required: 'Please provide some details so we can best assist you' })}
         error={errors.message?.message}
       />
@@ -141,7 +142,7 @@ export function ContactForm({ onSuccess, className = '' }: ContactFormProps) {
 
       <div className="pt-2 flex flex-col @md:flex-row items-stretch @md:items-center justify-between gap-4">
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Our engineering team typically responds within 24 business hours.
+          We’ll reply to the email address you provided.
         </p>
         <Button
           type="submit"

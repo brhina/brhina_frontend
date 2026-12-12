@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router';
 import { useState } from 'react';
 import { useAuthStore } from '@/core/auth/auth.store';
 import { ContactForm } from '../components/ContactForm';
@@ -19,6 +20,8 @@ import {
 } from 'lucide-react';
 
 export function ContactPage() {
+  const [params] = useSearchParams();
+  const subject = params.get('subject')?.slice(0, 250);
   const { user, hasPermission } = useAuthStore();
   const canManage = Boolean(user?.isAdmin || hasPermission('contact:read'));
 
@@ -102,7 +105,7 @@ export function ContactPage() {
                   Direct Inquiries
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-1">
-                  General inquiries, enterprise sales, and client collaborations:
+                  Ask about services, prices or working together.
                 </p>
               </div>
               <div className="text-sm font-semibold text-brand-600 dark:text-brand-400">
@@ -162,7 +165,7 @@ export function ContactPage() {
                   {businessHours}
                 </p>
                 <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                  24/7 dedicated support for active enterprise SLA clients.
+                  If you have a support agreement, use the contact details in your plan.
                 </p>
               </div>
             </div>
@@ -174,7 +177,7 @@ export function ContactPage() {
                   Connect Across Channels
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Follow official channels, engineering open-source releases, and engineering updates.
+                  Follow our latest projects and company updates.
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {socialLinks.map((link) => (
@@ -197,7 +200,7 @@ export function ContactPage() {
 
           {/* Interactive Inquiry Form */}
           <div className="lg:col-span-2 bg-white dark:bg-slate-900/90 p-8 sm:p-10 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <ContactForm />
+            <ContactForm initialSubject={subject} />
           </div>
         </div>
       )}

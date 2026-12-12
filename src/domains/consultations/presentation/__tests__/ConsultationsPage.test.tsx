@@ -90,8 +90,8 @@ describe('ConsultationsPage', () => {
     const html = renderPage();
 
     // Centered compact header
-    expect(html).toContain('Book Expert Engineering Sessions');
-    expect(html).toContain('Reserve a 1-on-1 architecture advisory');
+    expect(html).toContain('Talk to us or arrange team training');
+    expect(html).toContain('Ask us about a project');
     expect(html).not.toContain('Consultations &amp; Corporate Training');
 
     // Type-differentiated public booking CTAs
@@ -120,10 +120,10 @@ describe('ConsultationsPage', () => {
       </QueryClientProvider>,
     );
 
-    expect(html).toContain('Book Your 1-on-1 Architecture Consultation');
+    expect(html).toContain('Tell us about your project');
     expect(html).toContain('Your Full Name');
     expect(html).not.toContain('Who will be joining the session?');
-    expect(html).not.toContain('Target Engineering Team Size');
+    expect(html).not.toContain('How many people will attend?');
   });
 
   it('renders the dedicated training booking wizard when type=training', () => {
@@ -139,11 +139,11 @@ describe('ConsultationsPage', () => {
       </QueryClientProvider>,
     );
 
-    expect(html).toContain('Reserve Corporate Team Training');
-    expect(html).toContain('Target Engineering Team Size');
+    expect(html).toContain('Plan training for your team');
+    expect(html).toContain('How many people will attend?');
     expect(html).toContain('Your Full Name');
     expect(html).not.toContain('Who will be joining the session?');
-    expect(html).not.toContain('Book Your 1-on-1 Architecture Consultation');
+    expect(html).not.toContain('Tell us about your project');
   });
 
   it('renders staff dispatch dashboard when user has permission', () => {

@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router';
 import { useState } from 'react';
 import { useAuthStore } from '@/core/auth/auth.store';
 import { LeadForm } from '../components/LeadForm';
@@ -12,6 +13,8 @@ import {
 } from 'lucide-react';
 
 export function LeadsPage() {
+  const [searchParams] = useSearchParams();
+  const service = searchParams.get('service') || undefined;
   const { user, hasPermission } = useAuthStore();
   const canViewCRM = Boolean(user?.isAdmin || hasPermission('leads:read'));
 
@@ -90,7 +93,7 @@ export function LeadsPage() {
                 </Button>
               </div>
               <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
-                <LeadForm />
+                <LeadForm initialService={service} />
               </div>
             </div>
           )}
@@ -100,13 +103,13 @@ export function LeadsPage() {
         <div className="max-w-4xl mx-auto py-4 space-y-10">
           <div className="text-center space-y-4">
             <Badge variant="brand" size="md" className="mx-auto">
-              Engineering Scoping & Partnership
+              Request a quote
             </Badge>
             <h1 className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
               Start Your Project with Veyroo Tech
             </h1>
             <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Tell us about your technical requirements, architectural goals, and timelines. We analyze your scope and respond with a structured proposal within 24 hours.
+              Describe a problem in your own words. Tell us who it affects, what you do today and what you’d like to happen instead.
             </p>
 
             {/* Value Indicators */}
@@ -114,22 +117,22 @@ export function LeadsPage() {
               <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                 <Zap className="w-5 h-5 text-brand-600 shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">&lt; 24h Turnaround</div>
-                  <div className="text-[11px] text-slate-500">Fast feasibility brief</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Your goal</div>
+                  <div className="text-[11px] text-slate-500">What should get easier?</div>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                 <ShieldCheck className="w-5 h-5 text-brand-600 shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Mutual NDA Protected</div>
-                  <div className="text-[11px] text-slate-500">Full IP confidentiality</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Your budget</div>
+                  <div className="text-[11px] text-slate-500">An estimate is fine</div>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                 <Users className="w-5 h-5 text-brand-600 shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Staff Architects</div>
-                  <div className="text-[11px] text-slate-500">Direct technical triage</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Your timing</div>
+                  <div className="text-[11px] text-slate-500">When do you need help?</div>
                 </div>
               </div>
             </div>
@@ -137,7 +140,7 @@ export function LeadsPage() {
 
           {/* Form Card */}
           <div className="bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800">
-            <LeadForm />
+            <LeadForm initialService={service} />
           </div>
         </div>
       )}

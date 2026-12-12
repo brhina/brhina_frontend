@@ -19,7 +19,7 @@ export function PrivacyPolicyPage() {
       content: (
         <>
           <p>
-            This Privacy Policy describes how <strong>{legal.entityName}</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;), operating from {company.address}, collects, uses, stores, protects, and deletes personal information when you visit our website, submit inquiries, book consultations or training workshops, apply for careers, subscribe to our technical dispatch, or authenticate to our platform.
+            This Privacy Policy describes how <strong>{legal.entityName}</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;), operating from {company.address}, collects, uses, stores, protects, and deletes personal information when you visit our website, submit inquiries, book consultations or training workshops, apply for careers, subscribe to our newsletter, or authenticate to our platform.
           </p>
           <p>
             Our privacy program is governed by {legal.jurisdiction}. Privacy inquiries and rights requests are overseen by our {legal.dpoTitle} at{' '}
@@ -79,7 +79,7 @@ export function PrivacyPolicyPage() {
             <strong>Contractual &amp; Pre-Contractual Necessity:</strong> Responding to technical RFPs, scoping engineering engagements, scheduling discovery consultations or corporate workshops, and administering active client portals.
           </li>
           <li>
-            <strong>Explicit Consent:</strong> Sending the Veyroo Architecture Dispatch newsletter (confirmed via double opt-in) and collecting optional first-party product telemetry. You may withdraw consent at any time.
+            <strong>Explicit Consent:</strong> Sending the Veyroo Tech newsletter (confirmed via double opt-in) and collecting optional first-party product telemetry. You may withdraw consent at any time.
           </li>
           <li>
             <strong>Legitimate Business Interests:</strong> Evaluating job candidates, preventing spam/credential stuffing/automated abuse via rate limiting, maintaining service availability, and securing infrastructure.

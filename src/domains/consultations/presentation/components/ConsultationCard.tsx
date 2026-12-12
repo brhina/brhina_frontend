@@ -42,11 +42,11 @@ export function ConsultationCard({
   const formatLabel = (format?: string) => {
     switch (format) {
       case DeliveryFormat.ON_SITE_INTENSIVE:
-        return 'On-Site Intensive';
+        return 'At your workplace';
       case DeliveryFormat.HYBRID:
-        return 'Hybrid Cohort';
+        return 'Online and self-paced';
       default:
-        return 'Virtual Interactive Lab';
+        return 'Online workshop';
     }
   };
 
@@ -128,7 +128,7 @@ export function ConsultationCard({
           <div className="flex items-center gap-2">
             <Clock className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
             <span className="truncate">
-              {consultation.preferredTime || '14:00 UTC'} ({consultation.timezone || 'UTC'})
+              {consultation.preferredTime || 'Time to be confirmed'} ({consultation.timezone || 'UTC'})
             </span>
           </div>
 
@@ -136,8 +136,8 @@ export function ConsultationCard({
             <Users className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
             <span className="truncate font-medium">
               {isTraining
-                ? `${consultation.attendeesCount || 10}+ Engineers`
-                : '1-on-1 Dedicated Slot'}
+                ? consultation.attendeesCount ? `${consultation.attendeesCount} participants` : 'Team session'
+                : 'One-to-one meeting'}
             </span>
           </div>
 
@@ -148,7 +148,7 @@ export function ConsultationCard({
               <ShieldCheck className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
             )}
             <span className="truncate">
-              {isTraining ? 'Cloud Sandbox Labs' : 'Mutual NDA Included'}
+              {isTraining ? 'Practice exercises' : 'Private discussion'}
             </span>
           </div>
         </div>
@@ -164,7 +164,7 @@ export function ConsultationCard({
       {/* Footer Actions */}
       <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
         <div className="text-[11px] text-slate-500 dark:text-slate-400">
-          {isTraining ? 'Interactive Enterprise Track' : 'Principal Architect Review'}
+          {isTraining ? 'Group training' : 'Project advice'}
         </div>
 
         <div className="flex items-center gap-2">
@@ -176,7 +176,7 @@ export function ConsultationCard({
               onClick={() => onBookSimilar(consultation)}
               className="cursor-pointer text-xs"
             >
-              <span>{isTraining ? 'Book Team Cohort' : 'Book Session'}</span>
+              <span>{isTraining ? 'Request training' : 'Book Session'}</span>
             </Button>
           )}
 

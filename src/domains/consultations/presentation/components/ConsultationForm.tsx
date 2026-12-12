@@ -1,3 +1,4 @@
+import { additionalTrainingOptions, defaultServiceOptions } from '@/domains/services/domain/service-options';
 import { useState, type FormEvent } from 'react';
 import type { ConsultationEntity } from '../../domain/entities/consultation.entity';
 import type {
@@ -35,22 +36,11 @@ export interface ConsultationFormProps {
 }
 
 const PRESET_TRAINING_TOPICS = [
-  'Enterprise Cloud & Kubernetes Engineering Masterclass',
-  'Production GenAI & LLM Systems Workshop',
-  'High-Throughput Distributed Systems Bootcamp',
-  'DevSecOps & Zero-Trust Cloud Infrastructure',
-  'Custom Corporate Curriculum & Architecture Review',
-];
+  ...defaultServiceOptions.filter((item) => item.training),
+  ...additionalTrainingOptions,
+].map((item) => item.label);
 
-const AVAILABLE_PRACTICES = [
-  { id: 'cloud-architecture-devops', label: 'Cloud Architecture & DevOps' },
-  { id: 'full-stack-web-apps', label: 'Full-Stack Web Apps' },
-  { id: 'ai-intelligent-automation', label: 'AI & Machine Learning' },
-  { id: 'custom-enterprise-software', label: 'Custom Enterprise Software' },
-  { id: 'enterprise-cloud-kubernetes-training', label: 'Kubernetes Masterclass' },
-  { id: 'production-genai-llm-workshop', label: 'GenAI & LLM Workshop' },
-  { id: 'distributed-systems-bootcamp', label: 'Distributed Systems Bootcamp' },
-];
+const AVAILABLE_PRACTICES = defaultServiceOptions;
 
 const TIMEZONE_OPTIONS = [
   { value: 'UTC', label: 'UTC (Coordinated Universal Time)' },

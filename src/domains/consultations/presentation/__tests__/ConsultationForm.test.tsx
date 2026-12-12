@@ -33,7 +33,7 @@ describe('ConsultationForm', () => {
 
     // Training curriculum track
     expect(html).toContain('Curriculum Track / Training Topic *');
-    expect(html).toContain('Enterprise Cloud &amp; Kubernetes Engineering Masterclass');
+    expect(html).toContain('Team Training on Keeping Websites Online');
 
     // Logistics & virtual bridge
     expect(html).toContain('Schedule &amp; Virtual Bridge Logistics');
