@@ -106,7 +106,7 @@ export function PrivacyPolicyPage() {
               <strong>API Compute, Relational Database &amp; Cache:</strong> Containerized API runtime, PostgreSQL primary data store, and Redis cache/queue infrastructure (Render).
             </li>
             <li>
-              <strong>Transactional Email Transport:</strong> Configured SMTP relay used solely to deliver double opt-in confirmations, password recovery links, consultation confirmations, and inquiry acknowledgements.
+              <strong>Email delivery.</strong> Resend processes email addresses and message content to deliver account and service notifications, newsletter confirmations, booking updates, and inquiry and application receipts.
             </li>
           </ul>
           <p>

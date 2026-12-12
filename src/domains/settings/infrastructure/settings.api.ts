@@ -17,7 +17,25 @@ function unwrapResponse<T>(res: ApiResponse<T> | T): T {
   return res as T;
 }
 
+export interface MailStatus {
+  configured: boolean;
+  from: string | null;
+  adminConfigured: boolean;
+  replyToConfigured: boolean;
+  webhookConfigured: boolean;
+}
+
 export const settingsApi = {
+  async mailStatus(): Promise<MailStatus> {
+    const response = await apiClient.get(API_ENDPOINTS.settings.mailStatus).json<ApiResponse<MailStatus>>();
+    return unwrapResponse(response);
+  },
+
+  async testMail(): Promise<{ id: string }> {
+    const response = await apiClient.post(API_ENDPOINTS.settings.mailTest).json<ApiResponse<{ id: string }>>();
+    return unwrapResponse(response);
+  },
+
   /**
    * Get public key-value settings for frontend hydration
    */

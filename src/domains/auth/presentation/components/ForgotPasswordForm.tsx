@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -10,6 +9,7 @@ import { Button } from '@/shared/ui/button';
 const forgotPasswordSchema = z.object({
   email: z
     .string()
+    .trim()
     .min(1, 'Email address is required')
     .email('Please enter a valid email address'),
 });
@@ -25,13 +25,7 @@ export function ForgotPasswordForm({
   onBackToLogin,
   className = '',
 }: ForgotPasswordFormProps) {
-  const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
-
-  const { mutate: forgotPassword, isPending } = useForgotPassword({
-    onSuccess: () => {
-      // Trigger success state view
-    },
-  });
+  const { mutate: forgotPassword, isPending, isSuccess, variables, error, reset } = useForgotPassword();
 
   const {
     register,
@@ -43,11 +37,10 @@ export function ForgotPasswordForm({
   });
 
   const onSubmit = (data: ForgotPasswordFormData) => {
-    setSubmittedEmail(data.email);
     forgotPassword(data.email);
   };
 
-  if (submittedEmail) {
+  if (isSuccess) {
     return (
       <div className={`space-y-6 text-center ${className}`}>
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-500/10 text-brand-500 dark:bg-brand-950/60 dark:text-brand-400">
@@ -55,13 +48,16 @@ export function ForgotPasswordForm({
         </div>
         <div className="space-y-2">
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-            Instructions Sent
+            Check your inbox
           </h3>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            If an account matching <strong className="text-slate-900 dark:text-white">{submittedEmail}</strong> exists,
-            a secure password reset link has been dispatched to your inbox.
+            If an account matching <strong className="text-slate-900 dark:text-white">{variables}</strong> is active,
+            look for a password reset link. It expires in one hour. Check your spam folder too.
           </p>
         </div>
+        <Button type="button" variant="ghost" onClick={() => reset()}>
+          Try another email
+        </Button>
         <Button
           type="button"
           variant="outline"
@@ -84,7 +80,7 @@ export function ForgotPasswordForm({
     >
       <div className="space-y-1">
         <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-          Enter your registered work email. If verified, we will generate a cryptographically signed recovery token.
+          Enter your account email to request a password reset link.
         </p>
       </div>
 
@@ -95,11 +91,13 @@ export function ForgotPasswordForm({
         type="email"
         placeholder="engineer@veyroo.tech"
         autoComplete="email"
+        disabled={isPending}
         error={errors.email?.message}
         {...register('email')}
         leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
       />
 
+      {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error.message}</p>}
       <div className="space-y-3 pt-1">
         <Button
           type="submit"

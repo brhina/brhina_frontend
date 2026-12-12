@@ -324,7 +324,7 @@ export function ConsultationsPage() {
             ? 'Administrative Session Dispatch: Configure curriculum topic, cohort headcount, meeting links, and cloud sandbox notes.'
             : drawerMode === 'training'
               ? 'Reserve a hands-on corporate engineering workshop. Tell us about your team, pick a curriculum track, and we will tailor the labs to your stack.'
-              : 'Reserve a 1-on-1 technical advisory session with a Principal Architect. Complete the requirements below to lock your slot.'
+              : 'Reserve a 1-on-1 technical advisory session with a Principal Architect. Choose a preferred time for our team to review.'
         }
         size="xl"
       >
@@ -339,10 +339,7 @@ export function ConsultationsPage() {
         ) : (
           <ConsultationBookingForm
             initialType={drawerMode}
-            onSuccess={() => {
-              setIsDrawerOpen(false);
-              refetch();
-            }}
+            onSuccess={() => { void refetch(); }}
           />
         )}
       </Drawer>

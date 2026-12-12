@@ -40,11 +40,18 @@ export const newsletterApi = {
     token: string,
   ): Promise<{ message: string; subscriber: NewsletterSubscriberResponseDto }> {
     const res = await apiClient
-      .get(API_ENDPOINTS.newsletter.confirm(token))
+      .post(API_ENDPOINTS.newsletter.confirm, { json: { token } })
       .json<
         | ApiResponse<{ message: string; subscriber: NewsletterSubscriberResponseDto }>
         | { message: string; subscriber: NewsletterSubscriberResponseDto }
       >();
+    return unwrapResponse(res);
+  },
+
+  async unsubscribeByToken(token: string): Promise<{ message: string }> {
+    const res = await apiClient
+      .post(API_ENDPOINTS.newsletter.unsubscribeByToken, { json: { token } })
+      .json<ApiResponse<{ message: string }>>();
     return unwrapResponse(res);
   },
 

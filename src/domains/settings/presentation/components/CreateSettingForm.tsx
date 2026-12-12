@@ -21,7 +21,6 @@ const GROUP_OPTIONS = [
   { value: SettingGroupEnum.SOCIAL, label: 'Corporate Social Links' },
   { value: SettingGroupEnum.CONTACT, label: 'Contact Coordinates' },
   { value: SettingGroupEnum.PAGES, label: 'Pages & Content' },
-  { value: SettingGroupEnum.EMAIL, label: 'Email & SMTP Transport' },
   { value: SettingGroupEnum.INTEGRATIONS, label: 'Integrations & External APIs' },
   { value: SettingGroupEnum.SYSTEM, label: 'System & Platform Flags' },
 ];

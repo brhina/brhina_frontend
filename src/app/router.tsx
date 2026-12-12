@@ -136,7 +136,9 @@ export const routes: RouteObject[] = [
     element: <AuthLayout />,
     children: [
       { path: 'login', lazy: () => import('../domains/auth/presentation/pages/LoginPage') },
-      { path: 'reset-password/:token', lazy: () => import('../domains/auth/presentation/pages/ResetPasswordPage') },
+      { path: 'newsletter/confirm', lazy: () => import('../domains/newsletter/presentation/pages/NewsletterActionPage') },
+      { path: 'newsletter/unsubscribe', lazy: () => import('../domains/newsletter/presentation/pages/NewsletterActionPage') },
+      { path: 'reset-password/:token?', lazy: () => import('../domains/auth/presentation/pages/ResetPasswordPage') },
     ],
   },
       {

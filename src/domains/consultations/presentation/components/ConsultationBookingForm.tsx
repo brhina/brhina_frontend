@@ -154,33 +154,17 @@ export function ConsultationBookingForm({
         </div>
         <div className="space-y-2">
           <Badge variant="brand" size="md">
-            {isTraining ? 'Training Workshop Reserved' : 'Consultation Confirmed'}
+            Pending review
           </Badge>
           <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
-            {isTraining ? 'Corporate Training Reserved!' : 'Discovery Session Scheduled!'}
+            {isTraining ? 'Training request received' : 'Consultation request received'}
           </h3>
           <p className="text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto leading-relaxed">
-            {isTraining ? (
-              <>
-                We have registered your corporate training request for{' '}
-                <strong className="text-slate-900 dark:text-white">
-                  {formValues.trainingTopic || 'Custom Curriculum'}
-                </strong>{' '}
-                ({formValues.attendeesCount || 10} Engineers) on{' '}
-                <strong className="text-slate-900 dark:text-white">
-                  {formValues.preferredDate} at {formValues.preferredTime} ({formValues.timezone})
-                </strong>
-                . Our principal training instructor has dispatched confirmation materials to {formValues.email}.
-              </>
-            ) : (
-              <>
-                We have reserved your engineering consultation for{' '}
-                <strong className="text-slate-900 dark:text-white">
-                  {formValues.preferredDate} at {formValues.preferredTime} ({formValues.timezone})
-                </strong>
-                . A calendar invite with secure video call coordinates has been dispatched to {formValues.email}.
-              </>
-            )}
+            You requested {isTraining ? 'training' : 'a consultation'} for{' '}
+            <strong className="text-slate-900 dark:text-white">
+              {formValues.preferredDate} at {formValues.preferredTime} ({formValues.timezone})
+            </strong>
+            . Our team will review availability and follow up at {formValues.email}.
           </p>
         </div>
 
@@ -505,7 +489,7 @@ export function ConsultationBookingForm({
         {/* Submit */}
         <div className="pt-4 flex flex-col @md:flex-row items-stretch @md:items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
           <p className="text-xs text-slate-500 dark:text-slate-400 text-center @md:text-left">
-            Confirmation coordinates and calendar invite dispatched upon booking.
+            We’ll email the session details after your request is confirmed.
           </p>
           <Button
             type="submit"

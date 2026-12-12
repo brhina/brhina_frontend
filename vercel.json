@@ -20,7 +20,7 @@
       ]
     },
     {
-      "source": "/(login|dashboard|audit|settings|analytics|media|notifications|users)",
+      "source": "/(login|reset-password|dashboard|audit|settings|analytics|media|notifications|users)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "source": "/(reset-password|users)/(.*)",
+      "source": "/(reset-password|users|newsletter)/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

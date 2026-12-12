@@ -14,10 +14,10 @@ export function useForgotPassword(options: UseForgotPasswordOptions = {}) {
     mutationFn: (email: string) => authApi.forgotPassword(email),
     onSuccess: (response) => {
       addToast({
-        title: 'Reset Link Dispatched',
+        title: 'Request received',
         message:
           response.message ||
-          'If the email address exists in our system, instructions have been sent.',
+          'If the account is active, check your inbox for a reset link.',
         type: 'success',
       });
       options.onSuccess?.();

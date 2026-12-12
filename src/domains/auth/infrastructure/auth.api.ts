@@ -78,8 +78,8 @@ export const authApi = {
     password: string,
   ): Promise<AuthActionResponseDto> {
     const res = await apiClient
-      .post(API_ENDPOINTS.auth.resetPassword(token), {
-        json: { password },
+      .post(API_ENDPOINTS.auth.resetPassword, {
+        json: { token, password },
       })
       .json<ApiResponse<AuthActionResponseDto> | AuthActionResponseDto>();
 

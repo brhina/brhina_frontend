@@ -34,7 +34,7 @@ export function reportError(error: unknown): ErrorReport {
     statusCode: normalized.statusCode,
     stack: normalized.stack,
     timestamp: normalized.timestamp,
-    url: typeof window !== 'undefined' ? window.location.href : undefined,
+    url: typeof window !== 'undefined' ? window.location.origin + window.location.pathname.replace(/(\/reset-password)\/[^/]+/, '$1') : undefined,
     userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : undefined,
   };
 

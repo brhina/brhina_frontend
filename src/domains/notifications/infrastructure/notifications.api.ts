@@ -41,14 +41,8 @@ export const notificationsApi = {
   async unreadCount(): Promise<number> {
     const res = await apiClient
       .get(API_ENDPOINTS.notifications.unreadCount)
-      .json<number | { count: number } | ApiResponse<{ count: number }>>();
-
-    if (typeof res === 'number') return res;
-    if (res && typeof res === 'object') {
-      if ('count' in res && typeof (res as any).count === 'number') return (res as any).count;
-      if ('data' in res && res.data && typeof (res.data as any).count === 'number') return (res.data as any).count;
-    }
-    return 0;
+      .json<ApiResponse<{ unreadCount: number }>>();
+    return unwrapResponse(res).unreadCount;
   },
 
   /**
@@ -74,12 +68,12 @@ export const notificationsApi = {
   /**
    * Broadcast notification to users (Admin)
    */
-  async broadcast(dto: CreateNotificationDto): Promise<NotificationResponseDto> {
+  async broadcast(dto: CreateNotificationDto): Promise<NotificationResponseDto | { queued: number }> {
     const res = await apiClient
       .post(API_ENDPOINTS.notifications.broadcast, {
         json: dto,
       })
-      .json<ApiResponse<NotificationResponseDto> | NotificationResponseDto>();
+      .json<ApiResponse<NotificationResponseDto | { queued: number }>>();
     return unwrapResponse(res);
   },
 
@@ -91,6 +85,7 @@ export const notificationsApi = {
     if (filter.type) searchParams.set('type', filter.type);
     if (filter.channel) searchParams.set('channel', filter.channel);
     if (filter.status) searchParams.set('status', filter.status);
+    if (filter.isUnread !== undefined) searchParams.set('isUnread', String(filter.isUnread));
     if (filter.page) searchParams.set('page', String(filter.page));
     if (filter.limit) searchParams.set('limit', String(filter.limit));
 

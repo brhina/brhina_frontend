@@ -4,8 +4,8 @@ export interface NewsletterSubscriberResponseDto {
   id?: string;
   email: string;
   firstName?: string;
-  source: string;
-  tags: string[];
+  source?: string;
+  tags?: string[];
   isConfirmed: boolean;
   status: NewsletterSubscriberStatus;
   confirmedAt?: string | Date;

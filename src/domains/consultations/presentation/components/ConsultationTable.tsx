@@ -70,8 +70,8 @@ export function ConsultationTable({
 
   // Confirm Modal state
   const [confirmingItem, setConfirmingItem] = useState<ConsultationEntity | null>(null);
-  const [meetingLink, setMeetingLink] = useState('https://meet.google.com/kzn-arch-sync');
-  const [confirmNotes, setConfirmNotes] = useState('Confirmed by staff architect.');
+  const [meetingLink, setMeetingLink] = useState('');
+  const [confirmNotes, setConfirmNotes] = useState('');
 
   const confirmConsultation = useConfirmConsultation();
   const cancelConsultation = useCancelConsultation();
@@ -87,35 +87,23 @@ export function ConsultationTable({
     limit: 15,
   });
 
-  const appointments = data?.items || [];
+  const appointments = useMemo(() => data?.items || [], [data?.items]);
   const total = data?.total || 0;
   const totalPages = data?.totalPages || 1;
 
   const handleOpenConfirm = (item: ConsultationEntity) => {
     setConfirmingItem(item);
-    setMeetingLink(
-      item.meetingLink ||
-        (item.type === 'training'
-          ? 'https://meet.google.com/kzn-workshop-lab'
-          : 'https://meet.google.com/kzn-arch-sync'),
-    );
-    setConfirmNotes(
-      item.type === 'training'
-        ? `Confirmed training workshop for ${item.attendeesCount || 10} engineers. Sandboxes provisioned.`
-        : 'Confirmed by staff architect.',
-    );
+    setMeetingLink(item.meetingLink || '');
+    setConfirmNotes('');
+    confirmConsultation.reset();
   };
 
-  const handleExecuteConfirm = async () => {
+  const handleExecuteConfirm = () => {
     if (!confirmingItem?.id) return;
-    await confirmConsultation.mutateAsync({
+    confirmConsultation.mutate({
       id: confirmingItem.id,
-      data: {
-        meetingLink,
-        notes: confirmNotes,
-      },
-    });
-    setConfirmingItem(null);
+      data: { meetingLink: meetingLink.trim(), notes: confirmNotes.trim() || undefined },
+    }, { onSuccess: () => setConfirmingItem(null) });
   };
 
   const handleCancel = async (id?: string) => {
@@ -592,13 +580,15 @@ export function ConsultationTable({
                   ? 'https://meet.google.com/kzn-workshop-lab'
                   : 'https://meet.google.com/xyz-uvwx-rst'
               }
+              type="url"
+              required
               value={meetingLink}
               onChange={(e) => setMeetingLink(e.target.value)}
               leftIcon={<LinkIcon className="w-4 h-4 text-slate-400" />}
             />
 
             <Input
-              label="Confirmation Notes"
+              label="Internal notes (not emailed)"
               placeholder={
                 confirmingItem.type === 'training'
                   ? 'Confirmed training schedule. Lab cluster access details attached.'
@@ -608,6 +598,9 @@ export function ConsultationTable({
               onChange={(e) => setConfirmNotes(e.target.value)}
             />
 
+            {confirmConsultation.error && (
+              <p role="alert" className="text-sm text-red-600">{confirmConsultation.error.message}</p>
+            )}
             <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
               <Button variant="outline" size="sm" onClick={() => setConfirmingItem(null)}>
                 Cancel
@@ -616,9 +609,10 @@ export function ConsultationTable({
                 variant="primary"
                 size="sm"
                 onClick={handleExecuteConfirm}
+                disabled={!/^https?:\/\//i.test(meetingLink.trim()) || !URL.canParse(meetingLink)}
                 isLoading={confirmConsultation.isPending}
               >
-                Confirm &amp; Dispatch Coordinates
+                Confirm and email details
               </Button>
             </div>
           </div>

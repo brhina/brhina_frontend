@@ -139,10 +139,10 @@ export function ConsultationForm({
   );
   const [timezone, setTimezone] = useState<string>(initialData?.timezone || 'UTC');
   const [meetingLink, setMeetingLink] = useState(
-    initialData?.meetingLink || 'https://meet.veyroo.tech/session-' + Math.random().toString(36).substring(2, 7),
+    initialData?.meetingLink || '',
   );
   const [notes, setNotes] = useState(
-    initialData?.notes || 'Scheduled by admin. Cloud sandbox clusters and lab access details provisioned.',
+    initialData?.notes || '',
   );
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -171,6 +171,9 @@ export function ConsultationForm({
 
     if (!name.trim()) newErrors.name = 'Contact/Client name is required';
     if (!email.trim() || !email.includes('@')) newErrors.email = 'Valid email is required';
+    if (meetingLink.trim() && (!/^https?:\/\//i.test(meetingLink.trim()) || !URL.canParse(meetingLink))) {
+      newErrors.meetingLink = 'Enter a complete http or https meeting URL.';
+    }
     if (!projectDescription.trim()) newErrors.projectDescription = 'Scope / objectives description is required';
     if (type === ConsultationType.TRAINING && !trainingTopic.trim()) {
       newErrors.trainingTopic = 'Training topic curriculum track is required';
@@ -524,6 +527,9 @@ export function ConsultationForm({
         <Input
           label="Meeting Link / Sandbox Lab Portal URL"
           placeholder="https://meet.veyroo.tech/session-xyz or lab bridge URL"
+          type="url"
+          helperText="The meeting link is shared with the attendee when scheduled."
+          error={errors.meetingLink}
           value={meetingLink}
           onChange={(e) => setMeetingLink(e.target.value)}
           leftIcon={<LinkIcon className="w-4 h-4 text-slate-400" />}

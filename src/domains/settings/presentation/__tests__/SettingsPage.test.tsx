@@ -110,7 +110,7 @@ describe('SettingsPage Layout & Grouped Tabs', () => {
     expect(html).toContain('Social Profiles');
     expect(html).toContain('Pages &amp; Content');
     expect(html).toContain('SEO &amp; Metadata');
-    expect(html).toContain('Email &amp; SMTP');
+    expect(html).toContain('Email &amp; Resend');
     expect(html).toContain('Integrations &amp; APIs');
     expect(html).toContain('System &amp; Flags');
   });

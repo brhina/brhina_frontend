@@ -30,7 +30,6 @@ export function NewsletterSignupForm({
   onSuccess,
   className = '',
 }: NewsletterSignupFormProps) {
-  const [isSubscribed, setIsSubscribed] = useState(false);
   const [selectedTags, setSelectedTags] = useState<string[]>(['architecture']);
   const subscribe = useSubscribeNewsletter();
   const { data: blogCategories } = useBlogCategories();
@@ -62,21 +61,14 @@ export function NewsletterSignupForm({
     );
   };
 
-  const onSubmit = async (data: SubscribeNewsletterDto) => {
-    try {
-      await subscribe.mutateAsync({
-        ...data,
-        source,
-        tags: selectedTags,
-      });
-      setIsSubscribed(true);
-      if (onSuccess) onSuccess();
-    } catch (err) {
-      console.error('Subscription failed', err);
-    }
+  const onSubmit = (data: SubscribeNewsletterDto) => {
+    subscribe.mutate(
+      { ...data, email: data.email.trim(), source, tags: selectedTags },
+      { onSuccess: () => onSuccess?.() },
+    );
   };
 
-  if (isSubscribed) {
+  if (subscribe.isSuccess) {
     const isAlreadyActive =
       subscribe.data?.subscriber?.status === NewsletterSubscriberStatus.ACTIVE;
 
@@ -90,13 +82,23 @@ export function NewsletterSignupForm({
         </h4>
         <p className="text-xs text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
           {subscribe.data?.message ||
-            'We have sent a confirmation link to your email. Click it to confirm your subscription to the Veyroo Architecture Dispatch.'}
+            'Look for a confirmation link in your inbox or spam folder.'}
         </p>
+        {!isAlreadyActive && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => subscribe.variables && onSubmit(subscribe.variables)}
+          >
+            Resend confirmation
+          </Button>
+        )}
         <Button
           variant="outline"
           size="sm"
           onClick={() => {
-            setIsSubscribed(false);
+            subscribe.reset();
             reset();
           }}
         >

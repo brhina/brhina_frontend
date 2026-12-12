@@ -107,10 +107,10 @@ export const SETTINGS_CLUSTERS: SettingClusterMeta[] = [
     tabs: [
       {
         key: SettingGroupEnum.EMAIL,
-        label: 'Email & SMTP',
+        label: 'Email & Resend',
         shortLabel: 'Email',
-        title: 'Transactional Mail & SMTP Transport',
-        description: 'Dispatch servers, DKIM credentials, outbound sender addresses, port definitions, and relays.',
+        title: 'Email delivery with Resend',
+        description: 'Check the sender, internal alerts and delivery tracking.',
         icon: Mail,
       },
       {

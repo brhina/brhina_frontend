@@ -20,7 +20,7 @@ export function NotificationList({
   emptyMessage = 'No notifications found.',
   className = '',
 }: NotificationListProps) {
-  const unreadCount = notifications.filter((n) => n.status !== 'read').length;
+  const unreadCount = notifications.filter((n) => !n.readAt && n.status !== 'read').length;
 
   if (isLoading) {
     return (

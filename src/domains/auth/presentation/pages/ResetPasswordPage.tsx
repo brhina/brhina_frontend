@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams, Link } from 'react-router';
+import { useLocation, useParams, Link } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -26,7 +26,9 @@ const resetPasswordSchema = z
 export type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
 
 export function ResetPasswordPage() {
-  const { token } = useParams<{ token: string }>();
+  const { hash } = useLocation();
+  const { token: legacyToken } = useParams<{ token: string }>();
+  const token = legacyToken || hash.slice(1);
   const [showPassword, setShowPassword] = useState(false);
   const { mutate: resetPassword, isPending, error } = useResetPassword();
 
@@ -42,7 +44,7 @@ export function ResetPasswordPage() {
     },
   });
 
-  if (!token) {
+  if (!/^[a-f0-9]{64}$/.test(token)) {
     return (
       <Card className="w-full text-center p-6 border-slate-200 dark:border-slate-800">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-400 mb-4">

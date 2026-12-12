@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useNewsletterSubscribers } from '../../application/use-cases/useNewsletterSubscribers';
+import { useSubscribeNewsletter } from '../../application/use-cases/useSubscribeNewsletter';
 import { useUpdateSubscriber } from '../../application/use-cases/useUpdateSubscriber';
 import { useDeleteSubscriber } from '../../application/use-cases/useDeleteSubscriber';
 import { useExportSubscribers } from '../../application/use-cases/useExportSubscribers';
@@ -20,7 +21,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Inbox,
-  UserCheck,
+  Send,
   UserX,
 } from 'lucide-react';
 
@@ -29,6 +30,7 @@ const STATUS_TABS = [
   { id: NewsletterSubscriberStatus.ACTIVE, label: 'Active' },
   { id: NewsletterSubscriberStatus.PENDING, label: 'Pending' },
   { id: NewsletterSubscriberStatus.UNSUBSCRIBED, label: 'Unsubscribed' },
+  { id: NewsletterSubscriberStatus.BOUNCED, label: 'Suppressed' },
 ];
 
 export function SubscriberTable() {
@@ -40,6 +42,7 @@ export function SubscriberTable() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const updateSubscriber = useUpdateSubscriber();
+  const resend = useSubscribeNewsletter();
   const deleteSubscriber = useDeleteSubscriber();
   const { exportCsv, isExporting } = useExportSubscribers();
 
@@ -50,22 +53,9 @@ export function SubscriberTable() {
     limit: 15,
   });
 
-  const subscribers = data?.items || [];
+  const subscribers = useMemo(() => data?.items || [], [data?.items]);
   const total = data?.total || 0;
   const totalPages = data?.totalPages || 1;
-
-  const handleToggleStatus = async (id?: string, currentStatus?: NewsletterSubscriberStatus) => {
-    if (!id) return;
-    const nextStatus =
-      currentStatus === NewsletterSubscriberStatus.ACTIVE
-        ? NewsletterSubscriberStatus.UNSUBSCRIBED
-        : NewsletterSubscriberStatus.ACTIVE;
-
-    await updateSubscriber.mutateAsync({
-      id,
-      data: { status: nextStatus },
-    });
-  };
 
   const handleDelete = async (id?: string) => {
     if (!id) return;
@@ -83,7 +73,7 @@ export function SubscriberTable() {
       case NewsletterSubscriberStatus.UNSUBSCRIBED:
         return <Badge variant="brand" size="sm">Unsubscribed</Badge>;
       case NewsletterSubscriberStatus.BOUNCED:
-        return <Badge variant="brand" size="sm">Bounced</Badge>;
+        return <Badge variant="brand" size="sm">Suppressed</Badge>;
       default:
         return <Badge variant="brand" size="sm">{status}</Badge>;
     }
@@ -154,6 +144,10 @@ export function SubscriberTable() {
 
   return (
     <div className="space-y-4">
+      {resend.isSuccess && <p role="status">Confirmation requested for {resend.variables.email}.</p>}
+      {(resend.error || updateSubscriber.error) && (
+        <p role="alert" className="text-sm text-red-600">{(resend.error || updateSubscriber.error)?.message}</p>
+      )}
       {/* Search, Filter, and Export Controls */}
       <SearchFilterBar
         searchValue={searchTerm}
@@ -326,20 +320,34 @@ export function SubscriberTable() {
                     {/* Actions */}
                     <td className="py-3.5 px-4 text-right">
                       <div className="flex items-center justify-end gap-1.5">
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => handleToggleStatus(item.id, item.status)}
-                          isLoading={updateSubscriber.isPending}
-                          title={item.status === NewsletterSubscriberStatus.ACTIVE ? 'Unsubscribe' : 'Reactivate'}
-                          className="h-8 w-8 p-0"
-                        >
-                          {item.status === NewsletterSubscriberStatus.ACTIVE ? (
+                        {item.status === NewsletterSubscriberStatus.ACTIVE && item.id && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => updateSubscriber.mutate({
+                              id: item.id!, data: { status: NewsletterSubscriberStatus.UNSUBSCRIBED },
+                            })}
+                            disabled={updateSubscriber.isPending}
+                            title="Unsubscribe"
+                            aria-label={`Unsubscribe ${item.email}`}
+                            className="h-8 w-8 p-0"
+                          >
                             <UserX className="w-4 h-4 text-brand-600" />
-                          ) : (
-                            <UserCheck className="w-4 h-4 text-brand-600" />
-                          )}
-                        </Button>
+                          </Button>
+                        )}
+                        {item.status === NewsletterSubscriberStatus.PENDING && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => resend.mutate({ email: item.email })}
+                            disabled={resend.isPending}
+                            title="Resend confirmation"
+                            aria-label={`Resend confirmation for ${item.email}`}
+                            className="h-8 w-8 p-0"
+                          >
+                            <Send className="w-4 h-4 text-brand-600" />
+                          </Button>
+                        )}
 
                         <Button
                           size="sm"

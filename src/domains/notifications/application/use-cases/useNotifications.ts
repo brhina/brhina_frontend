@@ -66,10 +66,10 @@ export function useMarkAllNotificationsRead() {
 export function useBroadcastNotification() {
   const queryClient = useQueryClient();
 
-  return useMutation<NotificationEntity, Error, CreateNotificationDto>({
+  return useMutation<NotificationEntity | { queued: number }, Error, CreateNotificationDto>({
     mutationFn: async (dto) => {
       const response = await notificationsApi.broadcast(dto);
-      return NotificationMapper.toDomain(response);
+      return 'queued' in response ? response : NotificationMapper.toDomain(response);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.notifications.all });

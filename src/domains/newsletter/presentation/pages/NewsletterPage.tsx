@@ -24,18 +24,11 @@ export function NewsletterPage() {
   // Unsubscribe form state
   const [unsubEmail, setUnsubEmail] = useState('');
   const [unsubReason, setUnsubReason] = useState('');
-  const [unsubSuccess, setUnsubSuccess] = useState(false);
   const unsubscribe = useUnsubscribe();
 
-  const handleUnsubscribe = async (e: React.FormEvent) => {
+  const handleUnsubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!unsubEmail) return;
-    try {
-      await unsubscribe.mutateAsync({ email: unsubEmail, reason: unsubReason });
-      setUnsubSuccess(true);
-    } catch (err) {
-      console.error('Failed to unsubscribe', err);
-    }
+    if (unsubEmail.trim()) unsubscribe.mutate({ email: unsubEmail.trim(), reason: unsubReason });
   };
 
   return (
@@ -183,18 +176,19 @@ export function NewsletterPage() {
               <NewsletterSignupForm source="newsletter_page" />
             ) : (
               <div className="max-w-md mx-auto py-2 space-y-4">
-                {unsubSuccess ? (
+                {unsubscribe.isSuccess ? (
                   <div className="p-6 text-center space-y-2 bg-slate-50 dark:bg-slate-800 rounded-2xl">
                     <CheckCircle2 className="w-8 h-8 mx-auto text-brand-500" />
                     <h3 className="font-bold text-slate-900 dark:text-white">
-                      You have been unsubscribed
+                      Request processed
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Your email has been removed from all future broadcasts. You can re-subscribe anytime.
+                      {unsubscribe.data.message}
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleUnsubscribe} className="space-y-4">
+                    {unsubscribe.error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{unsubscribe.error.message}</p>}
                     <p className="text-xs text-slate-500">
                       Enter the email address you wish to unsubscribe from our weekly dispatch.
                     </p>

@@ -15,7 +15,7 @@ export function NotificationItem({
   onMarkRead,
   className = '',
 }: NotificationItemProps) {
-  const isUnread = notification.status !== 'read';
+  const isUnread = !notification.readAt && notification.status !== 'read';
 
   const timeLabel = notification.createdAt
     ? formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true })
@@ -52,6 +52,11 @@ export function NotificationItem({
           >
             {notification.type || 'in-app'}
           </Badge>
+          {notification.channel === 'email' && (
+            <span className="text-xs font-medium">
+              {notification.status === 'sent' ? 'Accepted by Resend' : notification.status}
+            </span>
+          )}
           <span className="text-[11px] text-slate-400 font-mono">
             {timeLabel}
           </span>

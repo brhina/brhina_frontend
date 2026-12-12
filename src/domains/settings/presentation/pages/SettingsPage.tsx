@@ -8,6 +8,7 @@ import { useBulkUpdateSettings } from '../../application/use-cases/useBulkUpdate
 import { useSettingsDefaults } from '../../application/use-cases/useSettingsDefaults';
 import { useCreateSetting } from '../../application/use-cases/useCreateSetting';
 import { useDeleteSetting } from '../../application/use-cases/useDeleteSetting';
+import { EmailSettings } from '../components/EmailSettings';
 import { SettingsForm } from '../components/SettingsForm';
 import { CreateSettingForm } from '../components/CreateSettingForm';
 import { Drawer } from '@/shared/ui/drawer';
@@ -133,7 +134,7 @@ export function SettingsPage() {
       {/* Header Banner */}
       <HeaderBanner
         title="System Settings & Configurations"
-        description="Manage global website constants, marketing page content, email relays, search engine optimization indexes, and secure third-party credentials."
+        description="Manage global website constants, marketing page content, email delivery, search engine optimization indexes, and secure third-party credentials."
       />
 
       {/* Global Actions & Status Context Bar */}
@@ -167,7 +168,7 @@ export function SettingsPage() {
             <span>{isRefetching ? 'Syncing...' : 'Reload Settings'}</span>
           </Button>
 
-          {canWrite && (
+          {canWrite && activeTabKey !== SettingGroupEnum.EMAIL && (
             <Button
               type="button"
               variant="primary"
@@ -309,7 +310,9 @@ export function SettingsPage() {
 
         {/* Content Area (Form for selected category tab) */}
         <main className="lg:col-span-8 xl:col-span-9">
-          {isLoading ? (
+          {activeTabKey === SettingGroupEnum.EMAIL ? (
+            <EmailSettings canWrite={Boolean(canWrite)} />
+          ) : isLoading ? (
             <div className="p-16 text-center text-xs text-slate-500 dark:text-slate-400 space-y-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
               <Spinner size="lg" className="mx-auto" />
               <p>Loading application configurations...</p>

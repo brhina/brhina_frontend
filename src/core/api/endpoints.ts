@@ -4,7 +4,7 @@ export const API_ENDPOINTS = {
     refresh: 'auth/refresh',
     logout: 'auth/logout',
     forgotPassword: 'auth/forgot-password',
-    resetPassword: (token: string) => `auth/reset-password/${token}`,
+    resetPassword: 'auth/reset-password',
     changePassword: 'auth/change-password',
     me: 'auth/me',
   },
@@ -156,7 +156,8 @@ export const API_ENDPOINTS = {
   },
   newsletter: {
     subscribe: 'newsletter/subscribe',
-    confirm: (token: string) => `newsletter/confirm/${token}`,
+    confirm: 'newsletter/confirm',
+    unsubscribeByToken: 'newsletter/unsubscribe-by-token',
     unsubscribe: 'newsletter/unsubscribe',
     adminList: 'admin/newsletter',
     adminDetail: (id: string) => `admin/newsletter/${id}`,
@@ -203,6 +204,8 @@ export const API_ENDPOINTS = {
     adminDetail: (id: string) => `admin/audit/${id}`,
   },
   settings: {
+    mailStatus: 'admin/mail/status',
+    mailTest: 'admin/mail/test',
     public: 'settings/public',
     adminAll: 'admin/settings',
     adminDefaults: 'admin/settings/defaults',
