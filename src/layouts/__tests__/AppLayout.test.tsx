@@ -66,10 +66,12 @@ describe('Layouts', () => {
 
       const html = renderWithProviders(<AppLayout />);
 
-      expect(html).toContain('Super Admin');
+      expect(html).toContain('aria-label="Administrative toolbar"');
+      expect(html).not.toContain('Super Admin');
       expect(html).not.toContain('Mode Controls');
       expect(html).not.toContain('Edit Mode');
-      expect(html).toContain('Admin User');
+      expect(html).toContain('aria-label="Open user profile menu"');
+      expect(html).not.toContain('>Admin User<');
       expect(html).toContain('lg:pr-64');
       expect(html).toContain('top-20');
       expect(html).toContain('Ask Veyroo');
@@ -97,7 +99,7 @@ describe('Layouts', () => {
       expect(html).toContain('top-20');
       expect(html).not.toContain('bottom-5');
       expect(html).toContain('Ask Veyroo');
-      expect(html).toContain('Admin Bar');
+      expect(html).toContain('aria-label="Expand Admin Bar"');
       expect(html).toContain('lg:right-6');
     });
 

@@ -77,7 +77,10 @@ export function Header({ className = '' }: HeaderProps) {
       label: (
         <div className="px-2 py-1.5 text-left border-b border-slate-100 dark:border-slate-800 pb-2 mb-1">
           <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
-            {user?.fullName || 'Authenticated User'}
+            {user?.fullName || [user?.firstName, user?.lastName].filter(Boolean).join(' ') || 'Authenticated User'}
+          </p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            {user?.isAdmin ? 'Super Admin' : isElevated ? 'Staff Editor' : 'User'}
           </p>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
             {user?.email}
@@ -192,7 +195,7 @@ export function Header({ className = '' }: HeaderProps) {
                 trigger={
                   <button
                     type="button"
-                    className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-xs font-semibold text-slate-800 hover:bg-slate-100 ring-1 ring-slate-200 hover:ring-brand-500/60 dark:text-slate-100 dark:hover:bg-slate-800/80 dark:ring-slate-800 dark:hover:ring-brand-400/60 transition-all focus:outline-none cursor-pointer"
+                    className="flex items-center justify-center rounded-full p-1 text-xs font-semibold text-slate-800 hover:bg-slate-100 ring-1 ring-slate-200 hover:ring-brand-500/60 dark:text-slate-100 dark:hover:bg-slate-800/80 dark:ring-slate-800 dark:hover:ring-brand-400/60 transition-all focus:outline-none cursor-pointer"
                     aria-label="Open user profile menu"
                   >
                     <Avatar
@@ -200,9 +203,6 @@ export function Header({ className = '' }: HeaderProps) {
                       src={user.avatar}
                       size="sm"
                     />
-                    <span className="hidden lg:inline-block font-medium text-slate-700 dark:text-slate-200 truncate max-w-[120px] sm:max-w-[160px]">
-                      {user.fullName || user.firstName || user.email}
-                    </span>
                   </button>
                 }
                 items={userDropdownItems}

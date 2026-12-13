@@ -53,7 +53,7 @@ describe('AdminBar', () => {
     expect(html).toBe('');
   });
 
-  it('renders for administrator with Super Admin badge and quick access links without mode controls', () => {
+  it('renders for administrator with quick access links without mode controls', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -73,7 +73,7 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    expect(html).toContain('Super Admin');
+    expect(html).not.toContain('Super Admin');
     expect(html).not.toContain('Jane Admin');
     expect(html).not.toContain('admin@veyroo.tech');
     expect(html).not.toContain('Mode Controls');
@@ -105,7 +105,7 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    expect(html).toContain('Staff Editor');
+    expect(html).not.toContain('Staff Editor');
     expect(html).not.toContain('Editor One');
     expect(html).not.toContain('editor@veyroo.tech');
     expect(html).not.toContain('Mode Controls');
@@ -139,7 +139,7 @@ describe('AdminBar', () => {
     expect(html).toContain('lg:w-64');
   });
 
-  it('contains zero svg icons beside or within buttons across all controls', () => {
+  it('uses an icon only for the minimize control', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -159,8 +159,7 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    // Verify absolutely no svg icons are rendered in the entire AdminBar
-    expect(html).not.toContain('<svg');
+    expect(html.match(/<svg/g)).toHaveLength(1);
     // Verify text labels are fully present
     expect(html).toContain('Dashboard');
     expect(html).toContain('Leads');
@@ -172,10 +171,11 @@ describe('AdminBar', () => {
     expect(html).not.toContain('View format switcher');
     expect(html).not.toContain('Showcase');
     expect(html).not.toContain('<span>Manage</span>');
-    expect(html).toContain('Minimize');
+    expect(html).toContain('aria-label="Minimize administrative bar"');
+    expect(html).not.toContain('>Minimize<');
   });
 
-  it('renders minimized trigger pill at the top without any icons', () => {
+  it('renders an icon-only expand button at the top when minimized', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -197,11 +197,12 @@ describe('AdminBar', () => {
     );
 
     expect(html).toContain('hidden lg:block');
-    expect(html).toContain('Admin Bar');
+    expect(html).toContain('aria-label="Expand Admin Bar"');
+    expect(html).not.toContain('>Admin Bar<');
     expect(html).not.toContain('Edit Mode');
     expect(html).toContain('top-20');
     expect(html).not.toContain('bottom-4');
-    expect(html).not.toContain('<svg');
+    expect(html).toContain('lucide-panel-right-close');
     expect(html).not.toContain('animate-ping');
     expect(html).not.toContain('h-2 w-2 rounded-full');
   });

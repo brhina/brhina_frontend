@@ -87,7 +87,7 @@ describe('Header', () => {
     const html = renderWithProviders(<Header />);
 
     expect(html).toContain('AM'); // Initials on Avatar
-    expect(html).toContain('Alex Morgan'); // User name displayed with profile image
+    expect(html).not.toContain('>Alex Morgan<');
     expect(html).not.toContain('Sign In');
     // Contact dropdown is still accessible to non-elevated authenticated users
     expect(html).toContain('>Contact<');
@@ -116,6 +116,8 @@ describe('Header', () => {
 
     const html = renderWithProviders(<Header />);
 
+    expect(html).not.toContain('>Jane Admin<');
+    expect(html).not.toContain('Super Admin');
     // General public routes remain in header tabs
     expect(html).toContain('Services');
     expect(html).toContain('Solutions');
