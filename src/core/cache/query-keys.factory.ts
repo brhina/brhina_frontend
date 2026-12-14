@@ -1,3 +1,19 @@
+function catalogKeys<T extends string>(name: T) {
+  const all = [name] as const;
+  const lists = () => [...all, 'list'] as const;
+  const details = () => [...all, 'detail'] as const;
+  return {
+    all,
+    lists,
+    list: (filters: Record<string, unknown> = {}, isAdminView = false) =>
+      [...lists(), isAdminView ? 'admin' : 'public', filters] as const,
+    featured: () => [...lists(), 'featured'] as const,
+    details,
+    detail: (slug: string) => [...details(), slug] as const,
+    byId: (id: string) => [...details(), 'id', id] as const,
+  };
+}
+
 export const queryKeys = {
   auth: {
     all: ['auth'] as const,
@@ -20,40 +36,8 @@ export const queryKeys = {
     detail: (slug: string) => [...queryKeys.blog.details(), slug] as const,
     categories: () => [...queryKeys.blog.all, 'categories'] as const,
   },
-  services: {
-    all: ['services'] as const,
-    lists: () => [...queryKeys.services.all, 'list'] as const,
-    list: (filters?: Record<string, unknown>) =>
-      [...queryKeys.services.lists(), filters] as const,
-    details: () => [...queryKeys.services.all, 'detail'] as const,
-    detail: (slug: string) => [...queryKeys.services.details(), slug] as const,
-    categories: () => [...queryKeys.services.all, 'categories'] as const,
-  },
-  solutions: {
-    all: ['solutions'] as const,
-    lists: () => [...queryKeys.solutions.all, 'list'] as const,
-    list: (filters?: Record<string, unknown>) =>
-      [...queryKeys.solutions.lists(), filters] as const,
-    details: () => [...queryKeys.solutions.all, 'detail'] as const,
-    detail: (slug: string) => [...queryKeys.solutions.details(), slug] as const,
-  },
-  products: {
-    all: ['products'] as const,
-    lists: () => [...queryKeys.products.all, 'list'] as const,
-    list: (filters?: Record<string, unknown>) =>
-      [...queryKeys.products.lists(), filters] as const,
-    details: () => [...queryKeys.products.all, 'detail'] as const,
-    detail: (slug: string) => [...queryKeys.products.details(), slug] as const,
-  },
-  portfolio: {
-    all: ['portfolio'] as const,
-    lists: () => [...queryKeys.portfolio.all, 'list'] as const,
-    list: (filters?: Record<string, unknown>) =>
-      [...queryKeys.portfolio.lists(), filters] as const,
-    details: () => [...queryKeys.portfolio.all, 'detail'] as const,
-    detail: (slug: string) => [...queryKeys.portfolio.details(), slug] as const,
-    featured: () => [...queryKeys.portfolio.all, 'featured'] as const,
-  },
+  services: catalogKeys('services'),
+  products: catalogKeys('products'),
   caseStudies: {
     all: ['case-studies'] as const,
     lists: () => [...queryKeys.caseStudies.all, 'list'] as const,

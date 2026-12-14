@@ -23,18 +23,10 @@ export const PERMISSION_MATRIX = [
   'services:read',
   'services:write',
   'services:delete',
-  // Solutions
-  'solutions:read',
-  'solutions:write',
-  'solutions:delete',
   // Products
   'products:read',
   'products:write',
   'products:delete',
-  // Portfolio
-  'portfolio:read',
-  'portfolio:write',
-  'portfolio:delete',
   // Case Studies
   'case-studies:read',
   'case-studies:write',
@@ -105,18 +97,10 @@ export const PERMISSIONS = {
   SERVICES_READ: 'services:read',
   SERVICES_WRITE: 'services:write',
   SERVICES_DELETE: 'services:delete',
-  // Solutions
-  SOLUTIONS_READ: 'solutions:read',
-  SOLUTIONS_WRITE: 'solutions:write',
-  SOLUTIONS_DELETE: 'solutions:delete',
   // Products
   PRODUCTS_READ: 'products:read',
   PRODUCTS_WRITE: 'products:write',
   PRODUCTS_DELETE: 'products:delete',
-  // Portfolio
-  PORTFOLIO_READ: 'portfolio:read',
-  PORTFOLIO_WRITE: 'portfolio:write',
-  PORTFOLIO_DELETE: 'portfolio:delete',
   // Case Studies
   CASE_STUDIES_READ: 'case-studies:read',
   CASE_STUDIES_WRITE: 'case-studies:write',

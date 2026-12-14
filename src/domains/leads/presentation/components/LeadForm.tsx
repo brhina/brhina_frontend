@@ -1,15 +1,15 @@
-import { serviceOptionsFor } from '@/domains/services/domain/service-options';
+import { useServiceOptions } from '@/domains/services/application/use-cases/useServiceOptions';
 import { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
+import { ServiceInterestSelect } from '@/domains/consultations/presentation/components/ServiceInterestSelect';
 import { useSubmitLead } from '../../application/use-cases/useSubmitLead';
-import { useServices } from '@/domains/services/application/use-cases/useServices';
 import type { CreateLeadDto } from '../../infrastructure/leads.dto';
 import { Button } from '@/shared/ui/button';
 import { Form, FormGrid } from '@/shared/ui/form';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
 import { PrivacyNotice } from '@/domains/legal/presentation/components/PrivacyNotice';
-import { CheckCircle2, Sparkles } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 const BUDGET_OPTIONS = [
   { value: undefined, label: 'I’m not sure yet' },
@@ -36,9 +36,7 @@ interface LeadFormProps {
 export function LeadForm({ initialService, onSuccess, className = '' }: LeadFormProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const submitLead = useSubmitLead();
-  const { data: servicesData } = useServices();
-
-  const serviceOptions = serviceOptionsFor(servicesData?.services);
+  const { options: serviceOptions, message } = useServiceOptions();
 
   const {
     register,
@@ -63,7 +61,10 @@ export function LeadForm({ initialService, onSuccess, className = '' }: LeadForm
 
   const onSubmit = async (data: CreateLeadDto) => {
     try {
-      await submitLead.mutateAsync(data);
+      await submitLead.mutateAsync({
+        ...data,
+        serviceInterest: data.serviceInterest?.filter((id) => serviceOptions.some((s) => s.id === id)),
+      });
       setIsSubmitted(true);
       if (onSuccess) onSuccess();
     } catch (err) {
@@ -107,44 +108,19 @@ export function LeadForm({ initialService, onSuccess, className = '' }: LeadForm
         </div>
       )}
 
-      {/* Service Interests Selector */}
-      <div className="space-y-2">
-        <label className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-          <Sparkles className="w-4 h-4 text-brand-600" />
-          What would you like help with?
-        </label>
-        <Controller
-          control={control}
-          name="serviceInterest"
-          render={({ field }) => (
-            <div className="flex flex-wrap gap-2 pt-1">
-              {serviceOptions.map((srv) => {
-                const isSelected = (field.value || []).includes(srv.id);
-                return (
-                  <button
-                    key={srv.id}
-                    aria-pressed={isSelected}
-                    type="button"
-                    onClick={() => {
-                      const next = isSelected
-                        ? field.value?.filter((id) => id !== srv.id) || []
-                        : [...(field.value || []), srv.id];
-                      field.onChange(next);
-                    }}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border cursor-pointer active:scale-95 ${
-                      isSelected
-                        ? 'bg-brand-500 text-white border-brand-500 shadow-xs'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-400'
-                    }`}
-                  >
-                    {srv.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        />
-      </div>
+      <Controller
+        control={control}
+        name="serviceInterest"
+        render={({ field }) => (
+          <ServiceInterestSelect
+            label="What would you like help with?"
+            options={serviceOptions}
+            helperText={message}
+            value={field.value ?? []}
+            onChange={field.onChange}
+          />
+        )}
+      />
 
       {/* Contact Details Grid */}
       <FormGrid>

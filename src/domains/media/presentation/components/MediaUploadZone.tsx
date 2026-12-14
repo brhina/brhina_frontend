@@ -26,7 +26,7 @@ interface QueuedFile {
 }
 
 const FOLDERS = [
-  MediaFolder.PORTFOLIO,
+  MediaFolder.CATALOG,
   MediaFolder.BLOG,
   MediaFolder.TEAM,
   MediaFolder.CLIENTS,

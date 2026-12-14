@@ -1,10 +1,20 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createMemoryRouter, RouterProvider } from 'react-router';
+import { createMemoryRouter, matchRoutes, RouterProvider } from 'react-router';
 import { RootLayout } from '../RootLayout';
 import { routes } from '@/app/router';
 
 describe('RootLayout', () => {
+  it('only matches list and detail pages for active catalogs', () => {
+    for (const path of ['/solutions', '/portfolio', '/solutions/example', '/portfolio/example']) {
+      expect(matchRoutes(routes, path)?.at(-1)?.route.path).toBe('*');
+    }
+    for (const path of ['services', 'products', 'case-studies']) {
+      expect(matchRoutes(routes, '/' + path)?.at(-1)?.route.path).toBe(path);
+      expect(matchRoutes(routes, '/' + path + '/example')?.at(-1)?.route.path).toBe(path + '/:slug');
+    }
+  });
+
   it('renders children with ScrollRestoration in data router without throwing', () => {
     const testRouter = createMemoryRouter([
       {

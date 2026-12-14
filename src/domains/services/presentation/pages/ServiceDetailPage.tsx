@@ -13,6 +13,8 @@ import type { UpdateServiceDto } from '../../infrastructure/services.dto';
 import { ServiceCategoryBadge } from '../components/ServiceCategoryBadge';
 import { ServiceForm } from '../components/ServiceForm';
 import { PermissionGate } from '@/core/auth/guards/PermissionGate';
+import { NotFoundError } from '@/core/errors/AppError';
+import { ImageWithFallback } from '@/domains/media/presentation/components/ImageWithFallback';
 import { Drawer } from '@/shared/ui/drawer';
 import { Modal } from '@/shared/ui/modal';
 import { Button } from '@/shared/ui/button';
@@ -30,19 +32,25 @@ export function ServiceDetailPage() {
   const [isEditDrawerOpen, setIsEditDrawerOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
-  const handleUpdate = async (dto: UpdateServiceDto) => {
-    if (service?.id) {
-      await updateMutation.mutateAsync({ id: service.id, dto });
-      setIsEditDrawerOpen(false);
-      refetch();
-    }
+  const handleUpdate = (dto: UpdateServiceDto) => {
+    if (!service?.id) return;
+    updateMutation.mutate({ id: service.id, dto }, {
+      onSuccess: (saved) => {
+        setIsEditDrawerOpen(false);
+        if (saved.status !== 'active') {
+          navigate('/services', { replace: true });
+        } else if (saved.slug !== slug) {
+          navigate(`/services/${saved.slug}`, { replace: true });
+        }
+      },
+    });
   };
 
-  const handleDelete = async () => {
+  const handleDelete = () => {
     if (!service?.id) return;
-    await deleteMutation.mutateAsync(service.id);
-    setIsDeleteModalOpen(false);
-    navigate('/services');
+    deleteMutation.mutate(service.id, {
+      onSuccess: () => navigate('/services', { replace: true }),
+    });
   };
 
   if (isLoading) {
@@ -55,15 +63,17 @@ export function ServiceDetailPage() {
   }
 
   if (error || !service) {
+    const missing = error instanceof NotFoundError;
     return (
-      <div className="mx-auto max-w-xl px-4 py-20 text-center">
+      <div role="alert" className="mx-auto max-w-xl px-4 py-20 text-center">
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-          Service Not Found
+          {missing ? 'Service Not Found' : 'Could not load this service'}
         </h2>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          The requested service offering does not exist or may have been retired.
+          {missing ? 'This service is no longer available at this address.' : 'Please try again to see the latest details.'}
         </p>
-        <div className="mt-6">
+        <div className="mt-6 flex justify-center gap-2">
+          {!missing && <Button size="sm" onClick={() => refetch()}>Try again</Button>}
           <Link to="/services">
             <Button variant="primary" size="sm">
               <span>Back to Services</span>
@@ -140,6 +150,14 @@ export function ServiceDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Specification (2 Columns) */}
         <div className="lg:col-span-2 space-y-8">
+          {service.coverImage && (
+            <ImageWithFallback
+              key={service.coverImage}
+              src={service.coverImage}
+              alt=""
+              className="aspect-video w-full rounded-2xl object-cover"
+            />
+          )}
           {/* Overview */}
           <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -226,8 +244,8 @@ export function ServiceDetailPage() {
                   Starting price
                 </span>
                 <div className="text-2xl font-black text-slate-900 dark:text-white">
-                  {service.startingPrice
-                    ? `$${service.startingPrice.toLocaleString()}`
+                  {service.startingPrice != null
+                    ? `$${service.startingPrice.toLocaleString('en-US')}`
                     : 'Ask for a quote'}
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -304,6 +322,7 @@ export function ServiceDetailPage() {
         size="xl"
       >
         <ServiceForm
+          key={service.id}
           initialData={service}
           onSubmit={handleUpdate}
           onCancel={() => setIsEditDrawerOpen(false)}

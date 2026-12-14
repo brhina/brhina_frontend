@@ -31,7 +31,6 @@ export interface CreateCaseStudyDto {
   duration?: string;
   teamSize?: number;
   testimonialId?: string;
-  portfolioItemId?: string;
   downloadable?: boolean;
   pdfUrl?: string;
   isFeatured?: boolean;
@@ -73,7 +72,6 @@ export interface CaseStudyResponseDto {
   duration?: string;
   teamSize?: number;
   testimonialId?: string;
-  portfolioItemId?: string;
   downloadable?: boolean;
   pdfUrl?: string;
   isFeatured?: boolean;

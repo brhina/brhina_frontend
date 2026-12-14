@@ -10,7 +10,6 @@ export interface CreateTestimonialDto {
   rating: number;
   videoUrl?: string;
   serviceId?: string;
-  portfolioItemId?: string;
   caseStudyId?: string;
   source?: string;
 }
@@ -25,7 +24,6 @@ export interface UpdateTestimonialDto {
   rating?: number;
   videoUrl?: string;
   serviceId?: string;
-  portfolioItemId?: string;
   caseStudyId?: string;
   isFeatured?: boolean;
   isVerified?: boolean;
@@ -56,7 +54,6 @@ export interface TestimonialResponseDto {
   rating: number;
   videoUrl?: string;
   serviceId?: string;
-  portfolioItemId?: string;
   caseStudyId?: string;
   isFeatured: boolean;
   isVerified: boolean;

@@ -1,3 +1,4 @@
+import type { FieldPatch } from '@/shared/utils/changed-fields';
 import type { ServiceCategory } from '../domain/enums/service-category.enum';
 import type { PricingModel } from '../domain/enums/pricing-model.enum';
 import type { ServiceItemStatus } from '../domain/enums/service-status.enum';
@@ -48,7 +49,8 @@ export interface CreateServiceDto {
   seo?: ServiceSeoMeta;
 }
 
-export type UpdateServiceDto = Partial<CreateServiceDto>;
+export const clearableServiceFields = ['startingPrice', 'pricingModel', 'estimatedTimeline', 'coverImage', 'icon'] as const;
+export type UpdateServiceDto = FieldPatch<CreateServiceDto, typeof clearableServiceFields[number]>;
 
 export interface FilterServicesDto {
   category?: ServiceCategory | string;

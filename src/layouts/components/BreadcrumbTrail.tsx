@@ -1,6 +1,5 @@
 import { useLocation } from 'react-router';
 import { useService } from '@/domains/services/application/use-cases/useService';
-import { useSolution } from '@/domains/solutions/application/use-cases/useSolution';
 import { Breadcrumb, type BreadcrumbItem } from '@/shared/ui/breadcrumb';
 
 export interface BreadcrumbTrailProps {
@@ -13,9 +12,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   blog: 'Blog',
   category: 'Category',
   services: 'Services',
-  solutions: 'Solutions',
   products: 'Products',
-  portfolio: 'Portfolio',
   'case-studies': 'Case Studies',
   testimonials: 'Testimonials',
   leads: 'Leads',
@@ -57,13 +54,9 @@ function formatSegment(segment: string): string {
   }
 }
 
-// These share the detail page query so the original link can keep its slug.
+// Share the detail page query so the original link can keep its slug.
 function ServiceName({ slug }: { slug: string }) {
   return useService(slug).data?.name || 'Service details';
-}
-
-function SolutionName({ slug }: { slug: string }) {
-  return useSolution(slug).data?.name || 'Solution details';
 }
 
 /**
@@ -89,9 +82,7 @@ export function BreadcrumbTrail({ className = '' }: BreadcrumbTrailProps) {
     items.push({
       label: isLast && index === 1 && segments[0] === 'services'
         ? <ServiceName slug={segment} />
-        : isLast && index === 1 && segments[0] === 'solutions'
-          ? <SolutionName slug={segment} />
-          : formatSegment(segment),
+        : formatSegment(segment),
       href: isLast ? undefined : currentPath,
     });
   });

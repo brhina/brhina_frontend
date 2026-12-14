@@ -1,3 +1,5 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { queryKeys } from '@/core/cache/query-keys.factory';
 import { describe, it, expect, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ConsultationForm } from '../components/ConsultationForm';
@@ -11,12 +13,19 @@ describe('ConsultationForm', () => {
     const handleSubmit = vi.fn();
     const handleCancel = vi.fn();
 
+    const client = new QueryClient();
+    client.setQueryData(queryKeys.services.list(), { services: [
+      { slug: 'new-course', name: 'Current workshop', category: 'training', status: 'active' },
+      { slug: 'new-design', name: 'Current design service', category: 'design', status: 'active' },
+    ] });
     const html = renderToStaticMarkup(
-      <ConsultationForm
-        defaultType="training"
-        onSubmit={handleSubmit}
-        onCancel={handleCancel}
-      />
+      <QueryClientProvider client={client}>
+        <ConsultationForm
+          defaultType="training"
+          onSubmit={handleSubmit}
+          onCancel={handleCancel}
+        />
+      </QueryClientProvider>
     );
 
     // Form headers & badges
@@ -33,7 +42,9 @@ describe('ConsultationForm', () => {
 
     // Training curriculum track
     expect(html).toContain('Curriculum Track / Training Topic *');
-    expect(html).toContain('Team Training on Keeping Websites Online');
+    expect(html).toContain('Current workshop');
+    expect(html).toContain('Current design service');
+    expect(html).not.toContain('Team Training on Keeping Websites Online');
 
     // Logistics & virtual bridge
     expect(html).toContain('Schedule &amp; Virtual Bridge Logistics');
@@ -65,13 +76,17 @@ describe('ConsultationForm', () => {
     };
 
     const html = renderToStaticMarkup(
-      <ConsultationForm
-        initialData={mockItem as any}
-        onSubmit={handleSubmit}
-        onCancel={handleCancel}
-      />
+      <QueryClientProvider client={new QueryClient()}>
+        <ConsultationForm
+          initialData={mockItem as any}
+          onSubmit={handleSubmit}
+          onCancel={handleCancel}
+        />
+      </QueryClientProvider>
     );
 
+    expect(html).toContain('Loading services');
+    expect(html).toContain('Enterprise Cloud &amp; Kubernetes Engineering Masterclass');
     expect(html).toContain('Marcus Vance');
     expect(html).toContain('marcus.vance@apex-fin.tech');
     expect(html).toContain('Apex Financial Systems');

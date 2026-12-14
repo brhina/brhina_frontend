@@ -1,8 +1,5 @@
 import { APP_CONFIG } from '@/core/config/constants';
-import type {
-  CompetencyItem,
-  HeroActionLabels,
-} from './settings-content.types';
+import type { HeroActionLabels } from './settings-content.types';
 
 /**
  * Retired technical, route-binding, and dead page keys that must not be
@@ -15,6 +12,10 @@ export const RETIRED_PAGE_SETTING_KEYS: ReadonlySet<string> = new Set([
   'home.hero.secondaryCtaHref',
   'home.hero.actionLabels',
   'home.competencies.fallbackItems',
+  'home.competencies.badge',
+  'home.competencies.title',
+  'home.competencies.description',
+  'home.competencies.cardCtaLabel',
   'process.sectionCtaLabel',
   'process.cta.title',
   'process.cta.description',
@@ -32,32 +33,9 @@ export const DEFAULT_HERO_ACTION_LABELS: HeroActionLabels = {
   training: 'Request team training',
   consultation: 'Request a call',
   product: 'View product',
-  solution: 'See how it works',
   service: 'View service details',
-  portfolio: 'View Case Study',
   default: 'Explore Update',
 };
-
-export const DEFAULT_COMPETENCY_FALLBACK_ITEMS: CompetencyItem[] = [
-  {
-    title: 'Payment Tracking and Reconciliation',
-    description: 'Match payments to orders and spot missing or duplicate charges.',
-    icon: 'CreditCard',
-    href: '/solutions/fintech-modernization-payments',
-  },
-  {
-    title: 'Online Clinic Visits and Patient Records',
-    description: 'Bring video visits, patient messages and records together.',
-    icon: 'Activity',
-    href: '/solutions/healthtech-compliant-cloud',
-  },
-  {
-    title: 'Online Orders, Stock and Delivery Tracking',
-    description: 'Follow each order from checkout to delivery.',
-    icon: 'Truck',
-    href: '/solutions/ecommerce-logistics-infrastructure',
-  },
-];
 
 /**
  * Frontend Veyroo Tech defaults matching backend seed values so the app
@@ -93,12 +71,6 @@ export const DEFAULT_PUBLIC_SETTINGS: Record<string, unknown> = {
     'Let customers book online, help staff track orders or bring scattered records together. Tell us what takes too much time today.',
   'home.hero.primaryCtaLabel': 'Discuss your project',
   'home.hero.secondaryCtaLabel': 'See what we build',
-
-  'home.competencies.badge': 'Examples by industry',
-  'home.competencies.title': 'What would you like to make easier?',
-  'home.competencies.description':
-    'See how a shop can track deliveries, a clinic can offer video visits and a finance team can match payments to orders.',
-  'home.competencies.cardCtaLabel': 'Learn more',
 
   'process.badge': 'Working with us',
   'process.title': 'From the first conversation to launch',
@@ -249,10 +221,10 @@ export const PAGES_CONTENT_SECTIONS: readonly PageContentSectionMeta[] = [
     prefixes: ['home.hero.', 'company.proof_points'],
   },
   {
-    id: 'home-capabilities',
-    title: 'Home — Competencies & Delivery Framework',
-    description: 'Capabilities grid copy and the 4-stage engineering delivery framework.',
-    prefixes: ['home.competencies.', 'process.', 'company.process_steps'],
+    id: 'home-process',
+    title: 'Home — Delivery Process',
+    description: 'Edit the steps shown on the home page.',
+    prefixes: ['process.', 'company.process_steps'],
   },
   {
     id: 'home-testimonials-cta',

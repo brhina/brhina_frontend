@@ -46,7 +46,7 @@ describe('MediaMapper', () => {
         extension: '.jpg',
         size: 50000,
         url: 'https://cdn.veyroo.tech/f1.jpg',
-        folder: 'portfolio',
+        folder: 'catalog',
       },
       {
         id: 'm-2',

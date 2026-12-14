@@ -12,15 +12,11 @@ export function ServicePricingBadge({
   pricingModel,
   className,
 }: ServicePricingBadgeProps) {
-  if (!startingPrice && !pricingModel) return null;
-
-  let text = '';
-  if (startingPrice) {
-    text = `From $${startingPrice.toLocaleString()}`;
+  let text = pricingModel === 'custom' ? 'Custom quote' : 'Ask for a quote';
+  if (startingPrice != null) {
+    text = `From $${startingPrice.toLocaleString('en-US')}`;
     if (pricingModel === 'hourly') text += ' per hour';
     else if (pricingModel === 'retainer') text += ' per month';
-  } else if (pricingModel) {
-    text = pricingModel === 'custom' ? 'Custom quote' : `${pricingModel} pricing`;
   }
 
   return (

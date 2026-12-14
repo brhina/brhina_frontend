@@ -20,9 +20,8 @@ export function useUpdateSetting() {
       const response = await settingsApi.update(key, dto);
       return SettingsMapper.toDomain(response);
     },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.settings.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.settings.public() });
+    onSuccess: async (data) => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.settings.all });
       toast.success(`Configuration "${data.label || data.key}" saved successfully!`, 'Settings Updated');
     },
     onError: (error) => {

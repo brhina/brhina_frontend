@@ -11,6 +11,7 @@ import { ProductStatusBadge } from '../components/ProductStatusBadge';
 import { ProductScreenshots } from '../components/ProductScreenshots';
 import { ProductForm } from '../components/ProductForm';
 import { PermissionGate } from '@/core/auth/guards/PermissionGate';
+import { NotFoundError } from '@/core/errors/AppError';
 import { Drawer } from '@/shared/ui/drawer';
 import { Modal } from '@/shared/ui/modal';
 import { Button } from '@/shared/ui/button';
@@ -29,19 +30,25 @@ export function ProductDetailPage() {
   const [isEditDrawerOpen, setIsEditDrawerOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
-  const handleUpdate = async (dto: UpdateProductDto) => {
-    if (product?.id) {
-      await updateMutation.mutateAsync({ id: product.id, dto });
-      setIsEditDrawerOpen(false);
-      refetch();
-    }
+  const handleUpdate = (dto: UpdateProductDto) => {
+    if (!product?.id) return;
+    updateMutation.mutate({ id: product.id, dto }, {
+      onSuccess: (saved) => {
+        setIsEditDrawerOpen(false);
+        if (saved.status === 'retired') {
+          navigate('/products', { replace: true });
+        } else if (saved.slug !== slug) {
+          navigate(`/products/${saved.slug}`, { replace: true });
+        }
+      },
+    });
   };
 
-  const handleDelete = async () => {
+  const handleDelete = () => {
     if (!product?.id) return;
-    await deleteMutation.mutateAsync(product.id);
-    setIsDeleteModalOpen(false);
-    navigate('/products');
+    deleteMutation.mutate(product.id, {
+      onSuccess: () => navigate('/products', { replace: true }),
+    });
   };
 
   if (isLoading) {
@@ -54,15 +61,17 @@ export function ProductDetailPage() {
   }
 
   if (error || !product) {
+    const missing = error instanceof NotFoundError;
     return (
-      <div className="mx-auto max-w-xl px-4 py-20 text-center">
+      <div role="alert" className="mx-auto max-w-xl px-4 py-20 text-center">
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-          Product Not Found
+          {missing ? 'Product Not Found' : 'Could not load this product'}
         </h2>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          The requested software product or template could not be located.
+          {missing ? 'This product is no longer available at this address.' : 'Please try again to see the latest details.'}
         </p>
-        <div className="mt-6">
+        <div className="mt-6 flex justify-center gap-2">
+          {!missing && <Button size="sm" onClick={() => refetch()}>Try again</Button>}
           <Link to="/products">
             <Button variant="primary" size="sm">
               <span>Back to Products</span>
@@ -246,6 +255,7 @@ export function ProductDetailPage() {
         size="xl"
       >
         <ProductForm
+          key={product.id}
           initialData={product}
           onSubmit={handleUpdate}
           onCancel={() => setIsEditDrawerOpen(false)}

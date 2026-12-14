@@ -43,8 +43,9 @@ export function ProductsPage() {
   const [editingProduct, setEditingProduct] = useState<ProductEntity | null>(null);
   const [productToDelete, setProductToDelete] = useState<ProductEntity | null>(null);
 
-  const { data, isLoading, refetch } = useProducts({
+  const { data, isLoading, isError, refetch } = useProducts({
     isAdminView: isStaff,
+    limit: 100,
     category: selectedCategory !== 'all' ? selectedCategory : undefined,
     search: searchQuery || undefined,
   });
@@ -115,6 +116,12 @@ export function ProductsPage() {
         p.techStack?.some((t) => t.toLowerCase().includes(licenseFilter.toLowerCase())),
       );
     }
+    if (sortBy === 'stars') {
+      list.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || a.order - b.order);
+    }
+    if (sortBy === 'newest') {
+      list.sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''));
+    }
     if (sortBy === 'name') {
       list.sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -136,24 +143,17 @@ export function ProductsPage() {
     setEditingProduct(null);
   };
 
-  const handleFormSubmit = async (dto: CreateProductDto | UpdateProductDto) => {
+  const handleFormSubmit = (dto: CreateProductDto | UpdateProductDto) => {
     if (editingProduct?.id) {
-      await updateMutation.mutateAsync({
-        id: editingProduct.id,
-        dto: dto as UpdateProductDto,
-      });
+      updateMutation.mutate({ id: editingProduct.id, dto }, { onSuccess: handleCloseDrawer });
     } else {
-      await createMutation.mutateAsync(dto as CreateProductDto);
+      createMutation.mutate(dto as CreateProductDto, { onSuccess: handleCloseDrawer });
     }
-    handleCloseDrawer();
-    refetch();
   };
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = () => {
     if (!productToDelete?.id) return;
-    await deleteMutation.mutateAsync(productToDelete.id);
-    setProductToDelete(null);
-    refetch();
+    deleteMutation.mutate(productToDelete.id, { onSuccess: () => setProductToDelete(null) });
   };
 
   return (
@@ -236,7 +236,12 @@ export function ProductsPage() {
       </SearchFilterBar>
 
       {/* Products Grid */}
-      {isLoading ? (
+      {isError ? (
+        <div role="alert" className="space-y-3 py-12 text-center">
+          <p>Could not load the latest products. Please try again.</p>
+          <Button size="sm" onClick={() => refetch()}>Try again</Button>
+        </div>
+      ) : isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[1, 2, 3, 4].map((i) => (
             <div
@@ -292,6 +297,7 @@ export function ProductsPage() {
         size="xl"
       >
         <ProductForm
+          key={editingProduct?.id ?? 'new'}
           initialData={editingProduct}
           onSubmit={handleFormSubmit}
           onCancel={handleCloseDrawer}

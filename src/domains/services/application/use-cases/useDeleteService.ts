@@ -1,3 +1,5 @@
+import { queryKeys } from '@/core/cache/query-keys.factory';
+import { syncCatalogChange } from '@/core/cache/sync-catalog-change';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { servicesApi } from '../../infrastructure/services.api';
 import { toast } from '@/shared/ui/toast/toast.store';
@@ -9,8 +11,8 @@ export function useDeleteService() {
     mutationFn: async (id: string) => {
       return servicesApi.delete(id);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['services'] });
+    onSuccess: async (_, id) => {
+      await syncCatalogChange(queryClient, queryKeys.services, id);
       toast.success('Service deleted successfully', 'Service Removed');
     },
     onError: (error) => {

@@ -14,9 +14,8 @@ export function useCreateSetting() {
       const response = await settingsApi.create(dto);
       return SettingsMapper.toDomain(response);
     },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.settings.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.settings.public() });
+    onSuccess: async (data) => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.settings.all });
       toast.success(`Configuration "${data.label || data.key}" created successfully!`, 'Configuration Created');
     },
     onError: (error) => {

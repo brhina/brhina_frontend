@@ -1,3 +1,4 @@
+import { queryKeys } from '@/core/cache/query-keys.factory';
 import { useQuery } from '@tanstack/react-query';
 import { productsApi } from '../../infrastructure/products.api';
 import { productsMapper } from '../../infrastructure/products.mapper';
@@ -31,18 +32,18 @@ export function useProducts({
   ...filter
 }: UseProductsOptions = {}) {
   return useQuery<UseProductsResult>({
-    queryKey: ['products', isAdminView ? 'admin' : 'public', filter],
-    queryFn: async () => {
+    queryKey: queryKeys.products.list(filter, isAdminView),
+    queryFn: async ({ signal }) => {
       if (isAdminView) {
-        const response = await productsApi.listAdmin(filter);
+        const response = await productsApi.listAdmin(filter, signal);
         return productsMapper.toPaginated(response);
       }
-      const response = await productsApi.listPublic(filter);
+      const response = await productsApi.listPublic(filter, signal);
       return productsMapper.toPaginated(response);
     },
     enabled,
-    staleTime: staleTime ?? 1000 * 60 * 3,
-    ...(refetchOnWindowFocus !== undefined ? { refetchOnWindowFocus } : {}),
+    staleTime: staleTime ?? 0,
+    refetchOnWindowFocus: refetchOnWindowFocus ?? true,
     ...(refetchInterval !== undefined ? { refetchInterval } : {}),
     ...(refetchOnMount !== undefined ? { refetchOnMount } : {}),
   });

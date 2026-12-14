@@ -85,7 +85,7 @@ export const SETTINGS_CLUSTERS: SettingClusterMeta[] = [
         shortLabel: 'Pages',
         title: 'Marketing Page Content & Live Copy',
         description:
-          'Editable editorial copy for home hero, competencies, delivery framework, testimonials, about, contact, newsletter, and footer.',
+          'Editable editorial copy for home hero, delivery process, testimonials, about, contact, newsletter, and footer.',
         icon: LayoutTemplate,
       },
       {

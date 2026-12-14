@@ -27,7 +27,6 @@ export class TestimonialMapper {
       rating: typeof dto.rating === 'number' ? dto.rating : 5,
       videoUrl: dto.videoUrl,
       serviceId: dto.serviceId,
-      portfolioItemId: dto.portfolioItemId,
       caseStudyId: dto.caseStudyId,
       isFeatured: Boolean(dto.isFeatured),
       isVerified: Boolean(dto.isVerified),

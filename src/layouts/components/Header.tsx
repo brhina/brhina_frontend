@@ -28,29 +28,12 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Services', href: '/services' },
-  { label: 'Consultations & Trainings', href: '/consultations' },
-  { label: 'Solutions', href: '/solutions' },
   { label: 'Products', href: '/products' },
-  { label: 'Portfolio', href: '/portfolio' },
   { label: 'Case Studies', href: '/case-studies' },
   { label: 'Blog', href: '/blog' },
   { label: 'Careers', href: '/careers' },
   { label: 'About', href: '/about' },
 ];
-
-const ADMIN_BAR_PATHS = new Set([
-  '/dashboard',
-  '/leads',
-  '/consultations',
-  '/applications',
-  '/newsletter',
-  '/media',
-  '/analytics',
-  '/audit',
-  '/health',
-  '/users',
-  '/settings',
-]);
 
 export function Header({ className = '' }: HeaderProps) {
   const navigate = useNavigate();
@@ -58,11 +41,6 @@ export function Header({ className = '' }: HeaderProps) {
   const isElevated = useIsElevated();
   const { toggleSidebar } = useUIStore();
   const { company } = useCompanySettings();
-
-  // If a route is in the Admin Bar, it should not appear in the header navigation for admins
-  const visibleNavItems = isElevated
-    ? NAV_ITEMS.filter((item) => !ADMIN_BAR_PATHS.has(item.href))
-    : NAV_ITEMS;
 
   const handleLogout = () => {
     logout();
@@ -155,7 +133,7 @@ export function Header({ className = '' }: HeaderProps) {
             aria-label="Primary navigation"
             className="hidden items-center gap-2 xl:gap-3.5 2xl:gap-5 lg:flex min-w-0 overflow-x-auto no-scrollbar py-1"
           >
-            {visibleNavItems.map((item) => (
+            {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.href}
                 to={item.href}

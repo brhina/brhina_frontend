@@ -61,13 +61,6 @@ export interface ProcessStepItem {
   icon?: string;
 }
 
-export interface CompetencyItem {
-  title: string;
-  description: string;
-  icon?: string;
-  href: string;
-}
-
 export interface AboutStatItem {
   value: string;
   label: string;
@@ -90,14 +83,6 @@ export interface HeroContent {
   secondaryCtaLabel: string;
   secondaryCtaHref: string;
   actionLabels: HeroActionLabels;
-}
-
-export interface CompetenciesContent {
-  badge: string;
-  title: string;
-  description: string;
-  cardCtaLabel: string;
-  fallbackItems: CompetencyItem[];
 }
 
 export interface TestimonialsSectionContent {
@@ -157,7 +142,6 @@ export interface AboutPageContent {
 
 export interface HomePageContent {
   hero: HeroContent;
-  competencies: CompetenciesContent;
   testimonials: TestimonialsSectionContent;
   cta: HomeCtaContent;
   proofPoints: ProofPointItem[];

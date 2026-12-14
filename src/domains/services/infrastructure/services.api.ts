@@ -16,23 +16,26 @@ function unwrapResponse<T>(res: ApiResponse<T> | T): T {
   return res as T;
 }
 
+function serviceParams(filter: FilterServicesDto) {
+  const searchParams = new URLSearchParams();
+  if (filter.category) searchParams.set('category', filter.category);
+  if (filter.status) searchParams.set('status', filter.status);
+  if (filter.isFeatured !== undefined) searchParams.set('isFeatured', String(filter.isFeatured));
+  if (filter.search) searchParams.set('search', filter.search);
+  if (filter.page) searchParams.set('page', String(filter.page));
+  if (filter.limit) searchParams.set('limit', String(filter.limit));
+  if (filter.sortBy) searchParams.set('sortBy', filter.sortBy);
+  if (filter.sortOrder) searchParams.set('sortOrder', filter.sortOrder);
+  return searchParams;
+}
+
 export const servicesApi = {
   /**
    * List all published services (Public)
    */
-  async listPublic(filter: FilterServicesDto = {}): Promise<ServiceItemResponseDto[]> {
-    const searchParams = new URLSearchParams();
-    if (filter.category) searchParams.set('category', filter.category);
-    if (filter.status) searchParams.set('status', filter.status);
-    if (filter.isFeatured !== undefined) searchParams.set('isFeatured', String(filter.isFeatured));
-    if (filter.search) searchParams.set('search', filter.search);
-    if (filter.page) searchParams.set('page', String(filter.page));
-    if (filter.limit) searchParams.set('limit', String(filter.limit));
-    if (filter.sortBy) searchParams.set('sortBy', filter.sortBy);
-    if (filter.sortOrder) searchParams.set('sortOrder', filter.sortOrder);
-
+  async listPublic(filter: FilterServicesDto = {}, signal?: AbortSignal): Promise<ServiceItemResponseDto[]> {
     const res = await apiClient
-      .get(API_ENDPOINTS.services.list, { searchParams })
+      .get(API_ENDPOINTS.services.list, { searchParams: serviceParams(filter), signal, cache: 'no-store' })
       .json<ApiResponse<ServiceItemResponseDto[]> | ServiceItemResponseDto[]>();
     return unwrapResponse(res);
   },
@@ -40,9 +43,9 @@ export const servicesApi = {
   /**
    * Get single service offering by slug (Public)
    */
-  async getBySlug(slug: string): Promise<ServiceItemResponseDto> {
+  async getBySlug(slug: string, signal?: AbortSignal): Promise<ServiceItemResponseDto> {
     const res = await apiClient
-      .get(API_ENDPOINTS.services.detail(slug))
+      .get(API_ENDPOINTS.services.detail(slug), { signal, cache: 'no-store' })
       .json<ApiResponse<ServiceItemResponseDto> | ServiceItemResponseDto>();
     return unwrapResponse(res);
   },
@@ -50,25 +53,18 @@ export const servicesApi = {
   /**
    * List all services with administrative filters (Admin)
    */
-  async listAdmin(filter: FilterServicesDto = {}): Promise<PaginatedServicesResponseDto> {
-    const searchParams = new URLSearchParams();
-    if (filter.category) searchParams.set('category', filter.category);
-    if (filter.status) searchParams.set('status', filter.status);
-    if (filter.search) searchParams.set('search', filter.search);
-    if (filter.page) searchParams.set('page', String(filter.page));
-    if (filter.limit) searchParams.set('limit', String(filter.limit));
-
+  async listAdmin(filter: FilterServicesDto = {}, signal?: AbortSignal): Promise<PaginatedServicesResponseDto> {
     return apiClient
-      .get(API_ENDPOINTS.services.adminList, { searchParams })
+      .get(API_ENDPOINTS.services.adminList, { searchParams: serviceParams(filter), signal, cache: 'no-store' })
       .json<PaginatedServicesResponseDto>();
   },
 
   /**
    * Get service details by ID (Admin)
    */
-  async getAdminById(id: string): Promise<ServiceItemResponseDto> {
+  async getAdminById(id: string, signal?: AbortSignal): Promise<ServiceItemResponseDto> {
     const res = await apiClient
-      .get(API_ENDPOINTS.services.adminDetail(id))
+      .get(API_ENDPOINTS.services.adminDetail(id), { signal, cache: 'no-store' })
       .json<ApiResponse<ServiceItemResponseDto> | ServiceItemResponseDto>();
     return unwrapResponse(res);
   },

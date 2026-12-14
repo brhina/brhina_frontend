@@ -52,14 +52,8 @@ export const routes: RouteObject[] = [
       { path: 'services', lazy: () => import('../domains/services/presentation/pages/ServicesPage') },
       { path: 'services/:slug', lazy: () => import('../domains/services/presentation/pages/ServiceDetailPage') },
 
-      { path: 'solutions', lazy: () => import('../domains/solutions/presentation/pages/SolutionsPage') },
-      { path: 'solutions/:slug', lazy: () => import('../domains/solutions/presentation/pages/SolutionDetailPage') },
-
       { path: 'products', lazy: () => import('../domains/products/presentation/pages/ProductsPage') },
       { path: 'products/:slug', lazy: () => import('../domains/products/presentation/pages/ProductDetailPage') },
-
-      { path: 'portfolio', lazy: () => import('../domains/portfolio/presentation/pages/PortfolioPage') },
-      { path: 'portfolio/:slug', lazy: () => import('../domains/portfolio/presentation/pages/PortfolioItemPage') },
 
       { path: 'case-studies', lazy: () => import('../domains/case-studies/presentation/pages/CaseStudiesPage') },
       { path: 'case-studies/:slug', lazy: () => import('../domains/case-studies/presentation/pages/CaseStudyPage') },

@@ -19,14 +19,16 @@ export function ServiceCard({
   onEdit,
   showAdminActions = true,
 }: ServiceCardProps) {
+  const published = service.status === 'active';
   return (
     <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-slate-700">
       {/* Top Header Row */}
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <ServiceCategoryBadge category={service.category} />
-            {service.status !== 'active' && (
+            {showAdminActions && service.isFeatured && <Badge variant="neutral" size="sm">Featured</Badge>}
+            {!published && (
               <Badge variant="brand" size="sm" className="capitalize text-[10px]">
                 {service.status}
               </Badge>
@@ -41,7 +43,7 @@ export function ServiceCard({
                 variant="ghost"
                 size="xs"
                 onClick={() => onEdit(service)}
-                className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 title="Edit Service Offering"
               >
                 <span className="text-xs">Edit</span>
@@ -53,9 +55,7 @@ export function ServiceCard({
         {/* Title & Tagline */}
         <div>
           <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-            <Link to={`/services/${service.slug}`}>
-              {service.name}
-            </Link>
+            {published ? <Link to={`/services/${service.slug}`}>{service.name}</Link> : service.name}
           </h3>
           <p className="mt-1 text-xs font-medium text-brand-600 dark:text-brand-400">
             {service.tagline}
@@ -90,11 +90,13 @@ export function ServiceCard({
           )}
         </div>
 
-        <Link to={`/services/${service.slug}`}>
-          <Button variant="outline" size="xs" className="group-hover:border-brand-500 group-hover:text-brand-600 dark:group-hover:text-brand-400">
-            <span>View details</span>
-          </Button>
-        </Link>
+        {published && (
+          <Link to={`/services/${service.slug}`}>
+            <Button variant="outline" size="xs" className="group-hover:border-brand-500 group-hover:text-brand-600 dark:group-hover:text-brand-400">
+              <span>View details</span>
+            </Button>
+          </Link>
+        )}
       </div>
     </div>
   );

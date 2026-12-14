@@ -3,7 +3,6 @@ import {
   Briefcase,
   Layers,
   Package,
-  FolderGit2,
   FileText,
   BookOpen,
   Info,
@@ -49,12 +48,10 @@ interface NavGroup {
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    title: 'Solutions & Offerings',
+    title: 'Our Work',
     items: [
       { label: 'Services', href: '/services', icon: Briefcase },
-      { label: 'Solutions', href: '/solutions', icon: Layers },
       { label: 'Products', href: '/products', icon: Package },
-      { label: 'Portfolio', href: '/portfolio', icon: FolderGit2 },
       { label: 'Case Studies', href: '/case-studies', icon: FileText },
     ],
   },

@@ -3,8 +3,6 @@ import type {
   AboutStatItem,
   CompanySettings,
   CompanyValueItem,
-  CompetenciesContent,
-  CompetencyItem,
   ContactPageContent,
   ContactSettings,
   FooterContent,
@@ -23,7 +21,6 @@ import type {
   TestimonialsSectionContent,
 } from '../../domain/settings-content.types';
 import {
-  DEFAULT_COMPETENCY_FALLBACK_ITEMS,
   DEFAULT_HERO_ACTION_LABELS,
   DEFAULT_PUBLIC_SETTINGS,
 } from '../../domain/default-settings';
@@ -69,8 +66,7 @@ export function parseJsonSetting<T>(value: unknown, fallback: T): T {
 export function readString(raw: RawSettings, key: string, fallback?: string): string {
   const value = raw[key];
   if (value !== undefined && value !== null && typeof value !== 'object') {
-    const str = String(value);
-    if (str.length > 0) return str;
+    return String(value);
   }
   if (fallback !== undefined) return fallback;
   const defaultVal = DEFAULT_PUBLIC_SETTINGS[key];
@@ -84,7 +80,7 @@ export function readList<T>(raw: RawSettings, key: string, fallback?: T[]): T[] 
       ? (DEFAULT_PUBLIC_SETTINGS[key] as T[])
       : []);
   const parsed = parseJsonSetting<T[]>(raw[key], defaultList);
-  return Array.isArray(parsed) && parsed.length > 0 ? parsed : defaultList;
+  return Array.isArray(parsed) ? parsed : defaultList;
 }
 
 /**
@@ -174,7 +170,7 @@ export function selectContact(raw: RawSettings): ContactSettings {
   return {
     supportEmail: readString(raw, 'contact.supportEmail', company.email),
     businessHours: readString(raw, 'contact.businessHours'),
-    headquarters: readString(raw, 'contact.headquarters') || company.address,
+    headquarters: readString(raw, 'contact.headquarters', company.address),
   };
 }
 
@@ -201,7 +197,7 @@ function readBoolean(raw: RawSettings, key: string, fallback: boolean): boolean 
 export function selectLegal(raw: RawSettings): LegalSettings {
   const company = selectCompany(raw);
   return {
-    entityName: readString(raw, 'legal.entityName') || company.name,
+    entityName: readString(raw, 'legal.entityName', company.name),
     jurisdiction: readString(raw, 'legal.jurisdiction'),
     privacyEmail: readString(raw, 'legal.privacyEmail', company.email),
     legalEmail: readString(raw, 'legal.legalEmail', company.email),
@@ -279,22 +275,8 @@ export function selectHeroContent(raw: RawSettings): HeroContent {
     primaryCtaLabel: readString(raw, 'home.hero.primaryCtaLabel'),
     primaryCtaHref: readString(raw, 'home.hero.primaryCtaHref', '/contact'),
     secondaryCtaLabel: readString(raw, 'home.hero.secondaryCtaLabel'),
-    secondaryCtaHref: readString(raw, 'home.hero.secondaryCtaHref', '/solutions'),
+    secondaryCtaHref: '/services',
     actionLabels: { ...DEFAULT_HERO_ACTION_LABELS, ...actionLabels },
-  };
-}
-
-export function selectCompetenciesContent(raw: RawSettings): CompetenciesContent {
-  return {
-    badge: readString(raw, 'home.competencies.badge'),
-    title: readString(raw, 'home.competencies.title'),
-    description: readString(raw, 'home.competencies.description'),
-    cardCtaLabel: readString(raw, 'home.competencies.cardCtaLabel'),
-    fallbackItems: readList<CompetencyItem>(
-      raw,
-      'home.competencies.fallbackItems',
-      DEFAULT_COMPETENCY_FALLBACK_ITEMS,
-    ),
   };
 }
 
@@ -333,7 +315,6 @@ export function selectHomeCta(raw: RawSettings): HomeCtaContent {
 export function selectHomePageContent(raw: RawSettings): HomePageContent {
   return {
     hero: selectHeroContent(raw),
-    competencies: selectCompetenciesContent(raw),
     testimonials: selectTestimonialsSection(raw),
     cta: selectHomeCta(raw),
     proofPoints: selectProofPoints(raw),

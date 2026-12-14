@@ -1,68 +1,43 @@
+import { changedFields } from '@/shared/utils/changed-fields';
+import { clearableServiceFields } from './services.dto';
 import type { ServiceEntity } from '../domain/entities/service.entity';
-import { ServiceCategory } from '../domain/enums/service-category.enum';
-import { ServiceItemStatus } from '../domain/enums/service-status.enum';
 import type {
+  CreateServiceDto,
   ServiceItemResponseDto,
   PaginatedServicesResponseDto,
+  UpdateServiceDto,
 } from './services.dto';
 
 export const servicesMapper = {
+  toUpdate(initial: ServiceEntity, values: CreateServiceDto): UpdateServiceDto {
+    return changedFields(initial, values, clearableServiceFields);
+  },
+
   toEntity(dto: ServiceItemResponseDto | { data: ServiceItemResponseDto }): ServiceEntity {
-    const raw = (dto && 'data' in dto && dto.data ? dto.data : dto) as ServiceItemResponseDto;
-    if (!raw) {
-      return {
-        id: '',
-        name: '',
-        slug: '',
-        tagline: '',
-        description: '',
-        shortDescription: '',
-        icon: undefined,
-        coverImage: undefined,
-        category: ServiceCategory.CUSTOM_SOFTWARE,
-        features: [],
-        deliverables: [],
-        technologies: [],
-        startingPrice: undefined,
-        pricingModel: undefined,
-        estimatedTimeline: undefined,
-        order: 0,
-        isFeatured: false,
-        status: ServiceItemStatus.DRAFT,
-        seo: undefined,
-        createdAt: undefined,
-        updatedAt: undefined,
-      };
+    const raw = dto && 'data' in dto ? dto.data : dto;
+    if (!raw?.id || !raw.name || !raw.slug || !raw.category || !raw.status ||
+        (raw.startingPrice != null && !Number.isFinite(raw.startingPrice))) {
+      throw new Error('The server returned incomplete service details. Please reload and try again.');
     }
 
     return {
-      id: raw.id || '',
-      name: raw.name || '',
-      slug: raw.slug || '',
-      tagline: raw.tagline || '',
-      description: raw.description || '',
-      shortDescription: raw.shortDescription || '',
-      icon: raw.icon,
-      coverImage: raw.coverImage,
-      category: (raw.category as ServiceCategory) || ServiceCategory.CUSTOM_SOFTWARE,
+      ...raw,
+      status: raw.status,
+      coverImage: raw.coverImage ?? undefined,
       features: Array.isArray(raw.features) ? raw.features : [],
       deliverables: Array.isArray(raw.deliverables) ? raw.deliverables : [],
       technologies: Array.isArray(raw.technologies) ? raw.technologies : [],
-      startingPrice: raw.startingPrice,
-      pricingModel: raw.pricingModel,
-      estimatedTimeline: raw.estimatedTimeline,
+      startingPrice: raw.startingPrice ?? undefined,
+      pricingModel: raw.pricingModel ?? undefined,
+      estimatedTimeline: raw.estimatedTimeline ?? undefined,
       order: raw.order ?? 0,
       isFeatured: Boolean(raw.isFeatured),
-      status: (raw.status as ServiceItemStatus) || ServiceItemStatus.DRAFT,
-      seo: raw.seo,
-      createdAt: raw.createdAt,
-      updatedAt: raw.updatedAt,
     };
   },
 
   toEntityList(items: (ServiceItemResponseDto | ServiceEntity)[]): ServiceEntity[] {
-    if (!Array.isArray(items)) return [];
-    return items.map((i) => this.toEntity(i as ServiceItemResponseDto));
+    if (!Array.isArray(items)) throw new Error('The server returned an invalid service list.');
+    return items.map((item) => this.toEntity(item));
   },
 
   toPaginated(dto: PaginatedServicesResponseDto | ServiceItemResponseDto[]): {
@@ -83,9 +58,9 @@ export const servicesMapper = {
       };
     }
 
-    const data = Array.isArray(dto?.data) ? dto.data : [];
+    const data = this.toEntityList(dto?.data);
     return {
-      services: data.map((item) => this.toEntity(item)),
+      services: data,
       total: dto?.meta?.pagination?.total ?? data.length,
       page: dto?.meta?.pagination?.page ?? 1,
       limit: dto?.meta?.pagination?.limit ?? 20,

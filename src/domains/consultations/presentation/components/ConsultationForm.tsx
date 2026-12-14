@@ -1,4 +1,4 @@
-import { additionalTrainingOptions, defaultServiceOptions } from '@/domains/services/domain/service-options';
+import { useServiceOptions } from '@/domains/services/application/use-cases/useServiceOptions';
 import { useState, type FormEvent } from 'react';
 import type { ConsultationEntity } from '../../domain/entities/consultation.entity';
 import type {
@@ -35,13 +35,6 @@ export interface ConsultationFormProps {
   isLoading?: boolean;
 }
 
-const PRESET_TRAINING_TOPICS = [
-  ...defaultServiceOptions.filter((item) => item.training),
-  ...additionalTrainingOptions,
-].map((item) => item.label);
-
-const AVAILABLE_PRACTICES = defaultServiceOptions;
-
 const TIMEZONE_OPTIONS = [
   { value: 'UTC', label: 'UTC (Coordinated Universal Time)' },
   { value: 'America/New_York', label: 'America/New_York (EST/EDT)' },
@@ -73,6 +66,8 @@ export function ConsultationForm({
   isLoading = false,
 }: ConsultationFormProps) {
   const isEditing = Boolean(initialData?.id);
+  const { options, message } = useServiceOptions();
+  const trainingTopics = options.filter((item) => item.training).map((item) => item.label);
 
   // Offering Type
   const [type, setType] = useState<ConsultationType>(
@@ -92,10 +87,7 @@ export function ConsultationForm({
   const [company, setCompany] = useState(initialData?.company || '');
 
   // Offering Specifics
-  const [trainingTopic, setTrainingTopic] = useState(
-    initialData?.trainingTopic ||
-      (type === ConsultationType.TRAINING ? PRESET_TRAINING_TOPICS[0] : ''),
-  );
+  const [trainingTopic, setTrainingTopic] = useState(initialData?.trainingTopic ?? '');
   const [attendeesCount, setAttendeesCount] = useState<number>(
     initialData?.attendeesCount || (type === ConsultationType.TRAINING ? 12 : 1),
   );
@@ -146,7 +138,6 @@ export function ConsultationForm({
   const handleTypeChange = (newType: ConsultationType) => {
     setType(newType);
     if (newType === ConsultationType.TRAINING) {
-      if (!trainingTopic) setTrainingTopic(PRESET_TRAINING_TOPICS[0]);
       if (attendeesCount <= 1) setAttendeesCount(12);
       setDeliveryFormat(DeliveryFormat.VIRTUAL_INTERACTIVE);
     } else {
@@ -180,7 +171,7 @@ export function ConsultationForm({
       phone: phone.trim() || undefined,
       company: company.trim() || undefined,
       projectDescription: projectDescription.trim(),
-      serviceInterest: serviceInterest.length > 0 ? serviceInterest : undefined,
+      serviceInterest,
       budget: budget ? Number(budget) : undefined,
       preferredDate: preferredDate || undefined,
       preferredTime: preferredTime.trim() || undefined,
@@ -352,7 +343,7 @@ export function ConsultationForm({
           <div className="space-y-3">
             <Select
               label="Curriculum Track / Training Topic *"
-              value={PRESET_TRAINING_TOPICS.includes(trainingTopic) ? trainingTopic : 'custom'}
+              value={trainingTopics.includes(trainingTopic) ? trainingTopic : 'custom'}
               onChange={(e) => {
                 if (e.target.value !== 'custom') {
                   setTrainingTopic(e.target.value);
@@ -361,11 +352,11 @@ export function ConsultationForm({
                 }
               }}
               options={[
-                ...PRESET_TRAINING_TOPICS.map((topic) => ({ value: topic, label: topic })),
+                ...trainingTopics.map((topic) => ({ value: topic, label: topic })),
                 { value: 'custom', label: 'Other / Bespoke Custom Curriculum...' },
               ]}
             />
-            {(!PRESET_TRAINING_TOPICS.includes(trainingTopic) || trainingTopic === '') && (
+            {!trainingTopics.includes(trainingTopic) && (
               <Input
                 label="Custom Curriculum Title *"
                 placeholder="Enter custom curriculum or workshop topic name"
@@ -438,12 +429,14 @@ export function ConsultationForm({
             <span>Associated Practice &amp; Technology Tags</span>
           </label>
           <div className="flex flex-wrap gap-1.5 pt-1">
-            {AVAILABLE_PRACTICES.map((p) => {
+            {message && <p role="status" className="text-sm text-slate-500">{message}</p>}
+            {options.map((p) => {
               const isSelected = serviceInterest.includes(p.id);
               return (
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => handleTogglePractice(p.id)}
                   className={`text-xs px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
                     isSelected

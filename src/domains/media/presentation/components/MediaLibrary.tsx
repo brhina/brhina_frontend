@@ -26,7 +26,7 @@ export interface MediaLibraryProps {
 const FOLDER_TABS = [
   { key: 'all', label: 'All Files' },
   { key: MediaFolder.BLOG, label: 'Blog' },
-  { key: MediaFolder.PORTFOLIO, label: 'Portfolio' },
+  { key: MediaFolder.CATALOG, label: 'Catalog' },
   { key: MediaFolder.TEAM, label: 'Team' },
   { key: MediaFolder.CLIENTS, label: 'Clients' },
   { key: MediaFolder.RESUMES, label: 'Resumes' },

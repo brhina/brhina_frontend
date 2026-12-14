@@ -22,9 +22,8 @@ export function useBulkUpdateSettings() {
       const response = await settingsApi.bulkUpdate({ items });
       return (response || []).map((item) => SettingsMapper.toDomain(item));
     },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.settings.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.settings.public() });
+    onSuccess: async (data) => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.settings.all });
       toast.success(
         `${data.length} configuration${data.length === 1 ? '' : 's'} saved and synchronized across services!`,
         'Settings Updated',

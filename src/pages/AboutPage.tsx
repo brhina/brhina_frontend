@@ -34,7 +34,7 @@ export function AboutPage() {
             >
               Explore services <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
-            <Link to="/portfolio" className="inline-flex items-center gap-1 py-3 hover:underline">
+            <Link to="/case-studies" className="inline-flex items-center gap-1 py-3 hover:underline">
               See our work <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </div>

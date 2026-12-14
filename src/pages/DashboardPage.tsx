@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { useAuthStore } from '@/core/auth/auth.store';
+import { useIsElevated } from '@/core/auth/useIsElevated';
 import { useLeads } from '@/domains/leads/application/use-cases/useLeads';
 import { useApplications } from '@/domains/applications/application/use-cases/useApplications';
 import { useUnreadNotificationsCount } from '@/domains/notifications/application/use-cases/useNotifications';
@@ -16,9 +17,7 @@ import { HeaderBanner } from '@/layouts/components';
 export function DashboardPage() {
   const { user, isAuthenticated } = useAuthStore();
 
-  const isStaff =
-    Boolean(user?.isAdmin) ||
-    Boolean(user?.permissions && user.permissions.length > 0);
+  const isStaff = useIsElevated();
 
   // Live telemetry & operational hooks for staff
   const { data: leadsData } = useLeads({ limit: 1 }, { enabled: isStaff });

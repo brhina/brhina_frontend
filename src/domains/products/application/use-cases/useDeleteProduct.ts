@@ -1,3 +1,5 @@
+import { queryKeys } from '@/core/cache/query-keys.factory';
+import { syncCatalogChange } from '@/core/cache/sync-catalog-change';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { productsApi } from '../../infrastructure/products.api';
 import { toast } from '@/shared/ui/toast/toast.store';
@@ -9,8 +11,8 @@ export function useDeleteProduct() {
     mutationFn: async (id: string) => {
       return productsApi.delete(id);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['products'] });
+    onSuccess: async (_, id) => {
+      await syncCatalogChange(queryClient, queryKeys.products, id);
       toast.success('Product deleted successfully', 'Product Removed');
     },
     onError: (error) => {

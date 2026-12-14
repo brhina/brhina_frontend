@@ -36,11 +36,31 @@ describe('servicesMapper', () => {
     expect(entity.status).toBe(ServiceItemStatus.ACTIVE);
   });
 
-  it('handles null dto gracefully', () => {
-    const fallback = servicesMapper.toEntity(null as any);
-    expect(fallback.id).toBe('');
-    expect(fallback.name).toBe('');
-    expect(fallback.category).toBe(ServiceCategory.CUSTOM_SOFTWARE);
-    expect(fallback.status).toBe(ServiceItemStatus.DRAFT);
+  it('rejects malformed responses instead of inventing an empty service or list', () => {
+    expect(() => servicesMapper.toEntity(null as any)).toThrow();
+    expect(() => servicesMapper.toEntity({ data: {} } as any)).toThrow();
+    expect(() => servicesMapper.toPaginated({ data: null } as any)).toThrow();
+    expect(servicesMapper.toPaginated([]).services).toEqual([]);
+  });
+
+  it('only sends edited values and keeps intentional clears, zero and false in the JSON payload', () => {
+    const initial = servicesMapper.toEntity({
+      id: 'id', name: 'Advice', slug: 'advice', tagline: 'Talk', description: 'Review',
+      shortDescription: 'Review', status: 'active', category: 'consulting',
+      startingPrice: 100, pricingModel: 'fixed', isFeatured: true, estimatedTimeline: '5 days',
+      features: ['Review'], coverImage: '/old.jpg',
+    });
+    const values = { ...initial, features: [...initial.features] };
+    expect(servicesMapper.toUpdate(initial, values)).toEqual({});
+    const patch = servicesMapper.toUpdate(initial, {
+      ...values, startingPrice: 0, estimatedTimeline: undefined, coverImage: undefined,
+      isFeatured: false, pricingModel: 'hourly', features: [],
+    });
+    expect(JSON.parse(JSON.stringify(patch))).toEqual({
+      startingPrice: 0, estimatedTimeline: null, coverImage: null, isFeatured: false,
+      pricingModel: 'hourly', features: [],
+    });
+    expect(servicesMapper.toUpdate(initial, { ...values, startingPrice: undefined }))
+      .toEqual({ startingPrice: null });
   });
 });

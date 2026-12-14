@@ -39,7 +39,7 @@ export function getRouteStarterFallback(
     ];
   }
   return [
-    'What services and enterprise solutions does Veyroo Tech offer?',
+    'What services and products does Veyroo Tech offer?',
     'Show recent case studies and measurable client results',
     'Which engineering roles are currently hiring?',
     'Help me scope a project or book a consultation',

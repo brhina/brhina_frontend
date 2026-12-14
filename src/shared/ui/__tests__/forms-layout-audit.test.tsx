@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CaseStudyForm } from '@/domains/case-studies/presentation/components/CaseStudyForm';
 import { ProductForm } from '@/domains/products/presentation/components/ProductForm';
 import { ServiceForm } from '@/domains/services/presentation/components/ServiceForm';
-import { SolutionForm } from '@/domains/solutions/presentation/components/SolutionForm';
 import { TestimonialForm } from '@/domains/testimonials/presentation/components/TestimonialForm';
 import { JobPostingForm } from '@/domains/careers/presentation/components/JobPostingForm';
 import { JobApplicationForm } from '@/domains/applications/presentation/components/JobApplicationForm';
@@ -46,11 +45,6 @@ describe('All Forms Responsive Layout Audit', () => {
     {
       name: 'ServiceForm',
       render: () => renderWithProviders(<ServiceForm onSubmit={vi.fn()} onCancel={vi.fn()} />),
-      expectTwoCol: true,
-    },
-    {
-      name: 'SolutionForm',
-      render: () => renderWithProviders(<SolutionForm onSubmit={vi.fn()} onCancel={vi.fn()} />),
       expectTwoCol: true,
     },
     {

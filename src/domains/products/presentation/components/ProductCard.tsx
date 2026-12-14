@@ -18,16 +18,18 @@ export function ProductCard({
   onEdit,
   showAdminActions = true,
 }: ProductCardProps) {
+  const published = product.status !== 'retired';
   return (
     <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-slate-700">
       {/* Top Header */}
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge variant="neutral" size="sm" className="uppercase font-mono text-[10px]">
               {product.category}
             </Badge>
             <ProductStatusBadge status={product.status} />
+            {showAdminActions && product.isFeatured && <Badge variant="neutral" size="sm">Featured</Badge>}
           </div>
 
           {/* Inline Edit Action */}
@@ -38,7 +40,7 @@ export function ProductCard({
                 variant="ghost"
                 size="xs"
                 onClick={() => onEdit(product)}
-                className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 title="Edit Product"
               >
                 <span className="text-xs">Edit</span>
@@ -50,9 +52,7 @@ export function ProductCard({
         {/* Name & Tagline */}
         <div>
           <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-            <Link to={`/products/${product.slug}`}>
-              {product.name}
-            </Link>
+            {published ? <Link to={`/products/${product.slug}`}>{product.name}</Link> : product.name}
           </h3>
           <p className="mt-1 text-xs font-medium text-brand-600 dark:text-brand-400">
             {product.tagline}
@@ -95,11 +95,13 @@ export function ProductCard({
           )}
         </div>
 
-        <Link to={`/products/${product.slug}`}>
-          <Button variant="outline" size="xs" className="group-hover:border-brand-500 group-hover:text-brand-600 dark:group-hover:text-brand-400">
-            <span>Learn More</span>
-          </Button>
-        </Link>
+        {published && (
+          <Link to={`/products/${product.slug}`}>
+            <Button variant="outline" size="xs" className="group-hover:border-brand-500 group-hover:text-brand-600 dark:group-hover:text-brand-400">
+              <span>Learn More</span>
+            </Button>
+          </Link>
+        )}
       </div>
     </div>
   );

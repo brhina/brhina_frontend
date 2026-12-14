@@ -1,3 +1,5 @@
+import { queryKeys } from '@/core/cache/query-keys.factory';
+import { syncCatalogChange } from '@/core/cache/sync-catalog-change';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { productsApi } from '../../infrastructure/products.api';
 import { productsMapper } from '../../infrastructure/products.mapper';
@@ -13,8 +15,8 @@ export function useCreateProduct() {
       const response = await productsApi.create(dto);
       return productsMapper.toEntity(response);
     },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['products'] });
+    onSuccess: async (data) => {
+      await syncCatalogChange(queryClient, queryKeys.products, data.id, data, data.status !== 'retired');
       toast.success(`Product "${data.name}" created successfully!`, 'Product Created');
     },
     onError: (error) => {

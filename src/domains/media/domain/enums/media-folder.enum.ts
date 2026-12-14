@@ -1,5 +1,5 @@
 export const MediaFolder = {
-  PORTFOLIO: 'portfolio',
+  CATALOG: 'catalog',
   BLOG: 'blog',
   TEAM: 'team',
   CLIENTS: 'clients',

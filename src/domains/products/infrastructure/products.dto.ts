@@ -1,3 +1,4 @@
+import type { FieldPatch } from '@/shared/utils/changed-fields';
 import type { ProductCategory } from '../domain/enums/product-category.enum';
 import type { ProductStatus } from '../domain/enums/product-status.enum';
 import type { ProductSeoMeta } from '../domain/entities/product.entity';
@@ -43,7 +44,8 @@ export interface CreateProductDto {
   seo?: ProductSeoMeta;
 }
 
-export type UpdateProductDto = Partial<CreateProductDto>;
+export const clearableProductFields = ['demoUrl', 'pricingUrl', 'productUrl'] as const;
+export type UpdateProductDto = FieldPatch<CreateProductDto, typeof clearableProductFields[number]>;
 
 export interface FilterProductsDto {
   category?: ProductCategory | string;

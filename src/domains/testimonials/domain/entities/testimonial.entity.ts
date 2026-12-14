@@ -11,7 +11,6 @@ export interface TestimonialEntity {
   rating: number; // 1 to 5
   videoUrl?: string;
   serviceId?: string;
-  portfolioItemId?: string;
   caseStudyId?: string;
   isFeatured: boolean;
   isVerified: boolean;

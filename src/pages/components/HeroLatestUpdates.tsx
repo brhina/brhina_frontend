@@ -3,7 +3,6 @@ import { Link } from 'react-router';
 import {
   ArrowRight,
   BookOpen,
-  FolderGit2,
   GraduationCap,
   Video,
   Package,
@@ -26,7 +25,6 @@ import { cn } from '@/shared/utils/cn';
 
 const ICON_COMPONENTS: Record<string, React.ComponentType<{ className?: string }>> = {
   BookOpen,
-  FolderGit2,
   GraduationCap,
   Video,
   Package,

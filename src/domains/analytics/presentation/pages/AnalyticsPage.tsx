@@ -162,7 +162,7 @@ export function AnalyticsPage() {
               Top Visited Content & Offerings
             </CardTitle>
             <CardDescription className="text-xs text-slate-500">
-              Highest traffic landing pages and service solutions
+              Most visited pages
             </CardDescription>
           </CardHeader>
           <CardContent>

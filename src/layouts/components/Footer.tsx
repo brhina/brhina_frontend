@@ -62,7 +62,7 @@ export function Footer({ className = '' }: FooterProps) {
             </div>
           </div>
 
-          {/* Solutions & Offerings */}
+          {/* Offerings */}
           <div className="space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
               Offerings
@@ -74,18 +74,8 @@ export function Footer({ className = '' }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link to="/solutions" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Business solutions
-                </Link>
-              </li>
-              <li>
                 <Link to="/products" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                   Proprietary Products
-                </Link>
-              </li>
-              <li>
-                <Link to="/portfolio" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Engineering Portfolio
                 </Link>
               </li>
               <li>

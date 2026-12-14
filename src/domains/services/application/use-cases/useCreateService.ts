@@ -1,3 +1,5 @@
+import { queryKeys } from '@/core/cache/query-keys.factory';
+import { syncCatalogChange } from '@/core/cache/sync-catalog-change';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { servicesApi } from '../../infrastructure/services.api';
 import { servicesMapper } from '../../infrastructure/services.mapper';
@@ -13,8 +15,8 @@ export function useCreateService() {
       const response = await servicesApi.create(dto);
       return servicesMapper.toEntity(response);
     },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['services'] });
+    onSuccess: async (data) => {
+      await syncCatalogChange(queryClient, queryKeys.services, data.id, data, data.status === 'active');
       toast.success(`Service "${data.name}" created successfully!`, 'Service Created');
     },
     onError: (error) => {

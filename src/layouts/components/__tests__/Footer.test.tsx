@@ -35,7 +35,8 @@ describe('Footer', () => {
     expect(html).toContain('VEYROO');
     expect(html).toContain('TECH');
     expect(html).toContain('Our services');
-    expect(html).toContain('Business solutions');
+    expect(html).toContain('Case Studies');
+    expect(html).not.toMatch(/href="\/(?:solutions|portfolio)/);
     expect(html).toContain('Book Technical Consultation');
     expect(html).toContain('Scope &amp; Budget Estimator');
     expect(html).toContain('Check system status');

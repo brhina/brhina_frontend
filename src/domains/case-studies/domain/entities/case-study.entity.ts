@@ -33,7 +33,6 @@ export interface CaseStudyEntity {
   duration?: string;
   teamSize?: number;
   testimonialId?: string;
-  portfolioItemId?: string;
   downloadable: boolean;
   pdfUrl?: string;
   isFeatured: boolean;

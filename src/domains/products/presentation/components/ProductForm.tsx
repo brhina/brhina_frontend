@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { productsMapper } from '../../infrastructure/products.mapper';
 import type { ProductEntity } from '../../domain/entities/product.entity';
 import type { CreateProductDto, UpdateProductDto } from '../../infrastructure/products.dto';
 import { ProductCategory } from '../../domain/enums/product-category.enum';
@@ -25,6 +26,8 @@ export function ProductForm({
   onCancel,
   isLoading = false,
 }: ProductFormProps) {
+  // Background refreshes must not move the baseline of an open editor.
+  const [original] = useState(initialData);
   const [name, setName] = useState(initialData?.name || '');
   const [slug, setSlug] = useState(initialData?.slug || '');
   const [tagline, setTagline] = useState(initialData?.tagline || '');
@@ -52,6 +55,7 @@ export function ProductForm({
     e.preventDefault();
     const newErrors: Record<string, string> = {};
 
+    if (original && !slug.trim()) newErrors.slug = 'Enter the product URL slug';
     if (!name.trim()) newErrors.name = 'Product name is required';
     if (!tagline.trim()) newErrors.tagline = 'Tagline is required';
     if (!description.trim()) newErrors.description = 'Description is required';
@@ -86,7 +90,16 @@ export function ProductForm({
       isFeatured,
     };
 
-    onSubmit(payload);
+    if (!original) {
+      onSubmit(payload);
+      return;
+    }
+    const changes = productsMapper.toUpdate(original, payload);
+    if (!Object.keys(changes).length) {
+      onCancel();
+      return;
+    }
+    onSubmit(changes);
   };
 
   return (
@@ -116,8 +129,9 @@ export function ProductForm({
           />
 
           <Input
-            label="Custom Slug (optional)"
+            label={original ? 'Product URL slug' : 'Custom Slug (optional)'}
             value={slug}
+            error={errors.slug}
             onChange={(e) => setSlug(e.target.value)}
             placeholder="e.g. veyroo-radar"
           />
@@ -212,7 +226,7 @@ export function ProductForm({
                 setScreenshotsStr((prev) => (prev ? `${prev}\n${media.url}` : media.url));
               }
             }}
-            defaultFolder={MediaFolder.PORTFOLIO}
+            defaultFolder={MediaFolder.CATALOG}
             title="Select Product Screenshot from Media Library"
           />
         </div>

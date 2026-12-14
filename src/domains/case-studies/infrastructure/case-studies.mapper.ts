@@ -43,7 +43,6 @@ export class CaseStudyMapper {
       duration: dto.duration,
       teamSize: dto.teamSize,
       testimonialId: dto.testimonialId,
-      portfolioItemId: dto.portfolioItemId,
       downloadable: Boolean(dto.downloadable),
       pdfUrl: dto.pdfUrl,
       isFeatured: Boolean(dto.isFeatured),

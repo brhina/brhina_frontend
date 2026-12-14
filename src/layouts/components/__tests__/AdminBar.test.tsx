@@ -30,7 +30,10 @@ describe('AdminBar', () => {
     expect(html).toBe('');
   });
 
-  it('does not render for authenticated users with zero elevated permissions and isAdmin false', () => {
+  it.each([
+    { permissions: [] },
+    { permissions: ['solutions:read', 'portfolio:write'] },
+  ])('does not render for users without active permissions ($permissions)', ({ permissions }) => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -39,7 +42,7 @@ describe('AdminBar', () => {
         fullName: 'Public User',
         email: 'public@veyroo.tech',
         isAdmin: false,
-        permissions: [],
+        permissions,
         status: 'active',
       },
     });
@@ -105,6 +108,7 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
+    expect(html).toContain('aria-label="Administrative toolbar"');
     expect(html).not.toContain('Staff Editor');
     expect(html).not.toContain('Editor One');
     expect(html).not.toContain('editor@veyroo.tech');

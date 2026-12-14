@@ -1,4 +1,5 @@
 import { useAuthStore } from './auth.store';
+import { isValidPermission } from './permissions.constants';
 
 /**
  * Returns true when the current authenticated user holds administrative
@@ -10,6 +11,6 @@ export function useIsElevated(): boolean {
     isAuthenticated &&
       user &&
       (user.isAdmin ||
-        (Array.isArray(user.permissions) && user.permissions.length > 0)),
+        (Array.isArray(user.permissions) && user.permissions.some(isValidPermission))),
   );
 }

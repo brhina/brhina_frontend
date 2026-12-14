@@ -13,7 +13,7 @@ describe('MediaCard', () => {
     originalName: 'hero.png',
     mimeType: 'image/png',
     size: 204800,
-    folder: MediaFolder.PORTFOLIO,
+    folder: MediaFolder.CATALOG,
     driver: StorageDriver.LOCAL,
     url: '/uploads/hero-banner.png',
     thumbnailUrl: '/uploads/thumb-hero-banner.png',
@@ -32,7 +32,7 @@ describe('MediaCard', () => {
     expect(html).toContain('hero-banner.png');
     expect(html).toContain('1920x1080');
     expect(html).toContain('200 KB');
-    expect(html).toContain('portfolio');
+    expect(html).toContain('catalog');
     expect(html).toContain('&quot;Hero architecture graphic&quot;');
   });
 

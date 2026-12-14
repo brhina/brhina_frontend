@@ -10,9 +10,8 @@ export function useDeleteSetting() {
     mutationFn: async (key: string) => {
       return settingsApi.delete(key);
     },
-    onSuccess: (_, key) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.settings.all });
-      queryClient.invalidateQueries({ queryKey: queryKeys.settings.public() });
+    onSuccess: async (_, key) => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.settings.all });
       toast.success(`Configuration "${key}" removed successfully.`, 'Setting Removed');
     },
     onError: (error) => {

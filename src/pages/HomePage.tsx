@@ -4,7 +4,6 @@ import { Badge } from '@/shared/ui/badge';
 import { NewsletterBanner } from '@/domains/newsletter';
 import { useTestimonials } from '@/domains/testimonials/application/use-cases/useTestimonials';
 import { useFeaturedTestimonials } from '@/domains/testimonials/application/use-cases/useFeaturedTestimonials';
-import { useFeaturedSolutions } from '@/domains/solutions/application/use-cases/useFeaturedSolutions';
 import {
   useHomePageContent,
   useProcessPageContent,
@@ -16,12 +15,10 @@ import { HeroLatestUpdates } from './components/HeroLatestUpdates';
 export function HomePage() {
   const { data: featuredTestimonials, isLoading: isLoadingFeatured } = useFeaturedTestimonials();
   const { data: publicTestimonials, isLoading: isLoadingPublic } = useTestimonials();
-  const { data: featuredSolutions } = useFeaturedSolutions();
   const { content, isLoading: isLoadingSettings } = useHomePageContent();
   const { content: processContent, isLoading: isLoadingProcess } = useProcessPageContent();
 
-  const { competencies: competenciesContent, testimonials: testimonialsContent, cta, processSteps } =
-    content;
+  const { testimonials: testimonialsContent, cta, processSteps } = content;
 
   const testimonials =
     featuredTestimonials && featuredTestimonials.length > 0
@@ -30,73 +27,12 @@ export function HomePage() {
         ? publicTestimonials
         : [];
 
-  const competencies =
-    featuredSolutions && featuredSolutions.length > 0
-      ? featuredSolutions.slice(0, 3).map((sol) => ({
-          title: sol.name,
-          description: sol.tagline || sol.description,
-          icon: sol.icon || 'Layers',
-          href: `/solutions/${sol.slug || sol.id}`,
-        }))
-      : competenciesContent.fallbackItems;
-
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
       <section className="relative overflow-hidden w-full bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
         <HeroLatestUpdates />
       </section>
-
-      {/* Offering Highlights Section */}
-      {!isLoadingSettings && (competenciesContent.badge || competenciesContent.title) && (
-        <section className="py-20 bg-slate-50 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
-          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="text-center max-w-2xl mx-auto space-y-3">
-              {competenciesContent.badge && (
-                <Badge variant="brand" size="md">{competenciesContent.badge}</Badge>
-              )}
-              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-                {competenciesContent.title}
-              </h2>
-              {competenciesContent.description && (
-                <p className="text-base text-slate-600 dark:text-slate-400">
-                  {competenciesContent.description}
-                </p>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {competencies.map((comp, idx) => (
-                <div
-                  key={idx}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-slate-700"
-                >
-                  <div className="space-y-4">
-                    <div className="h-10 w-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center">
-                      <DynamicIcon name={comp.icon || 'Layers'} className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                        {comp.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
-                        {comp.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end">
-                    <Link to={comp.href}>
-                      <Button variant="outline" size="xs" className="group-hover:border-brand-500 group-hover:text-brand-600 dark:group-hover:text-brand-400">
-                        <span>{competenciesContent.cardCtaLabel}</span>
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Engineering Process Section */}
       {!isLoadingSettings && !isLoadingProcess && (processContent.badge || processContent.title) && (

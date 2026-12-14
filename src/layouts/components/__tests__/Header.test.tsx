@@ -40,10 +40,10 @@ describe('Header', () => {
     expect(html).toContain('VEYROO');
     expect(html).toContain('TECH');
     expect(html).toContain('Services');
-    expect(html).toContain('Consultations &amp; Trainings');
-    expect(html).toContain('Solutions');
+    expect(html.split('</nav>')[0]).not.toContain('href="/consultations"');
+    expect(html).not.toContain('Solutions');
     expect(html).toContain('Products');
-    expect(html).toContain('Portfolio');
+    expect(html).not.toContain('Portfolio');
     expect(html).toContain('Case Studies');
     expect(html).not.toContain('/process');
     expect(html).toContain('Blog');
@@ -61,8 +61,8 @@ describe('Header', () => {
     // Unified contact dropdown trigger button
     expect(html).toContain('>Contact<');
     // Dropdown options
-    expect(html).toContain('/consultations');
-    expect(html).toContain('Consultation');
+    expect(html.match(/href="\/consultations"/g)).toHaveLength(1);
+    expect(html).toContain('Consultations &amp; Trainings');
     expect(html).toContain('/leads');
     expect(html).toContain('Leads');
     expect(html).toContain('Project Scoping');
@@ -91,6 +91,7 @@ describe('Header', () => {
     expect(html).not.toContain('Sign In');
     // Contact dropdown is still accessible to non-elevated authenticated users
     expect(html).toContain('>Contact<');
+    expect(html.match(/href="\/consultations"/g)).toHaveLength(1);
   });
 
   it('renders navbar at increased full width with w-full', () => {
@@ -120,13 +121,14 @@ describe('Header', () => {
     expect(html).not.toContain('Super Admin');
     // General public routes remain in header tabs
     expect(html).toContain('Services');
-    expect(html).toContain('Solutions');
+    expect(html).not.toContain('Solutions');
     expect(html).toContain('Products');
     expect(html).toContain('Case Studies');
     expect(html).toContain('Blog');
 
     // For elevated admins, public intake button is omitted (accessed via AdminBar)
     expect(html).not.toContain('>Contact<');
+    expect(html).not.toContain('href="/consultations"');
   });
 
   it('hides theme switcher and notification bell in mobile view with hidden lg:inline-block', () => {

@@ -1,6 +1,5 @@
-import { useServices } from '@/domains/services/application/use-cases/useServices';
-import { additionalTrainingOptions, serviceOptionsFor } from '@/domains/services/domain/service-options';
-import { useState, useEffect } from 'react';
+import { useServiceOptions } from '@/domains/services/application/use-cases/useServiceOptions';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useForm, Controller, useWatch } from 'react-hook-form';
 import { useBookConsultation } from '../../application/use-cases/useBookConsultation';
@@ -57,15 +56,10 @@ export function ConsultationBookingForm({
 
   const defaultType = initialType || queryType || ConsultationType.CONSULTATION;
   const defaultService = initialService || queryService;
-  const { data: catalog } = useServices({ enabled: defaultType === ConsultationType.TRAINING });
-  const trainingTracks = [
-    ...serviceOptionsFor(catalog?.services).filter((option) => option.training),
-    ...additionalTrainingOptions,
-  ];
-  const linkedTopic = trainingTracks.find((track) => track.id === defaultService)?.label;
-  const defaultTopic = defaultType === ConsultationType.TRAINING
-    ? linkedTopic || initialTopic || queryTopic || ''
-    : '';
+  const { options, message } = useServiceOptions();
+  const trainingTracks = options.filter((option) => option.training);
+  const isTraining = defaultType === ConsultationType.TRAINING;
+  const defaultTopic = isTraining && !defaultService ? initialTopic || queryTopic || '' : '';
 
   const [isBooked, setIsBooked] = useState<boolean>(false);
   const bookConsultation = useBookConsultation();
@@ -103,23 +97,21 @@ export function ConsultationBookingForm({
   const selectedService = formValues.serviceInterest?.[0];
   const selectedDeliveryFormat = formValues.deliveryFormat;
 
-  useEffect(() => {
-    if (defaultTopic && selectedService === defaultService && defaultTopic !== selectedTopic) {
-      setValue('trainingTopic', defaultTopic);
-    }
-  }, [defaultService, defaultTopic, selectedService, selectedTopic, setValue]);
-
   const onSubmit = async (data: CreateConsultationDto) => {
+    const choices = isTraining ? trainingTracks : options;
+    const selected = choices.find((option) => option.id === data.serviceInterest?.[0]);
     try {
-      await bookConsultation.mutateAsync(data);
+      await bookConsultation.mutateAsync({
+        ...data,
+        serviceInterest: selected ? [selected.id] : [],
+        trainingTopic: isTraining ? selected?.label ?? defaultTopic : undefined,
+      });
       setIsBooked(true);
       if (onSuccess) onSuccess();
     } catch (err) {
       console.error('Failed to book consultation or training', err);
     }
   };
-
-  const isTraining = defaultType === ConsultationType.TRAINING;
 
   if (isBooked) {
     return (
@@ -281,8 +273,9 @@ export function ConsultationBookingForm({
           {isTraining ? (
             <>
               <div className="space-y-2.5">
+                {message && <p role="status" className="text-sm text-slate-500">{message}</p>}
                 {trainingTracks.map((track) => {
-                  const isSelected = selectedTopic === track.label;
+                  const isSelected = selectedService ? selectedService === track.id : selectedTopic === track.label;
                   return (
                     <button
                       key={track.id}
@@ -334,6 +327,8 @@ export function ConsultationBookingForm({
                 name="serviceInterest"
                 render={({ field }) => (
                   <ServiceInterestSelect
+                    options={options}
+                    helperText={message}
                     value={field.value || []}
                     onChange={field.onChange}
                   />

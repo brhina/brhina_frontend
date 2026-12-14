@@ -26,7 +26,7 @@ describe('Navigation', () => {
       </MemoryRouter>
     );
 
-    expect(html).not.toContain('Solutions &amp; Offerings');
+    expect(html).not.toContain('Our Work');
   });
 
   it('renders navigation drawer links when sidebarOpen is true', () => {
@@ -38,9 +38,11 @@ describe('Navigation', () => {
       </MemoryRouter>
     );
 
-    expect(html).toContain('Solutions &amp; Offerings');
+    expect(html).toContain('Our Work');
     expect(html).toContain('Services');
     expect(html).toContain('Products');
+    expect(html).toContain('Case Studies');
+    expect(html).not.toMatch(/href="\/(?:solutions|portfolio)/);
     expect(html).toContain('Careers');
     expect(html).toContain('Candidate Portal');
     expect(html).toContain('Start a Project');

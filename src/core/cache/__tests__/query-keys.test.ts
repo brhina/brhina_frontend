@@ -22,14 +22,8 @@ describe('queryKeys Factory', () => {
     expect(queryKeys.services.all).toEqual(['services']);
     expect(queryKeys.services.detail('cloud-consulting')).toEqual(['services', 'detail', 'cloud-consulting']);
 
-    // Solutions
-    expect(queryKeys.solutions.all).toEqual(['solutions']);
-
     // Products
     expect(queryKeys.products.all).toEqual(['products']);
-
-    // Portfolio
-    expect(queryKeys.portfolio.featured()).toEqual(['portfolio', 'featured']);
 
     // Case Studies
     expect(queryKeys.caseStudies.detail('fintech-scale')).toEqual(['case-studies', 'detail', 'fintech-scale']);

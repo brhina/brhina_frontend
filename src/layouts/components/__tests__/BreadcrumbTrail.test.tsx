@@ -1,3 +1,4 @@
+import { queryKeys } from '@/core/cache/query-keys.factory';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -15,15 +16,14 @@ describe('BreadcrumbTrail', () => {
     expect(html).toBe('');
   });
 
-  it.each([
-    ['service', 'production-genai-llm-workshop', 'Team Training on Building AI Assistants'],
-    ['solution', 'healthtech-compliant-cloud', 'Online Clinic Visits and Patient Records'],
-  ])('uses the published %s name in place of the old URL wording', (kind, slug, name) => {
+  it('uses the published service name in place of the old URL wording', () => {
+    const slug = 'production-genai-llm-workshop';
+    const name = 'Team Training on Building AI Assistants';
     const client = new QueryClient();
-    client.setQueryData([kind, 'slug', slug], { name });
+    client.setQueryData(queryKeys.services.detail(slug), { name });
     const html = renderToStaticMarkup(
       <QueryClientProvider client={client}>
-        <MemoryRouter initialEntries={[`/${kind}s/${slug}`]}>
+        <MemoryRouter initialEntries={[`/services/${slug}`]}>
           <BreadcrumbTrail />
         </MemoryRouter>
       </QueryClientProvider>,

@@ -29,10 +29,17 @@ describe('productsMapper', () => {
     expect(entity.screenshots).toHaveLength(1);
   });
 
-  it('handles null dto gracefully', () => {
-    const entity = productsMapper.toEntity(null as any);
-    expect(entity.id).toBe('');
-    expect(entity.category).toBe(ProductCategory.SAAS);
-    expect(entity.status).toBe(ProductStatus.COMING_SOON);
+  it('rejects invalid product responses instead of showing a blank product', () => {
+    expect(() => productsMapper.toEntity(null as any)).toThrow();
+  });
+
+  it('removes cleared links and preserves fields that were not edited', () => {
+    const original = productsMapper.toEntity({
+      id: 'app', name: 'Example', slug: 'example', category: ProductCategory.SAAS,
+      tagline: 'Software', description: 'Software', status: ProductStatus.LIVE,
+      pricingUrl: 'https://example.com/pricing', demoUrl: 'https://example.com/demo',
+    });
+    expect(productsMapper.toUpdate(original, { ...original, pricingUrl: undefined }))
+      .toEqual({ pricingUrl: null });
   });
 });

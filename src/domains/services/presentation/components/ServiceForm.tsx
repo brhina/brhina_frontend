@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import type { ServiceEntity } from '../../domain/entities/service.entity';
 import type { CreateServiceDto, UpdateServiceDto } from '../../infrastructure/services.dto';
+import { servicesMapper } from '../../infrastructure/services.mapper';
 import { ServiceCategory } from '../../domain/enums/service-category.enum';
 import { PricingModel } from '../../domain/enums/pricing-model.enum';
 import { ServiceItemStatus } from '../../domain/enums/service-status.enum';
@@ -26,6 +27,8 @@ export function ServiceForm({
   onCancel,
   isLoading = false,
 }: ServiceFormProps) {
+  // Background refreshes must not move the baseline of an open editor.
+  const [original] = useState(initialData);
   const [name, setName] = useState(initialData?.name || '');
   const [slug, setSlug] = useState(initialData?.slug || '');
   const [tagline, setTagline] = useState(initialData?.tagline || '');
@@ -46,10 +49,10 @@ export function ServiceForm({
     (initialData?.technologies || []).join(', '),
   );
   const [startingPrice, setStartingPrice] = useState<string>(
-    initialData?.startingPrice !== undefined ? String(initialData.startingPrice) : '',
+    initialData?.startingPrice?.toString() ?? '',
   );
   const [pricingModel, setPricingModel] = useState<PricingModel | ''>(
-    (initialData?.pricingModel as PricingModel) || PricingModel.FIXED,
+    initialData ? initialData.pricingModel ?? '' : PricingModel.FIXED,
   );
   const [estimatedTimeline, setEstimatedTimeline] = useState(
     initialData?.estimatedTimeline || '',
@@ -69,6 +72,10 @@ export function ServiceForm({
     if (!tagline.trim()) newErrors.tagline = 'Tagline is required';
     if (!shortDescription.trim()) newErrors.shortDescription = 'Short description is required';
     if (!description.trim()) newErrors.description = 'Detailed description is required';
+    if (initialData && !slug.trim()) newErrors.slug = 'Enter the service URL slug';
+    if (startingPrice && (!Number.isFinite(Number(startingPrice)) || Number(startingPrice) < 0)) {
+      newErrors.startingPrice = 'Enter a price of zero or more, or leave it blank.';
+    }
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -100,7 +107,7 @@ export function ServiceForm({
       features,
       deliverables,
       technologies,
-      startingPrice: startingPrice ? Number(startingPrice) : undefined,
+      startingPrice: startingPrice.trim() === '' ? undefined : Number(startingPrice),
       pricingModel: pricingModel || undefined,
       estimatedTimeline: estimatedTimeline.trim() || undefined,
       coverImage: coverImage.trim() || undefined,
@@ -108,11 +115,20 @@ export function ServiceForm({
       isFeatured,
     };
 
-    onSubmit(payload);
+    if (!original) {
+      onSubmit(payload);
+      return;
+    }
+    const changes = servicesMapper.toUpdate(original, payload);
+    if (!Object.keys(changes).length) {
+      onCancel();
+      return;
+    }
+    onSubmit(changes);
   };
 
   return (
-    <Form onSubmit={handleSubmit} noValidate>
+    <Form onSubmit={handleSubmit}>
       {/* Basic Info */}
       <FormSection>
         <Input
@@ -145,8 +161,10 @@ export function ServiceForm({
           />
 
           <Input
-            label="Custom Slug (optional)"
+            label={initialData ? 'Service URL slug' : 'Custom Slug (optional)'}
+            required={Boolean(initialData)}
             value={slug}
+            error={errors.slug}
             onChange={(e) => setSlug(e.target.value)}
             placeholder="e.g. enterprise-cloud-migration"
           />
@@ -184,7 +202,7 @@ export function ServiceForm({
         <MediaImageUpload
           value={coverImage}
           onChange={setCoverImage}
-          folder={MediaFolder.PORTFOLIO}
+          folder={MediaFolder.CATALOG}
           label="Service Offering Cover Image"
           description="Visual graphic or banner representing this engineering service (16:9 recommended)"
           aspectRatio="video"
@@ -227,8 +245,10 @@ export function ServiceForm({
             type="number"
             value={startingPrice}
             onChange={(e) => setStartingPrice(e.target.value)}
-            placeholder="5000"
+            helperText="Leave blank to request a quote. Enter 0 to show $0."
+            error={errors.startingPrice}
             min={0}
+            step="0.01"
           />
 
           <Select
@@ -236,6 +256,7 @@ export function ServiceForm({
             value={pricingModel}
             onChange={(e) => setPricingModel(e.target.value as PricingModel)}
             options={[
+              { value: '', label: 'Not specified' },
               { value: PricingModel.FIXED, label: 'Fixed Price' },
               { value: PricingModel.HOURLY, label: 'Hourly Rate' },
               { value: PricingModel.RETAINER, label: 'Monthly Retainer' },

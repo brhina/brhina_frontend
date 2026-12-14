@@ -16,59 +16,55 @@ function unwrapResponse<T>(res: ApiResponse<T> | T): T {
   return res as T;
 }
 
+function productParams(filter: FilterProductsDto) {
+  const searchParams = new URLSearchParams();
+  if (filter.category) searchParams.set('category', filter.category);
+  if (filter.status) searchParams.set('status', filter.status);
+  if (filter.isFeatured !== undefined) searchParams.set('isFeatured', String(filter.isFeatured));
+  if (filter.search) searchParams.set('search', filter.search);
+  if (filter.page) searchParams.set('page', String(filter.page));
+  if (filter.limit) searchParams.set('limit', String(filter.limit));
+  if (filter.sortBy) searchParams.set('sortBy', filter.sortBy);
+  if (filter.sortOrder) searchParams.set('sortOrder', filter.sortOrder);
+  return searchParams;
+}
+
 export const productsApi = {
   /**
-   * List live and announced products (Public)
+   * List all published products (Public)
    */
-  async listPublic(filter: FilterProductsDto = {}): Promise<ProductResponseDto[]> {
-    const searchParams = new URLSearchParams();
-    if (filter.category) searchParams.set('category', filter.category);
-    if (filter.status) searchParams.set('status', filter.status);
-    if (filter.isFeatured !== undefined) searchParams.set('isFeatured', String(filter.isFeatured));
-    if (filter.search) searchParams.set('search', filter.search);
-    if (filter.page) searchParams.set('page', String(filter.page));
-    if (filter.limit) searchParams.set('limit', String(filter.limit));
-    if (filter.sortBy) searchParams.set('sortBy', filter.sortBy);
-    if (filter.sortOrder) searchParams.set('sortOrder', filter.sortOrder);
-
+  async listPublic(filter: FilterProductsDto = {}, signal?: AbortSignal): Promise<ProductResponseDto[]> {
     const res = await apiClient
-      .get(API_ENDPOINTS.products.list, { searchParams })
+      .get(API_ENDPOINTS.products.list, { searchParams: productParams(filter), signal, cache: 'no-store' })
       .json<ApiResponse<ProductResponseDto[]> | ProductResponseDto[]>();
     return unwrapResponse(res);
   },
 
   /**
-   * Get single product by slug (Public)
+   * Get single product offering by slug (Public)
    */
-  async getBySlug(slug: string): Promise<ProductResponseDto> {
+  async getBySlug(slug: string, signal?: AbortSignal): Promise<ProductResponseDto> {
     const res = await apiClient
-      .get(API_ENDPOINTS.products.detail(slug))
+      .get(API_ENDPOINTS.products.detail(slug), { signal, cache: 'no-store' })
       .json<ApiResponse<ProductResponseDto> | ProductResponseDto>();
     return unwrapResponse(res);
   },
 
   /**
-   * List all products with admin pagination (Admin)
+   * List all products with administrative filters (Admin)
    */
-  async listAdmin(filter: FilterProductsDto = {}): Promise<PaginatedProductsResponseDto> {
-    const searchParams = new URLSearchParams();
-    if (filter.category) searchParams.set('category', filter.category);
-    if (filter.status) searchParams.set('status', filter.status);
-    if (filter.search) searchParams.set('search', filter.search);
-    if (filter.page) searchParams.set('page', String(filter.page));
-    if (filter.limit) searchParams.set('limit', String(filter.limit));
-
+  async listAdmin(filter: FilterProductsDto = {}, signal?: AbortSignal): Promise<PaginatedProductsResponseDto> {
     return apiClient
-      .get(API_ENDPOINTS.products.adminList, { searchParams })
+      .get(API_ENDPOINTS.products.adminList, { searchParams: productParams(filter), signal, cache: 'no-store' })
       .json<PaginatedProductsResponseDto>();
   },
 
   /**
-   * Get product by ID (Admin)
+   * Get product details by ID (Admin)
    */
-  async getAdminById(id: string): Promise<ProductResponseDto> {
+  async getAdminById(id: string, signal?: AbortSignal): Promise<ProductResponseDto> {
     const res = await apiClient
-      .get(API_ENDPOINTS.products.adminDetail(id))
+      .get(API_ENDPOINTS.products.adminDetail(id), { signal, cache: 'no-store' })
       .json<ApiResponse<ProductResponseDto> | ProductResponseDto>();
     return unwrapResponse(res);
   },

@@ -67,7 +67,7 @@ describe('AboutPage', () => {
     expect(html).toContain('Can my team try it before launch?');
     expect(html).toContain('What happens when we go live?');
     expect(html).toContain('Talk to us');
-    for (const href of ['/services', '/portfolio', '/contact', '/consultations?book=true']) {
+    for (const href of ['/services', '/case-studies', '/contact', '/consultations?book=true']) {
       expect(html).toContain(`href="${href}"`);
     }
     expect(html).not.toMatch(/<a [^>]*>\s*<button/);

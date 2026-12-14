@@ -46,8 +46,9 @@ export function ServicesPage() {
   const [serviceToDelete, setServiceToDelete] = useState<ServiceEntity | null>(null);
 
   // Queries & Mutations
-  const { data, isLoading, refetch } = useServices({
+  const { data, isLoading, isError, refetch } = useServices({
     isAdminView: isStaff,
+    limit: 100,
     category: selectedCategory !== 'all' ? selectedCategory : undefined,
     search: searchQuery || undefined,
   });
@@ -115,6 +116,9 @@ export function ServicesPage() {
     if (pricingTier !== 'all') {
       list = list.filter((s) => s.pricingModel?.toLowerCase() === pricingTier.toLowerCase());
     }
+    if (sortBy === 'featured') {
+      list.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || a.order - b.order);
+    }
     if (sortBy === 'newest') {
       list.sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''));
     }
@@ -139,24 +143,17 @@ export function ServicesPage() {
     setEditingService(null);
   };
 
-  const handleFormSubmit = async (dto: CreateServiceDto | UpdateServiceDto) => {
+  const handleFormSubmit = (dto: CreateServiceDto | UpdateServiceDto) => {
     if (editingService?.id) {
-      await updateMutation.mutateAsync({
-        id: editingService.id,
-        dto: dto as UpdateServiceDto,
-      });
+      updateMutation.mutate({ id: editingService.id, dto }, { onSuccess: handleCloseDrawer });
     } else {
-      await createMutation.mutateAsync(dto as CreateServiceDto);
+      createMutation.mutate(dto as CreateServiceDto, { onSuccess: handleCloseDrawer });
     }
-    handleCloseDrawer();
-    refetch();
   };
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = () => {
     if (!serviceToDelete?.id) return;
-    await deleteMutation.mutateAsync(serviceToDelete.id);
-    setServiceToDelete(null);
-    refetch();
+    deleteMutation.mutate(serviceToDelete.id, { onSuccess: () => setServiceToDelete(null) });
   };
 
   return (
@@ -271,7 +268,12 @@ export function ServicesPage() {
       </SearchFilterBar>
 
       {/* Services Content Presentation */}
-      {viewMode === 'table' && isStaff ? (
+      {isError ? (
+        <div role="alert" className="space-y-3 py-12 text-center">
+          <p>Could not load the latest services. Please try again.</p>
+          <Button size="sm" onClick={() => refetch()}>Try again</Button>
+        </div>
+      ) : viewMode === 'table' && isStaff ? (
         <ServiceTable
           services={displayedServices}
           onEdit={handleOpenEdit}
@@ -337,6 +339,7 @@ export function ServicesPage() {
         size="xl"
       >
         <ServiceForm
+          key={editingService?.id ?? 'new'}
           initialData={editingService}
           onSubmit={handleFormSubmit}
           onCancel={handleCloseDrawer}

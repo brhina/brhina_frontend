@@ -1,14 +1,12 @@
+import { queryKeys } from '@/core/cache/query-keys.factory';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HeroLatestUpdates } from '../HeroLatestUpdates';
 import { BlogPostStatus } from '@/domains/blog/domain/enums/blog-post-status.enum';
-import { PortfolioCategory } from '@/domains/portfolio/domain/enums/portfolio-category.enum';
-import { PortfolioItemStatus } from '@/domains/portfolio/domain/enums/portfolio-status.enum';
 import { ProductCategory } from '@/domains/products/domain/enums/product-category.enum';
 import { ProductStatus } from '@/domains/products/domain/enums/product-status.enum';
-import { SolutionStatus } from '@/domains/solutions/domain/enums/solution-status.enum';
 import { ServiceCategory } from '@/domains/services/domain/enums/service-category.enum';
 import { ServiceItemStatus } from '@/domains/services/domain/enums/service-status.enum';
 import { ConsultationType } from '@/domains/consultations/domain/enums/consultation-type.enum';
@@ -18,6 +16,7 @@ import { seedPublicSettings } from '@/test/settings.fixture';
 
 describe('HeroLatestUpdates Component', () => {
   let queryClient: QueryClient;
+  const featured = { limit: 5, isFeatured: true, sortBy: 'updatedAt', sortOrder: 'desc' };
 
   beforeEach(() => {
     queryClient = new QueryClient({
@@ -57,8 +56,24 @@ describe('HeroLatestUpdates Component', () => {
     expect(html).not.toContain('Horizontal Dispatch Rail');
   });
 
-  it('dynamically fetches and aggregates latest posts from blogs, portfolio, consultation/training, products, and solutions with background images behind titles', () => {
-    // 1. Blog Post with cover image
+  it('links a featured course to the live booking form and skips untitled sessions', () => {
+    queryClient.setQueryData(['consultations', 'public', { limit: 5 }], {
+      items: [{ id: 'untitled', type: ConsultationType.TRAINING, projectDescription: '' }],
+    });
+    queryClient.setQueryData(queryKeys.services.list(featured), {
+      services: [{
+        id: 'course', name: 'Current workshop', slug: 'new-workshop',
+        category: ServiceCategory.TRAINING, status: ServiceItemStatus.ACTIVE, isFeatured: true,
+      }],
+    });
+    const html = renderComponent();
+    expect(html).toContain('Current workshop');
+    expect(html).toContain('href="/consultations?book=true&amp;type=training&amp;service=new-workshop"');
+    expect(html).not.toContain('Hands-on Engineering Workshop');
+  });
+
+  it('shows the five latest updates across the remaining feeds with their cover images', () => {
+    // Blog Post with cover image
     queryClient.setQueryData(['blog', 'public', { limit: 5 }], {
       posts: [
         {
@@ -79,42 +94,27 @@ describe('HeroLatestUpdates Component', () => {
           author: 'user-1',
           publishedAt: '2026-10-19T08:00:00.000Z',
         },
-      ],
-      total: 1,
-      page: 1,
-      limit: 5,
-      totalPages: 1,
-    });
-
-    // 2. Portfolio Item with cover image
-    queryClient.setQueryData(['portfolio', 'public', { limit: 5 }], {
-      items: [
         {
-          id: 'portfolio-item-99',
-          title: 'AeroCloud: Sub-millisecond Telemetry for Autonomous Drones',
-          slug: 'aerocloud-sub-millisecond-telemetry',
-          description: 'Engineered sub-millisecond telemetry routing across 45 edge regions.',
-          coverImage: '/images/portfolio/aerocloud.png',
-          images: [],
-          category: PortfolioCategory.ENTERPRISE,
-          services: ['Cloud Architecture', 'Edge Compute'],
-          technologies: ['Rust', 'eBPF', 'Kubernetes'],
-          isFeatured: true,
-          isConfidential: false,
-          order: 1,
-          status: PortfolioItemStatus.PUBLISHED,
-          metrics: [],
-          client: 'AeroCloud Dynamics',
-          completedAt: '2026-10-18T15:00:00.000Z',
+          id: 'blog-2',
+          title: 'Making sense of telemetry',
+          slug: 'telemetry',
+          coverImage: '/images/blog/telemetry.png',
+          publishedAt: '2026-10-18T15:00:00.000Z',
+        },
+        {
+          id: 'blog-3',
+          title: 'Testing payment systems',
+          slug: 'payment-systems',
+          publishedAt: '2026-10-15T09:00:00.000Z',
         },
       ],
-      total: 1,
+      total: 3,
       page: 1,
       limit: 5,
       totalPages: 1,
     });
 
-    // 3. Consultation / Training
+    // Consultation / Training
     queryClient.setQueryData(['consultations', 'public', { limit: 5 }], {
       items: [
         {
@@ -138,8 +138,8 @@ describe('HeroLatestUpdates Component', () => {
       totalPages: 1,
     });
 
-    // 4. Product with screenshot image
-    queryClient.setQueryData(['products', 'public', { limit: 5 }], {
+    // Product with screenshot image
+    queryClient.setQueryData(queryKeys.products.list(featured), {
       products: [
         {
           id: 'product-item-99',
@@ -162,32 +162,8 @@ describe('HeroLatestUpdates Component', () => {
       totalPages: 1,
     });
 
-    // 5. Solution with cover image
-    queryClient.setQueryData(['solutions', 'public', { limit: 5 }], {
-      solutions: [
-        {
-          id: 'solution-item-99',
-          name: 'Multi-Tenant Banking Core Blueprint',
-          slug: 'multi-tenant-banking-core',
-          tagline: 'Hardened financial ledger architecture with deterministic transaction settlement.',
-          description: 'Scalable financial solution platform built for high-throughput compliance.',
-          coverImage: '/images/solutions/banking-core.png',
-          features: ['Deterministic Engine', 'Double-entry Verification'],
-          industries: ['FinTech'],
-          status: SolutionStatus.ACTIVE,
-          isFeatured: true,
-          order: 1,
-          updatedAt: '2026-10-15T09:00:00.000Z',
-        },
-      ],
-      total: 1,
-      page: 1,
-      limit: 5,
-      totalPages: 1,
-    });
-
-    // 6. Service (6th item, should be capped out by max 5)
-    queryClient.setQueryData(['services', 'public', { limit: 5 }], {
+    // Service (6th item, should be capped out by max 5)
+    queryClient.setQueryData(queryKeys.services.list(featured), {
       services: [
         {
           id: 'service-item-99',
@@ -221,9 +197,8 @@ describe('HeroLatestUpdates Component', () => {
 
     // Verify image is rendered clearly behind the post (full image opacity, balanced scrim, no washed-out light veil)
     expect(html).toContain('/images/blog/quantum-ciphers.png');
-    expect(html).toContain('/images/portfolio/aerocloud.png');
+    expect(html).toContain('/images/blog/telemetry.png');
     expect(html).toContain('/images/products/hypermesh-dashboard.png');
-    expect(html).toContain('/images/solutions/banking-core.png');
     expect(html).toContain('opacity-100');
     expect(html).toContain('bg-slate-950/40');
     expect(html).not.toContain('opacity-35');
@@ -231,10 +206,10 @@ describe('HeroLatestUpdates Component', () => {
 
     // Verify slide tabs for all 5 top dynamic items (strictly capped at 5)
     expect(html).toContain('Go to slide 1: Quantum-Resistant Distributed Ciphers in High-Throughput Pipelines');
-    expect(html).toContain('Go to slide 2: AeroCloud: Sub-millisecond Telemetry for Autonomous Drones');
+    expect(html).toContain('Go to slide 2: Making sense of telemetry');
     expect(html).toContain('Go to slide 3: Distributed Systems &amp; Microservice Resiliency Masterclass');
     expect(html).toContain('Go to slide 4: HyperMesh Enterprise 3.0');
-    expect(html).toContain('Go to slide 5: Multi-Tenant Banking Core Blueprint');
+    expect(html).toContain('Go to slide 5: Testing payment systems');
     expect(html).not.toContain('Go to slide 6');
 
     // Verify 6th item was capped out
@@ -250,9 +225,9 @@ describe('HeroLatestUpdates Component', () => {
     expect(html).toContain('See what we build');
   });
 
-  it('correctly fetches and surfaces updated/edited products and portfolios to the top with Updated badge', () => {
+  it('sorts updated products and services by their latest edit', () => {
     // Product created 6 months ago, but updated today (2026-10-19T12:00:00Z)
-    queryClient.setQueryData(['products', 'public', { limit: 5 }], {
+    queryClient.setQueryData(queryKeys.products.list(featured), {
       products: [
         {
           id: 'product-legacy',
@@ -277,27 +252,17 @@ describe('HeroLatestUpdates Component', () => {
       totalPages: 1,
     });
 
-    // Portfolio item created 4 months ago, but updated yesterday (2026-10-18T18:00:00Z)
-    queryClient.setQueryData(['portfolio', 'public', { limit: 5 }], {
-      items: [
+    queryClient.setQueryData(queryKeys.services.list(featured), {
+      services: [
         {
-          id: 'portfolio-legacy',
+          id: 'cloud-scaling',
           name: 'AeroCloud Multi-Region Scaling',
-          title: 'AeroCloud Multi-Region Scaling',
           slug: 'aerocloud-scaling',
           description: 'Expanded from 10 to 45 edge regions with automated failover.',
-          coverImage: '/images/portfolio/aerocloud.png',
-          images: [],
-          category: PortfolioCategory.ENTERPRISE,
-          services: ['Cloud Architecture'],
-          technologies: ['Kubernetes'],
-          isFeatured: true,
-          order: 1,
-          status: PortfolioItemStatus.PUBLISHED,
-          client: 'AeroCloud Dynamics',
+          category: ServiceCategory.CLOUD,
+          status: ServiceItemStatus.ACTIVE,
           createdAt: '2026-06-01T00:00:00.000Z',
-          completedAt: '2026-06-01T00:00:00.000Z',
-          updatedAt: '2026-10-18T18:00:00.000Z', // Updated yesterday
+          updatedAt: '2026-10-18T18:00:00.000Z',
         },
       ],
       total: 1,
@@ -330,7 +295,7 @@ describe('HeroLatestUpdates Component', () => {
 
     // Verify slide 1 is the recently updated product (updatedAt Oct 19)
     expect(html).toContain('Go to slide 1: HyperMesh Enterprise 3.1 Refactor');
-    // Verify slide 2 is the updated portfolio item (updatedAt Oct 18)
+    // Verify slide 2 is the updated service (updatedAt Oct 18)
     expect(html).toContain('Go to slide 2: AeroCloud Multi-Region Scaling');
     // Verify slide 3 is the blog post (publishedAt Oct 15)
     expect(html).toContain('Go to slide 3: Legacy Microservice Migration Patterns');

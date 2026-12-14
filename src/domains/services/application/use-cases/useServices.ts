@@ -1,3 +1,4 @@
+import { queryKeys } from '@/core/cache/query-keys.factory';
 import { useQuery } from '@tanstack/react-query';
 import { servicesApi } from '../../infrastructure/services.api';
 import { servicesMapper } from '../../infrastructure/services.mapper';
@@ -31,18 +32,18 @@ export function useServices({
   ...filter
 }: UseServicesOptions = {}) {
   return useQuery<UseServicesResult>({
-    queryKey: ['services', isAdminView ? 'admin' : 'public', filter],
-    queryFn: async () => {
+    queryKey: queryKeys.services.list(filter, isAdminView),
+    queryFn: async ({ signal }) => {
       if (isAdminView) {
-        const response = await servicesApi.listAdmin(filter);
+        const response = await servicesApi.listAdmin(filter, signal);
         return servicesMapper.toPaginated(response);
       }
-      const response = await servicesApi.listPublic(filter);
+      const response = await servicesApi.listPublic(filter, signal);
       return servicesMapper.toPaginated(response);
     },
     enabled,
-    staleTime: staleTime ?? 1000 * 60 * 3, // 3 minutes
-    ...(refetchOnWindowFocus !== undefined ? { refetchOnWindowFocus } : {}),
+    staleTime: staleTime ?? 0,
+    refetchOnWindowFocus: refetchOnWindowFocus ?? true,
     ...(refetchInterval !== undefined ? { refetchInterval } : {}),
     ...(refetchOnMount !== undefined ? { refetchOnMount } : {}),
   });

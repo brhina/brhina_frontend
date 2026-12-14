@@ -113,20 +113,17 @@ export function SettingsPage() {
       value,
     }));
     await bulkMutation.mutateAsync({ items });
-    refetch();
   };
 
   const handleCreateSetting = async (dto: CreateSettingDto) => {
     await createMutation.mutateAsync(dto);
     setIsDrawerOpen(false);
-    refetch();
   };
 
   const handleConfirmDelete = async () => {
     if (!settingToDelete) return;
     await deleteMutation.mutateAsync(settingToDelete.key);
     setSettingToDelete(null);
-    refetch();
   };
 
   return (

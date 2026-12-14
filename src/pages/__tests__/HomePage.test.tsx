@@ -59,17 +59,19 @@ describe('HomePage', () => {
     );
   };
 
-  it('renders hero section and core competencies', () => {
+  it('links the hero to services and follows it with the delivery process', () => {
     const html = renderHome();
 
     expect(html).toContain('Make everyday work easier');
+    expect(html).toContain('href="/services"');
+    expect(html).toContain('From the first conversation to launch');
+    expect(html).not.toMatch(/href="\/(?:solutions|portfolio)/);
+    expect(queryClient.getQueryCache().findAll({ queryKey: ['solutions'] })).toHaveLength(0);
+    expect(queryClient.getQueryCache().findAll({ queryKey: ['portfolio'] })).toHaveLength(0);
     expect(html).toContain('Websites, apps and business software');
-    expect(html).toContain('Examples by industry');
-    expect(html).toContain('Payment Tracking and Reconciliation');
-    expect(html).toContain('Online Clinic Visits and Patient Records');
   });
 
-  it('renders hero section with full-width horizontal latest updates feed from blogs, portfolio, consultations, products, solutions, and services', () => {
+  it('renders hero section with full-width horizontal latest updates feed from blogs, consultations, products, and services', () => {
     queryClient.setQueryData(['blog', 'public', { limit: 5 }], {
       posts: [
         {

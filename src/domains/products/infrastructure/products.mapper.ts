@@ -1,63 +1,36 @@
+import { changedFields } from '@/shared/utils/changed-fields';
+import { clearableProductFields } from './products.dto';
 import type { ProductEntity } from '../domain/entities/product.entity';
-import { ProductCategory } from '../domain/enums/product-category.enum';
-import { ProductStatus } from '../domain/enums/product-status.enum';
 import type {
+  CreateProductDto,
+  UpdateProductDto,
   ProductResponseDto,
   PaginatedProductsResponseDto,
 } from './products.dto';
 
 export const productsMapper = {
+  toUpdate(initial: ProductEntity, values: CreateProductDto): UpdateProductDto {
+    return changedFields(initial, values, clearableProductFields);
+  },
+
   toEntity(dto: ProductResponseDto | { data: ProductResponseDto }): ProductEntity {
-    const raw = (dto && 'data' in dto && dto.data ? dto.data : dto) as ProductResponseDto;
-    if (!raw) {
-      return {
-        id: '',
-        name: '',
-        slug: '',
-        tagline: '',
-        description: '',
-        logo: undefined,
-        screenshots: [],
-        productUrl: undefined,
-        demoUrl: undefined,
-        pricingUrl: undefined,
-        category: ProductCategory.SAAS,
-        techStack: [],
-        status: ProductStatus.COMING_SOON,
-        isFeatured: false,
-        order: 0,
-        launchedAt: undefined,
-        seo: undefined,
-        createdAt: undefined,
-        updatedAt: undefined,
-      };
+    const raw = dto && 'data' in dto ? dto.data : dto;
+    if (!raw?.id || !raw.name || !raw.slug || !raw.category || !raw.status) {
+      throw new Error('The server returned incomplete product details. Please reload and try again.');
     }
 
     return {
-      id: raw.id || '',
-      name: raw.name || '',
-      slug: raw.slug || '',
-      tagline: raw.tagline || '',
-      description: raw.description || '',
-      logo: raw.logo,
+      ...raw,
+      status: raw.status,
       screenshots: Array.isArray(raw.screenshots) ? raw.screenshots : [],
-      productUrl: raw.productUrl,
-      demoUrl: raw.demoUrl,
-      pricingUrl: raw.pricingUrl,
-      category: (raw.category as ProductCategory) || ProductCategory.SAAS,
       techStack: Array.isArray(raw.techStack) ? raw.techStack : [],
-      status: (raw.status as ProductStatus) || ProductStatus.COMING_SOON,
       isFeatured: Boolean(raw.isFeatured),
       order: raw.order ?? 0,
-      launchedAt: raw.launchedAt,
-      seo: raw.seo,
-      createdAt: raw.createdAt,
-      updatedAt: raw.updatedAt,
     };
   },
 
   toEntityList(items: (ProductResponseDto | ProductEntity)[]): ProductEntity[] {
-    if (!Array.isArray(items)) return [];
+    if (!Array.isArray(items)) throw new Error('The server returned an invalid product list.');
     return items.map((i) => this.toEntity(i as ProductResponseDto));
   },
 
@@ -79,9 +52,9 @@ export const productsMapper = {
       };
     }
 
-    const data = Array.isArray(dto?.data) ? dto.data : [];
+    const data = this.toEntityList(dto?.data);
     return {
-      products: data.map((item) => this.toEntity(item)),
+      products: data,
       total: dto?.meta?.pagination?.total ?? data.length,
       page: dto?.meta?.pagination?.page ?? 1,
       limit: dto?.meta?.pagination?.limit ?? 20,

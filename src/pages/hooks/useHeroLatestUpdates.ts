@@ -1,20 +1,16 @@
 import { useMemo, useCallback } from 'react';
 import { useBlogPosts } from '@/domains/blog/application/use-cases/useBlogPosts';
-import { usePortfolioItems } from '@/domains/portfolio/application/use-cases/usePortfolioItems';
 import { useConsultations } from '@/domains/consultations/application/use-cases/useConsultations';
 import { useProducts } from '@/domains/products/application/use-cases/useProducts';
-import { useSolutions } from '@/domains/solutions/application/use-cases/useSolutions';
 import { useServices } from '@/domains/services/application/use-cases/useServices';
 import { formatDate } from '@/shared/utils/format';
 import { ConsultationType } from '@/domains/consultations/domain/enums/consultation-type.enum';
 
 export type HeroUpdateType =
   | 'blog'
-  | 'portfolio'
   | 'training'
   | 'consultation'
   | 'product'
-  | 'solution'
   | 'service';
 
 export interface HeroUpdateItem {
@@ -98,6 +94,12 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
     staleTime,
     ...(refetchInterval !== undefined ? { refetchInterval } : {}),
   };
+  const featuredOpts = {
+    ...queryOpts,
+    isFeatured: true,
+    sortBy: 'updatedAt',
+    sortOrder: 'desc' as const,
+  };
 
   const {
     data: blogData,
@@ -105,13 +107,6 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
     refetch: refetchBlog,
     isFetching: isFetchingBlog,
   } = useBlogPosts(queryOpts);
-
-  const {
-    data: portfolioData,
-    isLoading: isLoadingPortfolio,
-    refetch: refetchPortfolio,
-    isFetching: isFetchingPortfolio,
-  } = usePortfolioItems(queryOpts);
 
   const {
     data: consultationsData,
@@ -125,26 +120,19 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
     isLoading: isLoadingProducts,
     refetch: refetchProducts,
     isFetching: isFetchingProducts,
-  } = useProducts(queryOpts);
-
-  const {
-    data: solutionsData,
-    isLoading: isLoadingSolutions,
-    refetch: refetchSolutions,
-    isFetching: isFetchingSolutions,
-  } = useSolutions(queryOpts);
+  } = useProducts(featuredOpts);
 
   const {
     data: servicesData,
     isLoading: isLoadingServices,
     refetch: refetchServices,
     isFetching: isFetchingServices,
-  } = useServices(queryOpts);
+  } = useServices(featuredOpts);
 
   const updates = useMemo<HeroUpdateItem[]>(() => {
     const collected: HeroUpdateItem[] = [];
 
-    // 1. Blog posts
+    // Blog posts
     if (blogData?.posts && Array.isArray(blogData.posts)) {
       for (const post of blogData.posts) {
         const originalDate = toIsoDate(post.publishedAt) || toIsoDate(post.createdAt);
@@ -171,37 +159,12 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
       }
     }
 
-    // 2. Portfolio items
-    if (portfolioData?.items && Array.isArray(portfolioData.items)) {
-      for (const item of portfolioData.items) {
-        const originalDate = toIsoDate(item.completedAt) || toIsoDate(item.createdAt);
-        const updatedDate = toIsoDate(item.updatedAt);
-        const isUpdated = hasBeenUpdated(updatedDate, originalDate);
-        const rawDate = updatedDate || originalDate;
-
-        collected.push({
-          id: `portfolio-${item.id}`,
-          type: 'portfolio',
-          typeLabel: 'Portfolio Case Study',
-          title: item.title,
-          description: item.description || item.subtitle || 'Architectural project case study.',
-          href: `/portfolio/${item.slug || item.id}`,
-          date: rawDate,
-          dateFormatted: rawDate ? formatDate(rawDate, 'MMM d, yyyy') : undefined,
-          isUpdated,
-          tag: item.client ? `${item.client} Delivery` : 'Client Delivery',
-          iconName: 'FolderGit2',
-          badgeVariant: 'brand',
-          image: item.coverImage || (item.images && item.images[0]),
-          colorClasses: BRAND_HERO_COLORS,
-        });
-      }
-    }
-
-    // 3. Consultation and Training
+    // Consultation and Training
     if (consultationsData?.items && Array.isArray(consultationsData.items)) {
       for (const consultation of consultationsData.items) {
         const isTraining = (consultation.type as string) === ConsultationType.TRAINING;
+        const title = (isTraining && consultation.trainingTopic?.trim()) || consultation.projectDescription?.trim();
+        if (!title) continue;
         const originalDate = toIsoDate(consultation.preferredDate) || toIsoDate(consultation.createdAt);
         const updatedDate = toIsoDate(consultation.updatedAt);
         const isUpdated = hasBeenUpdated(updatedDate, originalDate);
@@ -212,9 +175,9 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
             id: `training-${consultation.id}`,
             type: 'training',
             typeLabel: 'Corporate Workshop',
-            title: consultation.trainingTopic || consultation.projectDescription || 'Hands-on Engineering Workshop',
-            description: consultation.projectDescription || 'Hands-on architectural training cohort with live cloud sandbox labs.',
-            href: `/consultations?type=training`,
+            title,
+            description: consultation.projectDescription || '',
+            href: '/consultations?book=true&type=training',
             date: rawDate,
             dateFormatted: rawDate ? formatDate(rawDate, 'MMM d, yyyy') : 'Upcoming Cohort',
             isUpdated,
@@ -229,8 +192,8 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
             id: `consultation-${consultation.id}`,
             type: 'consultation',
             typeLabel: 'Architecture Advisory',
-            title: consultation.projectDescription || 'Principal Architecture Discovery Call',
-            description: consultation.company ? `Discovery advisory session for ${consultation.company}.` : '45-minute live whiteboard review and architectural roadmap evaluation.',
+            title,
+            description: '',
             href: `/consultations`,
             date: rawDate,
             dateFormatted: rawDate ? formatDate(rawDate, 'MMM d, yyyy') : 'Discovery Slot',
@@ -245,7 +208,7 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
       }
     }
 
-    // 4. Products
+    // Products
     if (productsData?.products && Array.isArray(productsData.products)) {
       for (const prod of productsData.products) {
         const originalDate = toIsoDate(prod.launchedAt) || toIsoDate(prod.createdAt);
@@ -259,11 +222,11 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
           typeLabel: 'Product Release',
           title: prod.name,
           description: prod.tagline || prod.description,
-          href: `/products/${prod.slug || prod.id}`,
+          href: `/products/${prod.slug}`,
           date: rawDate,
           dateFormatted: rawDate ? formatDate(rawDate, 'MMM d, yyyy') : 'Live Release',
           isUpdated,
-          tag: prod.category ? `${prod.category} Product` : 'SaaS Platform',
+          tag: `${prod.category} Product`,
           iconName: 'Package',
           badgeVariant: 'brand',
           image: (prod.screenshots && prod.screenshots[0]) || prod.logo,
@@ -272,34 +235,7 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
       }
     }
 
-    // 5. Solutions
-    if (solutionsData?.solutions && Array.isArray(solutionsData.solutions)) {
-      for (const sol of solutionsData.solutions) {
-        const originalDate = toIsoDate(sol.createdAt);
-        const updatedDate = toIsoDate(sol.updatedAt);
-        const isUpdated = hasBeenUpdated(updatedDate, originalDate);
-        const rawDate = updatedDate || originalDate;
-
-        collected.push({
-          id: `solution-${sol.id}`,
-          type: 'solution',
-          typeLabel: 'Enterprise Solution',
-          title: sol.name,
-          description: sol.tagline || sol.description,
-          href: `/solutions/${sol.slug || sol.id}`,
-          date: rawDate,
-          dateFormatted: rawDate ? formatDate(rawDate, 'MMM d, yyyy') : 'Available',
-          isUpdated,
-          tag: sol.industries?.[0] ? `${sol.industries[0]} Blueprint` : 'Enterprise Blueprint',
-          iconName: sol.icon || 'Layers',
-          badgeVariant: 'brand',
-          image: sol.coverImage,
-          colorClasses: BRAND_HERO_COLORS,
-        });
-      }
-    }
-
-    // 6. Services
+    // Services
     if (servicesData?.services && Array.isArray(servicesData.services)) {
       for (const serv of servicesData.services) {
         const isTrainingService = serv.category === 'training';
@@ -314,7 +250,9 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
           typeLabel: isTrainingService ? 'Corporate Workshop' : 'Engineering Service',
           title: serv.name,
           description: serv.tagline || serv.shortDescription || serv.description,
-          href: isTrainingService ? `/consultations?type=training` : `/services/${serv.slug || serv.id}`,
+          href: isTrainingService
+            ? `/consultations?book=true&type=training&service=${encodeURIComponent(serv.slug)}`
+            : `/services/${serv.slug}`,
           date: rawDate,
           dateFormatted: rawDate ? formatDate(rawDate, 'MMM d, yyyy') : 'Available Track',
           isUpdated,
@@ -338,45 +276,35 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
     return sorted.slice(0, 5);
   }, [
     blogData,
-    portfolioData,
     consultationsData,
     productsData,
-    solutionsData,
     servicesData,
   ]);
 
   const isLoading =
     isLoadingBlog &&
-    isLoadingPortfolio &&
     isLoadingConsultations &&
     isLoadingProducts &&
-    isLoadingSolutions &&
     isLoadingServices;
 
   const isFetching =
     Boolean(isFetchingBlog) ||
-    Boolean(isFetchingPortfolio) ||
     Boolean(isFetchingConsultations) ||
     Boolean(isFetchingProducts) ||
-    Boolean(isFetchingSolutions) ||
     Boolean(isFetchingServices);
 
   const refetch = useCallback(async () => {
     const results = await Promise.allSettled([
       refetchBlog(),
-      refetchPortfolio(),
       refetchConsultations(),
       refetchProducts(),
-      refetchSolutions(),
       refetchServices(),
     ]);
     return results;
   }, [
     refetchBlog,
-    refetchPortfolio,
     refetchConsultations,
     refetchProducts,
-    refetchSolutions,
     refetchServices,
   ]);
 

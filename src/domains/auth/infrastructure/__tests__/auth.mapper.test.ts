@@ -97,7 +97,7 @@ describe('authMapper', () => {
           fullName: 'Backend User',
           email: 'backend@veyroo.tech',
           isAdmin: false,
-          permissions: ['portfolio:read'],
+          permissions: ['products:read'],
           status: 'active',
         },
       },

@@ -31,13 +31,17 @@ export function ServiceTable({
           const service = row.original;
           return (
             <div className="max-w-xs">
-              <Link
-                to={`/services/${service.slug}`}
-                className="font-semibold text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400 inline-flex items-center gap-1 transition-colors"
-              >
-                <span>{service.name}</span>
-                <ArrowUpRight className="h-3 w-3 text-slate-400" />
-              </Link>
+              {service.status === 'active' ? (
+                <Link
+                  to={`/services/${service.slug}`}
+                  className="font-semibold text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400 inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>{service.name}</span>
+                  <ArrowUpRight className="h-3 w-3 text-slate-400" />
+                </Link>
+              ) : (
+                <span className="font-semibold text-slate-900 dark:text-white">{service.name}</span>
+              )}
               <div className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
                 {service.tagline}
               </div>

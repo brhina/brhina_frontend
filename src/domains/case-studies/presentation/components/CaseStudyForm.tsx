@@ -333,7 +333,7 @@ export function CaseStudyForm({
             setCoverImage(url);
             if (errors.coverImage) setErrors((prev) => ({ ...prev, coverImage: '' }));
           }}
-          folder={MediaFolder.PORTFOLIO}
+          folder={MediaFolder.CATALOG}
           label="Case Study Cover Image *"
           description="Hero imagery showcased on case study lists and header banner (16:9 recommended)"
           error={errors.coverImage}
