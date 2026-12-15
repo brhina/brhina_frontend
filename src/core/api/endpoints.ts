@@ -97,8 +97,10 @@ export const API_ENDPOINTS = {
   consultations: {
     book: 'consultations',
     list: 'consultations',
+    detail: (id: string) => `consultations/${id}`,
     adminList: 'admin/consultations',
     adminDetail: (id: string) => `admin/consultations/${id}`,
+    adminSubmissions: (id: string) => `admin/consultations/${id}/submissions`,
     adminCreate: 'admin/consultations',
     adminUpdate: (id: string) => `admin/consultations/${id}`,
     adminConfirm: (id: string) => `admin/consultations/${id}/confirm`,

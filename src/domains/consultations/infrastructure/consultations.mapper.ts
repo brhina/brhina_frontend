@@ -17,6 +17,8 @@ export class ConsultationMapper {
   static toEntity(dto: ConsultationResponseDto): ConsultationEntity {
     return new ConsultationEntity({
       id: dto.id || (dto as unknown as { _id?: string })._id,
+      parentId: dto.parentId,
+      title: dto.title,
       name: dto.name || '',
       email: dto.email || '',
       phone: dto.phone,
@@ -32,12 +34,34 @@ export class ConsultationMapper {
       status: dto.status,
       type: dto.type,
       attendeesCount: dto.attendeesCount,
+      maxCapacity: dto.maxCapacity,
+      durationMinutes: dto.durationMinutes,
+      instructor: dto.instructor,
       trainingTopic: dto.trainingTopic,
       deliveryFormat: dto.deliveryFormat,
       confirmedAt: dto.confirmedAt ? new Date(dto.confirmedAt) : undefined,
       completedAt: dto.completedAt ? new Date(dto.completedAt) : undefined,
       notes: dto.notes,
       leadId: dto.leadId,
+      submissionsCount: dto.submissionsCount,
+      parent: dto.parent
+        ? {
+            id: dto.parent.id,
+            title: dto.parent.title,
+            trainingTopic: dto.parent.trainingTopic,
+            type: dto.parent.type,
+            preferredDate: dto.parent.preferredDate
+              ? new Date(dto.parent.preferredDate)
+              : undefined,
+            preferredTime: dto.parent.preferredTime,
+            timezone: dto.parent.timezone,
+            deliveryFormat: dto.parent.deliveryFormat,
+            meetingType: dto.parent.meetingType,
+          }
+        : undefined,
+      submissions: Array.isArray(dto.submissions)
+        ? dto.submissions.map((child) => ConsultationMapper.toEntity(child))
+        : undefined,
       createdAt: dto.createdAt ? new Date(dto.createdAt) : undefined,
       updatedAt: dto.updatedAt ? new Date(dto.updatedAt) : undefined,
     });

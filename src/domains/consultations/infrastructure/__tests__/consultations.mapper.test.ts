@@ -94,4 +94,48 @@ describe('ConsultationMapper', () => {
     expect(paginated.items[1].id).toBe('training-202');
     expect(paginated.items[1].type).toBe(ConsultationType.TRAINING);
   });
+
+  it('maps parent offering metadata and child submissions hierarchy correctly', () => {
+    const parentDto: ConsultationResponseDto = {
+      ...mockTrainingDto,
+      id: 'parent-offering-1',
+      title: 'Kubernetes GitOps Masterclass',
+      instructor: 'Principal K8s Architect',
+      durationMinutes: 240,
+      maxCapacity: 30,
+      submissionsCount: 1,
+      submissions: [
+        {
+          id: 'child-sub-1',
+          parentId: 'parent-offering-1',
+          name: 'Ada Lovelace',
+          email: 'ada@analytical.io',
+          company: 'Analytical Engine Co',
+          projectDescription: 'Team registration for 8 engineers.',
+          serviceInterest: ['enterprise-cloud-kubernetes-training'],
+          timezone: 'UTC',
+          meetingType: MeetingType.VIDEO,
+          status: ConsultationStatus.PENDING,
+          type: ConsultationType.TRAINING,
+          attendeesCount: 8,
+          parent: {
+            id: 'parent-offering-1',
+            title: 'Kubernetes GitOps Masterclass',
+            type: ConsultationType.TRAINING,
+          },
+        },
+      ],
+    };
+
+    const entity = ConsultationMapper.toEntity(parentDto);
+
+    expect(entity.title).toBe('Kubernetes GitOps Masterclass');
+    expect(entity.instructor).toBe('Principal K8s Architect');
+    expect(entity.durationMinutes).toBe(240);
+    expect(entity.maxCapacity).toBe(30);
+    expect(entity.submissionsCount).toBe(1);
+    expect(entity.submissions).toHaveLength(1);
+    expect(entity.submissions?.[0].parentId).toBe('parent-offering-1');
+    expect(entity.submissions?.[0].parent?.title).toBe('Kubernetes GitOps Masterclass');
+  });
 });

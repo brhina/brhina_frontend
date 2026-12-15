@@ -1,15 +1,10 @@
 import { useState, useMemo } from 'react';
 import { useConsultations } from '../../application/use-cases/useConsultations';
-import { useConfirmConsultation } from '../../application/use-cases/useConfirmConsultation';
-import { useCancelConsultation } from '../../application/use-cases/useCancelConsultation';
-import { useCompleteConsultation } from '../../application/use-cases/useCompleteConsultation';
 import { useDeleteConsultation } from '../../application/use-cases/useDeleteConsultation';
 import type { ConsultationEntity } from '../../domain/entities/consultation.entity';
 import { ConsultationStatus } from '../../domain/enums/consultation-status.enum';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
-import { Input } from '@/shared/ui/input';
-import { Modal } from '@/shared/ui/modal';
 import { sanitizeHref } from '@/shared/utils/url';
 import {
   SearchFilterBar,
@@ -19,32 +14,29 @@ import {
 import {
   Calendar,
   Video,
-  Phone,
   Users,
   ExternalLink,
-  CheckCircle,
-  XCircle,
   Trash2,
-  Building2,
   ChevronLeft,
   ChevronRight,
   Inbox,
-  Link as LinkIcon,
   Laptop,
-  BookOpen,
   Pencil,
+  UserCheck,
+  Timer,
+  Eye,
 } from 'lucide-react';
 
 const STATUS_TABS = [
   { id: 'all', label: 'All Statuses' },
-  { id: ConsultationStatus.PENDING, label: 'Pending' },
-  { id: ConsultationStatus.SCHEDULED, label: 'Scheduled' },
+  { id: ConsultationStatus.SCHEDULED, label: 'Published' },
+  { id: ConsultationStatus.PENDING, label: 'Draft / Pending' },
   { id: ConsultationStatus.COMPLETED, label: 'Completed' },
   { id: ConsultationStatus.CANCELLED, label: 'Cancelled' },
 ];
 
 const TYPE_TABS = [
-  { id: 'all', label: 'All Sessions' },
+  { id: 'all', label: 'All Offerings' },
   { id: 'consultation', label: '1-on-1 Consultations' },
   { id: 'training', label: 'Corporate Trainings' },
 ];
@@ -53,12 +45,14 @@ export interface ConsultationTableProps {
   actions?: React.ReactNode;
   onEdit?: (item: ConsultationEntity) => void;
   onOpenCreate?: () => void;
+  onViewSubmissions?: (offering: ConsultationEntity) => void;
 }
 
 export function ConsultationTable({
   actions,
   onEdit,
   onOpenCreate,
+  onViewSubmissions,
 }: ConsultationTableProps = {}) {
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
   const [selectedType, setSelectedType] = useState<string>('all');
@@ -68,18 +62,11 @@ export function ConsultationTable({
   const [sortBy, setSortBy] = useState<'newest' | 'preferredDate' | 'name'>('newest');
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Confirm Modal state
-  const [confirmingItem, setConfirmingItem] = useState<ConsultationEntity | null>(null);
-  const [meetingLink, setMeetingLink] = useState('');
-  const [confirmNotes, setConfirmNotes] = useState('');
-
-  const confirmConsultation = useConfirmConsultation();
-  const cancelConsultation = useCancelConsultation();
-  const completeConsultation = useCompleteConsultation();
   const deleteConsultation = useDeleteConsultation();
 
   const { data, isLoading } = useConsultations({
     isAdminView: true,
+    scope: 'parents',
     status: selectedStatus === 'all' ? undefined : selectedStatus,
     type: selectedType === 'all' ? undefined : selectedType,
     search: searchTerm || undefined,
@@ -87,51 +74,27 @@ export function ConsultationTable({
     limit: 15,
   });
 
-  const appointments = useMemo(() => data?.items || [], [data?.items]);
+  const rows = useMemo(() => data?.items || [], [data?.items]);
   const total = data?.total || 0;
   const totalPages = data?.totalPages || 1;
 
-  const handleOpenConfirm = (item: ConsultationEntity) => {
-    setConfirmingItem(item);
-    setMeetingLink(item.meetingLink || '');
-    setConfirmNotes('');
-    confirmConsultation.reset();
-  };
-
-  const handleExecuteConfirm = () => {
-    if (!confirmingItem?.id) return;
-    confirmConsultation.mutate({
-      id: confirmingItem.id,
-      data: { meetingLink: meetingLink.trim(), notes: confirmNotes.trim() || undefined },
-    }, { onSuccess: () => setConfirmingItem(null) });
-  };
-
-  const handleCancel = async (id?: string) => {
-    if (!id) return;
-    const reason = window.prompt('Please provide a reason for cancelling this appointment:');
-    if (reason !== null) {
-      await cancelConsultation.mutateAsync({ id, data: { reason } });
-    }
-  };
-
-  const handleComplete = async (id?: string) => {
-    if (!id) return;
-    await completeConsultation.mutateAsync(id);
-  };
-
-  const handleDelete = async (id?: string) => {
-    if (!id) return;
-    if (window.confirm('Are you sure you want to delete this consultation/training appointment?')) {
-      await deleteConsultation.mutateAsync(id);
+  const handleDelete = async (item: ConsultationEntity) => {
+    if (!item.id) return;
+    if (
+      window.confirm(
+        'Delete this consultation/training and all submitted forms attached to it?',
+      )
+    ) {
+      await deleteConsultation.mutateAsync(item.id);
     }
   };
 
   const renderStatusBadge = (status: ConsultationStatus) => {
     switch (status) {
       case ConsultationStatus.PENDING:
-        return <Badge variant="warning" size="sm">Pending</Badge>;
+        return <Badge variant="warning" size="sm">Draft / Pending</Badge>;
       case ConsultationStatus.SCHEDULED:
-        return <Badge variant="brand" size="sm">Scheduled</Badge>;
+        return <Badge variant="brand" size="sm">Published</Badge>;
       case ConsultationStatus.COMPLETED:
         return <Badge variant="success" size="sm">Completed</Badge>;
       case ConsultationStatus.CANCELLED:
@@ -141,7 +104,6 @@ export function ConsultationTable({
     }
   };
 
-  // Active filter count
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (selectedStatus !== 'all') count++;
@@ -151,7 +113,6 @@ export function ConsultationTable({
     return count;
   }, [selectedStatus, selectedType, formatFilter, sortBy]);
 
-  // Active filter chips
   const activeChips = useMemo(() => {
     const chips = [];
     if (searchTerm) {
@@ -187,7 +148,7 @@ export function ConsultationTable({
     if (sortBy !== 'newest') {
       chips.push({
         id: 'sort',
-        label: `Sort: ${sortBy === 'preferredDate' ? 'Appointment Date' : 'Attendee Name'}`,
+        label: `Sort: ${sortBy === 'preferredDate' ? 'Scheduled Date' : 'Title (A-Z)'}`,
         onRemove: () => setSortBy('newest'),
       });
     }
@@ -203,8 +164,8 @@ export function ConsultationTable({
     setCurrentPage(1);
   };
 
-  const displayedAppointments = useMemo(() => {
-    let list = [...appointments];
+  const displayedRows = useMemo(() => {
+    let list = [...rows];
     if (formatFilter !== 'all') {
       list = list.filter((a) => a.meetingType?.toLowerCase() === formatFilter.toLowerCase());
     }
@@ -215,10 +176,10 @@ export function ConsultationTable({
         return db - da;
       });
     } else if (sortBy === 'name') {
-      list.sort((a, b) => a.name.localeCompare(b.name));
+      list.sort((a, b) => (a.displayTitle || a.name).localeCompare(b.displayTitle || b.name));
     }
     return list;
-  }, [appointments, formatFilter, sortBy]);
+  }, [rows, formatFilter, sortBy]);
 
   return (
     <div className="space-y-4">
@@ -229,7 +190,7 @@ export function ConsultationTable({
           setSearchTerm(val);
           setCurrentPage(1);
         }}
-        searchPlaceholder="Search attendee, organization, training topic, email..."
+        searchPlaceholder="Search consultation or training title, instructor, topic..."
         isFilterExpanded={isFilterExpanded}
         onToggleFilter={() => setIsFilterExpanded((prev) => !prev)}
         activeFilterCount={activeFilterCount}
@@ -237,7 +198,7 @@ export function ConsultationTable({
         onClearAllFilters={handleResetFilters}
         resultsSummary={
           <span className="text-xs text-slate-500 font-medium">
-            Showing <span className="font-semibold text-slate-700 dark:text-slate-300">{displayedAppointments.length}</span> of {total} sessions
+            Showing <span className="font-semibold text-slate-700 dark:text-slate-300">{displayedRows.length}</span> of {total} programs
           </span>
         }
         actions={
@@ -249,7 +210,7 @@ export function ConsultationTable({
               size="sm"
               onClick={onOpenCreate}
             >
-              <span>Schedule Session</span>
+              <span>Create Consultation / Training</span>
             </Button>
           ) : undefined)
         }
@@ -269,7 +230,7 @@ export function ConsultationTable({
             />
           </FilterGroup>
 
-          <FilterGroup label="Appointment Status" count={selectedStatus !== 'all' ? 1 : undefined}>
+          <FilterGroup label="Status" count={selectedStatus !== 'all' ? 1 : undefined}>
             <FilterSelect
               value={selectedStatus}
               onChange={(e) => {
@@ -301,27 +262,27 @@ export function ConsultationTable({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'newest' | 'preferredDate' | 'name')}
               options={[
-                { value: 'newest', label: 'Newest Booked First' },
-                { value: 'preferredDate', label: 'Preferred Schedule Date' },
-                { value: 'name', label: 'Attendee Name (A-Z)' },
+                { value: 'newest', label: 'Newest First' },
+                { value: 'preferredDate', label: 'Scheduled Date' },
+                { value: 'name', label: 'Title (A-Z)' },
               ]}
             />
           </FilterGroup>
         </div>
       </SearchFilterBar>
 
-      {/* Appointments & Workshops Data Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      {/* Data Table */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-xs font-bold text-slate-500 uppercase tracking-wider">
-                <th className="py-3 px-4">Attendee / Company</th>
-                <th className="py-3 px-4">Offering &amp; Curriculum</th>
+                <th className="py-3 px-4">Consultation / Training</th>
+                <th className="py-3 px-4">Type &amp; Format</th>
                 <th className="py-3 px-4">Schedule &amp; Timezone</th>
-                <th className="py-3 px-4">Format</th>
+                <th className="py-3 px-4">Submitted Forms</th>
                 <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4">Coordinates / Room</th>
+                <th className="py-3 px-4">Default Bridge</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
@@ -329,114 +290,117 @@ export function ConsultationTable({
               {isLoading ? (
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-slate-500">
-                    Loading consultations and trainings...
+                    Loading consultations &amp; trainings...
                   </td>
                 </tr>
-              ) : displayedAppointments.length === 0 ? (
+              ) : displayedRows.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-slate-500 space-y-2">
                     <Inbox className="w-8 h-8 mx-auto text-slate-400" />
                     <p className="font-medium text-slate-700 dark:text-slate-300">
-                      No consultation or training bookings found in this view.
+                      No consultations or trainings created yet.
                     </p>
                   </td>
                 </tr>
               ) : (
-                displayedAppointments.map((item) => {
+                displayedRows.map((item) => {
                   const isTraining = item.type === 'training';
+                  const submissionsCount = item.submissionsCount ?? 0;
 
                   return (
                     <tr
                       key={item.id}
                       className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
                     >
-                      {/* Attendee & Organization */}
-                      <td className="py-3.5 px-4">
-                        <div className="font-semibold text-slate-900 dark:text-white">
-                          {item.name}
-                        </div>
-                        <div className="text-xs text-slate-500">{item.email}</div>
-                        {item.company && (
-                          <div className="text-xs text-slate-400 flex items-center gap-1 mt-0.5">
-                            <Building2 className="w-3 h-3" /> {item.company}
+                      {/* Col 1: Offering Title & Details Trigger */}
+                      <td className="py-3.5 px-4 max-w-xs">
+                        <div className="space-y-1">
+                          <button
+                            type="button"
+                            onClick={() => onViewSubmissions?.(item)}
+                            className="font-bold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 text-left transition-colors cursor-pointer line-clamp-1"
+                          >
+                            {item.displayTitle}
+                          </button>
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                            {item.instructor && (
+                              <span className="inline-flex items-center gap-1">
+                                <UserCheck className="w-3 h-3 text-brand-500" />
+                                {item.instructor}
+                              </span>
+                            )}
+                            {item.durationMinutes && (
+                              <span className="inline-flex items-center gap-1">
+                                <Timer className="w-3 h-3 text-brand-500" />
+                                {item.durationMinutes} min
+                              </span>
+                            )}
                           </div>
-                        )}
+                          <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                            {item.projectDescription}
+                          </p>
+                        </div>
                       </td>
 
-                      {/* Offering & Curriculum */}
+                      {/* Col 2: Type & Format */}
                       <td className="py-3.5 px-4 max-w-xs">
-                        <div className="flex items-center gap-1.5 mb-1">
+                        <div className="flex flex-wrap items-center gap-1.5 mb-1">
                           {isTraining ? (
-                            <>
-                              <Badge variant="brand" size="sm">
-                                Training
-                              </Badge>
-                              <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-400 flex items-center gap-0.5">
-                                <Users className="w-3 h-3" />
-                                {item.attendeesCount || 10} devs
-                              </span>
-                            </>
+                            <Badge variant="brand" size="sm">
+                              Training
+                            </Badge>
                           ) : (
-                            <Badge variant="neutral" size="sm">
+                            <Badge variant="info" size="sm">
                               Consultation
                             </Badge>
                           )}
                         </div>
-
-                        {item.trainingTopic ? (
-                          <div className="font-bold text-xs text-slate-800 dark:text-slate-200 truncate flex items-center gap-1">
-                            <BookOpen className="w-3 h-3 text-brand-500 shrink-0" />
-                            <span className="truncate">{item.trainingTopic}</span>
-                          </div>
-                        ) : null}
-
-                        <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-1 mt-0.5">
-                          {item.projectDescription}
-                        </p>
-                      </td>
-
-                      {/* Schedule & Timezone */}
-                      <td className="py-3.5 px-4 text-xs">
-                        <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-brand-600" />
-                          {item.preferredDate ? new Date(item.preferredDate).toLocaleDateString() : 'Pending'} {item.preferredTime ? `· ${item.preferredTime}` : ''}
-                        </div>
-                        <div className="text-slate-500 mt-0.5">{item.timezone}</div>
-                      </td>
-
-                      {/* Format */}
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 font-medium capitalize">
+                        <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 capitalize">
                           {isTraining ? (
                             <>
                               <Laptop className="w-3.5 h-3.5 text-brand-600" />
-                              <span>{item.deliveryFormat?.replace('_', ' ') || 'Virtual Lab'}</span>
-                            </>
-                          ) : item.meetingType === 'video' ? (
-                            <>
-                              <Video className="w-3.5 h-3.5 text-brand-600" />
-                              <span>Video Call</span>
-                            </>
-                          ) : item.meetingType === 'phone' ? (
-                            <>
-                              <Phone className="w-3.5 h-3.5 text-brand-600" />
-                              <span>Phone</span>
+                              <span>{item.deliveryFormat?.replace(/_/g, ' ') || 'Virtual Lab'}</span>
                             </>
                           ) : (
                             <>
-                              <Users className="w-3.5 h-3.5 text-brand-600" />
-                              <span>In-Person</span>
+                              <Video className="w-3.5 h-3.5 text-brand-600" />
+                              <span>{item.meetingType?.replace(/_/g, ' ') || 'Video'}</span>
                             </>
                           )}
                         </div>
                       </td>
 
-                      {/* Status */}
-                      <td className="py-3.5 px-4">
-                        {renderStatusBadge(item.status)}
+                      {/* Col 3: Schedule & Timezone */}
+                      <td className="py-3.5 px-4 text-xs">
+                        <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5 text-brand-600" />
+                          {item.preferredDate
+                            ? new Date(item.preferredDate).toLocaleDateString()
+                            : 'Flexible'}{' '}
+                          {item.preferredTime ? `· ${item.preferredTime}` : ''}
+                        </div>
+                        <div className="text-slate-500 mt-0.5">{item.timezone}</div>
                       </td>
 
-                      {/* Coordinates / Room */}
+                      {/* Col 4: Submitted Forms (opens detail view) */}
+                      <td className="py-3.5 px-4">
+                        <button
+                          type="button"
+                          onClick={() => onViewSubmissions?.(item)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 text-xs font-bold hover:bg-brand-100 dark:hover:bg-brand-900/60 transition-colors cursor-pointer"
+                        >
+                          <Users className="w-3.5 h-3.5" />
+                          <span>
+                            {submissionsCount}
+                            {item.maxCapacity ? ` / ${item.maxCapacity}` : ''}
+                          </span>
+                        </button>
+                      </td>
+
+                      {/* Col 5: Status */}
+                      <td className="py-3.5 px-4">{renderStatusBadge(item.status)}</td>
+
+                      {/* Col 6: Meeting Link */}
                       <td className="py-3.5 px-4 text-xs">
                         {item.meetingLink ? (
                           <a
@@ -453,43 +417,18 @@ export function ConsultationTable({
                         )}
                       </td>
 
-                      {/* Actions */}
+                      {/* Col 7: Actions */}
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
-                          {item.status === ConsultationStatus.PENDING && (
+                          {onViewSubmissions && (
                             <Button
                               size="sm"
-                              variant="primary"
-                              onClick={() => handleOpenConfirm(item)}
+                              variant="outline"
+                              onClick={() => onViewSubmissions(item)}
                               className="h-8 text-xs"
                             >
-                              Confirm
-                            </Button>
-                          )}
-
-                          {item.status === ConsultationStatus.SCHEDULED && (
-                            <Button
-                              size="sm"
-                              variant="success"
-                              onClick={() => handleComplete(item.id)}
-                              isLoading={completeConsultation.isPending}
-                              title="Mark Completed"
-                              className="h-8 text-xs px-2.5"
-                            >
-                              <CheckCircle className="w-3.5 h-3.5" />
-                            </Button>
-                          )}
-
-                          {item.status !== ConsultationStatus.CANCELLED && item.status !== ConsultationStatus.COMPLETED && (
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              onClick={() => handleCancel(item.id)}
-                              isLoading={cancelConsultation.isPending}
-                              title="Cancel Session"
-                              className="h-8 w-8 p-0 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
-                            >
-                              <XCircle className="w-4 h-4" />
+                              <Eye className="w-3.5 h-3.5 mr-1" />
+                              Details ({submissionsCount})
                             </Button>
                           )}
 
@@ -498,7 +437,7 @@ export function ConsultationTable({
                               size="sm"
                               variant="ghost"
                               onClick={() => onEdit(item)}
-                              title="Edit Session Details"
+                              title="Edit Program"
                               className="h-8 w-8 p-0 text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800"
                             >
                               <Pencil className="w-3.5 h-3.5" />
@@ -508,8 +447,8 @@ export function ConsultationTable({
                           <Button
                             size="sm"
                             variant="ghost"
-                            onClick={() => handleDelete(item.id)}
-                            title="Delete Record"
+                            onClick={() => handleDelete(item)}
+                            title="Delete Program"
                             className="h-8 w-8 p-0 text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -527,7 +466,7 @@ export function ConsultationTable({
         {/* Table Footer */}
         <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between text-xs text-slate-500">
           <div>
-            Showing {displayedAppointments.length} of {total} sessions
+            Showing {displayedRows.length} of {total} programs
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -554,70 +493,6 @@ export function ConsultationTable({
           </div>
         </div>
       </div>
-
-      {/* Inline Confirmation Modal */}
-      {confirmingItem && (
-        <Modal
-          isOpen={Boolean(confirmingItem)}
-          onClose={() => setConfirmingItem(null)}
-          title={
-            confirmingItem.type === 'training'
-              ? `Confirm Corporate Training Workshop: ${confirmingItem.company || confirmingItem.name}`
-              : `Confirm Architecture Consultation: ${confirmingItem.name}`
-          }
-        >
-          <div className="space-y-4 pt-2">
-            <p className="text-xs text-slate-600 dark:text-slate-400">
-              {confirmingItem.type === 'training'
-                ? `Attach the virtual workshop / lab meeting room coordinates and setup instructions for ${confirmingItem.attendeesCount || 10} engineers.`
-                : 'Attach the video meeting link (Google Meet, Zoom, or Teams) and internal notes for this session.'}
-            </p>
-
-            <Input
-              label={confirmingItem.type === 'training' ? 'Workshop Lab / Meeting URL *' : 'Meeting URL *'}
-              placeholder={
-                confirmingItem.type === 'training'
-                  ? 'https://meet.google.com/kzn-workshop-lab'
-                  : 'https://meet.google.com/xyz-uvwx-rst'
-              }
-              type="url"
-              required
-              value={meetingLink}
-              onChange={(e) => setMeetingLink(e.target.value)}
-              leftIcon={<LinkIcon className="w-4 h-4 text-slate-400" />}
-            />
-
-            <Input
-              label="Internal notes (not emailed)"
-              placeholder={
-                confirmingItem.type === 'training'
-                  ? 'Confirmed training schedule. Lab cluster access details attached.'
-                  : 'Confirmed with attendee via email calendar invitation.'
-              }
-              value={confirmNotes}
-              onChange={(e) => setConfirmNotes(e.target.value)}
-            />
-
-            {confirmConsultation.error && (
-              <p role="alert" className="text-sm text-red-600">{confirmConsultation.error.message}</p>
-            )}
-            <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
-              <Button variant="outline" size="sm" onClick={() => setConfirmingItem(null)}>
-                Cancel
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={handleExecuteConfirm}
-                disabled={!/^https?:\/\//i.test(meetingLink.trim()) || !URL.canParse(meetingLink)}
-                isLoading={confirmConsultation.isPending}
-              >
-                Confirm and email details
-              </Button>
-            </div>
-          </div>
-        </Modal>
-      )}
     </div>
   );
 }

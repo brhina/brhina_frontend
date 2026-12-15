@@ -163,7 +163,10 @@ export function useHeroLatestUpdates(options: UseHeroLatestUpdatesOptions = {}) 
     if (consultationsData?.items && Array.isArray(consultationsData.items)) {
       for (const consultation of consultationsData.items) {
         const isTraining = (consultation.type as string) === ConsultationType.TRAINING;
-        const title = (isTraining && consultation.trainingTopic?.trim()) || consultation.projectDescription?.trim();
+        const title =
+          consultation.title?.trim() ||
+          (isTraining && consultation.trainingTopic?.trim()) ||
+          consultation.projectDescription?.trim();
         if (!title) continue;
         const originalDate = toIsoDate(consultation.preferredDate) || toIsoDate(consultation.createdAt);
         const updatedDate = toIsoDate(consultation.updatedAt);

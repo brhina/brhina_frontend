@@ -4,49 +4,63 @@ import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ConsultationsPage } from '../pages/ConsultationsPage';
 import { useAuthStore } from '@/core/auth/auth.store';
+import { ConsultationEntity } from '../../domain/entities/consultation.entity';
+import { ConsultationType } from '../../domain/enums/consultation-type.enum';
+import { ConsultationStatus } from '../../domain/enums/consultation-status.enum';
+import { MeetingType } from '../../domain/enums/meeting-type.enum';
+import { DeliveryFormat } from '../../domain/enums/delivery-format.enum';
 
 const MOCK_TEST_SESSIONS = {
   items: [
-    {
+    new ConsultationEntity({
       id: 'session-apex',
-      name: 'Marcus Vance',
-      email: 'marcus.vance@apex-fin.tech',
-      company: 'Apex Financial Systems',
-      projectDescription: 'Corporate Kubernetes training for 18 staff engineers',
+      title: 'Enterprise Cloud & Kubernetes Engineering Masterclass',
+      instructor: 'Staff Kubernetes Architect',
+      durationMinutes: 240,
+      maxCapacity: 30,
+      submissionsCount: 4,
+      projectDescription: 'Corporate Kubernetes training for engineering teams',
       serviceInterest: ['cloud-architecture-devops'],
-      type: 'training',
+      type: ConsultationType.TRAINING,
       attendeesCount: 18,
       trainingTopic: 'Enterprise Cloud & Kubernetes Engineering Masterclass',
-      deliveryFormat: 'virtual_interactive',
-      meetingType: 'video',
-      status: 'scheduled',
-    },
-    {
+      deliveryFormat: DeliveryFormat.VIRTUAL_INTERACTIVE,
+      meetingType: MeetingType.VIDEO,
+      timezone: 'UTC',
+      status: ConsultationStatus.SCHEDULED,
+    }),
+    new ConsultationEntity({
       id: 'session-datametric',
-      name: 'Sarah Jenkins',
-      email: 'sjenkins@datametric-labs.com',
-      company: 'DataMetric Labs',
+      title: 'Production GenAI & LLM Systems Workshop',
+      instructor: 'Principal ML Systems Engineer',
+      durationMinutes: 180,
+      maxCapacity: 25,
+      submissionsCount: 2,
       projectDescription: 'Hands-on RAG and GenAI workshop',
       serviceInterest: ['ai-intelligent-automation'],
-      type: 'training',
+      type: ConsultationType.TRAINING,
       attendeesCount: 12,
       trainingTopic: 'Production GenAI & LLM Systems Workshop',
-      deliveryFormat: 'virtual_interactive',
-      meetingType: 'video',
-      status: 'scheduled',
-    },
-    {
+      deliveryFormat: DeliveryFormat.VIRTUAL_INTERACTIVE,
+      meetingType: MeetingType.VIDEO,
+      timezone: 'UTC',
+      status: ConsultationStatus.SCHEDULED,
+    }),
+    new ConsultationEntity({
       id: 'session-aurora',
-      name: 'Jonathan Sterling',
-      email: 'jsterling@aurora-logistics.io',
-      company: 'Aurora Logistics Inc.',
-      projectDescription: 'Architecture discovery session for fleet telematics',
+      title: 'Cloud Architecture & Scalability Discovery',
+      instructor: 'Principal Systems Architect',
+      durationMinutes: 45,
+      maxCapacity: 10,
+      submissionsCount: 3,
+      projectDescription: 'Architecture discovery session for fleet telematics and distributed systems',
       serviceInterest: ['cloud-architecture-devops'],
-      type: 'consultation',
+      type: ConsultationType.CONSULTATION,
       attendeesCount: 1,
-      meetingType: 'video',
-      status: 'scheduled',
-    },
+      meetingType: MeetingType.VIDEO,
+      timezone: 'UTC',
+      status: ConsultationStatus.SCHEDULED,
+    }),
   ],
   total: 3,
   page: 1,
@@ -54,7 +68,7 @@ const MOCK_TEST_SESSIONS = {
   totalPages: 1,
 };
 
-function renderPage(initialData: any = MOCK_TEST_SESSIONS) {
+function renderPage(initialData: unknown = MOCK_TEST_SESSIONS, initialEntry = '/consultations') {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: { retry: false },
@@ -62,16 +76,19 @@ function renderPage(initialData: any = MOCK_TEST_SESSIONS) {
   });
 
   if (initialData) {
-    queryClient.setQueryData(['consultations', 'public', {}], initialData);
-    queryClient.setQueryData(['consultations', 'admin', {}], initialData);
+    queryClient.setQueryData(['consultations', 'public', { type: undefined, search: undefined }], initialData);
+    queryClient.setQueryData(
+      ['consultations', 'admin', { scope: 'parents', type: undefined, search: undefined }],
+      initialData,
+    );
   }
 
   return renderToStaticMarkup(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[initialEntry]}>
         <ConsultationsPage />
       </MemoryRouter>
-    </QueryClientProvider>
+    </QueryClientProvider>,
   );
 }
 
@@ -86,10 +103,9 @@ describe('ConsultationsPage', () => {
     });
   });
 
-  it('renders public layout with scheduled trainings and consultations showcase', () => {
+  it('renders public layout with admin-created trainings and consultations showcase', () => {
     const html = renderPage();
 
-    // Centered compact header
     expect(html).toContain('Talk to us or arrange team training');
     expect(html).toContain('Ask us about a project');
     expect(html).not.toContain('Consultations &amp; Corporate Training');
@@ -103,50 +119,47 @@ describe('ConsultationsPage', () => {
     expect(html).not.toContain('lg:grid-cols-3');
     expect(html).toContain('Enterprise Cloud &amp; Kubernetes Engineering Masterclass');
     expect(html).toContain('Production GenAI &amp; LLM Systems Workshop');
+    expect(html).toContain('Cloud Architecture &amp; Scalability Discovery');
     expect(html).toContain('Corporate Workshop');
     expect(html).toContain('1-on-1 Advisory');
+    expect(html).toContain('Staff Kubernetes Architect');
   });
 
-  it('renders the dedicated consultation booking wizard inside drawer when requested', () => {
-    const queryClient = new QueryClient({
-      defaultOptions: { queries: { retry: false } },
-    });
-
-    const html = renderToStaticMarkup(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={['/consultations?book=true']}>
-          <ConsultationsPage />
-        </MemoryRouter>
-      </QueryClientProvider>,
-    );
+  it('renders the dedicated consultation booking wizard with admin offering picker inside drawer', () => {
+    const html = renderPage(MOCK_TEST_SESSIONS, '/consultations?book=true');
 
     expect(html).toContain('Tell us about your project');
+    expect(html).toContain('Select Consultation Track *');
+    expect(html).toContain('Cloud Architecture &amp; Scalability Discovery');
     expect(html).toContain('Your Full Name');
     expect(html).not.toContain('Who will be joining the session?');
     expect(html).not.toContain('How many people will attend?');
   });
 
-  it('renders the dedicated training booking wizard when type=training', () => {
-    const queryClient = new QueryClient({
-      defaultOptions: { queries: { retry: false } },
-    });
-
-    const html = renderToStaticMarkup(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={['/consultations?book=true&type=training']}>
-          <ConsultationsPage />
-        </MemoryRouter>
-      </QueryClientProvider>,
-    );
+  it('renders the dedicated training booking wizard with admin training picker when type=training', () => {
+    const html = renderPage(MOCK_TEST_SESSIONS, '/consultations?book=true&type=training');
 
     expect(html).toContain('Plan training for your team');
+    expect(html).toContain('Select Training Program *');
+    expect(html).toContain('Enterprise Cloud &amp; Kubernetes Engineering Masterclass');
     expect(html).toContain('How many people will attend?');
     expect(html).toContain('Your Full Name');
     expect(html).not.toContain('Who will be joining the session?');
     expect(html).not.toContain('Tell us about your project');
   });
 
-  it('renders staff dispatch dashboard when user has permission', () => {
+  it('pre-selects the admin offering when session query parameter is provided', () => {
+    const html = renderPage(
+      MOCK_TEST_SESSIONS,
+      '/consultations?book=true&type=training&session=session-apex',
+    );
+
+    expect(html).toContain('Selected Training');
+    expect(html).toContain('Enterprise Cloud &amp; Kubernetes Engineering Masterclass');
+    expect(html).toContain('26 / 30 spots left');
+  });
+
+  it('renders staff dispatch dashboard with KPI strip and submissions counts when user has permission', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -155,7 +168,7 @@ describe('ConsultationsPage', () => {
         fullName: 'Staff Manager',
         email: 'staff@veyroo.tech',
         isAdmin: true,
-        permissions: ['consultations:read'],
+        permissions: ['consultations:read', 'consultations:write'],
         status: 'active',
       },
     });
@@ -165,5 +178,11 @@ describe('ConsultationsPage', () => {
     expect(html).toContain('Consultations &amp; Discovery Desk');
     expect(html).toContain('Active Dispatch');
     expect(html).toContain('Public Booking Preview');
+    expect(html).toContain('Create Consultation / Training');
+    expect(html).toContain('Admin Offerings');
+    expect(html).toContain('Child Submissions');
+    expect(html).toContain('Details &amp; Forms (4)');
+    expect(html).not.toContain('Book a Session');
+    expect(html).not.toContain('Book Team Training');
   });
 });

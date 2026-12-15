@@ -68,12 +68,35 @@ export const consultationsApi = {
     if (params.status) searchParams.set('status', params.status);
     if (params.meetingType) searchParams.set('meetingType', params.meetingType);
     if (params.type) searchParams.set('type', params.type);
+    if (params.parentId) searchParams.set('parentId', params.parentId);
+    if (params.scope) searchParams.set('scope', params.scope);
+    if (params.includeSubmissions) searchParams.set('includeSubmissions', 'true');
+    if (params.search) searchParams.set('search', params.search);
+    if (params.page) searchParams.set('page', String(params.page));
+    if (params.limit) searchParams.set('limit', String(params.limit));
+    if (params.sortBy) searchParams.set('sortBy', String(params.sortBy));
+    if (params.sortOrder) searchParams.set('sortOrder', String(params.sortOrder));
+
+    return apiClient
+      .get(API_ENDPOINTS.consultations.adminList, { searchParams })
+      .json<PaginatedConsultationResponseDto>();
+  },
+
+  /**
+   * List child submissions for a specific admin-created offering (Admin)
+   */
+  async listAdminSubmissions(
+    parentId: string,
+    params: FilterConsultationsDto = {},
+  ): Promise<PaginatedConsultationResponseDto> {
+    const searchParams = new URLSearchParams();
+    if (params.status) searchParams.set('status', params.status);
     if (params.search) searchParams.set('search', params.search);
     if (params.page) searchParams.set('page', String(params.page));
     if (params.limit) searchParams.set('limit', String(params.limit));
 
     return apiClient
-      .get(API_ENDPOINTS.consultations.adminList, { searchParams })
+      .get(API_ENDPOINTS.consultations.adminSubmissions(parentId), { searchParams })
       .json<PaginatedConsultationResponseDto>();
   },
 

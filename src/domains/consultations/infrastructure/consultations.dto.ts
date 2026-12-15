@@ -3,10 +3,24 @@ import type { MeetingType } from '../domain/enums/meeting-type.enum';
 import type { ConsultationType } from '../domain/enums/consultation-type.enum';
 import type { DeliveryFormat } from '../domain/enums/delivery-format.enum';
 
+export interface ConsultationParentSummaryDto {
+  id: string;
+  title?: string;
+  trainingTopic?: string;
+  type: ConsultationType | 'consultation' | 'training';
+  preferredDate?: string | Date;
+  preferredTime?: string;
+  timezone?: string;
+  deliveryFormat?: DeliveryFormat | string;
+  meetingType?: MeetingType | string;
+}
+
 export interface ConsultationResponseDto {
   id?: string;
-  name: string;
-  email: string;
+  parentId?: string;
+  title?: string;
+  name?: string;
+  email?: string;
   phone?: string;
   company?: string;
   projectDescription: string;
@@ -20,19 +34,27 @@ export interface ConsultationResponseDto {
   status: ConsultationStatus;
   type?: ConsultationType | 'consultation' | 'training';
   attendeesCount?: number;
+  maxCapacity?: number;
+  durationMinutes?: number;
+  instructor?: string;
   trainingTopic?: string;
   deliveryFormat?: DeliveryFormat | string;
   confirmedAt?: string | Date;
   completedAt?: string | Date;
   notes?: string;
   leadId?: string;
+  submissionsCount?: number;
+  parent?: ConsultationParentSummaryDto;
+  submissions?: ConsultationResponseDto[];
   createdAt?: string | Date;
   updatedAt?: string | Date;
 }
 
 export interface CreateConsultationDto {
-  name: string;
-  email: string;
+  parentId?: string;
+  title?: string;
+  name?: string;
+  email?: string;
   phone?: string;
   company?: string;
   projectDescription: string;
@@ -44,6 +66,9 @@ export interface CreateConsultationDto {
   meetingType?: MeetingType;
   type?: ConsultationType | 'consultation' | 'training';
   attendeesCount?: number;
+  maxCapacity?: number;
+  durationMinutes?: number;
+  instructor?: string;
   trainingTopic?: string;
   deliveryFormat?: DeliveryFormat | string;
   notes?: string;
@@ -53,6 +78,8 @@ export interface CreateConsultationDto {
 }
 
 export interface UpdateConsultationDto {
+  parentId?: string;
+  title?: string;
   name?: string;
   email?: string;
   phone?: string;
@@ -69,6 +96,9 @@ export interface UpdateConsultationDto {
   status?: ConsultationStatus;
   type?: ConsultationType | 'consultation' | 'training';
   attendeesCount?: number;
+  maxCapacity?: number;
+  durationMinutes?: number;
+  instructor?: string;
   trainingTopic?: string;
   deliveryFormat?: DeliveryFormat | string;
   confirmedDate?: string;
@@ -90,6 +120,9 @@ export interface FilterConsultationsDto {
   status?: string;
   meetingType?: string;
   type?: string;
+  parentId?: string;
+  scope?: 'parents' | 'children' | 'all';
+  includeSubmissions?: boolean;
   search?: string;
   page?: number;
   limit?: number;
