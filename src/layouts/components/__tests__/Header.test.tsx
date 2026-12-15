@@ -40,7 +40,8 @@ describe('Header', () => {
     expect(html).toContain('VEYROO');
     expect(html).toContain('TECH');
     expect(html).toContain('Services');
-    expect(html.split('</nav>')[0]).not.toContain('href="/consultations"');
+    const navHtml = html.split('</nav>')[0];
+    expect(navHtml).not.toContain('href="/consultations"');
     expect(html).not.toContain('Solutions');
     expect(html).toContain('Products');
     expect(html).not.toContain('Portfolio');
@@ -49,9 +50,9 @@ describe('Header', () => {
     expect(html).toContain('Blog');
     expect(html).toContain('Careers');
     expect(html).toContain('About');
-    expect(html).not.toContain('Book');
-    expect(html).not.toContain('Hiring');
-    expect(html).not.toContain('Testimonials');
+    expect(navHtml).not.toContain('Book');
+    expect(navHtml).not.toContain('Hiring');
+    expect(navHtml).not.toContain('Testimonials');
   });
 
   it('renders unified Contact dropdown button with consultation, leads, and contact options for public visitors', () => {
@@ -62,7 +63,7 @@ describe('Header', () => {
     expect(html).toContain('>Contact<');
     // Dropdown options
     expect(html.match(/href="\/consultations"/g)).toHaveLength(1);
-    expect(html).toContain('Consultations &amp; Trainings');
+    expect(html).toContain('Book Consultation &amp; Training');
     expect(html).toContain('/leads');
     expect(html).toContain('Leads');
     expect(html).toContain('Project Scoping');

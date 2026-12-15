@@ -90,6 +90,27 @@ export function PublicContactDropdown({
 
   const showDropdown = isOpen || isHovered;
 
+  const items = [
+    {
+      to: '/consultations',
+      title: 'Book Consultation & Training',
+      icon: Calendar,
+      isActive: isConsultationActive,
+    },
+    {
+      to: '/leads',
+      title: 'Project Scoping & Leads',
+      icon: Sparkles,
+      isActive: isLeadsActive,
+    },
+    {
+      to: '/contact',
+      title: 'Contact Us',
+      icon: Mail,
+      isActive: isContactActive,
+    },
+  ];
+
   return (
     <div
       ref={containerRef}
@@ -131,55 +152,28 @@ export function PublicContactDropdown({
             : 'opacity-0 invisible -translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto',
         )}
       >
-        <div className="w-48 sm:w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+        <div className="w-56 sm:w-60 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-800 dark:bg-slate-900">
           <div className="space-y-0.5" role="menu">
-            {/* 1. Consultation */}
-            <Link
-              to="/consultations"
-              onClick={handleClose}
-              role="menuitem"
-              className={cn(
-                'flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors',
-                isConsultationActive
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300 font-semibold'
-                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
-              )}
-            >
-              <Calendar className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />
-              <span>Consultations &amp; Trainings</span>
-            </Link>
-
-            {/* 2. Leads & Project Scoping */}
-            <Link
-              to="/leads"
-              onClick={handleClose}
-              role="menuitem"
-              className={cn(
-                'flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors',
-                isLeadsActive
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300 font-semibold'
-                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
-              )}
-            >
-              <Sparkles className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />
-              <span>Leads &amp; Project Scoping</span>
-            </Link>
-
-            {/* 3. Direct Contact */}
-            <Link
-              to="/contact"
-              onClick={handleClose}
-              role="menuitem"
-              className={cn(
-                'flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors',
-                isContactActive
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300 font-semibold'
-                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
-              )}
-            >
-              <Mail className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />
-              <span>Contact Us</span>
-            </Link>
+            {items.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={handleClose}
+                  role="menuitem"
+                  className={cn(
+                    'flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors',
+                    item.isActive
+                      ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300 font-semibold'
+                      : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
+                  )}
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" aria-hidden="true" />
+                  <span>{item.title}</span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>

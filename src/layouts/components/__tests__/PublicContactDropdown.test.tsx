@@ -7,7 +7,7 @@ function renderDropdown(initialRoute = '/') {
   return renderToStaticMarkup(
     <MemoryRouter initialEntries={[initialRoute]}>
       <PublicContactDropdown />
-    </MemoryRouter>
+    </MemoryRouter>,
   );
 }
 
@@ -20,48 +20,34 @@ describe('PublicContactDropdown', () => {
     expect(html).toContain('aria-label="Contact and consultation options"');
   });
 
-  it('renders consultation option with link to /consultations without descriptions or extra badges', () => {
+  it('renders Book Consultation & Training option linking to /consultations without description', () => {
     const html = renderDropdown();
 
     expect(html).toContain('href="/consultations"');
-    expect(html).toContain('Consultation');
-    expect(html).not.toContain('45m Advisory');
-    expect(html).not.toContain('Schedule a 1-on-1 architecture');
+    expect(html).toContain('Book Consultation &amp; Training');
+    expect(html).not.toContain('Explore open Consultations');
   });
 
-  it('renders leads option with link to /leads without descriptions or extra badges', () => {
+  it('renders Project Scoping & Leads option linking to /leads without description', () => {
     const html = renderDropdown();
 
     expect(html).toContain('href="/leads"');
-    expect(html).toContain('Leads &amp; Project Scoping');
-    expect(html).not.toContain('&lt; 24h Proposal');
-    expect(html).not.toContain('Submit requirements, estimate scope');
+    expect(html).toContain('Project Scoping &amp; Leads');
+    expect(html).not.toContain('Share project requirements');
   });
 
-  it('renders contact option with link to /contact without descriptions or extra badges', () => {
+  it('renders Contact Us option linking to /contact without description', () => {
     const html = renderDropdown();
 
     expect(html).toContain('href="/contact"');
     expect(html).toContain('Contact Us');
-    expect(html).not.toContain('Direct Inquiry');
-    expect(html).not.toContain('Direct message, reach corporate phone');
-  });
-
-  it('does not render header descriptions, trust footers, or extra badges', () => {
-    const html = renderDropdown();
-
-    expect(html).not.toContain('Mutual NDA Protected');
-    expect(html).not.toContain('hello@veyrootech.com');
-    expect(html).not.toContain('Fast Response');
-    expect(html).not.toContain('Contact &amp; Engagement');
+    expect(html).not.toContain('Send a direct message');
   });
 
   it('highlights the active section when current route is /consultations', () => {
     const html = renderDropdown('/consultations');
 
-    // Trigger button receives active styling ring
     expect(html).toContain('ring-brand-400');
-    // Consultation item is marked active with brand background
     expect(html).toContain('bg-brand-50');
   });
 
