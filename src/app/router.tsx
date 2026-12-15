@@ -68,6 +68,7 @@ export const routes: RouteObject[] = [
       },
 
       { path: 'consultations', lazy: () => import('../domains/consultations/presentation/pages/ConsultationsPage') },
+      { path: 'consultations/:id', lazy: () => import('../domains/consultations/presentation/pages/ConsultationDetailPage') },
       { path: 'contact', lazy: () => import('../domains/contact/presentation/pages/ContactPage') },
 
       { path: 'careers', lazy: () => import('../domains/careers/presentation/pages/CareersPage') },

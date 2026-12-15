@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Link } from 'react-router';
 import { useConsultations } from '../../application/use-cases/useConsultations';
 import { useDeleteConsultation } from '../../application/use-cases/useDeleteConsultation';
 import type { ConsultationEntity } from '../../domain/entities/consultation.entity';
@@ -16,15 +17,12 @@ import {
   Video,
   Users,
   ExternalLink,
-  Trash2,
   ChevronLeft,
   ChevronRight,
   Inbox,
   Laptop,
-  Pencil,
   UserCheck,
   Timer,
-  Eye,
 } from 'lucide-react';
 
 const STATUS_TABS = [
@@ -45,14 +43,12 @@ export interface ConsultationTableProps {
   actions?: React.ReactNode;
   onEdit?: (item: ConsultationEntity) => void;
   onOpenCreate?: () => void;
-  onViewSubmissions?: (offering: ConsultationEntity) => void;
 }
 
 export function ConsultationTable({
   actions,
   onEdit,
   onOpenCreate,
-  onViewSubmissions,
 }: ConsultationTableProps = {}) {
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
   const [selectedType, setSelectedType] = useState<string>('all');
@@ -92,11 +88,11 @@ export function ConsultationTable({
   const renderStatusBadge = (status: ConsultationStatus) => {
     switch (status) {
       case ConsultationStatus.PENDING:
-        return <Badge variant="warning" size="sm">Draft / Pending</Badge>;
+        return <Badge variant="warning" size="sm">Draft</Badge>;
       case ConsultationStatus.SCHEDULED:
-        return <Badge variant="brand" size="sm">Published</Badge>;
+        return <Badge variant="success" size="sm">Published</Badge>;
       case ConsultationStatus.COMPLETED:
-        return <Badge variant="success" size="sm">Completed</Badge>;
+        return <Badge variant="neutral" size="sm">Completed</Badge>;
       case ConsultationStatus.CANCELLED:
         return <Badge variant="neutral" size="sm">Cancelled</Badge>;
       default:
@@ -183,7 +179,6 @@ export function ConsultationTable({
 
   return (
     <div className="space-y-4">
-      {/* Filters & Search */}
       <SearchFilterBar
         searchValue={searchTerm}
         onSearchChange={(val) => {
@@ -271,8 +266,7 @@ export function ConsultationTable({
         </div>
       </SearchFilterBar>
 
-      {/* Data Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
@@ -306,22 +300,21 @@ export function ConsultationTable({
                 displayedRows.map((item) => {
                   const isTraining = item.type === 'training';
                   const submissionsCount = item.submissionsCount ?? 0;
+                  const detailHref = item.id ? `/consultations/${item.id}` : '/consultations';
 
                   return (
                     <tr
                       key={item.id}
                       className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
                     >
-                      {/* Col 1: Offering Title & Details Trigger */}
                       <td className="py-3.5 px-4 max-w-xs">
                         <div className="space-y-1">
-                          <button
-                            type="button"
-                            onClick={() => onViewSubmissions?.(item)}
-                            className="font-bold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 text-left transition-colors cursor-pointer line-clamp-1"
+                          <Link
+                            to={detailHref}
+                            className="font-bold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors line-clamp-1"
                           >
                             {item.displayTitle}
-                          </button>
+                          </Link>
                           <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
                             {item.instructor && (
                               <span className="inline-flex items-center gap-1">
@@ -342,7 +335,6 @@ export function ConsultationTable({
                         </div>
                       </td>
 
-                      {/* Col 2: Type & Format */}
                       <td className="py-3.5 px-4 max-w-xs">
                         <div className="flex flex-wrap items-center gap-1.5 mb-1">
                           {isTraining ? (
@@ -370,7 +362,6 @@ export function ConsultationTable({
                         </div>
                       </td>
 
-                      {/* Col 3: Schedule & Timezone */}
                       <td className="py-3.5 px-4 text-xs">
                         <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5 text-brand-600" />
@@ -382,25 +373,21 @@ export function ConsultationTable({
                         <div className="text-slate-500 mt-0.5">{item.timezone}</div>
                       </td>
 
-                      {/* Col 4: Submitted Forms (opens detail view) */}
                       <td className="py-3.5 px-4">
-                        <button
-                          type="button"
-                          onClick={() => onViewSubmissions?.(item)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 text-xs font-bold hover:bg-brand-100 dark:hover:bg-brand-900/60 transition-colors cursor-pointer"
+                        <Link
+                          to={detailHref}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                         >
-                          <Users className="w-3.5 h-3.5" />
+                          <Users className="w-3.5 h-3.5 text-brand-500" />
                           <span>
                             {submissionsCount}
                             {item.maxCapacity ? ` / ${item.maxCapacity}` : ''}
                           </span>
-                        </button>
+                        </Link>
                       </td>
 
-                      {/* Col 5: Status */}
                       <td className="py-3.5 px-4">{renderStatusBadge(item.status)}</td>
 
-                      {/* Col 6: Meeting Link */}
                       <td className="py-3.5 px-4 text-xs">
                         {item.meetingLink ? (
                           <a
@@ -417,30 +404,22 @@ export function ConsultationTable({
                         )}
                       </td>
 
-                      {/* Col 7: Actions */}
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
-                          {onViewSubmissions && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => onViewSubmissions(item)}
-                              className="h-8 text-xs"
-                            >
-                              <Eye className="w-3.5 h-3.5 mr-1" />
+                          <Link to={detailHref}>
+                            <Button size="sm" variant="outline" className="h-8 text-xs">
                               Details ({submissionsCount})
                             </Button>
-                          )}
+                          </Link>
 
                           {onEdit && (
                             <Button
                               size="sm"
                               variant="ghost"
                               onClick={() => onEdit(item)}
-                              title="Edit Program"
-                              className="h-8 w-8 p-0 text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800"
+                              className="h-8 text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800"
                             >
-                              <Pencil className="w-3.5 h-3.5" />
+                              Edit
                             </Button>
                           )}
 
@@ -448,10 +427,9 @@ export function ConsultationTable({
                             size="sm"
                             variant="ghost"
                             onClick={() => handleDelete(item)}
-                            title="Delete Program"
-                            className="h-8 w-8 p-0 text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40"
+                            className="h-8 text-xs text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40"
                           >
-                            <Trash2 className="w-4 h-4" />
+                            Delete
                           </Button>
                         </div>
                       </td>
@@ -463,7 +441,6 @@ export function ConsultationTable({
           </table>
         </div>
 
-        {/* Table Footer */}
         <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between text-xs text-slate-500">
           <div>
             Showing {displayedRows.length} of {total} programs

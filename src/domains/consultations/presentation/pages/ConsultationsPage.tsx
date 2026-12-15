@@ -3,11 +3,6 @@ import { useSearchParams } from 'react-router';
 import {
   Calendar,
   Search,
-  GraduationCap,
-  Video,
-  Layers,
-  FolderTree,
-  Plus,
 } from 'lucide-react';
 import { useAuthStore } from '@/core/auth/auth.store';
 import { useConsultations } from '../../application/use-cases/useConsultations';
@@ -24,10 +19,10 @@ import { ConsultationCard } from '../components/ConsultationCard';
 import { ConsultationTable } from '../components/ConsultationTable';
 import { ConsultationBookingForm } from '../components/ConsultationBookingForm';
 import { ConsultationForm } from '../components/ConsultationForm';
-import { ConsultationSubmissionsDrawer } from '../components/ConsultationSubmissionsDrawer';
-import { Drawer } from '@/shared/ui/drawer';
+import { Modal } from '@/shared/ui/modal';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
+import { Card, CardContent } from '@/shared/ui/card';
 import { HeaderBanner } from '@/layouts/components';
 
 export function ConsultationsPage() {
@@ -35,9 +30,9 @@ export function ConsultationsPage() {
   const isStaff = Boolean(user?.isAdmin || hasPermission('consultations:read'));
   const canWrite = Boolean(user?.isAdmin || hasPermission('consultations:write'));
 
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const initialMode = searchParams.get('type') === 'training' ? 'training' : 'consultation';
-  const initialOpen = searchParams.get('book') === 'true';
+  const showInlineBooking = !isStaff && searchParams.get('book') === 'true';
   const initialSessionId = searchParams.get('session') || searchParams.get('parentId') || undefined;
 
   // View state
@@ -45,19 +40,10 @@ export function ConsultationsPage() {
   const [selectedType, setSelectedType] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Drawer & Form state
-  const [isDrawerOpen, setIsDrawerOpen] = useState(initialOpen);
-  const [selectedParentOffering, setSelectedParentOffering] = useState<ConsultationEntity | null>(
-    null,
-  );
-  const [drawerMode, setDrawerMode] = useState<'consultation' | 'training'>(initialMode);
-  const [isAdminFormOpen, setIsAdminFormOpen] = useState(false);
+  // Admin Create/Edit Modal state
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<'consultation' | 'training'>(initialMode);
   const [editingItem, setEditingItem] = useState<ConsultationEntity | null>(null);
-  const [adminChildParent, setAdminChildParent] = useState<ConsultationEntity | null>(null);
-
-  // Submissions Inspector Drawer state (Admin)
-  const [inspectingOffering, setInspectingOffering] = useState<ConsultationEntity | null>(null);
-  const [returnToOffering, setReturnToOffering] = useState<ConsultationEntity | null>(null);
 
   // Queries & Mutations
   const { data, isLoading, refetch } = useConsultations({
@@ -67,7 +53,6 @@ export function ConsultationsPage() {
     search: searchQuery || undefined,
   });
 
-  // Also fetch pending child submission count for admin KPI bar
   const { data: pendingChildrenData, refetch: refetchPendingChildren } = useConsultations({
     isAdminView: true,
     scope: 'children',
@@ -79,12 +64,10 @@ export function ConsultationsPage() {
   const createConsultation = useCreateConsultation();
   const updateConsultation = useUpdateConsultation();
 
-  // Loaded parent offerings from backend database API
   const sessions = useMemo(() => {
     return (data?.items || []).filter((item) => !item.parentId);
   }, [data?.items]);
 
-  // Client-side filtering for search & tabs
   const filteredSessions = useMemo(() => {
     let result = [...sessions];
 
@@ -108,7 +91,6 @@ export function ConsultationsPage() {
     return result;
   }, [sessions, selectedType, searchQuery]);
 
-  // Summary counts for filter tabs & KPI strip
   const stats = useMemo(() => {
     const trainings = sessions.filter((s) => s.type === ConsultationType.TRAINING).length;
     const consultations = sessions.filter((s) => s.type === ConsultationType.CONSULTATION).length;
@@ -122,58 +104,21 @@ export function ConsultationsPage() {
     };
   }, [sessions, pendingChildrenData?.total]);
 
-  const handleOpenPublicBooking = (mode: 'consultation' | 'training') => {
-    setEditingItem(null);
-    setAdminChildParent(null);
-    setSelectedParentOffering(null);
-    setDrawerMode(mode);
-    setIsAdminFormOpen(false);
-    setIsDrawerOpen(true);
-  };
-
   const handleOpenAdminCreate = (mode?: 'consultation' | 'training') => {
-    if (mode) setDrawerMode(mode);
+    if (mode) setModalMode(mode);
     setEditingItem(null);
-    setAdminChildParent(null);
-    setIsAdminFormOpen(true);
-    setIsDrawerOpen(true);
+    setIsAdminModalOpen(true);
   };
 
   const handleOpenEdit = (item: ConsultationEntity) => {
     setEditingItem(item);
-    setAdminChildParent(null);
-    setDrawerMode(item.type === ConsultationType.TRAINING ? 'training' : 'consultation');
-    setIsAdminFormOpen(true);
-    setIsDrawerOpen(true);
+    setModalMode(item.type === ConsultationType.TRAINING ? 'training' : 'consultation');
+    setIsAdminModalOpen(true);
   };
 
-  const handleAddChildSubmission = (parent: ConsultationEntity) => {
+  const handleCloseAdminModal = () => {
+    setIsAdminModalOpen(false);
     setEditingItem(null);
-    setAdminChildParent(parent);
-    setDrawerMode(parent.type === ConsultationType.TRAINING ? 'training' : 'consultation');
-    setIsAdminFormOpen(true);
-    setIsDrawerOpen(true);
-  };
-
-  const handleCloseDrawer = () => {
-    setIsDrawerOpen(false);
-    setSelectedParentOffering(null);
-    setIsAdminFormOpen(false);
-    setEditingItem(null);
-    setAdminChildParent(null);
-    if (returnToOffering) {
-      setInspectingOffering(returnToOffering);
-      setReturnToOffering(null);
-    }
-  };
-
-  const handleSelectOfferingToBook = (consultation: ConsultationEntity) => {
-    setSelectedParentOffering(consultation);
-    setDrawerMode(
-      consultation.type === ConsultationType.TRAINING ? 'training' : 'consultation',
-    );
-    setIsAdminFormOpen(false);
-    setIsDrawerOpen(true);
   };
 
   const handleAdminFormSubmit = async (
@@ -187,89 +132,61 @@ export function ConsultationsPage() {
     } else {
       await createConsultation.mutateAsync(dto as CreateConsultationDto);
     }
-    handleCloseDrawer();
+    handleCloseAdminModal();
     void refetch();
     if (isStaff) void refetchPendingChildren();
   };
 
   return (
-    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      {/* 1. Header Banner */}
-      <HeaderBanner
-        title="Talk to us or arrange team training"
-        description="Ask us about a project, get advice on your current software or tell us what your team wants to learn."
-      >
-        {!isStaff && (
-          <>
-            <Button
-              type="button"
-              variant="primary"
-              onClick={() => handleOpenPublicBooking('consultation')}
-            >
-              Book a Session
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => handleOpenPublicBooking('training')}
-            >
-              Book Team Training
-            </Button>
-          </>
-        )}
-      </HeaderBanner>
-
-      {/* 2. Staff Dispatch Desk Toolbar & KPI Overview (when staff with permission) */}
-      {isStaff && (
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+      {/* 1. Top Header: Clean Public Banner OR Clean Admin Header */}
+      {!isStaff ? (
+        <HeaderBanner
+          title="Talk to us or arrange team training"
+          description="Select a consultation or team training below to view full details and submit your request."
+        />
+      ) : (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                Consultations &amp; Discovery Desk
-              </h2>
-              <Badge variant="brand" size="sm">
-                Active Dispatch
-              </Badge>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                  Consultations &amp; Trainings
+                </h1>
+                <Badge variant="brand" size="sm">
+                  Admin
+                </Badge>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Create consultation tracks and training programs. Open any program to review submitted forms.
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {/* View Switcher: Grid Showcase vs Table Dispatch Desk */}
-              <div className="flex bg-white dark:bg-slate-900 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
+              <div className="flex bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
                 <button
                   type="button"
                   onClick={() => setActiveView('grid')}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                     activeView === 'grid'
-                      ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 shadow-xs'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
-                  title="Programs Showcase Grid"
                 >
-                  <span>Programs Grid</span>
+                  Grid
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveView('table')}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                     activeView === 'table'
-                      ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 shadow-xs'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
-                  title="Offerings Table"
                 >
-                  <span>Table View</span>
+                  Table
                 </button>
               </div>
-
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => handleOpenPublicBooking('consultation')}
-                className="text-xs"
-              >
-                <span>Public Booking Preview</span>
-              </Button>
 
               {canWrite && (
                 <Button
@@ -279,91 +196,95 @@ export function ConsultationsPage() {
                   onClick={() => handleOpenAdminCreate()}
                   className="text-xs"
                 >
-                  <Plus className="w-3.5 h-3.5 mr-1" />
-                  <span>Create Consultation / Training</span>
+                  Create Consultation / Training
                 </Button>
               )}
             </div>
           </div>
 
-          {/* Admin KPI Strip */}
+          {/* Simple 4-Metric Admin Overview Row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400">
-                <Layers className="w-4 h-4" />
+            <div className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Total Programs
               </div>
-              <div>
-                <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Admin Offerings
-                </div>
-                <div className="text-lg font-extrabold text-slate-900 dark:text-white">
-                  {stats.total}
-                </div>
+              <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+                {stats.total}
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
-                <GraduationCap className="w-4 h-4" />
+            <div className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Trainings
               </div>
-              <div>
-                <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Trainings
-                </div>
-                <div className="text-lg font-extrabold text-slate-900 dark:text-white">
-                  {stats.trainings}
-                </div>
+              <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+                {stats.trainings}
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
-                <Video className="w-4 h-4" />
+            <div className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Consultations
               </div>
-              <div>
-                <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Consultations
-                </div>
-                <div className="text-lg font-extrabold text-slate-900 dark:text-white">
-                  {stats.consultations}
-                </div>
+              <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+                {stats.consultations}
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
-                <FolderTree className="w-4 h-4" />
+            <div className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Submitted Forms
               </div>
-              <div>
-                <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Child Submissions
-                </div>
-                <div className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <span>{stats.totalSubmissions}</span>
-                  {stats.pendingSubmissions > 0 && (
-                    <Badge variant="warning" size="sm" className="text-[10px]">
-                      {stats.pendingSubmissions} pending
-                    </Badge>
-                  )}
-                </div>
+              <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5 flex items-center gap-2">
+                <span>{stats.totalSubmissions}</span>
+                {stats.pendingSubmissions > 0 && (
+                  <Badge variant="warning" size="sm" className="text-[10px]">
+                    {stats.pendingSubmissions} pending
+                  </Badge>
+                )}
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* 3. Main Content: Table or Showcase Grid */}
-      {isStaff && activeView === 'table' ? (
+      {/* 2. Inline Booking View ONLY when explicitly navigated via ?book=true (e.g. from Services / About) */}
+      {showInlineBooking ? (
+        <Card className="max-w-3xl mx-auto border-slate-200 dark:border-slate-800 rounded-2xl">
+          <CardContent className="p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                Booking Request
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="xs"
+                onClick={() => setSearchParams({})}
+              >
+                Browse All Programs
+              </Button>
+            </div>
+            <ConsultationBookingForm
+              initialType={initialMode}
+              initialParentId={initialSessionId}
+              availableOfferings={sessions.length > 0 ? sessions : undefined}
+              onSuccess={() => {
+                void refetch();
+              }}
+            />
+          </CardContent>
+        </Card>
+      ) : isStaff && activeView === 'table' ? (
         <ConsultationTable
           onOpenCreate={canWrite ? () => handleOpenAdminCreate() : undefined}
           onEdit={handleOpenEdit}
-          onViewSubmissions={(offering) => setInspectingOffering(offering)}
         />
       ) : (
         <div className="space-y-6">
-          {/* Segmented Type Filter Tabs & Search Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-3 rounded-2xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
-            <div className="flex flex-wrap items-center gap-1.5">
+          {/* Clean Segmented Filter Tabs & Search */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 self-start">
               {[
                 { id: 'all', label: 'All Offerings', count: stats.total },
                 {
@@ -383,47 +304,40 @@ export function ConsultationsPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setSelectedType(tab.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       active
-                        ? 'bg-white dark:bg-slate-800 text-brand-700 dark:text-brand-300 shadow-xs border border-slate-200 dark:border-slate-700'
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span
-                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                        active
-                          ? 'bg-brand-100 text-brand-700 dark:bg-brand-900/60 dark:text-brand-300'
-                          : 'bg-slate-200/70 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                      }`}
-                    >
-                      {tab.count}
+                    <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                      ({tab.count})
                     </span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Quick Search */}
             <div className="relative w-full md:w-72">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search workshops, consultations, topics..."
+                placeholder="Search trainings, consultations..."
                 className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
 
-          {/* Scheduled Sessions Showcase Grid */}
+          {/* Showcase Grid */}
           {isLoading && sessions.length === 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="h-64 rounded-2xl border border-slate-200 bg-white/50 p-6 dark:border-slate-800 dark:bg-slate-900/50 animate-pulse"
+                  className="h-60 rounded-2xl border border-slate-200 bg-white/50 p-6 dark:border-slate-800 dark:bg-slate-900/50 animate-pulse"
                 />
               ))}
             </div>
@@ -433,26 +347,24 @@ export function ConsultationsPage() {
                 <ConsultationCard
                   key={session.id}
                   consultation={session}
-                  onBookSimilar={isStaff ? undefined : handleSelectOfferingToBook}
                   onSelect={handleOpenEdit}
-                  onViewSubmissions={(offering) => setInspectingOffering(offering)}
                   isAdmin={isStaff}
                 />
               ))}
             </div>
           ) : (
-            <div className="text-center py-16 px-4 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50">
+            <div className="text-center py-16 px-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50">
               <Calendar className="mx-auto h-10 w-10 text-slate-400 mb-3" />
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 No matching consultations or trainings found
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
                 {canWrite
-                  ? 'Create a consultation track or corporate training program so public users can select it and submit their registration.'
-                  : 'No offerings match your current filter. Try clearing the search or request a custom session.'}
+                  ? 'Create a consultation track or corporate training program so public users can view details and submit their registration.'
+                  : 'No offerings match your current filter.'}
               </p>
-              <div className="mt-4 flex items-center justify-center gap-2">
-                {canWrite ? (
+              {canWrite && (
+                <div className="mt-4">
                   <Button
                     type="button"
                     variant="primary"
@@ -461,99 +373,37 @@ export function ConsultationsPage() {
                   >
                     Create Consultation / Training
                   </Button>
-                ) : (
-                  <Button
-                    type="button"
-                    variant="primary"
-                    size="sm"
-                    onClick={() => handleOpenPublicBooking('consultation')}
-                  >
-                    Request a Session
-                  </Button>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           )}
         </div>
       )}
 
-      {/* 4. Slide-Out Booking & Admin Creation Drawer */}
-      <Drawer
-        isOpen={isDrawerOpen}
-        onClose={handleCloseDrawer}
-        title={
-          isAdminFormOpen
-            ? editingItem
+      {/* 3. Centered Admin Create / Edit Program Modal */}
+      {isStaff && (
+        <Modal
+          isOpen={isAdminModalOpen}
+          onClose={handleCloseAdminModal}
+          title={
+            editingItem
               ? `Edit: ${editingItem.displayTitle}`
-              : adminChildParent
-                ? `Add Submission to ${adminChildParent.displayTitle}`
-                : drawerMode === 'training'
-                  ? 'Create Corporate Training Program'
-                  : 'Create Consultation Track'
-            : drawerMode === 'training'
-              ? 'Request team training'
-              : 'Request a consultation'
-        }
-        description={
-          isAdminFormOpen
-            ? adminChildParent
-              ? 'Register a participant or team directly under this admin offering.'
-              : 'Publish a consultation track or corporate training workshop for public registration.'
-            : drawerMode === 'training'
-              ? 'Select a training program and tell us what your team would like to practice.'
-              : 'Select a consultation track and choose a time that works for you.'
-        }
-        size="xl"
-      >
-        {isAdminFormOpen ? (
+              : modalMode === 'training'
+                ? 'Create Corporate Training Program'
+                : 'Create Consultation Track'
+          }
+          description="Publish a consultation track or corporate training workshop for public registration."
+          size="2xl"
+        >
           <ConsultationForm
             initialData={editingItem}
-            defaultType={drawerMode}
-            parentOffering={adminChildParent}
+            defaultType={modalMode}
             onSubmit={handleAdminFormSubmit}
-            onCancel={handleCloseDrawer}
+            onCancel={handleCloseAdminModal}
             isLoading={createConsultation.isPending || updateConsultation.isPending}
           />
-        ) : (
-          <ConsultationBookingForm
-            initialType={drawerMode}
-            initialParentId={selectedParentOffering?.id || initialSessionId}
-            initialService={selectedParentOffering?.serviceInterest?.[0]}
-            initialTopic={selectedParentOffering?.trainingTopic}
-            availableOfferings={sessions.length > 0 ? sessions : undefined}
-            onSuccess={() => {
-              void refetch();
-              if (isStaff) void refetchPendingChildren();
-            }}
-          />
-        )}
-      </Drawer>
-
-      {/* 5. Admin Consultation / Training Detail Drawer (includes Submitted Forms inside) */}
-      <ConsultationSubmissionsDrawer
-        offering={inspectingOffering}
-        isOpen={Boolean(inspectingOffering)}
-        onClose={() => setInspectingOffering(null)}
-        onEditOffering={(offering) => {
-          setReturnToOffering(offering);
-          setInspectingOffering(null);
-          handleOpenEdit(offering);
-        }}
-        onEditSubmission={(submission) => {
-          setReturnToOffering(inspectingOffering);
-          setInspectingOffering(null);
-          handleOpenEdit(submission);
-        }}
-        onAddSubmission={(offering) => {
-          setReturnToOffering(offering);
-          setInspectingOffering(null);
-          handleAddChildSubmission(offering);
-        }}
-        onMutated={() => {
-          void refetch();
-          if (isStaff) void refetchPendingChildren();
-        }}
-      />
+        </Modal>
+      )}
     </div>
   );
 }

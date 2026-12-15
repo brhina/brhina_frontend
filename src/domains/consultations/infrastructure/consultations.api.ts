@@ -101,6 +101,16 @@ export const consultationsApi = {
   },
 
   /**
+   * Get public consultation or training offering details by ID
+   */
+  async getPublicById(id: string): Promise<ConsultationResponseDto> {
+    const res = await apiClient
+      .get(API_ENDPOINTS.consultations.detail(id))
+      .json<ApiResponse<ConsultationResponseDto> | ConsultationResponseDto>();
+    return unwrapResponse(res);
+  },
+
+  /**
    * Get consultation details by ID (Admin)
    */
   async getById(id: string): Promise<ConsultationResponseDto> {

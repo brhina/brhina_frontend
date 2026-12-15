@@ -21,15 +21,10 @@ import {
   Phone,
   Building2,
   ExternalLink,
-  CheckCircle,
-  XCircle,
-  Trash2,
-  Pencil,
   UserCheck,
   Timer,
   Inbox,
   Link as LinkIcon,
-  Plus,
   GraduationCap,
   Video,
   Search,
@@ -216,7 +211,6 @@ export function ConsultationSubmissionsDrawer({
                     onClick={() => onEditOffering(activeOffering)}
                     className="text-xs"
                   >
-                    <Pencil className="w-3.5 h-3.5 mr-1" />
                     Edit Details
                   </Button>
                 )}
@@ -228,7 +222,6 @@ export function ConsultationSubmissionsDrawer({
                     onClick={() => onAddSubmission(activeOffering)}
                     className="text-xs"
                   >
-                    <Plus className="w-3.5 h-3.5 mr-1" />
                     Add Submission
                   </Button>
                 )}
@@ -577,7 +570,6 @@ export function ConsultationSubmissionsDrawer({
                             isLoading={completeConsultation.isPending}
                             className="h-7 text-xs"
                           >
-                            <CheckCircle className="w-3.5 h-3.5 mr-1" />
                             Complete
                           </Button>
                         )}
@@ -591,7 +583,6 @@ export function ConsultationSubmissionsDrawer({
                               onClick={() => handleCancelChild(child.id!)}
                               className="h-7 text-xs text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
                             >
-                              <XCircle className="w-3.5 h-3.5 mr-1" />
                               Cancel
                             </Button>
                           )}
@@ -603,7 +594,6 @@ export function ConsultationSubmissionsDrawer({
                             onClick={() => onEditSubmission(child)}
                             className="h-7 text-xs"
                           >
-                            <Pencil className="w-3.5 h-3.5 mr-1" />
                             Edit
                           </Button>
                         )}
@@ -615,7 +605,7 @@ export function ConsultationSubmissionsDrawer({
                             onClick={() => handleDeleteChild(child.id!)}
                             className="h-7 text-xs text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            Delete
                           </Button>
                         )}
                       </div>

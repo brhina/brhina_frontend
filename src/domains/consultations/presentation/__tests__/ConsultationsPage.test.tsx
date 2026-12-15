@@ -103,20 +103,22 @@ describe('ConsultationsPage', () => {
     });
   });
 
-  it('renders public layout with admin-created trainings and consultations showcase', () => {
+  it('renders public layout with admin-created trainings and consultations linking to detail pages without side drawer', () => {
     const html = renderPage();
 
     expect(html).toContain('Talk to us or arrange team training');
-    expect(html).toContain('Ask us about a project');
+    expect(html).toContain('Select a consultation or team training below');
     expect(html).not.toContain('Consultations &amp; Corporate Training');
+    expect(html).not.toContain('Book a Session');
+    expect(html).not.toContain('Book Team Training');
 
-    // Type-differentiated public booking CTAs
-    expect(html).toContain('Book a Session');
-    expect(html).toContain('Book Team Training');
-
-    // Scheduled sessions showcase & cards (2-column grid)
+    // Scheduled sessions showcase & cards (2-column grid linking directly to detail pages)
     expect(html).toContain('grid-cols-1 md:grid-cols-2');
     expect(html).not.toContain('lg:grid-cols-3');
+    expect(html).toContain('href="/consultations/session-apex"');
+    expect(html).toContain('href="/consultations/session-aurora"');
+    expect(html).toContain('View &amp; Register');
+    expect(html).toContain('View &amp; Book');
     expect(html).toContain('Enterprise Cloud &amp; Kubernetes Engineering Masterclass');
     expect(html).toContain('Production GenAI &amp; LLM Systems Workshop');
     expect(html).toContain('Cloud Architecture &amp; Scalability Discovery');
@@ -125,13 +127,15 @@ describe('ConsultationsPage', () => {
     expect(html).toContain('Staff Kubernetes Architect');
   });
 
-  it('renders the dedicated consultation booking wizard with admin offering picker inside drawer', () => {
+  it('renders inline consultation booking form without drawer when ?book=true is requested', () => {
     const html = renderPage(MOCK_TEST_SESSIONS, '/consultations?book=true');
 
     expect(html).toContain('Tell us about your project');
     expect(html).toContain('Select Consultation Track *');
     expect(html).toContain('Cloud Architecture &amp; Scalability Discovery');
+    expect(html).toContain('Browse All Programs');
     expect(html).toContain('Your Full Name');
+    expect(html).not.toContain('Close drawer');
     expect(html).not.toContain('Who will be joining the session?');
     expect(html).not.toContain('How many people will attend?');
   });
@@ -175,13 +179,13 @@ describe('ConsultationsPage', () => {
 
     const html = renderPage();
 
-    expect(html).toContain('Consultations &amp; Discovery Desk');
-    expect(html).toContain('Active Dispatch');
-    expect(html).toContain('Public Booking Preview');
+    expect(html).toContain('Consultations &amp; Trainings');
+    expect(html).toContain('Admin');
     expect(html).toContain('Create Consultation / Training');
-    expect(html).toContain('Admin Offerings');
-    expect(html).toContain('Child Submissions');
+    expect(html).toContain('Total Programs');
+    expect(html).toContain('Submitted Forms');
     expect(html).toContain('Details &amp; Forms (4)');
+    expect(html).toContain('href="/consultations/session-apex"');
     expect(html).not.toContain('Book a Session');
     expect(html).not.toContain('Book Team Training');
   });

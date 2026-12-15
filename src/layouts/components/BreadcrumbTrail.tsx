@@ -1,5 +1,8 @@
+import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
+import { useAuthStore } from '@/core/auth/auth.store';
 import { useService } from '@/domains/services/application/use-cases/useService';
+import { useConsultation } from '@/domains/consultations/application/use-cases/useConsultation';
 import { Breadcrumb, type BreadcrumbItem } from '@/shared/ui/breadcrumb';
 
 export interface BreadcrumbTrailProps {
@@ -59,6 +62,12 @@ function ServiceName({ slug }: { slug: string }) {
   return useService(slug).data?.name || 'Service details';
 }
 
+function ConsultationName({ id }: { id: string }) {
+  const { user, hasPermission } = useAuthStore();
+  const isStaff = Boolean(user?.isAdmin || hasPermission('consultations:read'));
+  return useConsultation(id, { isAdminView: isStaff }).data?.displayTitle || 'Session details';
+}
+
 /**
  * Dynamic breadcrumb trail component that extracts route segments
  * from the active URL path and renders an accessible navigation trail.
@@ -79,10 +88,15 @@ export function BreadcrumbTrail({ className = '' }: BreadcrumbTrailProps) {
     currentPath += `/${segment}`;
     const isLast = index === segments.length - 1;
 
+    let label: ReactNode = formatSegment(segment);
+    if (isLast && index === 1 && segments[0] === 'services') {
+      label = <ServiceName slug={segment} />;
+    } else if (isLast && index === 1 && segments[0] === 'consultations') {
+      label = <ConsultationName id={segment} />;
+    }
+
     items.push({
-      label: isLast && index === 1 && segments[0] === 'services'
-        ? <ServiceName slug={segment} />
-        : formatSegment(segment),
+      label,
       href: isLast ? undefined : currentPath,
     });
   });

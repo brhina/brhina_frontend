@@ -32,7 +32,6 @@ import {
   Timer,
   UserCheck,
   Check,
-  ArrowLeftRight,
   AlertCircle,
 } from 'lucide-react';
 
@@ -42,6 +41,8 @@ export interface ConsultationBookingFormProps {
   initialTopic?: string;
   initialService?: string;
   availableOfferings?: ConsultationEntity[];
+  /** When embedded on a dedicated Consultation/Training Detail Page, locks submission to this offering. */
+  lockedOffering?: ConsultationEntity;
   onSuccess?: () => void;
   className?: string;
 }
@@ -61,6 +62,7 @@ export function ConsultationBookingForm({
   initialTopic,
   initialService,
   availableOfferings,
+  lockedOffering,
   onSuccess,
   className = '',
 }: ConsultationBookingFormProps) {
@@ -70,9 +72,12 @@ export function ConsultationBookingForm({
   const queryTopic = searchParams.get('topic') || undefined;
   const queryService = searchParams.get('service') || undefined;
 
-  const defaultParentId = initialParentId || querySessionId;
+  const defaultParentId = lockedOffering?.id || initialParentId || querySessionId;
   const [activeType, setActiveType] = useState<'consultation' | 'training'>(
-    initialType || queryType || ConsultationType.CONSULTATION,
+    (lockedOffering?.type as 'consultation' | 'training') ||
+      initialType ||
+      queryType ||
+      ConsultationType.CONSULTATION,
   );
   const defaultService = initialService || queryService;
   const isTraining = activeType === ConsultationType.TRAINING;
@@ -81,12 +86,12 @@ export function ConsultationBookingForm({
   const { data: fetchedOfferings, isLoading: isLoadingOfferings } = useConsultations({
     isAdminView: false,
     limit: 100,
-    enabled: !availableOfferings,
+    enabled: !availableOfferings && !lockedOffering,
   });
 
   const offerings = useMemo(
-    () => availableOfferings ?? fetchedOfferings?.items ?? [],
-    [availableOfferings, fetchedOfferings?.items],
+    () => (lockedOffering ? [lockedOffering] : (availableOfferings ?? fetchedOfferings?.items ?? [])),
+    [lockedOffering, availableOfferings, fetchedOfferings?.items],
   );
 
   const { options, message } = useServiceOptions();
@@ -140,8 +145,8 @@ export function ConsultationBookingForm({
   const selectedDeliveryFormat = formValues.deliveryFormat;
 
   const selectedOffering = useMemo(
-    () => offerings.find((o) => o.id === selectedParentId),
-    [offerings, selectedParentId],
+    () => lockedOffering ?? offerings.find((o) => o.id === selectedParentId),
+    [lockedOffering, offerings, selectedParentId],
   );
 
   const filteredOfferings = useMemo(
@@ -306,33 +311,36 @@ export function ConsultationBookingForm({
           </div>
         )}
 
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-xl bg-brand-600 text-white shrink-0 shadow-xs">
-              {isTraining ? (
-                <GraduationCap className="w-5 h-5" />
-              ) : (
-                <UserRound className="w-5 h-5" />
-              )}
+        {/* Header (hidden when embedded with lockedOffering on detail page) */}
+        {!lockedOffering && (
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="p-2.5 rounded-xl bg-brand-600 text-white shrink-0 shadow-xs">
+                {isTraining ? (
+                  <GraduationCap className="w-5 h-5" />
+                ) : (
+                  <UserRound className="w-5 h-5" />
+                )}
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                  {isTraining ? 'Plan training for your team' : 'Tell us about your project'}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  {isTraining
+                    ? 'Select a training program created by our team and register your cohort.'
+                    : 'Select a consultation track and submit your goals to book a session.'}
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                {isTraining ? 'Plan training for your team' : 'Tell us about your project'}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                {isTraining
-                  ? 'Select a training program created by our team and register your cohort.'
-                  : 'Select a consultation track and submit your goals to book a session.'}
-              </p>
-            </div>
+            <Badge variant="brand" size="sm" className="shrink-0">
+              {isTraining ? 'Team Training' : '1-on-1 Advisory'}
+            </Badge>
           </div>
-          <Badge variant="brand" size="sm" className="shrink-0">
-            {isTraining ? 'Team Training' : '1-on-1 Advisory'}
-          </Badge>
-        </div>
+        )}
 
-        {/* Step 1: Select Admin-Created Consultation or Training */}
+        {/* Step 1: Select Admin-Created Consultation or Training (omitted when locked to detail page offering) */}
+        {!lockedOffering && (
         <div className="space-y-3 p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -419,7 +427,6 @@ export function ConsultationBookingForm({
                     onClick={() => setIsChangingSelection(true)}
                     className="shrink-0 text-xs"
                   >
-                    <ArrowLeftRight className="w-3.5 h-3.5 mr-1" />
                     Change
                   </Button>
                 )}
@@ -540,6 +547,7 @@ export function ConsultationBookingForm({
             </div>
           )}
         </div>
+        )}
 
         {/* Team Size (Training only) */}
         {isTraining && (
