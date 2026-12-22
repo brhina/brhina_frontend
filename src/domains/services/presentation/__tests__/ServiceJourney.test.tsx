@@ -8,13 +8,31 @@ import { LeadsPage } from '@/domains/leads/presentation/pages/LeadsPage';
 import { ServiceDetailPage } from '../pages/ServiceDetailPage';
 import { ServicePricingBadge } from '../components/ServicePricingBadge';
 import { ServiceCard } from '../components/ServiceCard';
+import { ServiceTable } from '../components/ServiceTable';
 import { serviceOptionsFor } from '../../domain/service-options';
 import type { ServiceEntity } from '../../domain/entities/service.entity';
 
-function render(path: string, item: ServiceEntity) {
+function render(path: string, item: ServiceEntity, emptyConsultations = false) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   client.setQueryData(queryKeys.services.detail(item.slug), item);
   client.setQueryData(queryKeys.services.list(), { services: [item] });
+  if (emptyConsultations) {
+    const emptyConsultationsPayload = {
+      items: [],
+      total: 0,
+      page: 1,
+      limit: 100,
+      totalPages: 1,
+    };
+    client.setQueryData(
+      ['consultations', 'public', { type: undefined, search: undefined }],
+      emptyConsultationsPayload,
+    );
+    client.setQueryData(
+      ['consultations', 'public', { limit: 100 }],
+      emptyConsultationsPayload,
+    );
+  }
   return renderToStaticMarkup(
     <QueryClientProvider client={client}>
       <MemoryRouter initialEntries={[path]}>
@@ -47,20 +65,29 @@ const item: ServiceEntity = {
 };
 
 describe('Choosing a service', () => {
-  it('shows the saved price in staff listings without sending visitors to a draft URL', () => {
+  it('hides prices from public cards, keeps draft URLs unpublished, and preserves staff pricing in ServiceTable', () => {
     const draft: ServiceEntity = { ...item, startingPrice: 0, status: 'draft' };
-    const html = renderToStaticMarkup(<MemoryRouter><ServiceCard service={draft} /></MemoryRouter>);
-    expect(html).toContain('From $0 per hour');
-    expect(html).toContain('draft');
-    expect(html).not.toContain('href="/services/software-review"');
+    const cardHtml = renderToStaticMarkup(<MemoryRouter><ServiceCard service={draft} /></MemoryRouter>);
+    expect(cardHtml).not.toContain('From $0 per hour');
+    expect(cardHtml).not.toContain('Ask for a quote');
+    expect(cardHtml).toContain('draft');
+    expect(cardHtml).not.toContain('href="/services/software-review"');
+
+    const tableHtml = renderToStaticMarkup(
+      <MemoryRouter>
+        <ServiceTable services={[draft]} onEdit={() => {}} onDelete={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(tableHtml).toContain('From $0 per hour');
   });
 
-  it('shows what clients receive and keeps technical details closed until requested', () => {
+  it('shows what clients receive without exposing pricing blocks or technical tag chips', () => {
     const html = render('/services/software-review', item);
     expect(html).toContain('A written review');
-    expect(html).toMatch(/<details [^>]*><summary[^>]*>.*Technical details for your team.*Database Optimization.*<\/details>/);
-    expect(html).not.toMatch(/<details[^>]*\bopen/);
-    expect(html).toContain('Per hour');
+    expect(html).not.toContain('Technical details for your team');
+    expect(html).not.toContain('Database Optimization');
+    expect(html).not.toContain('Starting price');
+    expect(html).not.toContain('Per hour');
     expect(html).toContain('href="/consultations?book=true&amp;service=software-review"');
     expect(html).toContain('href="/leads?service=software-review"');
   });
@@ -89,20 +116,20 @@ describe('Choosing a service', () => {
 
   it('uses the current course title from the catalog when a saved booking link has an older title', () => {
     const course: ServiceEntity = { ...item, category: 'training', name: 'Training for store managers' };
-    const html = render('/consultations?book=true&type=training&service=software-review&topic=Old', course);
+    const html = render('/consultations?book=true&type=training&service=software-review&topic=Old', course, true);
     expect(html).toContain('Training for store managers');
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain('Selected');
   });
 
-  it('shows zero and decimal prices, reserving quotes for missing amounts', () => {
+  it('omits prices on public ServiceDetailPage while ServicePricingBadge still formats staff table amounts', () => {
     for (const price of [0, 11.75]) {
       const detail = render('/services/software-review', { ...item, startingPrice: price });
       const badge = renderToStaticMarkup(<ServicePricingBadge startingPrice={price} pricingModel="hourly" />);
-      expect(detail).toContain(`$${price}`);
+      expect(detail).not.toContain(`$${price}`);
       expect(badge).toContain(`From $${price} per hour`);
     }
-    expect(render('/services/software-review', { ...item, startingPrice: undefined })).toContain('Ask for a quote');
+    expect(render('/services/software-review', { ...item, startingPrice: undefined })).not.toContain('Starting price');
     expect(renderToStaticMarkup(<ServicePricingBadge pricingModel="custom" />)).toContain('Custom quote');
   });
 

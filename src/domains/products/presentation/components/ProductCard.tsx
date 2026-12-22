@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ExternalLink } from 'lucide-react';
+import { isFallbackId } from '@/core/cache/fallback.utils';
 import type { ProductEntity } from '../../domain/entities/product.entity';
 import { ProductStatusBadge } from './ProductStatusBadge';
 import { Badge } from '@/shared/ui/badge';
@@ -19,6 +20,7 @@ export function ProductCard({
   showAdminActions = true,
 }: ProductCardProps) {
   const published = product.status !== 'retired';
+  const canEditItem = showAdminActions && onEdit && !isFallbackId(product.id);
   return (
     <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-slate-700">
       {/* Top Header */}
@@ -33,7 +35,7 @@ export function ProductCard({
           </div>
 
           {/* Inline Edit Action */}
-          {showAdminActions && onEdit && (
+          {canEditItem && (
             <PermissionGate permission="products:write">
               <Button
                 type="button"
@@ -63,20 +65,6 @@ export function ProductCard({
         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
           {product.description}
         </p>
-
-        {/* Tech Stack Chips */}
-        {product.techStack && product.techStack.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-            {product.techStack.slice(0, 4).map((tech) => (
-              <span
-                key={tech}
-                className="rounded-md bg-brand-500/10 border border-brand-500/20 px-2 py-0.5 text-[11px] font-medium text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 dark:border-brand-500/30"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Footer / Links */}

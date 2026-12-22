@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router';
-import {
-  Code2,
-} from 'lucide-react';
+import { isFallbackId } from '@/core/cache/fallback.utils';
 import { useProduct } from '../../application/use-cases/useProduct';
 import { useUpdateProduct } from '../../application/use-cases/useUpdateProduct';
 import { useDeleteProduct } from '../../application/use-cases/useDeleteProduct';
@@ -60,7 +58,7 @@ export function ProductDetailPage() {
     );
   }
 
-  if (error || !product) {
+  if ((error instanceof NotFoundError) || !product || (error && isLoading)) {
     const missing = error instanceof NotFoundError;
     return (
       <div role="alert" className="mx-auto max-w-xl px-4 py-20 text-center">
@@ -82,9 +80,12 @@ export function ProductDetailPage() {
     );
   }
 
+  const isFallback = isFallbackId(product.id);
+
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Staff Control Header */}
+      {!isFallback && (
       <PermissionGate permission="products:write">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50/70 p-4 dark:border-brand-800/50 dark:bg-brand-950/20">
           <div className="flex items-center gap-2">
@@ -117,6 +118,7 @@ export function ProductDetailPage() {
           </div>
         </div>
       </PermissionGate>
+      )}
 
       {/* Hero Header */}
       <div className="space-y-4">
@@ -164,26 +166,6 @@ export function ProductDetailPage() {
               productName={product.name}
             />
           </section>
-
-          {/* Tech Stack */}
-          {product.techStack && product.techStack.length > 0 && (
-            <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Code2 className="h-5 w-5 text-brand-500" />
-                <span>Architecture &amp; Core Dependencies</span>
-              </h2>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {product.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg bg-brand-500/10 border border-brand-500/20 px-3 py-1.5 text-xs font-semibold text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 dark:border-brand-500/30"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </section>
-          )}
         </div>
 
         {/* Right Action Summary (1 Column) */}
@@ -194,7 +176,7 @@ export function ProductDetailPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Access live instances, sandboxed interactive demos, and pricing models.
+                Access live instances and sandboxed interactive demos.
               </p>
 
               <div className="space-y-2 pt-2">
@@ -220,19 +202,6 @@ export function ProductDetailPage() {
                   >
                     <Button variant="outline" size="md" className="w-full flex items-center justify-center">
                       <span>Visit Live Platform</span>
-                    </Button>
-                  </a>
-                )}
-
-                {product.pricingUrl && (
-                  <a
-                    href={sanitizeHref(product.pricingUrl)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full block"
-                  >
-                    <Button variant="ghost" size="sm" className="w-full flex items-center justify-center text-xs">
-                      <span>View Commercial Pricing</span>
                     </Button>
                   </a>
                 )}

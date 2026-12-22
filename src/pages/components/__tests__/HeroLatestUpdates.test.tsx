@@ -41,19 +41,29 @@ describe('HeroLatestUpdates Component', () => {
     );
   };
 
-  it('renders clean state without any static fallback data when queries are empty', () => {
-    const html = renderComponent();
+  it('renders seeded fallback updates immediately while queries are pending, and renders clean static hero when live lists are empty', () => {
+    const fallbackHtml = renderComponent();
 
-    // Main region and heading without static fake posts
-    expect(html).toContain('Latest engineering dispatches and system updates');
-    expect(html).toContain('Veyroo Tech');
-    expect(html).toContain('Websites, apps and business software');
-    expect(html).toContain('Discuss your project');
-    expect(html).toContain('See what we build');
+    expect(fallbackHtml).toContain('Latest engineering dispatches and system updates');
+    expect(fallbackHtml).toContain('Veyroo Tech');
+    expect(fallbackHtml).toContain('Websites, apps and business software');
+    expect(fallbackHtml).toContain('Cadence');
+    expect(fallbackHtml).toContain('Discuss your project');
+    expect(fallbackHtml).toContain('See what we build');
+    expect(fallbackHtml).not.toContain('saas Product');
+    expect(fallbackHtml).not.toContain('Core Discipline');
 
-    // No static fake post items rendered
-    expect(html).not.toContain('fallback-blog-1');
-    expect(html).not.toContain('Horizontal Dispatch Rail');
+    queryClient.setQueryData(['blog', 'public', { limit: 5 }], { posts: [], total: 0, page: 1, limit: 5, totalPages: 1 });
+    queryClient.setQueryData(['consultations', 'public', { limit: 5 }], { items: [], total: 0, page: 1, limit: 5, totalPages: 1 });
+    queryClient.setQueryData(queryKeys.products.list(featured), { products: [], total: 0, page: 1, limit: 5, totalPages: 1 });
+    queryClient.setQueryData(queryKeys.services.list(featured), { services: [], total: 0, page: 1, limit: 5, totalPages: 1 });
+
+    const emptyHtml = renderComponent();
+    expect(emptyHtml).toContain('Make everyday work easier for your team and customers');
+    expect(emptyHtml).toContain('Discuss your project');
+    expect(emptyHtml).toContain('See what we build');
+    expect(emptyHtml).not.toContain('fallback-blog-1');
+    expect(emptyHtml).not.toContain('Horizontal Dispatch Rail');
   });
 
   it('links a featured course to the live booking form and skips untitled sessions', () => {

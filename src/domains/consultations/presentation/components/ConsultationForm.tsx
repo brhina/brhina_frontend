@@ -72,7 +72,7 @@ export function ConsultationForm({
 }: ConsultationFormProps) {
   const isEditing = Boolean(initialData?.id);
   const isChildSubmission = Boolean(initialData?.parentId || parentOffering?.id);
-  const { options, message } = useServiceOptions();
+  const { options, message } = useServiceOptions({ disableFallback: true });
   const trainingTopics = options.filter((item) => item.training).map((item) => item.label);
 
   // Offering Type

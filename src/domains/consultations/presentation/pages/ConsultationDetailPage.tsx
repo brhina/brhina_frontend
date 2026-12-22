@@ -18,6 +18,7 @@ import {
   FileText,
   Loader2,
 } from 'lucide-react';
+import { isFallbackId } from '@/core/cache/fallback.utils';
 import { useAuthStore } from '@/core/auth/auth.store';
 import { useConsultation } from '../../application/use-cases/useConsultation';
 import { useCreateConsultation } from '../../application/use-cases/useCreateConsultation';
@@ -241,7 +242,7 @@ export function ConsultationDetailPage() {
     );
   }
 
-  if (error || !consultation) {
+  if ((error instanceof NotFoundError) || !consultation || (error && isLoading)) {
     const missing = error instanceof NotFoundError;
     return (
       <div role="alert" className="mx-auto max-w-xl px-4 py-20 text-center space-y-4">
@@ -269,12 +270,14 @@ export function ConsultationDetailPage() {
     );
   }
 
+  const isFallback = isFallbackId(consultation.id);
+  const showStaffControls = isStaff && !isFallback;
   const isTraining = consultation.type === ConsultationType.TRAINING;
   const dateFormatted = consultation.preferredDate
     ? formatDate(consultation.preferredDate, 'MMM d, yyyy')
-    : 'Flexible Schedule';
+    : null;
   const totalSubmissions = consultation.submissionsCount ?? submissions.length;
-  const usedSeats = isStaff ? counts.activeSeats : totalSubmissions;
+  const usedSeats = showStaffControls ? counts.activeSeats : totalSubmissions;
   const isFull = Boolean(
     consultation.maxCapacity && usedSeats >= consultation.maxCapacity,
   );
@@ -294,25 +297,7 @@ export function ConsultationDetailPage() {
           {consultation.projectDescription}
         </p>
 
-        {consultation.serviceInterest.length > 0 && (
-          <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Focus Areas
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {consultation.serviceInterest.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 capitalize"
-                >
-                  {tag.replace(/-/g, ' ')}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {isStaff && consultation.meetingLink && (
+        {showStaffControls && consultation.meetingLink && (
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-xs">
             <span className="font-semibold text-slate-500">Default Meeting Bridge:</span>
             <a
@@ -327,7 +312,7 @@ export function ConsultationDetailPage() {
           </div>
         )}
 
-        {isStaff && consultation.notes && (
+        {showStaffControls && consultation.notes && (
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2">
             <FileText className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
             <div>
@@ -345,7 +330,7 @@ export function ConsultationDetailPage() {
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Staff Control Header */}
-      {isStaff && (
+      {showStaffControls && (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/60">
           <div className="flex flex-wrap items-center gap-2">
             {renderStatusBadge(consultation.status, true)}
@@ -404,7 +389,7 @@ export function ConsultationDetailPage() {
             )}
           </div>
 
-          {!isStaff && (
+          {!showStaffControls && (
             <Button
               type="button"
               variant="ghost"
@@ -422,10 +407,12 @@ export function ConsultationDetailPage() {
         </h1>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 pt-1">
-          <div className="flex items-center gap-1.5">
-            <Calendar className="h-4 w-4 text-brand-500" />
-            <span>{dateFormatted}</span>
-          </div>
+          {dateFormatted && (
+            <div className="flex items-center gap-1.5">
+              <Calendar className="h-4 w-4 text-brand-500" />
+              <span>{dateFormatted}</span>
+            </div>
+          )}
           <div className="flex items-center gap-1.5">
             <Clock className="h-4 w-4 text-brand-500" />
             <span>
@@ -456,7 +443,7 @@ export function ConsultationDetailPage() {
       </div>
 
       {/* Main Content: Single clean stack for Admin; 2-column Overview + Form for Public */}
-      {isStaff ? (
+      {showStaffControls ? (
         <div className="space-y-6">
           {overviewCard}
 

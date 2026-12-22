@@ -1,6 +1,8 @@
 import { useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { withFallback } from '@/core/cache/fallback.utils';
 import { queryKeys } from '@/core/cache/query-keys.factory';
+import { DEFAULT_PUBLIC_SETTINGS } from '../../domain/default-settings';
 import { settingsApi } from '../../infrastructure/settings.api';
 import type {
   CompanySettings,
@@ -47,8 +49,12 @@ export function usePublicSettings() {
   const query = useQuery<Record<string, unknown>>({
     queryKey: queryKeys.settings.public(),
     queryFn: async () => {
-      return settingsApi.getPublic();
+      return withFallback(
+        () => settingsApi.getPublic(),
+        DEFAULT_PUBLIC_SETTINGS,
+      );
     },
+    placeholderData: DEFAULT_PUBLIC_SETTINGS,
     staleTime: 1000 * 60 * 5,
     refetchOnWindowFocus: 'always',
   });

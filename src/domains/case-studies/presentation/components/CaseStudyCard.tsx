@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { Building2, Edit3, Trash2 } from 'lucide-react';
+import { isFallbackId } from '@/core/cache/fallback.utils';
 import type { CaseStudyEntity } from '../../domain/entities/case-study.entity';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
@@ -19,6 +20,7 @@ export function CaseStudyCard({
   onEdit,
   onDelete,
 }: CaseStudyCardProps) {
+  const showAdminActions = canWrite && !isFallbackId(study.id);
   const handlePdfClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (study.pdfUrl) {
@@ -57,7 +59,7 @@ export function CaseStudyCard({
                 {study.status}
               </Badge>
             )}
-            {canWrite && (
+            {showAdminActions && (
               <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs rounded-lg p-0.5">
                 {onEdit && (
                   <button
@@ -119,25 +121,6 @@ export function CaseStudyCard({
           {study.metrics && study.metrics.length > 0 && (
             <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80">
               <CaseStudyMetrics metrics={study.metrics.slice(0, 3)} variant="compact" />
-            </div>
-          )}
-
-          {/* Tech Stack Chips */}
-          {study.technologies && study.technologies.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {study.technologies.slice(0, 4).map((tech, idx) => (
-                <span
-                  key={idx}
-                  className="rounded-md bg-brand-500/10 border border-brand-500/20 px-2 py-0.5 text-[11px] font-mono text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 dark:border-brand-500/30"
-                >
-                  {tech}
-                </span>
-              ))}
-              {study.technologies.length > 4 && (
-                <span className="rounded-md bg-brand-500/10 border border-brand-500/20 px-1.5 py-0.5 text-[11px] font-mono text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 dark:border-brand-500/30">
-                  +{study.technologies.length - 4}
-                </span>
-              )}
             </div>
           )}
         </div>

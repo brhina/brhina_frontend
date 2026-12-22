@@ -1,6 +1,11 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
 import { useForm, Controller, useWatch } from 'react-hook-form';
+import { isFallbackId } from '@/core/cache/fallback.utils';
+import {
+  consultationMatchesServiceSlug,
+  getFallbackConsultationServiceInterest,
+} from '../../domain/consultations.fallback';
 import { useConsultations } from '../../application/use-cases/useConsultations';
 import { useBookConsultation } from '../../application/use-cases/useBookConsultation';
 import { useServiceOptions } from '@/domains/services/application/use-cases/useServiceOptions';
@@ -106,7 +111,7 @@ export function ConsultationBookingForm({
 
   const matchedServiceOfferingId = useMemo(() => {
     if (defaultParentId || !defaultService || !offerings.length) return '';
-    return offerings.find((o) => o.serviceInterest?.includes(defaultService))?.id || '';
+    return offerings.find((o) => consultationMatchesServiceSlug(o, defaultService))?.id || '';
   }, [defaultParentId, defaultService, offerings]);
 
   const {
@@ -228,17 +233,33 @@ export function ConsultationBookingForm({
     }
 
     const fallbackService = options.find((option) => option.id === data.serviceInterest?.[0]);
+    const resolvedParentId = (() => {
+      if (!data.parentId) return undefined;
+      if (!isFallbackId(data.parentId)) return data.parentId;
+      const liveMatch = offerings.find(
+        (item) =>
+          item.id &&
+          !isFallbackId(item.id) &&
+          selectedOffering &&
+          item.displayTitle.toLowerCase() === selectedOffering.displayTitle.toLowerCase(),
+      );
+      return liveMatch?.id;
+    })();
+    const fallbackInterest = getFallbackConsultationServiceInterest(data.parentId);
+    const resolvedInterest = selectedOffering?.serviceInterest?.length
+      ? selectedOffering.serviceInterest
+      : fallbackInterest.length > 0
+        ? fallbackInterest
+        : fallbackService
+          ? [fallbackService.id]
+          : [];
+
     try {
       await bookConsultation.mutateAsync({
         ...data,
-        parentId: data.parentId || undefined,
+        parentId: resolvedParentId,
         type: selectedOffering?.type || activeType,
-        serviceInterest:
-          selectedOffering?.serviceInterest?.length
-            ? selectedOffering.serviceInterest
-            : fallbackService
-              ? [fallbackService.id]
-              : [],
+        serviceInterest: resolvedInterest,
         trainingTopic:
           (selectedOffering?.type || activeType) === ConsultationType.TRAINING
             ? selectedOffering?.trainingTopic ||

@@ -37,7 +37,6 @@ export function ServicesPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
-  const [pricingTier, setPricingTier] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'name' | 'newest'>('featured');
 
   // Drawer & modal state
@@ -63,10 +62,9 @@ export function ServicesPage() {
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (selectedCategory !== 'all') count++;
-    if (pricingTier !== 'all') count++;
     if (sortBy !== 'featured') count++;
     return count;
-  }, [selectedCategory, pricingTier, sortBy]);
+  }, [selectedCategory, sortBy]);
 
   // Active filter chips
   const activeChips = useMemo(() => {
@@ -86,13 +84,6 @@ export function ServicesPage() {
         onRemove: () => setSelectedCategory('all'),
       });
     }
-    if (pricingTier !== 'all') {
-      chips.push({
-        id: 'tier',
-        label: `Pricing: ${pricingTier}`,
-        onRemove: () => setPricingTier('all'),
-      });
-    }
     if (sortBy !== 'featured') {
       chips.push({
         id: 'sort',
@@ -101,21 +92,17 @@ export function ServicesPage() {
       });
     }
     return chips;
-  }, [searchQuery, selectedCategory, pricingTier, sortBy]);
+  }, [searchQuery, selectedCategory, sortBy]);
 
   const handleResetFilters = () => {
     setSearchQuery('');
     setSelectedCategory('all');
-    setPricingTier('all');
     setSortBy('featured');
   };
 
   // Filtered and sorted services
   const displayedServices = useMemo(() => {
-    let list = [...services];
-    if (pricingTier !== 'all') {
-      list = list.filter((s) => s.pricingModel?.toLowerCase() === pricingTier.toLowerCase());
-    }
+    const list = [...services];
     if (sortBy === 'featured') {
       list.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || a.order - b.order);
     }
@@ -126,7 +113,7 @@ export function ServicesPage() {
       list.sort((a, b) => a.name.localeCompare(b.name));
     }
     return list;
-  }, [services, pricingTier, sortBy]);
+  }, [services, sortBy]);
 
   const handleOpenCreate = () => {
     setEditingService(null);
@@ -161,7 +148,7 @@ export function ServicesPage() {
       {/* Header Banner */}
       <HeaderBanner
         title="Services for your business"
-        description="Start with what you need to do. Compare services, see what you’ll receive and check the starting price and estimated time."
+        description="Start with what you need to do. Compare services, see what you’ll receive and check the estimated time."
       />
 
       {/* Unified Search & Advanced Filters Bar */}
@@ -223,7 +210,7 @@ export function ServicesPage() {
           </>
         }
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {/* Category Filter */}
           <FilterGroup label="Type of service" count={categoryTabs.length}>
             <FilterSelect
@@ -234,21 +221,6 @@ export function ServicesPage() {
                 value: tab.id,
                 label: tab.label,
               }))}
-            />
-          </FilterGroup>
-
-          {/* Pricing Model Filter */}
-          <FilterGroup label="How you pay">
-            <FilterSelect
-              value={pricingTier}
-              onChange={(e) => setPricingTier(e.target.value)}
-              options={[
-                { value: 'all', label: 'All pricing options' },
-                { value: 'fixed', label: 'Fixed project price' },
-                { value: 'hourly', label: 'Hourly rate' },
-                { value: 'retainer', label: 'Monthly fee' },
-                { value: 'custom', label: 'Custom quote' },
-              ]}
             />
           </FilterGroup>
 
@@ -268,7 +240,7 @@ export function ServicesPage() {
       </SearchFilterBar>
 
       {/* Services Content Presentation */}
-      {isError ? (
+      {isError && displayedServices.length === 0 ? (
         <div role="alert" className="space-y-3 py-12 text-center">
           <p>Could not load the latest services. Please try again.</p>
           <Button size="sm" onClick={() => refetch()}>Try again</Button>

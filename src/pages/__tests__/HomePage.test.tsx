@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { queryKeys } from '@/core/cache/query-keys.factory';
 import { HomePage } from '../HomePage';
 import { seedPublicSettings } from '@/test/settings.fixture';
 
@@ -62,13 +63,24 @@ describe('HomePage', () => {
   it('links the hero to services and follows it with the delivery process', () => {
     const html = renderHome();
 
-    expect(html).toContain('Make everyday work easier');
+    expect(html).toContain('Cadence');
     expect(html).toContain('href="/services"');
     expect(html).toContain('From the first conversation to launch');
     expect(html).not.toMatch(/href="\/(?:solutions|portfolio)/);
     expect(queryClient.getQueryCache().findAll({ queryKey: ['solutions'] })).toHaveLength(0);
     expect(queryClient.getQueryCache().findAll({ queryKey: ['portfolio'] })).toHaveLength(0);
     expect(html).toContain('Websites, apps and business software');
+  });
+
+  it('renders the static hero headline when live latest-updates queries resolve empty', () => {
+    const featured = { limit: 5, isFeatured: true, sortBy: 'updatedAt', sortOrder: 'desc' };
+    queryClient.setQueryData(['blog', 'public', { limit: 5 }], { posts: [], total: 0, page: 1, limit: 5, totalPages: 1 });
+    queryClient.setQueryData(['consultations', 'public', { limit: 5 }], { items: [], total: 0, page: 1, limit: 5, totalPages: 1 });
+    queryClient.setQueryData(queryKeys.products.list(featured), { products: [], total: 0, page: 1, limit: 5, totalPages: 1 });
+    queryClient.setQueryData(queryKeys.services.list(featured), { services: [], total: 0, page: 1, limit: 5, totalPages: 1 });
+
+    const html = renderHome();
+    expect(html).toContain('Make everyday work easier');
   });
 
   it('renders hero section with full-width horizontal latest updates feed from blogs, consultations, products, and services', () => {

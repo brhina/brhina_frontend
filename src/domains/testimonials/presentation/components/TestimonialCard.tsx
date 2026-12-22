@@ -4,6 +4,7 @@ import {
   Edit3,
   Trash2,
 } from 'lucide-react';
+import { isFallbackId } from '@/core/cache/fallback.utils';
 import type { TestimonialEntity } from '../../domain/entities/testimonial.entity';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
@@ -29,6 +30,7 @@ export function TestimonialCard({
 }: TestimonialCardProps) {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
+  const allowModeration = canModerate && !isFallbackId(testimonial.id);
   const isPending = testimonial.status === 'pending';
   const isRejected = testimonial.status === 'rejected';
 
@@ -65,7 +67,7 @@ export function TestimonialCard({
             </Badge>
           )}
 
-          {canModerate && !isPending && (
+          {allowModeration && !isPending && (
             <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
               {onEdit && (
                 <button
@@ -153,7 +155,7 @@ export function TestimonialCard({
       </div>
 
       {/* Moderation Controls when pending */}
-      {canModerate && isPending && (
+      {allowModeration && isPending && (
         <div className="mt-4 pt-3 border-t border-dashed border-brand-500/20 dark:border-brand-900/60 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <Button

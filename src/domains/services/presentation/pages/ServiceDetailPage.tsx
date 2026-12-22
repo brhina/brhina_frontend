@@ -3,9 +3,9 @@ import { useParams, useNavigate, Link } from 'react-router';
 import {
   Clock,
   CheckCircle2,
-  Code2,
   Package,
 } from 'lucide-react';
+import { isFallbackId } from '@/core/cache/fallback.utils';
 import { useService } from '../../application/use-cases/useService';
 import { useUpdateService } from '../../application/use-cases/useUpdateService';
 import { useDeleteService } from '../../application/use-cases/useDeleteService';
@@ -62,7 +62,7 @@ export function ServiceDetailPage() {
     );
   }
 
-  if (error || !service) {
+  if ((error instanceof NotFoundError) || !service || (error && isLoading)) {
     const missing = error instanceof NotFoundError;
     return (
       <div role="alert" className="mx-auto max-w-xl px-4 py-20 text-center">
@@ -84,9 +84,12 @@ export function ServiceDetailPage() {
     );
   }
 
+  const isFallback = isFallbackId(service.id);
+
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Staff Inline Control Header */}
+      {!isFallback && (
       <PermissionGate permission="services:write">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50/70 p-4 dark:border-brand-800/50 dark:bg-brand-950/20">
           <div className="flex items-center gap-2">
@@ -125,6 +128,7 @@ export function ServiceDetailPage() {
           </div>
         </div>
       </PermissionGate>
+      )}
 
       {/* Hero Header */}
       <div className="space-y-4">
@@ -209,53 +213,15 @@ export function ServiceDetailPage() {
               </div>
             </section>
           )}
-
-          {/* Tech Stack */}
-          {service.technologies && service.technologies.length > 0 && (
-            <details className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-              <summary className="cursor-pointer text-base font-bold text-slate-900 dark:text-white">
-                <Code2 aria-hidden="true" className="mx-2 inline h-5 w-5 text-brand-500" />
-                <span>Technical details for your team</span>
-              </summary>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {service.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg bg-brand-500/10 border border-brand-500/20 px-3 py-1.5 text-xs font-semibold text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 dark:border-brand-500/30"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </details>
-          )}
         </div>
 
         {/* Right Summary & Booking CTA (1 Column) */}
         <div className="space-y-6">
           <Card className="sticky top-20 border-slate-200 dark:border-slate-800">
             <CardHeader className="pb-4">
-              <CardTitle className="text-base">Cost and timing</CardTitle>
+              <CardTitle className="text-base">Timeline &amp; next steps</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              {/* Pricing breakdown */}
-              <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60 space-y-2">
-                <span className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">
-                  Starting price
-                </span>
-                <div className="text-2xl font-black text-slate-900 dark:text-white">
-                  {service.startingPrice != null
-                    ? `$${service.startingPrice.toLocaleString('en-US')}`
-                    : 'Ask for a quote'}
-                </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {service.pricingModel === 'hourly' ? 'Per hour'
-                    : service.pricingModel === 'retainer' ? 'Per month'
-                    : service.pricingModel === 'fixed' ? 'Fixed price for the agreed work'
-                    : 'Final price depends on what you need'}
-                </div>
-              </div>
-
               {/* Timeline */}
               {service.estimatedTimeline && (
                 <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
@@ -306,7 +272,7 @@ export function ServiceDetailPage() {
               <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
                 {service.category === 'training'
                   ? 'Tell us how many people will attend and what they want to learn.'
-                  : 'Tell us what you want to change. We’ll discuss the work, price and timing with you.'}
+                  : 'Tell us what you want to change. We’ll discuss the work and timing with you.'}
               </p>
             </CardContent>
           </Card>

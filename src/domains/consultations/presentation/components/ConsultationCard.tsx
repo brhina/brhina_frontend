@@ -9,6 +9,7 @@ import {
   UserCheck,
   Inbox,
 } from 'lucide-react';
+import { isFallbackId } from '@/core/cache/fallback.utils';
 import type { ConsultationEntity } from '../../domain/entities/consultation.entity';
 import { ConsultationType } from '../../domain/enums/consultation-type.enum';
 import { DeliveryFormat } from '../../domain/enums/delivery-format.enum';
@@ -48,8 +49,9 @@ export function ConsultationCard({
 
   const dateFormatted = consultation.preferredDate
     ? formatDate(consultation.preferredDate, 'MMM d, yyyy')
-    : 'Flexible Schedule';
+    : null;
 
+  const isFallback = isFallbackId(consultation.id);
   const submissionsCount = consultation.submissionsCount ?? 0;
   const detailHref = consultation.id ? `/consultations/${consultation.id}` : '/consultations';
 
@@ -113,12 +115,14 @@ export function ConsultationCard({
           )}
         </div>
 
-        {/* Clean 2x2 Metadata Grid */}
+        {/* Clean Metadata Grid */}
         <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300">
-          <div className="flex items-center gap-2">
-            <Calendar className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
-            <span className="truncate font-medium">{dateFormatted}</span>
-          </div>
+          {dateFormatted && (
+            <div className="flex items-center gap-2">
+              <Calendar className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
+              <span className="truncate font-medium">{dateFormatted}</span>
+            </div>
+          )}
 
           <div className="flex items-center gap-2">
             <Clock className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
@@ -189,7 +193,7 @@ export function ConsultationCard({
             </Link>
           )}
 
-          {isAdmin && onSelect && (
+          {isAdmin && onSelect && !isFallback && (
             <Button
               type="button"
               variant="ghost"

@@ -36,7 +36,6 @@ export function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
-  const [licenseFilter, setLicenseFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'stars' | 'name' | 'newest'>('stars');
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -60,10 +59,9 @@ export function ProductsPage() {
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (selectedCategory !== 'all') count++;
-    if (licenseFilter !== 'all') count++;
     if (sortBy !== 'stars') count++;
     return count;
-  }, [selectedCategory, licenseFilter, sortBy]);
+  }, [selectedCategory, sortBy]);
 
   // Active filter chips
   const activeChips = useMemo(() => {
@@ -83,13 +81,6 @@ export function ProductsPage() {
         onRemove: () => setSelectedCategory('all'),
       });
     }
-    if (licenseFilter !== 'all') {
-      chips.push({
-        id: 'license',
-        label: `License: ${licenseFilter}`,
-        onRemove: () => setLicenseFilter('all'),
-      });
-    }
     if (sortBy !== 'stars') {
       chips.push({
         id: 'sort',
@@ -98,24 +89,17 @@ export function ProductsPage() {
       });
     }
     return chips;
-  }, [searchQuery, selectedCategory, licenseFilter, sortBy]);
+  }, [searchQuery, selectedCategory, sortBy]);
 
   const handleResetFilters = () => {
     setSearchQuery('');
     setSelectedCategory('all');
-    setLicenseFilter('all');
     setSortBy('stars');
   };
 
   // Filtered and sorted products
   const displayedProducts = useMemo(() => {
-    let list = [...products];
-    if (licenseFilter !== 'all') {
-      list = list.filter((p) =>
-        (p as any).license?.toLowerCase().includes(licenseFilter.toLowerCase()) ||
-        p.techStack?.some((t) => t.toLowerCase().includes(licenseFilter.toLowerCase())),
-      );
-    }
+    const list = [...products];
     if (sortBy === 'stars') {
       list.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || a.order - b.order);
     }
@@ -126,7 +110,7 @@ export function ProductsPage() {
       list.sort((a, b) => a.name.localeCompare(b.name));
     }
     return list;
-  }, [products, licenseFilter, sortBy]);
+  }, [products, sortBy]);
 
   const handleOpenCreate = () => {
     setEditingProduct(null);
@@ -192,7 +176,7 @@ export function ProductsPage() {
           )
         }
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {/* Category Filter */}
           <FilterGroup label="Product Type" count={categoryTabs.length}>
             <FilterSelect
@@ -203,20 +187,6 @@ export function ProductsPage() {
                 value: tab.id,
                 label: tab.label,
               }))}
-            />
-          </FilterGroup>
-
-          {/* License Filter */}
-          <FilterGroup label="License & Distribution">
-            <FilterSelect
-              value={licenseFilter}
-              onChange={(e) => setLicenseFilter(e.target.value)}
-              options={[
-                { value: 'all', label: 'All Licenses' },
-                { value: 'mit', label: 'MIT Open Source' },
-                { value: 'apache', label: 'Apache 2.0' },
-                { value: 'proprietary', label: 'Commercial Proprietary' },
-              ]}
             />
           </FilterGroup>
 
@@ -236,7 +206,7 @@ export function ProductsPage() {
       </SearchFilterBar>
 
       {/* Products Grid */}
-      {isError ? (
+      {isError && displayedProducts.length === 0 ? (
         <div role="alert" className="space-y-3 py-12 text-center">
           <p>Could not load the latest products. Please try again.</p>
           <Button size="sm" onClick={() => refetch()}>Try again</Button>

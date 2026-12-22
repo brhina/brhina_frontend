@@ -229,7 +229,7 @@ export function HeroLatestUpdates({ proofPoints, hero }: HeroLatestUpdatesProps)
                 </div>
               )}
 
-              {/* Category Pill Badge + Tag + Date with thin border */}
+              {/* Category Pill Badge + Date with thin border */}
               <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                 <span
                   className={cn(
@@ -256,19 +256,6 @@ export function HeroLatestUpdates({ proofPoints, hero }: HeroLatestUpdatesProps)
                     )}
                   >
                     Updated
-                  </span>
-                )}
-
-                {item.tag && (
-                  <span
-                    className={cn(
-                      'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border backdrop-blur-sm',
-                      hasImage
-                        ? 'border-white/20 bg-slate-950/65 text-slate-100'
-                        : 'border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 text-slate-600 dark:text-slate-400',
-                    )}
-                  >
-                    {item.tag}
                   </span>
                 )}
 

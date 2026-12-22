@@ -4,12 +4,13 @@ import {
   Building2,
   Users,
   Clock,
-  Layers,
   AlertTriangle,
   Lightbulb,
   Cpu,
   Trophy,
 } from 'lucide-react';
+import { isFallbackId } from '@/core/cache/fallback.utils';
+import { NotFoundError } from '@/core/errors/AppError';
 import { useAuthStore } from '@/core/auth/auth.store';
 import { useCaseStudy } from '../../application/use-cases/useCaseStudy';
 import { useUpdateCaseStudy } from '../../application/use-cases/useUpdateCaseStudy';
@@ -32,7 +33,7 @@ export function CaseStudyPage() {
 
   const [isEditDrawerOpen, setIsEditDrawerOpen] = useState(false);
 
-  const { data: study, isLoading, isError } = useCaseStudy(slug);
+  const { data: study, isLoading, isError, error } = useCaseStudy(slug);
   const updateMutation = useUpdateCaseStudy();
 
   const handleUpdate = async (dto: UpdateCaseStudyDto) => {
@@ -56,7 +57,7 @@ export function CaseStudyPage() {
     );
   }
 
-  if (isError || !study) {
+  if ((error instanceof NotFoundError) || !study || (isError && isLoading)) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center space-y-4">
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -76,6 +77,8 @@ export function CaseStudyPage() {
     );
   }
 
+  const isFallback = isFallbackId(study.id);
+
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Top Controls */}
@@ -86,7 +89,7 @@ export function CaseStudyPage() {
       )}
 
       {/* Staff Inline Control Header */}
-      {canWrite && (
+      {canWrite && !isFallback && (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50/70 p-4 dark:border-brand-800/50 dark:bg-brand-950/20">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-800 dark:text-brand-300">
@@ -192,10 +195,10 @@ export function CaseStudyPage() {
         </div>
       )}
 
-      {/* Main Grid: Left Narrative & Right Sidebar */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Narrative (2 Columns) */}
-        <div className="lg:col-span-2 space-y-8">
+      {/* Main Grid: Left Narrative & Optional Download Sidebar */}
+      <div className={study.downloadable || study.pdfUrl ? 'grid grid-cols-1 lg:grid-cols-3 gap-8' : 'space-y-8'}>
+        {/* Left Narrative */}
+        <div className={study.downloadable || study.pdfUrl ? 'lg:col-span-2 space-y-8' : 'space-y-8'}>
           {/* Executive Summary */}
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-3">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -295,35 +298,16 @@ export function CaseStudyPage() {
           </div>
         </div>
 
-        {/* Right Sidebar (1 Column) */}
-        <div className="space-y-6 lg:sticky lg:top-20">
-          {/* Tech Stack Chips */}
-          {study.technologies && study.technologies.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900 space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                <Layers className="h-4 w-4 text-brand-500" />
-                <span>Technologies &amp; Distributed Stack</span>
-              </h3>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {study.technologies.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="rounded-md bg-brand-500/10 border border-brand-500/20 px-2.5 py-1 text-xs font-mono text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 dark:border-brand-500/30 font-semibold"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Downloadable PDF Banner */}
-          <CaseStudyDownload
-            pdfUrl={study.pdfUrl}
-            title={study.title}
-            variant="banner"
-          />
-        </div>
+        {/* Right Sidebar (1 Column) — only shown when PDF download is available */}
+        {(study.downloadable || study.pdfUrl) && (
+          <div className="space-y-6 lg:sticky lg:top-20">
+            <CaseStudyDownload
+              pdfUrl={study.pdfUrl}
+              title={study.title}
+              variant="banner"
+            />
+          </div>
+        )}
       </div>
 
       {/* Inline Drawer for Editing Case Study */}

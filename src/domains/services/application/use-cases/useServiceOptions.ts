@@ -1,8 +1,14 @@
 import { serviceOptionsFor } from '../../domain/service-options';
 import { useServices } from './useServices';
 
-export function useServiceOptions() {
-  const { data, isLoading, isError } = useServices();
+export interface UseServiceOptionsConfig {
+  disableFallback?: boolean;
+}
+
+export function useServiceOptions({ disableFallback = false }: UseServiceOptionsConfig = {}) {
+  const { data, isLoading, isError } = useServices(
+    disableFallback ? { useFallback: false } : {},
+  );
   const options = serviceOptionsFor(isError ? undefined : data?.services);
   const message = isLoading
     ? 'Loading services…'
