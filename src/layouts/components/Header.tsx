@@ -99,13 +99,13 @@ export function Header({ className = '' }: HeaderProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-slate-950/90',
+        'sticky top-0 z-40 w-full border-b border-concrete-200/90 bg-white/95 backdrop-blur-md transition-colors dark:border-carbon-800 dark:bg-carbon-950/95',
         className,
       )}
     >
-      <div className="mx-auto flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[72px] w-full items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-16">
         {/* Brand Logo & Name */}
-        <div className="flex items-center gap-4 xl:gap-6 2xl:gap-8 min-w-0 flex-1">
+        <div className="flex items-center gap-4 xl:gap-8 2xl:gap-10 min-w-0 flex-1">
           <Link
             to="/"
             className="group flex items-center gap-2.5 transition-transform hover:scale-[1.01] shrink-0"
@@ -114,15 +114,15 @@ export function Header({ className = '' }: HeaderProps) {
             <img
               src="/veyroo.png"
               alt="Veyroo Tech Logo"
-              className="h-9 w-9 object-contain shrink-0 transition-transform group-hover:scale-105"
-              width={36}
-              height={36}
+              className="h-8 w-8 object-contain shrink-0 transition-transform group-hover:scale-105"
+              width={32}
+              height={32}
             />
             <div className="flex flex-col min-w-0">
-              <span className="text-base font-black tracking-tight text-slate-900 dark:text-white leading-none">
-                VEYROO<span className="text-brand-500 ml-1">TECH</span>
+              <span className="font-display text-base font-extrabold tracking-tight text-carbon-950 dark:text-white leading-none">
+                VEYROO<span className="text-brand-600 dark:text-brand-400 ml-1">TECH</span>
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5 hidden truncate sm:block sm:max-w-[175px]">
+              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-graphite-500 dark:text-slate-400 mt-1 hidden truncate sm:block sm:max-w-[185px]">
                 {company?.tagline || 'Engineering Digital Mastery'}
               </span>
             </div>

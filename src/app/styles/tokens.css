@@ -79,8 +79,23 @@
   --border-focus: var(--brand-500);
 
   /* =========================================================================
+     Industrial Architectural Palette (Veyroo Tech v2.0)
+     Derived from drafting white, concrete, carbon ink & VT signal orange
+     ========================================================================= */
+  --carbon-950: #0c0c0f;
+  --carbon-900: #15151a;
+  --carbon-800: #27272a;
+  --concrete-100: #f4f4f5;
+  --concrete-200: #e4e4e7;
+  --concrete-300: #d4d4d8;
+  --graphite-500: #71717a;
+  --graphite-600: #52525b;
+  --accent-gold: #f59e0b;
+
+  /* =========================================================================
      Typography
      ========================================================================= */
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 

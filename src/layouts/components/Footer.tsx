@@ -21,7 +21,7 @@ export function Footer({ className = '' }: FooterProps) {
   return (
     <footer
       className={cn(
-        'w-full border-t border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400',
+        'w-full border-t border-concrete-200 bg-concrete-100 text-graphite-600 dark:border-carbon-800 dark:bg-carbon-950 dark:text-slate-400',
         className,
       )}
     >
@@ -41,12 +41,12 @@ export function Footer({ className = '' }: FooterProps) {
                 width={32}
                 height={32}
               />
-              <span className="text-lg font-black tracking-tight text-slate-900 dark:text-white">
-                VEYROO<span className="text-brand-500 ml-1">TECH</span>
+              <span className="font-display text-lg font-extrabold tracking-tight text-carbon-950 dark:text-white">
+                VEYROO<span className="text-brand-600 dark:text-brand-400 ml-1">TECH</span>
               </span>
             </Link>
 
-            <p className="text-sm leading-relaxed max-w-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm leading-relaxed max-w-sm text-graphite-600 dark:text-slate-400">
               {content.description || content.tagline}
             </p>
 
@@ -54,9 +54,10 @@ export function Footer({ className = '' }: FooterProps) {
             <div className="pt-2">
               <Link
                 to="/health"
-                className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-medium text-brand-600 transition-colors hover:bg-brand-500/20 dark:border-brand-500/30 dark:bg-brand-500/15 dark:text-brand-400 dark:hover:bg-brand-500/25"
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-900/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-950"
               >
-                <Activity className="h-3.5 w-3.5 text-brand-500 dark:text-brand-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                <Activity className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>Check system status</span>
               </Link>
             </div>
@@ -64,22 +65,22 @@ export function Footer({ className = '' }: FooterProps) {
 
           {/* Offerings */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-carbon-950 dark:text-white">
               Offerings
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/services" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/services" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Our services
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/products" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Proprietary Products
                 </Link>
               </li>
               <li>
-                <Link to="/case-studies" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/case-studies" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Case Studies
                 </Link>
               </li>
@@ -88,33 +89,33 @@ export function Footer({ className = '' }: FooterProps) {
 
           {/* Company & Culture */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-carbon-950 dark:text-white">
               Company
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/about" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/about" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   {content.aboutLinkLabel}
                 </Link>
               </li>
               <li>
-                <Link to="/careers" className="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/careers" className="inline-flex items-center gap-1.5 hover:text-carbon-950 dark:hover:text-white transition-colors">
                   <span>Careers</span>
-                  <span className="text-[10px] font-semibold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/60 px-1.5 py-0.5 rounded border border-brand-200/80 dark:border-brand-800">Hiring</span>
+                  <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/60 px-1.5 py-0.5 rounded border border-brand-200 dark:border-brand-800">Hiring</span>
                 </Link>
               </li>
               <li>
-                <Link to="/applications" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/applications" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Candidate Status Portal
                 </Link>
               </li>
               <li>
-                <Link to="/testimonials" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/testimonials" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Client Endorsements
                 </Link>
               </li>
               <li>
-                <Link to="/blog" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/blog" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Engineering Blog
                 </Link>
               </li>
@@ -123,7 +124,7 @@ export function Footer({ className = '' }: FooterProps) {
 
           {/* Engage & Inquire */}
           <div className="col-span-2 md:col-span-1 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-carbon-950 dark:text-white">
               Engage
             </h3>
             <ul className="space-y-2 text-sm">
