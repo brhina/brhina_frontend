@@ -10,22 +10,26 @@ export function HealthStatusBadge({ status, className = '' }: HealthStatusBadgeP
   const norm = (status || '').toLowerCase();
 
   let label = 'CHECKING';
+  let variant: 'success' | 'warning' | 'danger' | 'neutral' = 'neutral';
 
   if (norm === HealthStatus.HEALTHY || norm === 'up' || norm === 'healthy' || norm === 'ok') {
     label = 'OPERATIONAL';
+    variant = 'success';
   } else if (norm === HealthStatus.DEGRADED || norm === 'degraded') {
     label = 'DEGRADED';
+    variant = 'warning';
   } else if (norm === HealthStatus.UNHEALTHY || norm === 'down' || norm === 'unhealthy') {
     label = 'OFFLINE';
+    variant = 'danger';
   }
 
   return (
     <Badge
-      variant="brand"
+      variant={variant}
       size="sm"
-      className={`font-mono text-[10px] font-bold tracking-wider ${className}`}
+      dot
+      className={`font-mono text-[10px] font-bold tracking-wider uppercase ${className}`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-current mr-1 animate-pulse" />
       {label}
     </Badge>
   );

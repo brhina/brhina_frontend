@@ -69,10 +69,10 @@ export function HealthPage() {
       />
 
       {/* Controls Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-concrete-200 bg-white p-4 dark:border-carbon-800 dark:bg-carbon-900">
+        <div className="flex items-center gap-2.5">
           <HealthStatusBadge status={currentStatus} />
-          <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
+          <span className="text-xs text-graphite-500 dark:text-zinc-400 hidden sm:inline">
             Active health telemetry &amp; heartbeat polling.
           </span>
         </div>
@@ -83,7 +83,7 @@ export function HealthPage() {
             <div
               role="group"
               aria-label="Health live refresh rate"
-              className="flex items-center rounded-xl bg-slate-100 p-0.5 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+              className="flex items-center rounded-[10px] bg-concrete-100 p-0.5 dark:bg-carbon-800 border border-concrete-200 dark:border-zinc-700"
             >
               {[
                 { label: 'Manual', val: 0 },
@@ -95,10 +95,10 @@ export function HealthPage() {
                   type="button"
                   onClick={() => setPollInterval(rate.val)}
                   className={cn(
-                    'rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer',
+                    'rounded-[8px] px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer',
                     pollInterval === rate.val
-                      ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-700 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
+                      ? 'bg-white text-carbon-950 shadow-xs dark:bg-carbon-950 dark:text-white'
+                      : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white',
                   )}
                 >
                   {rate.label}
@@ -121,51 +121,51 @@ export function HealthPage() {
 
       {/* Main Status Hero Card */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <Card className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <Card className="rounded-2xl bg-carbon-950 border border-carbon-800 p-6 text-white">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-brand-500">
               System State
             </span>
             <HealthStatusBadge status={currentStatus} />
           </div>
-          <div className="mt-3 text-2xl font-black text-slate-900 dark:text-white capitalize">
+          <div className="mt-3 font-display text-3xl font-extrabold text-white capitalize tracking-[-0.025em]">
             {currentStatus}
           </div>
-          <div className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-400 dark:border-slate-800 font-mono">
+          <div className="mt-3 border-t border-carbon-800 pt-2.5 text-[11px] text-zinc-400 font-mono">
             Last probe: {lastUpdated ? new Date(lastUpdated).toLocaleTimeString() : 'Live'}
           </div>
         </Card>
 
-        <Card className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <Card className="rounded-2xl border border-concrete-200 bg-white p-6 dark:border-carbon-800 dark:bg-carbon-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-graphite-500 dark:text-zinc-400">
               Service Uptime
             </span>
-            <Badge styleVariant="outline" size="sm" className="font-mono text-[10px]">
+            <Badge variant="success" size="sm" className="font-mono text-[10px]">
               99.98% SLA
             </Badge>
           </div>
-          <div className="mt-3 text-2xl font-black text-slate-900 dark:text-white font-mono">
+          <div className="mt-3 font-display text-3xl font-extrabold text-carbon-950 dark:text-white tracking-[-0.025em]">
             {formatUptime(uptimeSeconds)}
           </div>
-          <div className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-400 dark:border-slate-800 font-mono">
+          <div className="mt-3 border-t border-concrete-200 pt-2.5 text-[11px] text-graphite-500 dark:border-carbon-800 dark:text-zinc-400 font-mono">
             Continuous operation
           </div>
         </Card>
 
-        <Card className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <Card className="rounded-2xl border border-concrete-200 bg-white p-6 dark:border-carbon-800 dark:bg-carbon-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-graphite-500 dark:text-zinc-400">
               Subsystems Managed
             </span>
-            <Badge styleVariant="outline" size="sm" className="font-mono text-[10px]">
+            <Badge variant="neutral" size="sm" className="font-mono text-[10px]">
               3 Nodes
             </Badge>
           </div>
-          <div className="mt-3 text-2xl font-black text-slate-900 dark:text-white">
+          <div className="mt-3 font-display text-3xl font-extrabold text-carbon-950 dark:text-white tracking-[-0.025em]">
             100% Online
           </div>
-          <div className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-brand-600 dark:text-brand-400 font-medium">
+          <div className="mt-3 border-t border-concrete-200 pt-2.5 text-[11px] text-emerald-700 dark:text-emerald-400 font-mono font-semibold dark:border-carbon-800">
             Zero active incidents
           </div>
         </Card>
@@ -173,7 +173,7 @@ export function HealthPage() {
 
       {/* Subsystem Health Cards Grid */}
       <div className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+        <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-carbon-950 dark:text-white">
           Distributed Infrastructure Nodes
         </h2>
 
@@ -206,13 +206,13 @@ export function HealthPage() {
 
       {/* Staff Telemetry & Diagnostics (Only for staff / administrators) */}
       {isStaff && (
-        <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div className="space-y-4 pt-6 border-t border-concrete-200 dark:border-carbon-800">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                Runtime Diagnostics & Telemetry
+              <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-carbon-950 dark:text-white">
+                Runtime Diagnostics &amp; Telemetry
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-graphite-500 dark:text-zinc-400">
                 Staff diagnostics: V8 memory heap allocations and operating process status.
               </p>
             </div>
@@ -223,34 +223,34 @@ export function HealthPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Memory Card */}
-            <Card className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <Card className="rounded-2xl border border-concrete-200 bg-white p-6 dark:border-carbon-800 dark:bg-carbon-900 space-y-4">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-bold text-slate-900 dark:text-white">
+                <CardTitle className="font-display text-sm font-bold text-carbon-950 dark:text-white">
                   Node.js Memory Footprint
                 </CardTitle>
-                <span className="font-mono text-xs font-semibold text-slate-500">
+                <span className="font-mono text-xs font-semibold text-graphite-500 dark:text-zinc-400">
                   {memory ? `${memory.heapUsedMb} MB / ${memory.heapTotalMb} MB` : '42.1 MB / 64 MB'}
                 </span>
               </div>
 
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs font-medium">
-                  <span className="text-slate-600 dark:text-slate-400">V8 Heap Allocation</span>
-                  <span className="font-mono text-slate-900 dark:text-white">{heapPercentage}%</span>
+                  <span className="text-graphite-600 dark:text-zinc-400">V8 Heap Allocation</span>
+                  <span className="font-mono text-carbon-950 dark:text-white">{heapPercentage}%</span>
                 </div>
                 <Progress value={heapPercentage} />
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-2 text-xs font-mono">
-                <div className="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
-                  <span className="text-slate-400 block text-[10px]">Resident Set Size (RSS)</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-200 text-sm">
+                <div className="rounded-xl border border-concrete-200 bg-concrete-100/70 p-3 dark:border-carbon-800 dark:bg-carbon-950/60">
+                  <span className="text-graphite-500 dark:text-zinc-400 block text-[10px]">Resident Set Size (RSS)</span>
+                  <span className="font-bold text-carbon-950 dark:text-zinc-100 text-sm">
                     {memory?.rssMb ?? 85.4} MB
                   </span>
                 </div>
-                <div className="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
-                  <span className="text-slate-400 block text-[10px]">Total Heap Available</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-200 text-sm">
+                <div className="rounded-xl border border-concrete-200 bg-concrete-100/70 p-3 dark:border-carbon-800 dark:bg-carbon-950/60">
+                  <span className="text-graphite-500 dark:text-zinc-400 block text-[10px]">Total Heap Available</span>
+                  <span className="font-bold text-carbon-950 dark:text-zinc-100 text-sm">
                     {memory?.heapTotalMb ?? 64.0} MB
                   </span>
                 </div>
@@ -258,36 +258,36 @@ export function HealthPage() {
             </Card>
 
             {/* Process Info Card */}
-            <Card className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 space-y-4">
-              <CardTitle className="text-sm font-bold text-slate-900 dark:text-white">
+            <Card className="rounded-2xl border border-concrete-200 bg-white p-6 dark:border-carbon-800 dark:bg-carbon-900 space-y-4">
+              <CardTitle className="font-display text-sm font-bold text-carbon-950 dark:text-white">
                 Process Environment
               </CardTitle>
 
               <div className="space-y-2 text-xs">
-                <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-slate-500 dark:text-slate-400">Process ID (PID)</span>
-                  <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
+                <div className="flex items-center justify-between py-2 border-b border-concrete-200 dark:border-carbon-800">
+                  <span className="text-graphite-500 dark:text-zinc-400">Process ID (PID)</span>
+                  <span className="font-mono font-bold text-carbon-950 dark:text-zinc-100">
                     {processInfo?.pid ?? '1234'}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-slate-500 dark:text-slate-400">Node Runtime</span>
-                  <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
+                <div className="flex items-center justify-between py-2 border-b border-concrete-200 dark:border-carbon-800">
+                  <span className="text-graphite-500 dark:text-zinc-400">Node Runtime</span>
+                  <span className="font-mono font-bold text-carbon-950 dark:text-zinc-100">
                     {processInfo?.nodeVersion ?? 'v22.0.0'}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-slate-500 dark:text-slate-400">Operating Platform</span>
-                  <span className="font-mono font-bold text-slate-800 dark:text-slate-200 uppercase">
+                <div className="flex items-center justify-between py-2 border-b border-concrete-200 dark:border-carbon-800">
+                  <span className="text-graphite-500 dark:text-zinc-400">Operating Platform</span>
+                  <span className="font-mono font-bold text-carbon-950 dark:text-zinc-100 uppercase">
                     {processInfo?.platform ?? 'Linux (x86_64)'}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between py-1.5">
-                  <span className="text-slate-500 dark:text-slate-400">Active Security Mode</span>
-                  <Badge variant="success" size="sm" className="text-[10px]">
+                <div className="flex items-center justify-between py-2">
+                  <span className="text-graphite-500 dark:text-zinc-400">Active Security Mode</span>
+                  <Badge variant="success" size="sm" dot className="font-mono text-[10px]">
                     Strict Sandbox
                   </Badge>
                 </div>
