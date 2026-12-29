@@ -64,7 +64,7 @@ export function HomeHeroSection() {
         {/* Left: Editorial Value Proposition */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-concrete-200 bg-concrete-100 px-3 py-1.5 dark:border-carbon-800 dark:bg-carbon-900">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+            {/* <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" /> */}
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-carbon-950 dark:text-slate-100">
               {heroContent.badge || 'Veyroo Tech'}
             </span>

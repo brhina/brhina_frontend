@@ -66,6 +66,10 @@ describe('HomePage', () => {
     expect(html).toContain('Cadence');
     expect(html).toContain('href="/services"');
     expect(html).not.toContain('4 - 8 weeks');
+    expect(html).toContain('Web &amp; Mobile');
+    expect(html).toContain('Clear Plan');
+    expect(html).toContain('Real Previews');
+    expect(html).toContain('Team Training');
     expect(html).toContain('From the first conversation to launch');
     expect(html).not.toMatch(/href="\/(?:solutions|portfolio)/);
     expect(queryClient.getQueryCache().findAll({ queryKey: ['solutions'] })).toHaveLength(0);
