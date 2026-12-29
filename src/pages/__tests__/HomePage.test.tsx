@@ -65,6 +65,7 @@ describe('HomePage', () => {
 
     expect(html).toContain('Cadence');
     expect(html).toContain('href="/services"');
+    expect(html).not.toContain('4 - 8 weeks');
     expect(html).toContain('From the first conversation to launch');
     expect(html).not.toMatch(/href="\/(?:solutions|portfolio)/);
     expect(queryClient.getQueryCache().findAll({ queryKey: ['solutions'] })).toHaveLength(0);
@@ -115,6 +116,16 @@ describe('HomePage', () => {
     expect(html).not.toContain('Previous update');
     expect(html).not.toContain('Next update');
     expect(html).not.toContain('Horizontal Dispatch Rail');
+
+    // Hero update image is borderless and displays only the title without extra tags/KPI descriptions
+    expect(html).not.toContain('Engineering Blog');
+    expect(html).not.toContain('DISPATCH');
+    expect(html).not.toContain('RESPONSE SLA');
+    expect(html).not.toContain('updates.veyroo.tech');
+
+    // Sections align with breadcrumb container width (max-w-7xl lg:px-8)
+    expect(html).toContain('max-w-7xl');
+    expect(html).not.toContain('max-w-[1440px]');
   });
 
   it('renders single testimonial carousel in full width with horizontal controls on the home page', () => {

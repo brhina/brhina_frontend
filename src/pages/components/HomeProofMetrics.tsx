@@ -1,26 +1,28 @@
+import { RevealSection } from '@/shared/ui/motion';
+
 const METRICS = [
   {
     value: '06',
-    label: 'PROPRIETARY PLATFORMS',
-    description: 'SaaS, AI, PropTech, Hospitality & WebRTC',
+    label: 'PRODUCTS',
+    description: 'Ready-to-use business software',
     accent: false,
   },
   {
     value: '11',
     label: 'SERVICES & WORKSHOPS',
-    description: 'Build, modernize & train engineering teams',
+    description: 'Custom software & team training',
     accent: false,
   },
   {
     value: '100%',
-    label: 'HUMAN-VERIFIED AI',
-    description: 'Grounded answers & pre-dispatch guardrails',
+    label: 'HUMAN-CHECKED AI',
+    description: 'Reviewed before anything sends',
     accent: true,
   },
   {
-    value: 'ADD · MQX',
-    label: 'BASED IN ETHIOPIA',
-    description: 'Addis Ababa & Mekelle · Global delivery',
+    value: 'Ethiopia',
+    label: 'LOCAL & GLOBAL',
+    description: 'Addis Ababa & Mekelle',
     accent: false,
   },
 ] as const;
@@ -31,11 +33,11 @@ export function HomeProofMetrics() {
       aria-label="Key capabilities at a glance"
       className="w-full bg-concrete-100 dark:bg-carbon-900 border-b border-concrete-200 dark:border-carbon-800"
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-concrete-200 dark:divide-carbon-800">
+      <RevealSection className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-concrete-200 dark:divide-carbon-800">
         {METRICS.map((metric) => (
           <div
             key={metric.label}
-            className="flex flex-col gap-1 px-4 sm:px-6 lg:px-10 py-6 lg:py-7"
+            className="flex flex-col gap-1 py-6 sm:px-6 first:pl-0 last:pr-0 lg:py-7"
           >
             <span
               className={
@@ -54,7 +56,7 @@ export function HomeProofMetrics() {
             </span>
           </div>
         ))}
-      </div>
+      </RevealSection>
     </section>
   );
 }
