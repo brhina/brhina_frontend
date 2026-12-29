@@ -29,10 +29,10 @@ export function HeaderBanner({
         aria-label="Loading page content"
       >
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-2.5 text-center">
-          <div className="h-7 w-64 max-w-full rounded-lg bg-slate-200/80 dark:bg-slate-800" />
+          <div className="h-7 w-64 max-w-full rounded-lg bg-concrete-200 dark:bg-carbon-800" />
           <div className="w-full max-w-xl space-y-2">
-            <div className="mx-auto h-4 w-full rounded-lg bg-slate-200/70 dark:bg-slate-800/80" />
-            <div className="mx-auto h-4 w-2/3 rounded-lg bg-slate-200/60 dark:bg-slate-800/60" />
+            <div className="mx-auto h-4 w-full rounded-lg bg-concrete-200/80 dark:bg-carbon-800/80" />
+            <div className="mx-auto h-4 w-2/3 rounded-lg bg-concrete-200/60 dark:bg-carbon-800/60" />
           </div>
         </div>
       </div>
@@ -49,7 +49,7 @@ export function HeaderBanner({
         {title && (
           <h1
             className={cn(
-              'text-xl font-bold tracking-tight text-slate-900 text-balance sm:text-2xl dark:text-white',
+              'font-display text-xl font-extrabold tracking-[-0.025em] text-carbon-950 text-balance sm:text-2xl dark:text-white',
               titleClassName,
             )}
           >
@@ -60,7 +60,7 @@ export function HeaderBanner({
         {description && (
           <p
             className={cn(
-              'max-w-2xl text-sm leading-relaxed text-slate-600 text-balance sm:text-base dark:text-slate-300',
+              'max-w-2xl text-sm leading-relaxed text-graphite-600 text-balance sm:text-[15px] dark:text-zinc-300',
               descriptionClassName,
             )}
           >

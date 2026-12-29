@@ -129,22 +129,22 @@ export function Footer({ className = '' }: FooterProps) {
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/consultations" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/consultations" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Book Technical Consultation
                 </Link>
               </li>
               <li>
-                <Link to="/leads" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/leads" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Scope &amp; Budget Estimator
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/contact" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Contact Leadership
                 </Link>
               </li>
               <li>
-                <Link to="/newsletter" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Link to="/newsletter" className="hover:text-carbon-950 dark:hover:text-white transition-colors">
                   Newsletter
                 </Link>
               </li>
@@ -152,65 +152,72 @@ export function Footer({ className = '' }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Bar: Legal & Dynamic Social Icons */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 dark:border-slate-800 md:flex-row">
+        {/* Bottom Bar: Legal, Location & Dynamic Social Icons */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-concrete-200 pt-7 dark:border-carbon-800 md:flex-row">
           <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-left">
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-graphite-500 dark:text-zinc-400">
               &copy; {CURRENT_YEAR} {content.name}. All rights reserved.
             </p>
             <nav
               aria-label="Legal policies"
-              className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 md:justify-start"
+              className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-graphite-500 dark:text-zinc-400 md:justify-start"
             >
               <Link
                 to="/privacy-policy"
-                className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                className="hover:text-carbon-950 dark:hover:text-white transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link
                 to="/terms-of-service"
-                className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                className="hover:text-carbon-950 dark:hover:text-white transition-colors"
               >
                 Terms of Service
               </Link>
               <Link
                 to="/cookie-policy"
-                className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                className="hover:text-carbon-950 dark:hover:text-white transition-colors"
               >
                 Cookie Policy
               </Link>
               <Link
                 to="/security"
-                className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                className="hover:text-carbon-950 dark:hover:text-white transition-colors"
               >
                 Security
               </Link>
               <button
                 type="button"
                 onClick={openConsentPreferences}
-                className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
+                className="hover:text-carbon-950 dark:hover:text-white transition-colors cursor-pointer"
               >
                 Cookie Preferences
               </button>
             </nav>
           </div>
 
-          {/* Dynamically configured social links from settings */}
-          <div className="flex items-center gap-6">
-            {socialLinks.map((link) => (
-              <a
-                key={link.key}
-                href={sanitizeHref(link.url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
-                aria-label={link.label}
-                title={link.label}
-              >
-                <SocialIcon platform={link.platform} className="h-4 w-4" />
-              </a>
-            ))}
+          <div className="flex flex-col items-center gap-2.5 md:items-end">
+            {/* Dynamically configured social links from settings */}
+            {socialLinks.length > 0 && (
+              <div className="flex items-center gap-5">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.key}
+                    href={sanitizeHref(link.url)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-graphite-500 hover:text-carbon-950 dark:text-zinc-400 dark:hover:text-white transition-colors"
+                    aria-label={link.label}
+                    title={link.label}
+                  >
+                    <SocialIcon platform={link.platform} className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            )}
+            <span className="font-mono text-[10px] tracking-[0.05em] uppercase text-graphite-500 dark:text-zinc-500">
+              Addis Ababa &amp; Mekelle, Ethiopia &middot; EAT (UTC+3)
+            </span>
           </div>
         </div>
       </div>

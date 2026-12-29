@@ -76,8 +76,8 @@ export function BreadcrumbTrail({ className = '' }: BreadcrumbTrailProps) {
   const location = useLocation();
   const segments = location.pathname.split('/').filter(Boolean);
 
-  // Skip rendering on the root landing page
-  if (segments.length === 0) {
+  // Skip rendering on the root landing page and the flush Operations Overview dashboard
+  if (segments.length === 0 || (segments.length === 1 && segments[0] === 'dashboard')) {
     return null;
   }
 

@@ -120,18 +120,18 @@ export function Navigation({ className = '' }: NavigationProps) {
             width={28}
             height={28}
           />
-          <span className="font-black text-slate-900 dark:text-white">
-            VEYROO<span className="text-brand-500 ml-1">TECH</span>
+          <span className="font-display font-extrabold tracking-tight text-carbon-950 dark:text-white">
+            VEYROO<span className="text-brand-600 dark:text-brand-400 ml-1">TECH</span>
           </span>
         </div>
       }
       footer={
-        <div className="flex w-full flex-col gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+        <div className="flex w-full flex-col gap-2.5 pt-2 border-t border-concrete-200 dark:border-carbon-800 text-xs text-graphite-500 dark:text-zinc-400">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Theme</span>
+            <span className="font-semibold text-carbon-950 dark:text-zinc-200">Theme</span>
             <ThemeToggle variant="segmented" />
           </div>
-          <div className="flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 pt-0.5">
+          <div className="flex items-center justify-between font-mono text-[10px] text-graphite-500 dark:text-zinc-500 pt-0.5">
             <span>Enterprise Engineering</span>
             <span>&copy; 2026 Veyroo Tech</span>
           </div>
@@ -141,9 +141,9 @@ export function Navigation({ className = '' }: NavigationProps) {
       <div className="space-y-6 py-2">
         {/* User Account / Identity Section if authenticated */}
         {isAuthenticated && user && (
-          <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 dark:border-slate-800/80 dark:bg-slate-900/50">
+          <div className="rounded-xl border border-concrete-200 bg-concrete-100/70 p-3 dark:border-carbon-800 dark:bg-carbon-900/70">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+              <span className="text-xs font-semibold text-carbon-950 dark:text-white truncate">
                 {user.fullName || user.email}
               </span>
               <Badge variant="brand" size="sm">
@@ -154,7 +154,7 @@ export function Navigation({ className = '' }: NavigationProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('/dashboard')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
                 <LayoutDashboard className="h-3.5 w-3.5 text-brand-500" />
                 <span>Dashboard</span>
@@ -162,7 +162,7 @@ export function Navigation({ className = '' }: NavigationProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('/leads')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
                 <Layers className="h-3.5 w-3.5 text-brand-500" />
                 <span>CRM Leads</span>
@@ -170,7 +170,7 @@ export function Navigation({ className = '' }: NavigationProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('/consultations')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
                 <Calendar className="h-3.5 w-3.5 text-brand-500" />
                 <span>Consultations &amp; Trainings</span>
@@ -178,39 +178,39 @@ export function Navigation({ className = '' }: NavigationProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('/applications')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
-                <Users2 className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
+                <Users2 className="h-3.5 w-3.5 text-graphite-500 dark:text-zinc-400" />
                 <span>Recruiting</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('/newsletter')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
-                <Mail className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
+                <Mail className="h-3.5 w-3.5 text-graphite-500 dark:text-zinc-400" />
                 <span>Newsletter</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('/users')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
-                <Shield className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
-                <span>Team & RBAC</span>
+                <Shield className="h-3.5 w-3.5 text-graphite-500 dark:text-zinc-400" />
+                <span>Team &amp; RBAC</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('/media')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
-                <ImageIcon className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
+                <ImageIcon className="h-3.5 w-3.5 text-graphite-500 dark:text-zinc-400" />
                 <span>Media</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('/analytics')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
                 <BarChart2 className="h-3.5 w-3.5 text-brand-500" />
                 <span>Analytics</span>
@@ -218,15 +218,15 @@ export function Navigation({ className = '' }: NavigationProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('/audit')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
-                <FileText className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
+                <FileText className="h-3.5 w-3.5 text-graphite-500 dark:text-zinc-400" />
                 <span>Audit Log</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('/health')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
                 <Activity className="h-3.5 w-3.5 text-brand-500" />
                 <span>Health</span>
@@ -234,15 +234,15 @@ export function Navigation({ className = '' }: NavigationProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('/settings')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
-                <SettingsIcon className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
+                <SettingsIcon className="h-3.5 w-3.5 text-graphite-500 dark:text-zinc-400" />
                 <span>Settings</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('/notifications')}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
               >
                 <Bell className="h-3.5 w-3.5 text-brand-500" />
                 <span>Notifications</span>
@@ -250,7 +250,7 @@ export function Navigation({ className = '' }: NavigationProps) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 transition-colors text-left"
+                className="flex items-center gap-1.5 rounded-[8px] p-2 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 transition-colors text-left"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign Out</span>
@@ -262,7 +262,7 @@ export function Navigation({ className = '' }: NavigationProps) {
         {/* Grouped Navigation Links */}
         {NAV_GROUPS.map((group) => (
           <div key={group.title} className="space-y-1">
-            <h3 className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            <h3 className="px-2 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-graphite-500 dark:text-zinc-500">
               {group.title}
             </h3>
             <div className="space-y-0.5">
@@ -275,15 +275,15 @@ export function Navigation({ className = '' }: NavigationProps) {
                     onClick={handleClose}
                     className={({ isActive }) =>
                       cn(
-                        'flex items-center justify-between rounded-lg px-2.5 py-2 text-sm transition-colors',
+                        'flex items-center justify-between rounded-[8px] px-2.5 py-2 text-sm transition-colors',
                         isActive
-                          ? 'bg-brand-50 text-brand-600 font-semibold dark:bg-brand-950/40 dark:text-brand-400'
-                          : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-850',
+                          ? 'bg-brand-50 text-brand-700 font-semibold dark:bg-brand-950/40 dark:text-brand-400'
+                          : 'text-graphite-600 hover:bg-concrete-100 hover:text-carbon-950 dark:text-zinc-300 dark:hover:bg-carbon-800 dark:hover:text-white',
                       )
                     }
                   >
                     <div className="flex items-center gap-2.5">
-                      <IconComponent className="h-4 w-4 text-slate-400 dark:text-slate-500" />
+                      <IconComponent className="h-4 w-4 text-graphite-500 dark:text-zinc-500" />
                       <span>{item.label}</span>
                     </div>
                     {item.badge && (

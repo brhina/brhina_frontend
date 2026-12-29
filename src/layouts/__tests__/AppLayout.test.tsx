@@ -46,11 +46,12 @@ describe('Layouts', () => {
       expect(html).toContain('VEYROO');
       expect(html).toContain('TECH');
       expect(html).toContain('Check system status');
-      expect(html).not.toContain('Super Admin');
-      expect(html).not.toContain('Staff Editor');
+      expect(html).not.toContain('SUPER ADMIN');
+      expect(html).not.toContain('STAFF EDITOR');
+      expect(html).not.toContain('lg:pl-[248px]');
     });
 
-    it('dynamically injects AdminBar when an administrator is authenticated', () => {
+    it('dynamically injects left-side AdminBar when an administrator is authenticated', () => {
       useAuthStore.setState({
         isAuthenticated: true,
         user: {
@@ -67,18 +68,21 @@ describe('Layouts', () => {
       const html = renderWithProviders(<AppLayout />);
 
       expect(html).toContain('aria-label="Administrative toolbar"');
-      expect(html).not.toContain('Super Admin');
+      expect(html).toContain('SUPER ADMIN');
+      expect(html).toContain('Admin User');
       expect(html).not.toContain('Mode Controls');
       expect(html).not.toContain('Edit Mode');
       expect(html).toContain('aria-label="Open user profile menu"');
-      expect(html).not.toContain('>Admin User<');
-      expect(html).toContain('lg:pr-64');
+      expect(html).toContain('lg:left-0');
+      expect(html).toContain('lg:pl-[248px]');
+      expect(html).not.toContain('lg:pr-64');
       expect(html).toContain('top-20');
       expect(html).toContain('Ask Veyroo');
-      expect(html).toContain('lg:right-72');
+      expect(html).toContain('lg:right-6');
+      expect(html).not.toContain('lg:right-72');
     });
 
-    it('omits lg:pr-64 right offset and docks Ask Veyroo alongside Admin Bar at top-20 when AdminBar is minimized', () => {
+    it('omits lg:pl-[248px] left offset and renders left-side expand trigger when AdminBar is minimized', () => {
       useAuthStore.setState({
         isAuthenticated: true,
         user: {
@@ -95,15 +99,15 @@ describe('Layouts', () => {
 
       const html = renderWithProviders(<AppLayout />);
 
-      expect(html).not.toContain('lg:pr-64');
+      expect(html).not.toContain('lg:pl-[248px]');
       expect(html).toContain('top-20');
-      expect(html).not.toContain('bottom-5');
+      expect(html).toContain('left-4 lg:left-6');
       expect(html).toContain('Ask Veyroo');
       expect(html).toContain('aria-label="Expand Admin Bar"');
       expect(html).toContain('lg:right-6');
     });
 
-    it('renders navbar at full width without right offset, while content shell receives offset', () => {
+    it('offsets workspace shell via lg:pl-[248px] and hides duplicate header logo on lg+ when left sidebar is expanded', () => {
       useAuthStore.setState({
         isAuthenticated: true,
         user: {
@@ -119,10 +123,10 @@ describe('Layouts', () => {
 
       const html = renderWithProviders(<AppLayout />);
 
-      const headerTagMatch = html.match(/<header[^>]*>/);
-      expect(headerTagMatch).not.toBeNull();
-      expect(headerTagMatch![0]).not.toContain('lg:pr-64');
-      expect(html).toContain('lg:pr-64');
+      expect(html).toContain('lg:pl-[248px]');
+      const headerHtml = html.match(/<header[\s\S]*?<\/header>/);
+      expect(headerHtml).not.toBeNull();
+      expect(headerHtml![0]).toContain('lg:hidden');
     });
   });
 

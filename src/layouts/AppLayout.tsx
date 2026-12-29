@@ -19,47 +19,46 @@ export interface AppLayoutProps {
  * Universal Application Shell.
  * Unifies public visitors and authenticated administrators into a single, cohesive
  * interface layout.
- * The primary Brand Navigation Header (navbar) is full-width.
- * When AdminBar is active, it renders under the navbar (as a right sidebar on lg+).
- * The content area below the navbar is offset via lg:pr-64 to clear the sidebar.
+ * When AdminBar is active on desktop (lg+), it renders as a full-height dark carbon
+ * left sidebar (248px wide) matching the Doop design, while the right workspace
+ * (header, content, footer) is offset via lg:pl-[248px].
  */
 export function AppLayout({ className = '' }: AppLayoutProps) {
   const isElevated = useIsElevated();
   const { adminBarMinimized } = useUIStore();
 
-  const hasRightAdminSidebar = isElevated && !adminBarMinimized;
+  const hasLeftAdminSidebar = isElevated && !adminBarMinimized;
 
   return (
     <div
       className={cn(
-        'min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-brand-500/20 selection:text-brand-700 dark:bg-slate-950 dark:text-slate-100 dark:selection:text-brand-300',
+        'min-h-screen flex flex-col bg-concrete-100/40 text-carbon-950 antialiased selection:bg-brand-500/20 selection:text-brand-700 dark:bg-carbon-950 dark:text-zinc-100 dark:selection:text-brand-300',
         className,
       )}
     >
-      {/* Primary Brand Navigation Header (Full Width) */}
-      <Header />
-
-      {/* Dynamic Administrative Control Bar (mounts under navbar) */}
+      {/* Left-Side Carbon Administrative Sidebar */}
       <AdminBar showMinimizedTrigger={false} />
 
-      {/* Top-Right Floating Triggers (Veyroo AI launcher alongside minimized Admin Bar) */}
-      <div
-        className={cn(
-          'pointer-events-none fixed top-20 z-30 flex items-center gap-2 right-4',
-          hasRightAdminSidebar ? 'lg:right-72' : 'lg:right-6',
-        )}
-      >
-        <AssistantWidget mode="launcher" />
+      {/* Top-Left Floating Expand Trigger when Left Admin Sidebar is minimized */}
+      <div className="pointer-events-none fixed top-20 z-30 left-4 lg:left-6 flex items-center">
         <AdminBarCollapsedButton />
       </div>
 
-      {/* Page Content Shell below navbar (offset on lg when AdminBar sidebar is active) */}
+      {/* Top-Right Floating Veyroo AI Launcher */}
+      <div className="pointer-events-none fixed top-20 z-30 right-4 lg:right-6 flex items-center gap-2">
+        <AssistantWidget mode="launcher" />
+      </div>
+
+      {/* Workspace Shell (offset on lg when Left Admin Sidebar is active) */}
       <div
         className={cn(
           'flex-1 flex flex-col w-full transition-[padding] duration-200',
-          hasRightAdminSidebar && 'lg:pr-64',
+          hasLeftAdminSidebar && 'lg:pl-[248px]',
         )}
       >
+        {/* Primary Brand Navigation Header */}
+        <Header />
+
         {/* Dynamic Route Breadcrumb Trail (rendered on nested pages) */}
         <BreadcrumbTrail />
 
