@@ -17,8 +17,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'A sale can bring more visitors than your website can handle. We check where it slows down and adjust your hosting so it can handle more visitors when needed. We also set up backups and test how to get the site running again if something goes wrong.',
     icon: 'Cloud',
-    coverImage:
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
     category: 'cloud',
     features: [
       'Extra capacity when traffic rises',
@@ -52,8 +50,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'If customers call to check available dates or ask where an order stands, we can put that information online. For example, a customer can choose a time, send a booking request and check its status. Your staff can review the request and update the customer from the same website.',
     icon: 'Layers',
-    coverImage:
-      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
     category: 'web-app',
     features: [
       'Online forms and booking requests',
@@ -87,8 +83,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'When customers ask the same questions every day, your staff spend time searching for the right policy or price list. We use documents you approve to build an assistant that suggests an answer and shows where it came from. Your team decides which replies need a person to check them.',
     icon: 'Cpu',
-    coverImage:
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
     category: 'ai',
     features: [
       'Answers based on your own documents',
@@ -122,8 +116,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'A field worker might need to record a delivery where the internet is unreliable. We can build an app that saves the details on the phone and sends them when the connection returns. For customers, the same approach can support bookings, reminders and order updates.',
     icon: 'Smartphone',
-    coverImage:
-      'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80',
     category: 'mobile',
     features: [
       'Layouts designed for small screens',
@@ -157,8 +149,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'If you want to sell the same software to several businesses, each one needs a private space for its people and records. We build sign-up, payment and account management into your product. You can see which plans customers use and help them when they need to make a change.',
     icon: 'Rocket',
-    coverImage:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
     category: 'saas',
     features: [
       'A private workspace for each customer',
@@ -192,8 +182,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'When sales and warehouse staff keep separate spreadsheets, an order can change without both teams knowing. We follow a real order through your business, then build a shared record that each team can update. Managers can see what is waiting for approval and who made the last change.',
     icon: 'ShieldCheck',
-    coverImage:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
     category: 'custom-software',
     features: [
       'Shared records across departments',
@@ -227,8 +215,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'If people leave halfway through an order, the next step may be hard to find. We watch how people use the screens, simplify the wording and try a clearer layout. You can click through the proposed design and request changes before development begins.',
     icon: 'Palette',
-    coverImage:
-      'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80',
     category: 'design',
     features: [
       'A review of where visitors get stuck',
@@ -262,8 +248,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'You may have been told to replace a system that still works for much of your team. We ask what is getting in the way, review the software and compare repairs with replacement. We explain how each option could affect daily work so you can decide what is worth paying for.',
     icon: 'Compass',
-    coverImage:
-      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80',
     category: 'consulting',
     features: [
       'A review of the problems your team sees',
@@ -297,8 +281,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'What should your team do if a new release stops customers from placing orders? In a practice environment, staff learn to read warning signs, undo an update and restore service. They repeat the steps together without interrupting the live site.',
     icon: 'BookOpen',
-    coverImage:
-      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80',
     category: 'training',
     features: [
       'Practice responding to a sudden rise in visitors',
@@ -332,8 +314,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'A customer asks whether a purchase qualifies for a refund. Can the assistant find the right policy and explain its answer? Your developers practice building that example, checking the source and flagging questions that need a person. They also learn how to limit costs and protect private information.',
     icon: 'Sparkles',
-    coverImage:
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
     category: 'training',
     features: [
       'Find answers in approved documents',
@@ -367,8 +347,6 @@ export const FALLBACK_SERVICES: readonly ServiceEntity[] = [
     description:
       'A customer pays for an order while the warehouse system is offline. What happens next? Your team builds a practice order process that saves the request and tries again later. They learn to trace each step and check that the warehouse receives the order only once.',
     icon: 'Layers',
-    coverImage:
-      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
     category: 'training',
     features: [
       'Follow an order across connected systems',

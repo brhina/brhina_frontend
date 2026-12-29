@@ -20,7 +20,7 @@ export function ServicePricingBadge({
   }
 
   return (
-    <Badge variant="brand" size="sm" className={className}>
+    <Badge variant="neutral" size="sm" className={`font-mono ${className ?? ''}`}>
       {text}
     </Badge>
   );

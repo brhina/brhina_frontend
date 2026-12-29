@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { ConsultationsPage } from '@/domains/consultations/presentation/pages/ConsultationsPage';
 import { LeadsPage } from '@/domains/leads/presentation/pages/LeadsPage';
 import { ServiceDetailPage } from '../pages/ServiceDetailPage';
+import { ServicesPage } from '../pages/ServicesPage';
 import { ServicePricingBadge } from '../components/ServicePricingBadge';
 import { ServiceCard } from '../components/ServiceCard';
 import { ServiceTable } from '../components/ServiceTable';
@@ -138,5 +139,25 @@ describe('Choosing a service', () => {
     expect(serviceOptionsFor([{ ...item, status: 'inactive' }])).toEqual([]);
     expect(serviceOptionsFor([])).toEqual([]);
     expect(serviceOptionsFor([item])).toMatchObject([{ id: item.slug, label: item.name }]);
+  });
+
+  it('renders clean cover images on ServicesPage and ServiceDetailPage', () => {
+    const detailHtml = render('/services/software-review', {
+      ...item,
+      coverImage: '/visuals/studio-horizon.jpg',
+    });
+    expect(detailHtml).toContain('src="/visuals/studio-horizon.jpg"');
+
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const servicesHtml = renderToStaticMarkup(
+      <QueryClientProvider client={client}>
+        <MemoryRouter initialEntries={['/services']}>
+          <ServicesPage />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(servicesHtml).toContain('/visuals/ai-pipeline.jpg');
+    expect(servicesHtml).toContain('/visuals/platform-architecture.jpg');
+    expect(servicesHtml).toContain('dark:hover:bg-carbon-800/80');
   });
 });

@@ -14,7 +14,10 @@ import { ServiceCategoryBadge } from '../components/ServiceCategoryBadge';
 import { ServiceForm } from '../components/ServiceForm';
 import { PermissionGate } from '@/core/auth/guards/PermissionGate';
 import { NotFoundError } from '@/core/errors/AppError';
-import { ImageWithFallback } from '@/domains/media/presentation/components/ImageWithFallback';
+import {
+  RevealSection,
+} from '@/shared/ui/motion';
+import { getServiceCoverImage, getServiceFallbackVisual } from '../../domain/service-visuals';
 import { Drawer } from '@/shared/ui/drawer';
 import { Modal } from '@/shared/ui/modal';
 import { Button } from '@/shared/ui/button';
@@ -131,107 +134,123 @@ export function ServiceDetailPage() {
       )}
 
       {/* Hero Header */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2">
-          <ServiceCategoryBadge category={service.category} />
-          {service.isFeatured && (
-            <Badge variant="warning" size="sm">
-              Featured Offering
-            </Badge>
-          )}
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 border-b border-concrete-200 dark:border-carbon-800 pb-8">
+        <div className="lg:col-span-7 space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <ServiceCategoryBadge category={service.category} />
+            {service.isFeatured && (
+              <Badge variant="warning" size="sm">
+                Featured
+              </Badge>
+            )}
+          </div>
+
+          <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-carbon-950 sm:text-5xl dark:text-white text-balance">
+            {service.name}
+          </h1>
+
+          <p className="text-lg text-graphite-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
+            {service.tagline}
+          </p>
         </div>
 
-        <h1 className="text-3xl font-black text-slate-900 sm:text-5xl dark:text-white">
-          {service.name}
-        </h1>
-
-        <p className="text-lg font-medium text-brand-600 dark:text-brand-400 max-w-3xl">
-          {service.tagline}
-        </p>
+        <div className="lg:col-span-5">
+          <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-concrete-100 dark:bg-carbon-900">
+            <img
+              src={getServiceCoverImage(service)}
+              alt={service.name}
+              onError={(e) => {
+                e.currentTarget.src = getServiceFallbackVisual(service.category, service.slug);
+              }}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
       </div>
 
-      {/* Main Grid: Left Spec Details & Right Commercial Summary */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Specification (2 Columns) */}
-        <div className="lg:col-span-2 space-y-8">
-          {service.coverImage && (
-            <ImageWithFallback
-              key={service.coverImage}
-              src={service.coverImage}
-              alt=""
-              className="aspect-video w-full rounded-2xl object-cover"
-            />
-          )}
+      {/* Main Grid: Left Details & Right Next Steps */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-8">
+        {/* Left Specification (8 Columns) */}
+        <div className="lg:col-span-8 space-y-6">
           {/* Overview */}
-          <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              How this helps
-            </h2>
-            <div className="prose prose-slate dark:prose-invert max-w-none text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-              {service.description}
-            </div>
-          </section>
+          <RevealSection>
+            <section className="space-y-3 rounded-2xl border border-concrete-200 bg-white p-6 sm:p-8 dark:border-carbon-800 dark:bg-carbon-900">
+              <h2 className="font-display text-lg font-bold text-carbon-950 dark:text-white">
+                How this helps
+              </h2>
+              <div className="prose prose-zinc dark:prose-invert max-w-none text-sm sm:text-[15px] text-graphite-600 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
+                {service.description}
+              </div>
+            </section>
+          </RevealSection>
 
           {/* Scope & Capabilities (Features) */}
           {service.features && service.features.length > 0 && (
-            <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-brand-500" />
-                <span>What’s included</span>
-              </h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                {service.features.map((feat, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 rounded-lg bg-slate-50 p-3 text-xs font-medium text-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500 mt-1.5 shrink-0" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <RevealSection delay={0.05}>
+              <section className="space-y-4 rounded-2xl border border-concrete-200 bg-white p-6 sm:p-8 dark:border-carbon-800 dark:bg-carbon-900">
+                <h2 className="font-display text-lg font-bold text-carbon-950 dark:text-white flex items-center gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-brand-600" />
+                  <span>What’s included</span>
+                </h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  {service.features.map((feat, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 rounded-xl border border-concrete-200/80 bg-concrete-100 p-3.5 text-xs sm:text-[13px] font-medium text-carbon-900 dark:border-carbon-800 dark:bg-carbon-950/60 dark:text-zinc-200"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-brand-600 mt-1.5 shrink-0" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </RevealSection>
           )}
 
           {/* Deliverables */}
           {service.deliverables && service.deliverables.length > 0 && (
-            <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Package className="h-5 w-5 text-brand-500" />
-                <span>What you’ll receive</span>
-              </h2>
-              <div className="space-y-2 pt-2">
-                {service.deliverables.map((deliv, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/50 px-4 py-3 text-xs text-slate-700 dark:border-slate-800/60 dark:bg-slate-800/40 dark:text-slate-200"
-                  >
-                    <CheckCircle2 className="h-4 w-4 text-brand-500 shrink-0" />
-                    <span className="font-medium">{deliv}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
+            <RevealSection delay={0.1}>
+              <section className="space-y-4 rounded-2xl border border-concrete-200 bg-white p-6 sm:p-8 dark:border-carbon-800 dark:bg-carbon-900">
+                <h2 className="font-display text-lg font-bold text-carbon-950 dark:text-white flex items-center gap-2">
+                  <Package className="h-5 w-5 text-brand-600" />
+                  <span>What you’ll receive</span>
+                </h2>
+                <div className="space-y-2.5 pt-1">
+                  {service.deliverables.map((deliv, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-3 rounded-xl border border-concrete-200 bg-concrete-100/70 px-4 py-3 text-xs sm:text-[13px] text-carbon-900 dark:border-carbon-800 dark:bg-carbon-950/50 dark:text-zinc-200"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <span className="font-medium">{deliv}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </RevealSection>
           )}
         </div>
 
-        {/* Right Summary & Booking CTA (1 Column) */}
-        <div className="space-y-6">
-          <Card className="sticky top-20 border-slate-200 dark:border-slate-800">
-            <CardHeader className="pb-4">
-              <CardTitle className="text-base">Timeline &amp; next steps</CardTitle>
+        {/* Right Summary & Booking CTA (4 Columns — Sticky Carbon Card) */}
+        <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          <Card className="border-carbon-800 bg-carbon-950 text-white shadow-xl">
+            <CardHeader className="pb-4 border-b border-carbon-800">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-brand-400">
+                Next Steps
+              </p>
+              <CardTitle className="font-display text-lg text-white">Timeline &amp; booking</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-6 pt-5">
               {/* Timeline */}
               {service.estimatedTimeline && (
-                <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
-                  <Clock className="h-4 w-4 text-brand-500" />
-                  <span>Estimated time <strong className="text-slate-900 dark:text-white">{service.estimatedTimeline}</strong></span>
+                <div className="flex items-center gap-3 rounded-xl border border-carbon-800 bg-carbon-900 px-3.5 py-2.5 text-xs text-zinc-300">
+                  <Clock className="h-4 w-4 text-brand-400 shrink-0" />
+                  <span>Estimated time <strong className="text-white">{service.estimatedTimeline}</strong></span>
                 </div>
               )}
 
               {/* CTAs */}
-              <div className="space-y-2.5 pt-2">
+              <div className="space-y-2.5 pt-1">
                 {service.category === 'training' ? (
                   <>
                     <Link
@@ -247,7 +266,7 @@ export function ServiceDetailPage() {
                       to={`/contact?subject=${encodeURIComponent('Training request for ' + service.name)}`}
                       className="w-full block"
                     >
-                      <Button variant="outline" size="md" className="w-full">
+                      <Button variant="outline" size="md" className="w-full border-carbon-800 bg-carbon-900 text-white hover:bg-carbon-800 hover:text-white">
                         <span>Ask about training topics</span>
                       </Button>
                     </Link>
@@ -261,7 +280,7 @@ export function ServiceDetailPage() {
                     </Link>
 
                     <Link to={`/leads?service=${encodeURIComponent(service.slug)}`} className="w-full block">
-                      <Button variant="outline" size="md" className="w-full">
+                      <Button variant="outline" size="md" className="w-full border-carbon-800 bg-carbon-900 text-white hover:bg-carbon-800 hover:text-white">
                         <span>Request a quote</span>
                       </Button>
                     </Link>
@@ -269,7 +288,7 @@ export function ServiceDetailPage() {
                 )}
               </div>
 
-              <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-center text-zinc-400 leading-relaxed">
                 {service.category === 'training'
                   ? 'Tell us how many people will attend and what they want to learn.'
                   : 'Tell us what you want to change. We’ll discuss the work and timing with you.'}
