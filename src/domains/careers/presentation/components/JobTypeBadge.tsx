@@ -28,7 +28,7 @@ export const JobTypeBadge: React.FC<JobTypeBadgeProps> = ({
     };
 
     return (
-      <Badge variant="brand" size="sm" className={className}>
+      <Badge variant="info" size="sm" className={className}>
         {typeLabels[type] ?? type}
       </Badge>
     );
@@ -44,7 +44,7 @@ export const JobTypeBadge: React.FC<JobTypeBadgeProps> = ({
     const label = modeConfig[mode] ?? mode;
 
     return (
-      <Badge variant="brand" size="sm" className={className}>
+      <Badge variant={mode === 'remote' ? 'success' : 'neutral'} size="sm" className={className}>
         {label}
       </Badge>
     );

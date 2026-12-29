@@ -1,5 +1,5 @@
 import React from 'react';
-import { Badge } from '@/shared/ui/badge';
+import { Badge, type BadgeVariant } from '@/shared/ui/badge';
 import type { JobPostingStatus } from '../../domain/enums/job-posting.enums';
 
 interface JobStatusBadgeProps {
@@ -7,22 +7,27 @@ interface JobStatusBadgeProps {
   className?: string;
 }
 
+const statusConfig: Record<JobPostingStatus, { label: string; variant: BadgeVariant }> = {
+  open: { label: 'Open', variant: 'success' },
+  draft: { label: 'Draft', variant: 'neutral' },
+  paused: { label: 'Paused', variant: 'warning' },
+  closed: { label: 'Closed', variant: 'danger' },
+};
+
 export const JobStatusBadge: React.FC<JobStatusBadgeProps> = ({
   status,
   className,
 }) => {
-  const statusLabels: Record<JobPostingStatus, string> = {
-    open: 'Open',
-    draft: 'Draft',
-    paused: 'Paused',
-    closed: 'Closed',
-  };
-
-  const label = statusLabels[status] ?? status;
+  const config = statusConfig[status] ?? { label: status, variant: 'neutral' };
 
   return (
-    <Badge variant="brand" size="sm" className={className}>
-      {label}
+    <Badge
+      variant={config.variant}
+      size="sm"
+      dot
+      className={`font-mono text-[10px] font-bold uppercase tracking-wider ${className ?? ''}`}
+    >
+      {config.label}
     </Badge>
   );
 };

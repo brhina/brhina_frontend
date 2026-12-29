@@ -11,6 +11,7 @@ import { Drawer } from '@/shared/ui/drawer';
 import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { Card, CardHeader, CardTitle, CardContent } from '@/shared/ui/card';
+import { RevealSection } from '@/shared/ui/motion';
 import {
   MapPin,
   DollarSign,
@@ -111,7 +112,7 @@ export function JobPostingPage() {
       )}
 
       {/* Hero Header */}
-      <div className="space-y-4">
+      <div className="space-y-4 border-b border-concrete-200 dark:border-carbon-800 pb-8">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-500/10 px-2.5 py-0.5 rounded-full border border-brand-500/20">
@@ -137,11 +138,11 @@ export function JobPostingPage() {
           </Button>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-carbon-950 dark:text-white tracking-[-0.03em]">
           {job.title}
         </h1>
 
-        <div className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex-wrap pt-1">
+        <div className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-graphite-600 dark:text-zinc-400 flex-wrap pt-1">
           <div className="flex items-center gap-1.5">
             <MapPin className="h-4 w-4 text-brand-500" />
             <span>{job.locationDisplay}</span>
@@ -163,87 +164,97 @@ export function JobPostingPage() {
 
       {/* Main Grid: Description & Details vs Sidebar / Application Wizard */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column (8 cols): Description, Requirements, Perks */}
-        <div className="lg:col-span-7 space-y-8">
+        {/* Left Column (7 cols): Description, Requirements, Perks */}
+        <div className="lg:col-span-7 space-y-6">
           {/* Overview */}
-          <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Role Overview &amp; Mission
-            </h2>
-            <div className="prose dark:prose-invert max-w-none text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-              {job.description}
-            </div>
-          </section>
+          <RevealSection>
+            <section className="space-y-4 rounded-2xl border border-concrete-200 bg-white p-6 sm:p-8 dark:border-carbon-800 dark:bg-carbon-900">
+              <h2 className="font-display text-lg font-bold text-carbon-950 dark:text-white">
+                About the role
+              </h2>
+              <div className="prose prose-zinc dark:prose-invert max-w-none text-sm text-graphite-600 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
+                {job.description}
+              </div>
+            </section>
+          </RevealSection>
 
           {/* Structured Requirements, Nice to Haves, Tech Stack, Benefits */}
-          <JobRequirementsList
-            requirements={job.requirements}
-            niceToHave={job.niceToHave}
-            benefits={job.benefits}
-            technologies={job.technologies}
-          />
+          <RevealSection delay={0.05}>
+            <JobRequirementsList
+              requirements={job.requirements}
+              niceToHave={job.niceToHave}
+              benefits={job.benefits}
+              technologies={job.technologies}
+            />
+          </RevealSection>
         </div>
 
         {/* Right Column (5 cols): Quick Apply Box & Role Metadata */}
         <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-20">
           {/* Quick Apply Card */}
-          <Card className="border-slate-200 dark:border-slate-800 rounded-2xl">
-            <CardHeader className="pb-3">
-              <div className="flex items-center gap-2 text-brand-600 dark:text-brand-400 font-bold text-xs uppercase tracking-wider">
-                <FileText className="h-4 w-4" />
-                <span>Candidate Application</span>
-              </div>
-              <CardTitle className="text-lg">Apply for this Role</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Submit your CV/Resume in PDF format. We typically evaluate candidate submissions within 48 business hours.
-              </p>
-
-              {job.id ? (
-                <JobApplicationForm
-                  jobId={job.id}
-                  jobTitle={job.title}
-                  onSuccess={() => refetch()}
-                />
-              ) : (
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Applications are currently unavailable for this role.
+          <RevealSection delay={0.05}>
+            <Card className="border-concrete-200 bg-white dark:border-carbon-800 dark:bg-carbon-900 rounded-2xl shadow-sm">
+              <CardHeader className="pb-3 border-b border-concrete-200/80 dark:border-carbon-800">
+                <div className="flex items-center gap-2 text-brand-600 dark:text-brand-400 font-mono font-bold text-[10px] uppercase tracking-[0.08em]">
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>Candidate Application</span>
                 </div>
-              )}
-            </CardContent>
-          </Card>
+                <CardTitle className="font-display text-lg text-carbon-950 dark:text-white">
+                  Apply for this Role
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 pt-5">
+                <p className="text-xs text-graphite-600 dark:text-zinc-400 leading-relaxed">
+                  Submit your CV/Resume in PDF format. We typically evaluate candidate submissions within 48 business hours.
+                </p>
+
+                {job.id ? (
+                  <JobApplicationForm
+                    jobId={job.id}
+                    jobTitle={job.title}
+                    onSuccess={() => refetch()}
+                  />
+                ) : (
+                  <div className="text-xs text-graphite-500 dark:text-zinc-400">
+                    Applications are currently unavailable for this role.
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </RevealSection>
 
           {/* Job Overview Metadata */}
-          <Card className="border-slate-200 dark:border-slate-800">
-            <CardContent className="p-5 space-y-3 text-xs">
-              <h4 className="font-bold uppercase tracking-wider text-2xs text-slate-500 dark:text-slate-400">
-                Position Snapshot
-              </h4>
-              <div className="space-y-2.5 divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
-                <div className="flex justify-between pt-2">
-                  <span className="text-slate-500 dark:text-slate-400">Department</span>
-                  <span className="font-semibold">{job.department}</span>
+          <RevealSection delay={0.1}>
+            <Card className="border-concrete-200 bg-concrete-100 dark:border-carbon-800 dark:bg-carbon-900 rounded-2xl">
+              <CardContent className="p-5 space-y-3 text-xs">
+                <h4 className="font-mono font-bold uppercase tracking-[0.08em] text-[10px] text-graphite-500 dark:text-zinc-400">
+                  Position Snapshot
+                </h4>
+                <div className="space-y-2.5 divide-y divide-concrete-200 dark:divide-carbon-800 text-carbon-900 dark:text-zinc-200">
+                  <div className="flex justify-between pt-2">
+                    <span className="text-graphite-500 dark:text-zinc-400">Department</span>
+                    <span className="font-semibold">{job.department}</span>
+                  </div>
+                  <div className="flex justify-between pt-2">
+                    <span className="text-graphite-500 dark:text-zinc-400">Employment Type</span>
+                    <span className="font-semibold capitalize">{job.type}</span>
+                  </div>
+                  <div className="flex justify-between pt-2">
+                    <span className="text-graphite-500 dark:text-zinc-400">Work Setup</span>
+                    <span className="font-semibold capitalize">{job.mode}</span>
+                  </div>
+                  <div className="flex justify-between pt-2">
+                    <span className="text-graphite-500 dark:text-zinc-400">Level</span>
+                    <span className="font-semibold capitalize">{job.experienceLevel}</span>
+                  </div>
+                  <div className="flex justify-between pt-2">
+                    <span className="text-graphite-500 dark:text-zinc-400">Salary Band</span>
+                    <span className="font-semibold">{job.salaryRangeFormatted}</span>
+                  </div>
                 </div>
-                <div className="flex justify-between pt-2">
-                  <span className="text-slate-500 dark:text-slate-400">Employment Type</span>
-                  <span className="font-semibold capitalize">{job.type}</span>
-                </div>
-                <div className="flex justify-between pt-2">
-                  <span className="text-slate-500 dark:text-slate-400">Work Setup</span>
-                  <span className="font-semibold capitalize">{job.mode}</span>
-                </div>
-                <div className="flex justify-between pt-2">
-                  <span className="text-slate-500 dark:text-slate-400">Level</span>
-                  <span className="font-semibold capitalize">{job.experienceLevel}</span>
-                </div>
-                <div className="flex justify-between pt-2">
-                  <span className="text-slate-500 dark:text-slate-400">Salary Band</span>
-                  <span className="font-semibold">{job.salaryRangeFormatted}</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </RevealSection>
         </div>
       </div>
 
