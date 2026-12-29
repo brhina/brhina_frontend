@@ -13,13 +13,17 @@ export interface UseNewsletterSubscribersResult {
   totalPages: number;
 }
 
-export function useNewsletterSubscribers(filters: FilterNewsletterDto = {}) {
+export function useNewsletterSubscribers(
+  filters: FilterNewsletterDto = {},
+  options: { enabled?: boolean } = {},
+) {
   return useQuery<UseNewsletterSubscribersResult>({
     queryKey: queryKeys.newsletter.list(filters),
     queryFn: async () => {
       const response = await newsletterApi.listAdmin(filters);
       return NewsletterMapper.toPaginated(response);
     },
+    enabled: options.enabled ?? true,
     staleTime: 1000 * 60 * 2,
   });
 }

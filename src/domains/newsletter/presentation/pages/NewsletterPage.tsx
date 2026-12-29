@@ -19,31 +19,31 @@ export function NewsletterPage() {
       {/* AUTHORIZED STAFF AUDIENCE DESK */}
       {canManage ? (
         <div className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-concrete-200 dark:border-carbon-800">
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
-                  Audience & Newsletter Engine
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
+                  Audience &amp; Newsletter Engine
                 </h1>
-                <Badge variant="brand" size="sm">
+                <Badge variant="success" size="sm" dot className="font-mono text-[10px] font-bold uppercase tracking-wider">
                   Subscribers Live
                 </Badge>
               </div>
-              <p className="text-slate-600 dark:text-slate-400 mt-1 text-sm">
+              <p className="text-graphite-600 dark:text-zinc-400 mt-1 text-sm">
                 Monitor subscriber acquisition channels, manage tags, and export active subscribers.
               </p>
             </div>
 
             {/* View Switcher: Table vs Public preview */}
             <div className="flex items-center gap-3">
-              <div className="flex bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
+              <div className="flex bg-concrete-100 dark:bg-carbon-800 rounded-[10px] p-0.5 border border-concrete-200 dark:border-zinc-700">
                 <button
                   type="button"
                   onClick={() => setActiveAdminView('table')}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-[8px] transition-all cursor-pointer ${
                     activeAdminView === 'table'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-carbon-950 text-carbon-950 dark:text-white shadow-xs'
+                      : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white'
                   }`}
                 >
                   Subscribers Table
@@ -51,10 +51,10 @@ export function NewsletterPage() {
                 <button
                   type="button"
                   onClick={() => setActiveAdminView('public')}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-[8px] transition-all cursor-pointer ${
                     activeAdminView === 'public'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-carbon-950 text-carbon-950 dark:text-white shadow-xs'
+                      : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white'
                   }`}
                 >
                   Public preview
@@ -100,18 +100,18 @@ function NewsletterPreferences({ preview = false }: { preview?: boolean }) {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8 py-4">
-      <header className="space-y-4 text-center">
+    <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-12 py-4">
+      <header className="lg:col-span-5 space-y-4">
         <Badge variant="brand" size="md">{content.badge}</Badge>
-        <Heading className="text-3xl font-black tracking-tight text-balance text-slate-900 sm:text-4xl dark:text-white">
+        <Heading className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-balance text-carbon-950 dark:text-white">
           {content.title}
         </Heading>
-        <p className="mx-auto max-w-2xl leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+        <p className="leading-relaxed text-graphite-600 sm:text-base dark:text-slate-300">
           {content.description}
         </p>
       </header>
 
-      <div className="space-y-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-9 dark:border-slate-800 dark:bg-slate-900">
+      <div className="lg:col-span-7 space-y-6 rounded-2xl border border-concrete-200 bg-white p-6 sm:p-8 dark:border-carbon-800 dark:bg-carbon-900">
         <div className="flex gap-6 border-b border-slate-200 dark:border-slate-800">
           {(['subscribe', 'unsubscribe'] as const).map((tab) => (
             <button

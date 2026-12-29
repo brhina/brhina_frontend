@@ -114,7 +114,7 @@ export function MediaPage() {
       />
 
       {/* Media Toolbar & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-concrete-200 bg-white p-4 dark:border-carbon-800 dark:bg-carbon-900">
         {/* Folder Navigation */}
         <div className="w-full sm:w-56">
           <FilterSelect
@@ -136,16 +136,16 @@ export function MediaPage() {
           <div
             role="group"
             aria-label="Media layout switcher"
-            className="flex items-center rounded-xl bg-slate-100 p-0.5 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+            className="flex items-center rounded-[10px] bg-concrete-100 p-0.5 dark:bg-carbon-800 border border-concrete-200 dark:border-zinc-700"
           >
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               className={cn(
-                'flex items-center rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer',
+                'flex items-center rounded-[8px] px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer',
                 viewMode === 'grid'
-                  ? 'bg-white text-slate-900 dark:bg-slate-700 dark:text-white'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
+                  ? 'bg-white text-carbon-950 shadow-xs dark:bg-carbon-950 dark:text-white'
+                  : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white',
               )}
               title="Grid layout"
             >
@@ -155,10 +155,10 @@ export function MediaPage() {
               type="button"
               onClick={() => setViewMode('table')}
               className={cn(
-                'flex items-center rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer',
+                'flex items-center rounded-[8px] px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer',
                 viewMode === 'table'
-                  ? 'bg-white text-slate-900 dark:bg-slate-700 dark:text-white'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
+                  ? 'bg-white text-carbon-950 shadow-xs dark:bg-carbon-950 dark:text-white'
+                  : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white',
               )}
               title="Table layout"
             >
@@ -242,10 +242,10 @@ export function MediaPage() {
 
       {/* Management Table Mode */}
       {viewMode === 'table' && (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-hidden rounded-2xl border border-concrete-200 bg-white dark:border-carbon-800 dark:bg-carbon-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-100 bg-slate-50/75 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-850 dark:text-slate-400">
+              <thead className="border-b border-concrete-200 bg-concrete-100/70 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:border-carbon-800 dark:bg-carbon-950/60 dark:text-zinc-400">
                 <tr>
                   <th className="px-4 py-3">Asset</th>
                   <th className="px-4 py-3">Folder</th>
@@ -255,16 +255,16 @@ export function MediaPage() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody className="divide-y divide-concrete-200 dark:divide-carbon-800">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-slate-400">
+                    <td colSpan={6} className="px-4 py-8 text-center text-graphite-500 dark:text-zinc-400">
                       Loading media files...
                     </td>
                   </tr>
                 ) : (data?.items || []).length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-12 text-center text-slate-400">
+                    <td colSpan={6} className="px-4 py-12 text-center text-graphite-500 dark:text-zinc-400">
                       No media files match your filter.
                     </td>
                   </tr>
@@ -272,11 +272,11 @@ export function MediaPage() {
                   (data?.items || []).map((item) => (
                     <tr
                       key={item.id}
-                      className="transition-colors hover:bg-slate-50/60 dark:hover:bg-slate-850/50"
+                      className="transition-colors hover:bg-concrete-100/60 dark:hover:bg-carbon-950/60"
                     >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
+                          <div className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-concrete-100 dark:bg-carbon-800 border border-concrete-200 dark:border-carbon-800">
                             <ImageWithFallback
                               src={item.thumbnailUrl || item.url}
                               alt={item.alt || item.filename}
@@ -284,29 +284,29 @@ export function MediaPage() {
                             />
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate font-semibold text-slate-900 dark:text-slate-100 max-w-xs">
+                            <p className="truncate font-semibold text-carbon-950 dark:text-zinc-100 max-w-xs">
                               {item.filename}
                             </p>
-                            <p className="text-[11px] font-mono text-slate-400 truncate max-w-xs">
+                            <p className="text-[11px] font-mono text-graphite-500 dark:text-zinc-400 truncate max-w-xs">
                               {item.url}
                             </p>
                           </div>
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <Badge variant="neutral" styleVariant="outline" size="sm" className="font-mono text-[10px]">
+                        <Badge variant="neutral" size="sm" className="font-mono text-[10px]">
                           {item.folder}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 font-mono text-slate-600 dark:text-slate-300">
+                      <td className="px-4 py-3 font-mono text-graphite-600 dark:text-zinc-300">
                         <div>{item.mimeType}</div>
-                        <div className="text-[10px] text-slate-400">{formatBytes(item.size)}</div>
+                        <div className="text-[10px] text-graphite-500 dark:text-zinc-400">{formatBytes(item.size)}</div>
                       </td>
-                      <td className="px-4 py-3 font-mono text-slate-500">
+                      <td className="px-4 py-3 font-mono text-graphite-500 dark:text-zinc-400">
                         {item.width && item.height ? `${item.width} × ${item.height}` : '—'}
                       </td>
-                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300 max-w-xs truncate">
-                        {item.alt ? `"${item.alt}"` : <span className="text-slate-400 italic">None</span>}
+                      <td className="px-4 py-3 text-graphite-600 dark:text-zinc-300 max-w-xs truncate">
+                        {item.alt ? `"${item.alt}"` : <span className="text-graphite-500 dark:text-zinc-500 italic">None</span>}
                       </td>
                       <td className="px-4 py-3 text-right">
                         <div className="flex items-center justify-end gap-1">
