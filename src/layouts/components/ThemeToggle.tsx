@@ -51,7 +51,7 @@ export function ThemeToggle({
         role="group"
         aria-label="Theme mode selector"
         className={cn(
-          'inline-flex items-center rounded-xl bg-slate-100 p-1 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80',
+          'inline-flex items-center rounded-[10px] bg-concrete-100 p-1 dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800',
           className,
         )}
       >
@@ -64,10 +64,10 @@ export function ThemeToggle({
               onClick={() => setTheme(option.value)}
               aria-pressed={isActive}
               className={cn(
-                'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer',
+                'flex items-center gap-1.5 rounded-[7px] px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer',
                 isActive
-                  ? 'bg-white text-brand-600 shadow-xs dark:bg-slate-900 dark:text-brand-400 font-semibold ring-1 ring-slate-200/60 dark:ring-slate-700/60'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-700/40',
+                  ? 'bg-white text-brand-700 shadow-xs dark:bg-carbon-800 dark:text-brand-400 font-semibold ring-1 ring-concrete-200 dark:ring-zinc-700'
+                  : 'text-graphite-600 hover:text-carbon-950 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-white/60 dark:hover:bg-carbon-800/50',
               )}
               title={option.label}
             >
@@ -93,8 +93,8 @@ export function ThemeToggle({
         aria-label={`Current theme: ${theme} (active: ${resolvedTheme}). Click to choose theme.`}
         title={`Theme: ${theme.toUpperCase()} (${resolvedTheme} active). Click to change.`}
         className={cn(
-          'relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 p-2 text-slate-600 shadow-xs backdrop-blur-xs transition-all hover:border-brand-500/50 hover:bg-slate-100 hover:text-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-brand-400/50 dark:hover:bg-slate-800 dark:hover:text-brand-400 cursor-pointer',
-          isOpen && 'ring-2 ring-brand-500/30 border-brand-500/50 dark:border-brand-400/50',
+          'relative flex h-9 w-9 items-center justify-center rounded-[10px] border border-concrete-200 bg-white p-2 text-graphite-600 transition-all hover:border-carbon-950 hover:bg-concrete-100 hover:text-carbon-950 focus:outline-none focus:ring-2 focus:ring-brand-500/30 dark:border-carbon-800 dark:bg-carbon-900 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:bg-carbon-800 dark:hover:text-white cursor-pointer',
+          isOpen && 'ring-2 ring-brand-500/30 border-brand-500/60 dark:border-brand-400/60',
         )}
       >
         {theme === 'light' ? (
