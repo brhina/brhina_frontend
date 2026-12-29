@@ -218,16 +218,16 @@ export function ApplicationsPage() {
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Page Header */}
-      <div className="pb-6 border-b border-slate-200 dark:border-slate-800">
-        <div className="flex items-center gap-2">
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
-            Recruitment & Candidate Pipeline
+      <div className="pb-6 border-b border-concrete-200 dark:border-carbon-800">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
+            Recruitment &amp; Candidate Pipeline
           </h1>
-          <Badge variant="brand" size="sm">
+          <Badge variant="brand" size="sm" dot className="font-mono text-[10px] font-bold uppercase tracking-wider">
             Talent Engine
           </Badge>
         </div>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
+        <p className="text-sm text-graphite-600 dark:text-zinc-400 mt-1 max-w-2xl">
           Streamlined candidate evaluation, resume screening, and hiring stage progression.
         </p>
       </div>
@@ -236,57 +236,57 @@ export function ApplicationsPage() {
         /* ================= RECRUITER PIPELINE BOARD ================= */
         <div className="space-y-6">
           {/* Pipeline Stage Summary Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <span className="text-2xs font-semibold text-slate-500 uppercase tracking-wider">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            <div className="p-4 rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900">
+              <span className="font-mono text-[10px] font-bold text-graphite-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                 Total Pipeline
               </span>
-              <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+              <p className="font-display text-2xl font-extrabold tracking-[-0.02em] text-carbon-950 dark:text-white mt-1">
                 {metrics.total}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <span className="text-2xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="p-4 rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900">
+              <span className="font-mono text-[10px] font-bold text-graphite-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                 New Applied
               </span>
-              <p className="text-2xl font-black text-brand-600 dark:text-brand-400 mt-1">
+              <p className="font-display text-2xl font-extrabold tracking-[-0.02em] text-sky-600 dark:text-sky-400 mt-1">
                 {metrics.applied}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <span className="text-2xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="p-4 rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900">
+              <span className="font-mono text-[10px] font-bold text-graphite-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                 Screening
               </span>
-              <p className="text-2xl font-black text-brand-600 dark:text-brand-400 mt-1">
+              <p className="font-display text-2xl font-extrabold tracking-[-0.02em] text-brand-600 dark:text-brand-400 mt-1">
                 {metrics.screening}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <span className="text-2xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="p-4 rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900">
+              <span className="font-mono text-[10px] font-bold text-graphite-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                 Interviewing
               </span>
-              <p className="text-2xl font-black text-brand-600 dark:text-brand-400 mt-1">
+              <p className="font-display text-2xl font-extrabold tracking-[-0.02em] text-amber-600 dark:text-amber-400 mt-1">
                 {metrics.interview}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <span className="text-2xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="p-4 rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900">
+              <span className="font-mono text-[10px] font-bold text-graphite-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                 Offers Out
               </span>
-              <p className="text-2xl font-black text-brand-600 dark:text-brand-400 mt-1">
+              <p className="font-display text-2xl font-extrabold tracking-[-0.02em] text-emerald-600 dark:text-emerald-400 mt-1">
                 {metrics.offer}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-brand-500/20 bg-brand-500/10 dark:bg-brand-950/20">
-              <span className="text-2xs font-semibold text-brand-700 dark:text-brand-400 uppercase tracking-wider">
+            <div className="p-4 rounded-2xl border border-carbon-800 bg-carbon-950 text-white">
+              <span className="font-mono text-[10px] font-bold text-emerald-400 uppercase tracking-[0.06em]">
                 Hired
               </span>
-              <p className="text-2xl font-black text-brand-600 dark:text-brand-400 mt-1">
+              <p className="font-display text-2xl font-extrabold tracking-[-0.02em] text-white mt-1">
                 {metrics.hired}
               </p>
             </div>

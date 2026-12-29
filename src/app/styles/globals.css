@@ -114,3 +114,93 @@
     transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
+
+/* =========================================================================
+   Architectural 3D Perspective & Motion Keyframes (Veyroo Tech v2.0)
+   ========================================================================= */
+.vt-perspective {
+  perspective: 1200px;
+}
+
+.vt-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes vt-float-3d {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 14px);
+  }
+}
+
+@keyframes vt-float-3d-delayed {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 24px);
+  }
+}
+
+@keyframes vt-signal-flow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vt-bar-rise {
+  0% {
+    transform: scaleY(0.3);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes vt-stage-3d {
+  0%, 100% {
+    transform: rotateY(-3.5deg) rotateX(2deg) translateY(0px);
+  }
+  50% {
+    transform: rotateY(-1deg) rotateX(3.5deg) translateY(-6px);
+  }
+}
+
+.vt-animate-float-3d {
+  animation: vt-float-3d 6s ease-in-out infinite;
+}
+
+.vt-animate-float-3d-delayed {
+  animation: vt-float-3d-delayed 7.2s ease-in-out 0.8s infinite;
+}
+
+.vt-animate-stage-3d {
+  animation: vt-stage-3d 7s ease-in-out infinite;
+}
+
+.vt-animate-signal {
+  stroke-dasharray: 6 6;
+  animation: vt-signal-flow 2.4s linear infinite;
+}
+
+.vt-animate-bar {
+  transform-origin: bottom;
+  animation: vt-bar-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-animate-float-3d,
+  .vt-animate-float-3d-delayed,
+  .vt-animate-stage-3d,
+  .vt-animate-signal,
+  .vt-animate-bar {
+    animation: none !important;
+  }
+}

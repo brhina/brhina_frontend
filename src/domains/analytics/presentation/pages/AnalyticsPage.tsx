@@ -31,12 +31,12 @@ export function AnalyticsPage() {
       />
 
       {/* Controls Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center gap-2">
-          <Badge variant="brand" size="sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-concrete-200 bg-white p-4 dark:border-carbon-800 dark:bg-carbon-900">
+        <div className="flex items-center gap-2.5">
+          <Badge variant="success" size="sm" dot className="font-mono text-[10px] font-bold uppercase tracking-wider">
             Real-Time
           </Badge>
-          <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
+          <span className="text-xs text-graphite-500 dark:text-zinc-400 hidden sm:inline">
             Aggregated real-time clickstream &amp; funnel telemetry.
           </span>
         </div>
@@ -121,32 +121,32 @@ export function AnalyticsPage() {
       {/* Conversion Funnel & Top Pages Split */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Funnel Card */}
-        <Card className="border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <Card className="rounded-2xl border-concrete-200 bg-white dark:border-carbon-800 dark:bg-carbon-900">
           <CardHeader>
-            <CardTitle className="text-base font-bold text-slate-900 dark:text-white">
+            <CardTitle className="font-display text-base font-bold text-carbon-950 dark:text-white">
               End-to-End Conversion Funnel
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-graphite-500 dark:text-zinc-400">
               Visitor drop-off across marketing awareness and discovery milestones
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {[
-                { stage: '1. Total Visitors', count: funnel?.visitors ?? overview?.uniqueVisitors ?? 0, color: 'bg-brand-500' },
-                { stage: '2. Page Views Explored', count: funnel?.pageViews ?? overview?.totalPageViews ?? 0, color: 'bg-brand-400' },
-                { stage: '3. CTA Button Interactions', count: funnel?.ctaClicks ?? 0, color: 'bg-brand-500' },
-                { stage: '4. Form Inquiries Submitted', count: funnel?.leads ?? overview?.totalLeads ?? 0, color: 'bg-brand-600' },
-                { stage: '5. Consultations Booked', count: funnel?.consultations ?? overview?.totalConsultations ?? 0, color: 'bg-brand-500' },
+                { stage: '1. Total Visitors', count: funnel?.visitors ?? overview?.uniqueVisitors ?? 0, color: 'bg-carbon-950 dark:bg-zinc-200' },
+                { stage: '2. Page Views Explored', count: funnel?.pageViews ?? overview?.totalPageViews ?? 0, color: 'bg-graphite-600 dark:bg-zinc-400' },
+                { stage: '3. CTA Button Interactions', count: funnel?.ctaClicks ?? 0, color: 'bg-sky-500' },
+                { stage: '4. Form Inquiries Submitted', count: funnel?.leads ?? overview?.totalLeads ?? 0, color: 'bg-brand-500' },
+                { stage: '5. Consultations Booked', count: funnel?.consultations ?? overview?.totalConsultations ?? 0, color: 'bg-emerald-500' },
               ].map((step, idx) => (
-                <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-concrete-100/70 dark:bg-carbon-950/60 border border-concrete-200 dark:border-carbon-800">
                   <div className="flex items-center gap-2.5">
                     <span className={`h-2.5 w-2.5 rounded-full ${step.color}`} />
-                    <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                    <span className="text-xs font-semibold text-carbon-950 dark:text-zinc-200">
                       {step.stage}
                     </span>
                   </div>
-                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">
+                  <span className="text-xs font-bold font-mono text-carbon-950 dark:text-white">
                     {step.count.toLocaleString()}
                   </span>
                 </div>
@@ -156,42 +156,42 @@ export function AnalyticsPage() {
         </Card>
 
         {/* Top Pages Table */}
-        <Card className="border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <Card className="rounded-2xl border-concrete-200 bg-white dark:border-carbon-800 dark:bg-carbon-900">
           <CardHeader>
-            <CardTitle className="text-base font-bold text-slate-900 dark:text-white">
-              Top Visited Content & Offerings
+            <CardTitle className="font-display text-base font-bold text-carbon-950 dark:text-white">
+              Top Visited Content &amp; Offerings
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-graphite-500 dark:text-zinc-400">
               Most visited pages
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                <thead className="border-b border-concrete-200 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:border-carbon-800 dark:text-zinc-400">
                   <tr>
-                    <th className="pb-2">Path / Route</th>
-                    <th className="pb-2 text-right">Page Views</th>
-                    <th className="pb-2 text-right">Unique Visitors</th>
+                    <th className="pb-2.5">Path / Route</th>
+                    <th className="pb-2.5 text-right">Page Views</th>
+                    <th className="pb-2.5 text-right">Unique Visitors</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-concrete-200 dark:divide-carbon-800">
                   {topPages.length === 0 ? (
                     <tr>
-                      <td colSpan={3} className="py-6 text-center text-slate-400">
+                      <td colSpan={3} className="py-6 text-center text-graphite-500 dark:text-zinc-400">
                         No page views recorded in this period.
                       </td>
                     </tr>
                   ) : (
                     topPages.slice(0, 7).map((item, idx) => (
-                      <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-850/50">
-                        <td className="py-2.5 font-mono text-slate-800 dark:text-slate-200 truncate max-w-[200px]">
+                      <tr key={idx} className="hover:bg-concrete-100/60 dark:hover:bg-carbon-950/60">
+                        <td className="py-2.5 font-mono text-carbon-950 dark:text-zinc-200 truncate max-w-[200px]">
                           {item.page}
                         </td>
-                        <td className="py-2.5 text-right font-mono text-slate-600 dark:text-slate-300">
+                        <td className="py-2.5 text-right font-mono font-semibold text-carbon-950 dark:text-zinc-200">
                           {item.views.toLocaleString()}
                         </td>
-                        <td className="py-2.5 text-right font-mono text-slate-500">
+                        <td className="py-2.5 text-right font-mono text-graphite-500 dark:text-zinc-400">
                           {item.uniqueVisitors.toLocaleString()}
                         </td>
                       </tr>
