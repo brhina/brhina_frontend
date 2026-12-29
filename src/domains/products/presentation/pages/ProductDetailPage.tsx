@@ -6,8 +6,10 @@ import { useUpdateProduct } from '../../application/use-cases/useUpdateProduct';
 import { useDeleteProduct } from '../../application/use-cases/useDeleteProduct';
 import type { UpdateProductDto } from '../../infrastructure/products.dto';
 import { ProductStatusBadge } from '../components/ProductStatusBadge';
-import { ProductScreenshots } from '../components/ProductScreenshots';
 import { ProductForm } from '../components/ProductForm';
+import {
+  RevealSection,
+} from '@/shared/ui/motion';
 import { PermissionGate } from '@/core/auth/guards/PermissionGate';
 import { NotFoundError } from '@/core/errors/AppError';
 import { Drawer } from '@/shared/ui/drawer';
@@ -16,6 +18,8 @@ import { Button } from '@/shared/ui/button';
 import { Badge } from '@/shared/ui/badge';
 import { Card, CardHeader, CardTitle, CardContent } from '@/shared/ui/card';
 import { sanitizeHref } from '@/shared/utils/url';
+import { parseStructuredNarrative } from '@/shared/utils/string';
+import { CheckCircle2 } from 'lucide-react';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -81,9 +85,11 @@ export function ProductDetailPage() {
   }
 
   const isFallback = isFallbackId(product.id);
+  const parsedDescription = parseStructuredNarrative(product.description || '');
+  const hasScreenshot = Boolean(product.screenshots && product.screenshots.length > 0);
 
   return (
-    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-10">
       {/* Staff Control Header */}
       {!isFallback && (
       <PermissionGate permission="products:write">
@@ -121,65 +127,106 @@ export function ProductDetailPage() {
       )}
 
       {/* Hero Header */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Badge variant="neutral" size="sm" className="uppercase font-mono text-[10px]">
-            {product.category}
-          </Badge>
-          <ProductStatusBadge status={product.status} />
-          {product.isFeatured && (
-            <Badge variant="warning" size="sm">
-              Spotlight Product
+      <div className={hasScreenshot ? 'grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 border-b border-concrete-200 dark:border-carbon-800 pb-8' : 'space-y-4 border-b border-concrete-200 dark:border-carbon-800 pb-8'}>
+        <div className={hasScreenshot ? 'lg:col-span-6 space-y-4' : 'space-y-4'}>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="neutral" size="sm" className="uppercase font-mono text-[10px]">
+              {product.category}
             </Badge>
+            <ProductStatusBadge status={product.status} />
+          </div>
+
+          <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-carbon-950 sm:text-5xl dark:text-white text-balance">
+            {product.name}
+          </h1>
+
+          <p className="text-lg text-graphite-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
+            {product.tagline}
+          </p>
+        </div>
+
+        {hasScreenshot && (
+          <div className="lg:col-span-6">
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-concrete-100 dark:bg-carbon-900">
+              <img
+                src={product.screenshots![0]}
+                alt={product.name}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Main Grid: Left Overview & Highlights, Right Access Card */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-8">
+        <div className="lg:col-span-8 space-y-6">
+          {/* Overview */}
+          <RevealSection>
+            <section className="space-y-4 rounded-2xl border border-concrete-200 bg-white p-6 sm:p-8 dark:border-carbon-800 dark:bg-carbon-900">
+              <h2 className="font-display text-lg font-bold text-carbon-950 dark:text-white">
+                Overview
+              </h2>
+              <div className="space-y-3 text-sm sm:text-[15px] text-graphite-600 dark:text-zinc-300 leading-relaxed">
+                {parsedDescription.overview.length > 0 ? (
+                  parsedDescription.overview.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))
+                ) : (
+                  <p className="whitespace-pre-line">{product.description}</p>
+                )}
+              </div>
+            </section>
+          </RevealSection>
+
+          {/* Structured Highlights & Capabilities */}
+          {parsedDescription.sections.map((section, sIdx) => (
+            <RevealSection key={section.title} delay={0.05 * (sIdx + 1)}>
+              <section className="space-y-4 rounded-2xl border border-concrete-200 bg-white p-6 sm:p-8 dark:border-carbon-800 dark:bg-carbon-900">
+                <h2 className="font-display text-lg font-bold text-carbon-950 dark:text-white">
+                  {section.title}
+                </h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {section.items.map((item, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 rounded-xl border border-concrete-200/80 bg-concrete-100 p-3.5 text-xs sm:text-[13px] text-carbon-900 dark:border-carbon-800 dark:bg-carbon-950/60 dark:text-zinc-200"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </RevealSection>
+          ))}
+
+          {/* Outcome */}
+          {parsedDescription.outcome && (
+            <RevealSection delay={0.12}>
+              <section className="space-y-2 rounded-2xl border border-concrete-200 bg-concrete-100/80 p-6 sm:p-8 dark:border-carbon-800 dark:bg-carbon-900">
+                <h2 className="font-display text-lg font-bold text-carbon-950 dark:text-white">
+                  Outcome
+                </h2>
+                <p className="text-sm sm:text-[15px] text-graphite-600 dark:text-zinc-300 leading-relaxed">
+                  {parsedDescription.outcome}
+                </p>
+              </section>
+            </RevealSection>
           )}
         </div>
 
-        <h1 className="text-3xl font-black text-slate-900 sm:text-5xl dark:text-white">
-          {product.name}
-        </h1>
-
-        <p className="text-lg font-medium text-brand-600 dark:text-brand-400 max-w-3xl">
-          {product.tagline}
-        </p>
-      </div>
-
-      {/* Main Grid: Left Specs & Screenshots, Right Action Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-8">
-          {/* Overview */}
-          <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Product Overview &amp; Capabilities
-            </h2>
-            <div className="prose prose-slate dark:prose-invert max-w-none text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-              {product.description}
-            </div>
-          </section>
-
-          {/* Interactive Screenshots */}
-          <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Interface &amp; Visual Tour
-            </h2>
-            <ProductScreenshots
-              screenshots={product.screenshots}
-              productName={product.name}
-            />
-          </section>
-        </div>
-
-        {/* Right Action Summary (1 Column) */}
-        <div className="space-y-6">
-          <Card className="sticky top-20 border-slate-200 dark:border-slate-800">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base">Product Access</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Access live instances and sandboxed interactive demos.
+        {/* Right Action Summary (4 Columns — Sticky Dark Carbon Panel) */}
+        <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          <Card className="border-carbon-800 bg-carbon-950 text-white shadow-xl">
+            <CardHeader className="pb-3 border-b border-carbon-800">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-brand-400">
+                Access
               </p>
-
-              <div className="space-y-2 pt-2">
+              <CardTitle className="font-display text-lg text-white">Try {product.name}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 pt-5">
+              <div className="space-y-2.5">
                 {product.demoUrl && (
                   <a
                     href={sanitizeHref(product.demoUrl)}
@@ -188,7 +235,7 @@ export function ProductDetailPage() {
                     className="w-full block"
                   >
                     <Button variant="primary" size="md" className="w-full flex items-center justify-center">
-                      <span>Launch Interactive Demo</span>
+                      <span>Launch Demo</span>
                     </Button>
                   </a>
                 )}
@@ -200,15 +247,20 @@ export function ProductDetailPage() {
                     rel="noopener noreferrer"
                     className="w-full block"
                   >
-                    <Button variant="outline" size="md" className="w-full flex items-center justify-center">
+                    <Button variant="outline" size="md" className="w-full flex items-center justify-center border-carbon-800 bg-carbon-900 text-white hover:bg-carbon-800 hover:text-white">
                       <span>Visit Live Platform</span>
                     </Button>
                   </a>
                 )}
-              </div>
 
-              <div className="rounded-lg bg-slate-50 p-3 text-[11px] text-slate-500 dark:text-slate-400 dark:bg-slate-800/50">
-                Maintained &amp; engineered with enterprise security adherence by Veyroo Tech.
+                <Link
+                  to={`/consultations?book=true&product=${encodeURIComponent(product.slug)}`}
+                  className="w-full block"
+                >
+                  <Button variant="outline" size="md" className="w-full border-carbon-800 bg-carbon-900 text-white hover:bg-carbon-800 hover:text-white">
+                    <span>Request a Walkthrough</span>
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>

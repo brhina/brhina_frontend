@@ -23,7 +23,7 @@ export function ProductStatusBadge({ status, className }: ProductStatusBadgeProp
   };
 
   return (
-    <Badge variant="brand" size="sm" className={className}>
+    <Badge variant={config.variant} size="sm" dot className={`font-mono text-[10px] font-bold uppercase tracking-wider ${className ?? ''}`}>
       {config.label}
     </Badge>
   );
