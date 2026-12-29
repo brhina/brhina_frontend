@@ -22,6 +22,7 @@ interface SidebarLinkItem {
   title: string;
   matchPrefixes?: string[];
   badgeKey?: 'consultations' | 'leads' | 'applications';
+  adminOnly?: boolean;
 }
 
 interface SidebarGroup {
@@ -63,7 +64,7 @@ const NAV_GROUPS: SidebarGroup[] = [
       { to: '/assistant/knowledge', label: 'AI Knowledge', title: 'RAG Knowledge Base & Metrics' },
       { to: '/users', label: 'Users', title: 'Manage Team & Permissions' },
       { to: '/settings', label: 'Settings & Pages', title: 'System Settings & Content' },
-      { to: '/health', label: 'Health', title: 'System Health & Services' },
+      { to: '/health', label: 'Health', title: 'System Health & Services', adminOnly: true },
       { to: '/audit', label: 'Audit Log', title: 'Security Audit Log' },
     ],
   },
@@ -202,7 +203,9 @@ function AdminBarShell({
               <div className="font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-zinc-500 px-3 pb-1.5">
                 {group.label}
               </div>
-              {group.links.map((link) => {
+              {group.links
+                .filter((link) => !link.adminOnly || user.isAdmin)
+                .map((link) => {
                 const count = link.badgeKey ? counts[link.badgeKey] : undefined;
                 return (
                   <NavLink

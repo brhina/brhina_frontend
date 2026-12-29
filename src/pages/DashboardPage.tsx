@@ -523,13 +523,20 @@ export function DashboardPage() {
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.07em] text-brand-500">
                 SERVICE HEALTH
               </span>
-              <Link
-                to="/health"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#065F46] bg-[#052E16] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#6EE7B7] hover:brightness-110 transition-all"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" aria-hidden="true" />
-                <span>{upSubsystemsCount}/4 UP</span>
-              </Link>
+              {user?.isAdmin ? (
+                <Link
+                  to="/health"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#065F46] bg-[#052E16] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#6EE7B7] hover:brightness-110 transition-all"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" aria-hidden="true" />
+                  <span>{upSubsystemsCount}/4 UP</span>
+                </Link>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#065F46] bg-[#052E16] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#6EE7B7]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" aria-hidden="true" />
+                  <span>{upSubsystemsCount}/4 UP</span>
+                </span>
+              )}
             </div>
 
             <div className="flex flex-col gap-3 text-[13px]">

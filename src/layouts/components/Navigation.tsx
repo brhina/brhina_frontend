@@ -223,14 +223,16 @@ export function Navigation({ className = '' }: NavigationProps) {
                 <FileText className="h-3.5 w-3.5 text-graphite-500 dark:text-zinc-400" />
                 <span>Audit Log</span>
               </button>
-              <button
-                type="button"
-                onClick={() => handleNavigate('/health')}
-                className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
-              >
-                <Activity className="h-3.5 w-3.5 text-brand-500" />
-                <span>Health</span>
-              </button>
+              {user.isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => handleNavigate('/health')}
+                  className="flex items-center gap-1.5 rounded-[8px] p-2 text-carbon-950 hover:bg-white dark:text-zinc-200 dark:hover:bg-carbon-800 transition-colors text-left"
+                >
+                  <Activity className="h-3.5 w-3.5 text-brand-500" />
+                  <span>Health</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => handleNavigate('/settings')}

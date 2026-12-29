@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { Activity } from 'lucide-react';
+import { useAuthStore } from '@/core/auth/auth.store';
 import { usePublicSettings } from '@/domains/settings/application/use-cases/usePublicSettings';
 import { useFooterContent } from '@/domains/settings/application/use-cases/usePageContent';
 import { SocialIcon } from '@/shared/ui/social/SocialIcon';
@@ -14,6 +15,8 @@ export interface FooterProps {
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer({ className = '' }: FooterProps) {
+  const { user, isAuthenticated } = useAuthStore();
+  const isAdmin = Boolean(isAuthenticated && user?.isAdmin);
   const { socialLinks } = usePublicSettings();
   const { content } = useFooterContent();
   const openConsentPreferences = useConsentStore((s) => s.openPreferences);
@@ -50,17 +53,19 @@ export function Footer({ className = '' }: FooterProps) {
               {content.description || content.tagline}
             </p>
 
-            {/* System status */}
-            <div className="pt-2">
-              <Link
-                to="/health"
-                className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-900/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-950"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                <Activity className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>Check system status</span>
-              </Link>
-            </div>
+            {/* Admin-only system health shortcut */}
+            {isAdmin && (
+              <div className="pt-2">
+                <Link
+                  to="/health"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-900/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-950"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                  <Activity className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>Check system status</span>
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Offerings */}

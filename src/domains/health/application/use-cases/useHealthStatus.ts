@@ -3,12 +3,13 @@ import { queryKeys } from '@/core/cache/query-keys.factory';
 import { healthApi } from '../../infrastructure/health.api';
 import type { HealthResponseDto, DetailedHealthResponseDto } from '../../infrastructure/health.dto';
 
-export function useHealthStatus() {
+export function useHealthStatus(enabled = true) {
   return useQuery<HealthResponseDto>({
     queryKey: queryKeys.health.system(),
     queryFn: async () => {
       return healthApi.getStatus();
     },
+    enabled,
     staleTime: 1000 * 15, // 15 seconds
   });
 }

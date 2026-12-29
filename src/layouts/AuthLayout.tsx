@@ -53,13 +53,10 @@ export function AuthLayout({ className = '' }: AuthLayoutProps) {
         </div>
 
         <div className="flex items-center justify-between gap-4 border-t border-carbon-800 pt-5">
-          <Link
-            to="/health"
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-800 bg-emerald-950/90 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-emerald-300"
-          >
+          <span className="inline-flex items-center gap-2 rounded-full border border-carbon-800 bg-carbon-900 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-zinc-300">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            Check system status
-          </Link>
+            Role-based access
+          </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-zinc-400">
             Addis Ababa &amp; Mekelle &middot; UTC+3
           </span>

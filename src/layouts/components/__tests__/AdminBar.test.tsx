@@ -331,4 +331,49 @@ describe('AdminBar', () => {
     expect(footerPart).not.toContain('overflow-y-auto');
     expect(footerPart).toContain('shrink-0 px-4 pt-3 pb-5');
   });
+
+  it('shows the Health link only to admins and hides it from non-admin staff', () => {
+    useAuthStore.setState({
+      isAuthenticated: true,
+      user: {
+        firstName: 'Staff',
+        lastName: 'Editor',
+        fullName: 'Staff Editor',
+        email: 'editor@veyroo.tech',
+        isAdmin: false,
+        permissions: ['leads:read'],
+        status: 'active',
+      },
+    });
+
+    const staffHtml = renderToStaticMarkup(
+      <MemoryRouter>
+        <AdminBar />
+      </MemoryRouter>
+    );
+
+    expect(staffHtml).toContain('Leads &amp; Scoping');
+    expect(staffHtml).not.toContain('href="/health"');
+
+    useAuthStore.setState({
+      isAuthenticated: true,
+      user: {
+        firstName: 'Jane',
+        lastName: 'Admin',
+        fullName: 'Jane Admin',
+        email: 'admin@veyroo.tech',
+        isAdmin: true,
+        permissions: [],
+        status: 'active',
+      },
+    });
+
+    const adminHtml = renderToStaticMarkup(
+      <MemoryRouter>
+        <AdminBar />
+      </MemoryRouter>
+    );
+
+    expect(adminHtml).toContain('href="/health"');
+  });
 });

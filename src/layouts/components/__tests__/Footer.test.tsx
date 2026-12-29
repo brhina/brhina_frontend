@@ -1,8 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Footer } from '../Footer';
+import { useAuthStore } from '@/core/auth/auth.store';
 import { seedPublicSettings } from '@/test/settings.fixture';
 
 function renderWithProviders(
@@ -29,7 +30,17 @@ function renderWithProviders(
 }
 
 describe('Footer', () => {
-  it('renders default company name, offerings, and a link to system status', () => {
+  beforeEach(() => {
+    useAuthStore.setState({
+      accessToken: null,
+      refreshToken: null,
+      user: null,
+      isAuthenticated: false,
+      isLoading: false,
+    });
+  });
+
+  it('renders default company name and offerings without public system health link', () => {
     const html = renderWithProviders(<Footer />, seedPublicSettings);
 
     expect(html).toContain('VEYROO');
@@ -39,12 +50,48 @@ describe('Footer', () => {
     expect(html).not.toMatch(/href="\/(?:solutions|portfolio)/);
     expect(html).toContain('Book Technical Consultation');
     expect(html).toContain('Scope &amp; Budget Estimator');
-    expect(html).toContain('Check system status');
-    expect(html).toContain('href="/health"');
+    expect(html).not.toContain('Check system status');
+    expect(html).not.toContain('href="/health"');
     expect(html).not.toContain('All Systems Operational');
     expect(html).toContain('All rights reserved.');
     expect(html).not.toContain('Executive Dashboard');
     expect(html).not.toContain('Platform &amp; Ops');
+  });
+
+  it('shows the system health link only to authenticated admins', () => {
+    useAuthStore.setState({
+      isAuthenticated: true,
+      user: {
+        firstName: 'Regular',
+        lastName: 'Staff',
+        fullName: 'Regular Staff',
+        email: 'staff@veyroo.tech',
+        isAdmin: false,
+        permissions: ['leads:read'],
+        status: 'active',
+      },
+    });
+
+    const staffHtml = renderWithProviders(<Footer />, seedPublicSettings);
+    expect(staffHtml).not.toContain('href="/health"');
+    expect(staffHtml).not.toContain('Check system status');
+
+    useAuthStore.setState({
+      isAuthenticated: true,
+      user: {
+        firstName: 'Jane',
+        lastName: 'Admin',
+        fullName: 'Jane Admin',
+        email: 'admin@veyroo.tech',
+        isAdmin: true,
+        permissions: [],
+        status: 'active',
+      },
+    });
+
+    const adminHtml = renderWithProviders(<Footer />, seedPublicSettings);
+    expect(adminHtml).toContain('href="/health"');
+    expect(adminHtml).toContain('Check system status');
   });
 
   it('renders dynamic social links and copyright derived from public settings', () => {

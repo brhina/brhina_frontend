@@ -76,9 +76,14 @@ export const routes: RouteObject[] = [
       { path: 'applications', lazy: () => import('../domains/applications/presentation/pages/ApplicationsPage') },
 
       { path: 'newsletter', lazy: () => import('../domains/newsletter/presentation/pages/NewsletterPage') },
-      { path: 'health', lazy: () => import('../domains/health/presentation/pages/HealthPage') },
 
       // Permission-Guarded Admin Consoles
+      {
+        element: <PermissionGuard requireAdmin />,
+        children: [
+          { path: 'health', lazy: () => import('../domains/health/presentation/pages/HealthPage') },
+        ],
+      },
       {
         element: <PermissionGuard permission={PERMISSIONS.ASSISTANT_READ} />,
         children: [

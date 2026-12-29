@@ -45,7 +45,8 @@ describe('Layouts', () => {
 
       expect(html).toContain('VEYROO');
       expect(html).toContain('TECH');
-      expect(html).toContain('Check system status');
+      expect(html).not.toContain('Check system status');
+      expect(html).not.toContain('href="/health"');
       expect(html).not.toContain('SUPER ADMIN');
       expect(html).not.toContain('STAFF EDITOR');
       expect(html).not.toContain('lg:pl-[248px]');
