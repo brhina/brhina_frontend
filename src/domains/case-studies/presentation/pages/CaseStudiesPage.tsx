@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
-import { Building2 } from 'lucide-react';
+import { Link } from 'react-router';
+import { ArrowRight, ArrowUpRight, Building2, Pencil, Trash2 } from 'lucide-react';
 import { useAuthStore } from '@/core/auth/auth.store';
 import { useCaseStudies } from '../../application/use-cases/useCaseStudies';
 import { useCreateCaseStudy } from '../../application/use-cases/useCreateCaseStudy';
@@ -7,18 +8,13 @@ import { useUpdateCaseStudy } from '../../application/use-cases/useUpdateCaseStu
 import { useDeleteCaseStudy } from '../../application/use-cases/useDeleteCaseStudy';
 import type { CaseStudyEntity } from '../../domain/entities/case-study.entity';
 import type { CreateCaseStudyDto, UpdateCaseStudyDto } from '../../infrastructure/case-studies.dto';
-import { CaseStudyCard } from '../components/CaseStudyCard';
 import { CaseStudyForm } from '../components/CaseStudyForm';
 import { Drawer } from '@/shared/ui/drawer';
 import { Modal } from '@/shared/ui/modal';
 import { Button } from '@/shared/ui/button';
 import { Skeleton } from '@/shared/ui/skeleton';
-import { HeaderBanner } from '@/layouts/components';
-import {
-  SearchFilterBar,
-  FilterGroup,
-  FilterSelect,
-} from '@/shared/ui/filter';
+import { cn } from '@/shared/utils/cn';
+import { RevealSection } from '@/shared/ui/motion';
 
 export function CaseStudiesPage() {
   const { user } = useAuthStore();
@@ -30,108 +26,17 @@ export function CaseStudiesPage() {
     user?.isAdmin ||
     (Array.isArray(user?.permissions) && user.permissions.includes('case-studies:write'));
 
-  // Filtering state
-  const [selectedIndustry, setSelectedIndustry] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isFilterExpanded, setIsFilterExpanded] = useState(false);
-  const [impactMetric, setImpactMetric] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<'impact' | 'title' | 'newest'>('impact');
-
-  // Drawer & modal state
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [editingStudy, setEditingStudy] = useState<CaseStudyEntity | null>(null);
   const [studyToDelete, setStudyToDelete] = useState<CaseStudyEntity | null>(null);
 
-  // Queries & Mutations
-  const { data, isLoading } = useCaseStudies({
-    isAdminView: isStaff,
-    industry: selectedIndustry !== 'all' ? selectedIndustry : undefined,
-    search: searchQuery || undefined,
-  });
+  const { data, isLoading } = useCaseStudies({ isAdminView: isStaff });
 
   const createMutation = useCreateCaseStudy();
   const updateMutation = useUpdateCaseStudy();
   const deleteMutation = useDeleteCaseStudy();
 
   const studies = useMemo(() => data?.items || [], [data?.items]);
-
-  // Extract unique industries for filter pills
-  const availableIndustries = useMemo(() => {
-    const set = new Set<string>();
-    for (const s of studies) {
-      if (s.clientIndustry) set.add(s.clientIndustry.toLowerCase());
-    }
-    return Array.from(set);
-  }, [studies]);
-
-  // Count active filters
-  const activeFilterCount = useMemo(() => {
-    let count = 0;
-    if (selectedIndustry !== 'all') count++;
-    if (impactMetric !== 'all') count++;
-    if (sortBy !== 'impact') count++;
-    return count;
-  }, [selectedIndustry, impactMetric, sortBy]);
-
-  // Active filter chips
-  const activeChips = useMemo(() => {
-    const chips = [];
-    if (searchQuery) {
-      chips.push({
-        id: 'search',
-        label: `Search: "${searchQuery}"`,
-        onRemove: () => setSearchQuery(''),
-      });
-    }
-    if (selectedIndustry !== 'all') {
-      chips.push({
-        id: 'industry',
-        label: `Industry: ${selectedIndustry}`,
-        onRemove: () => setSelectedIndustry('all'),
-      });
-    }
-    if (impactMetric !== 'all') {
-      chips.push({
-        id: 'impact',
-        label: `Metric Focus: ${impactMetric}`,
-        onRemove: () => setImpactMetric('all'),
-      });
-    }
-    if (sortBy !== 'impact') {
-      chips.push({
-        id: 'sort',
-        label: `Sort: ${sortBy === 'title' ? 'Title (A-Z)' : 'Newest'}`,
-        onRemove: () => setSortBy('impact'),
-      });
-    }
-    return chips;
-  }, [searchQuery, selectedIndustry, impactMetric, sortBy]);
-
-  const handleResetFilters = () => {
-    setSearchQuery('');
-    setSelectedIndustry('all');
-    setImpactMetric('all');
-    setSortBy('impact');
-  };
-
-  // Filtered and sorted case studies
-  const displayedStudies = useMemo(() => {
-    let list = [...studies];
-    if (impactMetric !== 'all') {
-      list = list.filter((s) =>
-        s.metrics?.some((m) =>
-          m.label.toLowerCase().includes(impactMetric.toLowerCase()) ||
-          m.value.toLowerCase().includes(impactMetric.toLowerCase())
-        ) ||
-        s.challenge?.toLowerCase().includes(impactMetric.toLowerCase()) ||
-        s.solution?.toLowerCase().includes(impactMetric.toLowerCase())
-      );
-    }
-    if (sortBy === 'title') {
-      list.sort((a, b) => a.title.localeCompare(b.title));
-    }
-    return list;
-  }, [studies, impactMetric, sortBy]);
 
   const handleOpenCreate = () => {
     setEditingStudy(null);
@@ -141,10 +46,6 @@ export function CaseStudiesPage() {
   const handleEdit = (study: CaseStudyEntity) => {
     setEditingStudy(study);
     setIsDrawerOpen(true);
-  };
-
-  const handleDeletePrompt = (study: CaseStudyEntity) => {
-    setStudyToDelete(study);
   };
 
   const handleConfirmDelete = async () => {
@@ -164,145 +65,210 @@ export function CaseStudiesPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      {/* Header Banner */}
-      <HeaderBanner
-        title="Enterprise Case Studies"
-        description="In-depth architectural breakdowns, migration playbooks, and verified quantitative benchmarks from Tier-1 deployments."
-      />
-
-      {/* Unified Search & Advanced Filters Bar */}
-      <SearchFilterBar
-        search={searchQuery}
-        onSearchChange={setSearchQuery}
-        searchPlaceholder="Search case studies by client, problem, or outcomes..."
-        isExpanded={isFilterExpanded}
-        onToggleExpanded={setIsFilterExpanded}
-        activeFilterCount={activeFilterCount}
-        hasActiveFilters={activeFilterCount > 0 || Boolean(searchQuery)}
-        onReset={handleResetFilters}
-        totalCount={studies.length}
-        filteredCount={displayedStudies.length}
-        resultsLabel="enterprise case studies"
-        activeChips={activeChips}
-        actions={
-          canWrite && (
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={handleOpenCreate}
-            >
-              Create Case Study
-            </Button>
-          )
-        }
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-          {/* Industry Filter */}
-          <FilterGroup label="Client Industry" count={availableIndustries.length + 1}>
-            <FilterSelect
-              aria-label="Filter case studies by client industry"
-              value={selectedIndustry}
-              onChange={(e) => setSelectedIndustry(e.target.value)}
-              options={[
-                { value: 'all', label: 'All Industries' },
-                ...availableIndustries.map((ind) => ({
-                  value: ind,
-                  label: ind,
-                })),
-              ]}
-            />
-          </FilterGroup>
-
-          {/* Metric Focus */}
-          <FilterGroup label="Outcome & Metric Focus">
-            <FilterSelect
-              value={impactMetric}
-              onChange={(e) => setImpactMetric(e.target.value)}
-              options={[
-                { value: 'all', label: 'All Metric Outliers' },
-                { value: 'latency', label: 'Latency & Throughput' },
-                { value: 'cost', label: 'Cloud Cost Optimization' },
-                { value: 'scale', label: 'Scale & Concurrency' },
-                { value: 'uptime', label: 'High Availability & 99.99%' },
-              ]}
-            />
-          </FilterGroup>
-
-          {/* Sort By */}
-          <FilterGroup label="Sort Case Studies">
-            <FilterSelect
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'impact' | 'title' | 'newest')}
-              options={[
-                { value: 'impact', label: 'Highest Benchmark Impact' },
-                { value: 'title', label: 'Client / Case Title (A-Z)' },
-                { value: 'newest', label: 'Recently Published' },
-              ]}
-            />
-          </FilterGroup>
+    <div className="w-full bg-white dark:bg-carbon-950">
+      {/* Editorial Hero */}
+      <section className="w-full border-b border-concrete-200 dark:border-carbon-800">
+        <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-10 px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10">
+          <div className="space-y-3 max-w-2xl">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-400">
+              Case Studies
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl font-extrabold leading-[1.06] tracking-[-0.035em] text-carbon-950 dark:text-white text-balance">
+              Real projects, measured results.
+            </h1>
+          </div>
+          <div className="flex flex-col lg:items-end gap-3.5 max-w-sm">
+            <p className="text-[15px] leading-6 text-graphite-600 dark:text-slate-300 lg:text-right">
+              See the problems we solved, what we built, and the results.
+            </p>
+            {canWrite && (
+              <Button variant="primary" size="sm" onClick={handleOpenCreate}>
+                Create Case Study
+              </Button>
+            )}
+          </div>
         </div>
-      </SearchFilterBar>
+      </section>
 
-      {/* Loading Skeletons */}
-      {isLoading && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div
-              key={i}
-              className="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4"
-            >
-              <Skeleton className="aspect-[16/9] w-full rounded-xl" />
-              <Skeleton className="h-4 w-1/3" />
-              <Skeleton className="h-6 w-3/4" />
-              <Skeleton className="h-12 w-full" />
-              <div className="flex gap-2">
-                <Skeleton className="h-6 w-16 rounded-md" />
-                <Skeleton className="h-6 w-16 rounded-md" />
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
+        {isLoading && (
+          <div className="space-y-10">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-8 border-b border-concrete-200 dark:border-carbon-800">
+                <Skeleton className="lg:col-span-5 h-72 rounded-2xl" />
+                <div className="lg:col-span-7 space-y-4">
+                  <Skeleton className="h-4 w-36" />
+                  <Skeleton className="h-10 w-3/4" />
+                  <Skeleton className="h-24 w-full" />
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
 
-      {/* Empty State */}
-      {!isLoading && displayedStudies.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-200 p-12 text-center dark:border-slate-800">
-          <Building2 className="mx-auto h-10 w-10 text-slate-400 mb-3" />
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-            No enterprise case studies found
-          </h3>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Try selecting a different industry or clearing filter parameters.
-          </p>
-          {canWrite && (
-            <Button
-              type="button"
-              variant="primary"
-              size="sm"
-              onClick={handleOpenCreate}
-              className="mt-4"
+        {!isLoading && studies.length === 0 && (
+          <div className="rounded-2xl border border-dashed border-concrete-300 p-12 text-center dark:border-carbon-800">
+            <Building2 className="mx-auto h-10 w-10 text-graphite-500 mb-3" />
+            <h3 className="font-display text-lg font-bold text-carbon-950 dark:text-white">
+              No enterprise case studies found
+            </h3>
+            {canWrite && (
+              <Button type="button" variant="primary" size="sm" onClick={handleOpenCreate} className="mt-4">
+                Create Case Study
+              </Button>
+            )}
+          </div>
+        )}
+
+        {!isLoading && studies.length > 0 && (
+          <div className="divide-y divide-concrete-200 dark:divide-carbon-800">
+            {studies.map((study, idx) => {
+              const reverseOnDesktop = idx % 2 === 1;
+              return (
+                <RevealSection key={study.id} delay={idx * 0.04}>
+                  <article
+                    className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-8 lg:gap-12 py-12 first:pt-4"
+                  >
+                    <div
+                      className={cn(
+                        'lg:col-span-5',
+                        reverseOnDesktop && 'lg:order-2',
+                      )}
+                    >
+                      <Link
+                        to={`/case-studies/${study.slug}`}
+                        className="group block h-full overflow-hidden rounded-2xl bg-concrete-100 dark:bg-carbon-900"
+                      >
+                        <img
+                          src={study.coverImage || '/visuals/platform-architecture.jpg'}
+                          alt={study.title}
+                          className="h-56 sm:h-64 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </Link>
+                    </div>
+
+                  <div
+                    className={cn(
+                      'flex flex-col justify-between gap-5 lg:col-span-7',
+                      reverseOnDesktop && 'lg:order-1',
+                    )}
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-mono text-[11px] font-bold text-brand-700 dark:text-brand-400">
+                          {study.client}
+                        </span>
+                        <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-graphite-500 dark:text-zinc-400">
+                          &middot; {study.clientIndustry}
+                          {study.duration ? ` · ${study.duration}` : ''}
+                        </span>
+                      </div>
+
+                      <h2 className="font-display text-2xl sm:text-[30px] font-extrabold leading-[1.15] tracking-[-0.025em] text-carbon-950 dark:text-white">
+                        <Link
+                          to={`/case-studies/${study.slug}`}
+                          className="hover:text-brand-700 dark:hover:text-brand-300 transition-colors"
+                        >
+                          {study.title}
+                        </Link>
+                      </h2>
+
+                      <p className="text-sm leading-6 text-graphite-600 dark:text-slate-300 line-clamp-3">
+                        {study.summary}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                      {study.metrics && study.metrics.length > 0 && (
+                        <div className="grid grid-cols-3 gap-3 flex-1">
+                          {study.metrics.slice(0, 3).map((m, mIdx) => (
+                            <div
+                              key={`${m.label}-${mIdx}`}
+                              className="rounded-[10px] border border-concrete-200 bg-concrete-100 px-3.5 py-3 dark:border-carbon-800 dark:bg-carbon-900"
+                            >
+                              <div
+                                className={cn(
+                                  'font-display text-lg sm:text-[22px] font-extrabold leading-tight',
+                                  mIdx === 0
+                                    ? 'text-brand-600 dark:text-brand-400'
+                                    : 'text-carbon-950 dark:text-white',
+                                )}
+                              >
+                                {m.value}
+                              </div>
+                              <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.04em] text-graphite-500 dark:text-zinc-400 mt-0.5 truncate">
+                                {m.label}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <Link
+                          to={`/case-studies/${study.slug}`}
+                          className="inline-flex items-center gap-1 rounded-lg border border-concrete-300 px-3.5 py-2 font-mono text-[11px] font-semibold text-carbon-950 hover:border-carbon-950 dark:border-carbon-800 dark:text-white"
+                        >
+                          <span>Read study</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
+                        </Link>
+                        {canWrite && (
+                          <>
+                            <button
+                              type="button"
+                              aria-label="Edit case study"
+                              onClick={() => handleEdit(study)}
+                              className="rounded-lg border border-concrete-200 p-2 text-graphite-600 hover:border-brand-400 hover:text-brand-700 dark:border-carbon-800 dark:text-zinc-300 cursor-pointer"
+                            >
+                              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Delete case study"
+                              onClick={() => setStudyToDelete(study)}
+                              className="rounded-lg border border-concrete-200 p-2 text-red-600 hover:border-red-400 dark:border-carbon-800 dark:text-red-400 cursor-pointer"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                </RevealSection>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Dark Carbon Bottom CTA Band */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 rounded-[20px] bg-carbon-950 px-8 py-9 sm:px-10 sm:py-10 text-white dark:border dark:border-carbon-800">
+          <div className="space-y-1.5 max-w-xl">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-brand-500">
+              Start a project
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-white">
+              Have a project in mind?
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/consultations?book=true"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
             >
-              Create Case Study
-            </Button>
-          )}
+              <span>Book consultation</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/leads"
+              className="inline-flex items-center rounded-[10px] border border-carbon-800 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-zinc-500"
+            >
+              Scope estimator
+            </Link>
+          </div>
         </div>
-      )}
-
-      {/* Grid of Studies */}
-      {!isLoading && displayedStudies.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {displayedStudies.map((study) => (
-            <CaseStudyCard
-              key={study.id}
-              study={study}
-              canWrite={canWrite}
-              onEdit={handleEdit}
-              onDelete={handleDeletePrompt}
-            />
-          ))}
-        </div>
-      )}
+      </div>
 
       {/* Drawer: Add / Edit Case Study */}
       <Drawer
@@ -331,18 +297,10 @@ export function CaseStudiesPage() {
             <strong className="text-slate-900 dark:text-white">"{studyToDelete?.title}"</strong>? This will remove all associated metrics and reports.
           </p>
           <div className="flex items-center justify-end gap-3 pt-4">
-            <Button
-              variant="outline"
-              onClick={() => setStudyToDelete(null)}
-              disabled={deleteMutation.isPending}
-            >
+            <Button variant="outline" onClick={() => setStudyToDelete(null)} disabled={deleteMutation.isPending}>
               Cancel
             </Button>
-            <Button
-              variant="danger"
-              onClick={handleConfirmDelete}
-              isLoading={deleteMutation.isPending}
-            >
+            <Button variant="danger" onClick={handleConfirmDelete} isLoading={deleteMutation.isPending}>
               Delete Case Study
             </Button>
           </div>

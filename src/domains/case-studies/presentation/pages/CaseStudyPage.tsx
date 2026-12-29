@@ -8,6 +8,8 @@ import {
   Lightbulb,
   Cpu,
   Trophy,
+  ArrowRight,
+  CheckCircle2,
 } from 'lucide-react';
 import { isFallbackId } from '@/core/cache/fallback.utils';
 import { NotFoundError } from '@/core/errors/AppError';
@@ -22,6 +24,8 @@ import { Skeleton } from '@/shared/ui/skeleton';
 import { CaseStudyMetrics } from '../components/CaseStudyMetrics';
 import { CaseStudyDownload } from '../components/CaseStudyDownload';
 import { CaseStudyForm } from '../components/CaseStudyForm';
+import { RevealSection } from '@/shared/ui/motion';
+import { parseStructuredNarrative } from '@/shared/utils/string';
 
 export function CaseStudyPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -44,7 +48,7 @@ export function CaseStudyPage() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-12 space-y-8">
+      <div className="max-w-7xl mx-auto w-full px-4 py-12 sm:px-6 lg:px-8 space-y-8">
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-14 w-3/4" />
         <Skeleton className="aspect-video w-full rounded-2xl" />
@@ -78,16 +82,10 @@ export function CaseStudyPage() {
   }
 
   const isFallback = isFallbackId(study.id);
+  const parsedSolution = parseStructuredNarrative(study.solution || '');
 
   return (
-    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      {/* Top Controls */}
-      {study.pdfUrl && (
-        <div className="flex items-center justify-end">
-          <CaseStudyDownload pdfUrl={study.pdfUrl} title={study.title} variant="button" />
-        </div>
-      )}
-
+    <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-10">
       {/* Staff Inline Control Header */}
       {canWrite && !isFallback && (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50/70 p-4 dark:border-brand-800/50 dark:bg-brand-950/20">
@@ -117,197 +115,209 @@ export function CaseStudyPage() {
         </div>
       )}
 
-      {/* Client Badges & Title */}
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="brand" size="sm" className="font-semibold capitalize">
-            {study.clientIndustry}
-          </Badge>
-
-          {study.isFeatured && (
-            <Badge variant="warning" size="sm">
-              Featured Case Study
+      {/* Editorial 2-Column Hero */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 border-b border-concrete-200 dark:border-carbon-800 pb-10">
+        <div className="lg:col-span-7 space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="brand" size="sm" className="font-semibold capitalize">
+              {study.clientIndustry}
             </Badge>
-          )}
+            {study.status !== 'published' && (
+              <Badge variant="neutral" size="sm" className="capitalize text-xs">
+                {study.status}
+              </Badge>
+            )}
+          </div>
 
-          {study.status !== 'published' && (
-            <Badge variant="neutral" size="sm" className="capitalize text-xs">
-              {study.status}
-            </Badge>
-          )}
-        </div>
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-carbon-950 dark:text-white leading-[1.1] text-balance">
+            {study.title}
+          </h1>
 
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-          {study.title}
-        </h1>
+          <p className="text-base sm:text-lg text-graphite-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
+            {study.summary}
+          </p>
 
-          <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400 pt-1">
-            <span className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-white">
-              <Building2 className="h-4 w-4 text-primary-500" />
+          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-graphite-600 dark:text-zinc-400 pt-1">
+            <span className="flex items-center gap-1.5 font-semibold text-carbon-950 dark:text-white">
+              <Building2 className="h-4 w-4 text-brand-600" />
               <span>{study.client}</span>
             </span>
 
-            {study.clientSize && (
-              <>
-                <span className="text-slate-300 dark:text-slate-700">•</span>
-                <span>{study.clientSize}</span>
-              </>
-            )}
-
             {study.duration && (
-              <>
-                <span className="text-slate-300 dark:text-slate-700">•</span>
-                <span className="flex items-center gap-1">
-                  <Clock className="h-3.5 w-3.5" />
-                  <span>{study.duration}</span>
-                </span>
-              </>
+              <span className="flex items-center gap-1">
+                <Clock className="h-3.5 w-3.5" />
+                <span>{study.duration}</span>
+              </span>
             )}
 
             {study.teamSize && (
-              <>
-                <span className="text-slate-300 dark:text-slate-700">•</span>
-                <span className="flex items-center gap-1">
-                  <Users className="h-3.5 w-3.5" />
-                  <span>{study.teamSize} Engineers</span>
-                </span>
-              </>
+              <span className="flex items-center gap-1">
+                <Users className="h-3.5 w-3.5" />
+                <span>{study.teamSize} Engineers</span>
+              </span>
             )}
           </div>
         </div>
 
-      {/* Hero Cover Image */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
-        <img
-          src={study.coverImage}
-          alt={study.title}
-          className="h-full w-full object-cover"
-        />
+        <div className="lg:col-span-5">
+          <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-concrete-100 dark:bg-carbon-900">
+            <img
+              src={study.coverImage || '/visuals/platform-architecture.jpg'}
+              alt={study.title}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
       </div>
 
       {/* Outcome Metrics Cards */}
       {study.metrics && study.metrics.length > 0 && (
-        <div className="space-y-4">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Measurable Outcome Benchmarks
+        <RevealSection className="space-y-3">
+          <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-graphite-500 dark:text-zinc-400">
+            Key Results
           </h2>
           <CaseStudyMetrics metrics={study.metrics} variant="cards" />
-        </div>
+        </RevealSection>
       )}
 
-      {/* Main Grid: Left Narrative & Optional Download Sidebar */}
-      <div className={study.downloadable || study.pdfUrl ? 'grid grid-cols-1 lg:grid-cols-3 gap-8' : 'space-y-8'}>
-        {/* Left Narrative */}
-        <div className={study.downloadable || study.pdfUrl ? 'lg:col-span-2 space-y-8' : 'space-y-8'}>
-          {/* Executive Summary */}
-          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-3">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Executive Summary
-            </h2>
-            <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-              {study.summary}
-            </p>
-          </section>
-
-          {/* Deep-Dive Narrative Sections */}
-          <div className="space-y-8">
-            {/* The Challenge */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
-                <AlertTriangle className="h-5 w-5 text-brand-500" />
-                <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  The Architecture Bottleneck &amp; Challenge
+      {/* Main Grid: Narrative + Project Sidebar */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-8">
+        <div className="lg:col-span-8 space-y-6">
+          {/* The Challenge */}
+          <RevealSection>
+            <section className="rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-concrete-100/70 dark:bg-carbon-900/80 p-6 sm:p-8 space-y-3">
+              <div className="flex items-center gap-2.5 text-carbon-900 dark:text-zinc-200">
+                <AlertTriangle className="h-5 w-5 text-brand-600" />
+                <h2 className="font-display text-xl font-bold tracking-tight text-carbon-950 dark:text-white">
+                  The Challenge
                 </h2>
               </div>
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 p-6 sm:p-8">
-                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-                  {study.challenge}
-                </p>
-              </div>
+              <p className="text-sm sm:text-[15px] text-graphite-600 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
+                {study.challenge}
+              </p>
             </section>
+          </RevealSection>
 
-            {/* The Strategic Approach */}
-            {study.approach && (
-              <section className="space-y-4">
+          {/* Strategic Approach */}
+          {study.approach && (
+            <RevealSection delay={0.05}>
+              <section className="rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900 p-6 sm:p-8 space-y-3">
                 <div className="flex items-center gap-2.5 text-brand-600 dark:text-brand-400">
                   <Lightbulb className="h-5 w-5" />
-                  <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                    Strategic Engineering Approach
+                  <h2 className="font-display text-xl font-bold tracking-tight text-carbon-950 dark:text-white">
+                    Approach
                   </h2>
                 </div>
-                <div className="rounded-2xl border border-brand-200/70 dark:border-brand-900/40 bg-brand-50/30 dark:bg-brand-950/15 p-6 sm:p-8">
-                  <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-                    {study.approach}
-                  </p>
-                </div>
+                <p className="text-sm sm:text-[15px] text-graphite-600 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
+                  {study.approach}
+                </p>
               </section>
-            )}
+            </RevealSection>
+          )}
 
-            {/* The Technical Solution */}
-            <section className="space-y-4">
+          {/* The Solution */}
+          <RevealSection delay={0.08}>
+            <section className="rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900 p-6 sm:p-8 space-y-4">
               <div className="flex items-center gap-2.5 text-brand-600 dark:text-brand-400">
                 <Cpu className="h-5 w-5" />
-                <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  The Architectural Solution
+                <h2 className="font-display text-xl font-bold tracking-tight text-carbon-950 dark:text-white">
+                  What We Built
                 </h2>
               </div>
-              <div className="rounded-2xl border border-brand-200 dark:border-brand-900/50 bg-brand-500/5 p-6 sm:p-8">
-                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-                  {study.solution}
-                </p>
+              <div className="space-y-3 text-sm sm:text-[15px] text-graphite-600 dark:text-zinc-300 leading-relaxed">
+                {parsedSolution.overview.length > 0 ? (
+                  parsedSolution.overview.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))
+                ) : (
+                  <p className="whitespace-pre-line">{study.solution}</p>
+                )}
               </div>
-            </section>
-
-            {/* Supporting Images / Architecture Diagrams */}
-            {study.images && study.images.length > 0 && (
-              <div className="space-y-4">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Architecture Schematics &amp; Telemetry Graphs
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {study.images.map((img, idx) => (
-                    <div
-                      key={idx}
-                      className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950"
-                    >
-                      <img
-                        src={img}
-                        alt={`Architecture Diagram ${idx + 1}`}
-                        className="w-full object-cover"
-                      />
-                    </div>
-                  ))}
+              {parsedSolution.sections.map((section) => (
+                <div key={section.title} className="pt-2 space-y-3">
+                  <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:text-zinc-400">
+                    {section.title}
+                  </h3>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {section.items.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 rounded-xl border border-concrete-200/80 bg-concrete-100 p-3 text-xs text-carbon-900 dark:border-carbon-800 dark:bg-carbon-950/60 dark:text-zinc-200"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            )}
+              ))}
+            </section>
+          </RevealSection>
 
-            {/* Verified Results */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-2.5 text-brand-600 dark:text-brand-400">
+          {/* Results */}
+          <RevealSection delay={0.1}>
+            <section className="rounded-2xl border border-carbon-800 bg-carbon-950 text-white p-6 sm:p-8 space-y-3">
+              <div className="flex items-center gap-2.5 text-emerald-400">
                 <Trophy className="h-5 w-5" />
-                <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Verified Production Results
+                <h2 className="font-display text-xl font-bold tracking-tight text-white">
+                  Results
                 </h2>
               </div>
-              <div className="rounded-2xl border border-brand-500/20 dark:border-brand-500/30 bg-brand-500/5 p-6 sm:p-8">
-                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-                  {study.results}
-                </p>
-              </div>
+              <p className="text-sm sm:text-[15px] text-zinc-200 leading-relaxed whitespace-pre-line">
+                {study.results}
+              </p>
             </section>
-          </div>
+          </RevealSection>
         </div>
 
-        {/* Right Sidebar (1 Column) — only shown when PDF download is available */}
-        {(study.downloadable || study.pdfUrl) && (
-          <div className="space-y-6 lg:sticky lg:top-20">
+        {/* Right Sidebar */}
+        <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          <div className="rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-concrete-100/70 dark:bg-carbon-900 p-6 space-y-4">
+            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-graphite-500 dark:text-zinc-400">
+              Project Summary
+            </h3>
+            <dl className="divide-y divide-concrete-200 dark:divide-carbon-800 text-xs space-y-2.5">
+              <div className="flex justify-between pt-2 first:pt-0">
+                <dt className="text-graphite-500 dark:text-zinc-400">Client</dt>
+                <dd className="font-semibold text-carbon-950 dark:text-white">{study.client}</dd>
+              </div>
+              <div className="flex justify-between pt-2.5">
+                <dt className="text-graphite-500 dark:text-zinc-400">Industry</dt>
+                <dd className="font-semibold capitalize text-carbon-950 dark:text-white">{study.clientIndustry}</dd>
+              </div>
+              {study.clientSize && (
+                <div className="flex justify-between pt-2.5">
+                  <dt className="text-graphite-500 dark:text-zinc-400">Scale</dt>
+                  <dd className="font-semibold text-carbon-950 dark:text-white">{study.clientSize}</dd>
+                </div>
+              )}
+              {study.duration && (
+                <div className="flex justify-between pt-2.5">
+                  <dt className="text-graphite-500 dark:text-zinc-400">Timeline</dt>
+                  <dd className="font-semibold text-carbon-950 dark:text-white">{study.duration}</dd>
+                </div>
+              )}
+            </dl>
+
+            <div className="pt-2">
+              <Link
+                to="/consultations?book=true"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+              >
+                <span>Discuss a similar project</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          {(study.downloadable || study.pdfUrl) && (
             <CaseStudyDownload
               pdfUrl={study.pdfUrl}
               title={study.title}
               variant="banner"
             />
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Inline Drawer for Editing Case Study */}

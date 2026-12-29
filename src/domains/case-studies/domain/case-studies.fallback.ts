@@ -40,13 +40,8 @@ export const FALLBACK_CASE_STUDIES: readonly CaseStudyEntity[] = [
     ].join('\n\n'),
     results:
       'Delivered a robust, multi-tenant project management ecosystem that bridges strategic goal setting (OKRs) with operational task execution, automated dependency analysis, capacity balancing, and reporting.',
-    coverImage: '/projects/cadence/cadience-1.png',
-    images: [
-      '/projects/cadence/cadience-2.png',
-      '/projects/cadence/cadience-3.png',
-      '/projects/cadence/cadience-4.png',
-      '/projects/cadence/cadience-5.png',
-    ],
+    coverImage: '/visuals/platform-architecture.jpg',
+    images: [],
     technologies: [],
     servicesUsed: [
       'SaaS Product Engineering',
@@ -113,13 +108,8 @@ export const FALLBACK_CASE_STUDIES: readonly CaseStudyEntity[] = [
     ].join('\n\n'),
     results:
       'Eliminated scheduling double-bookings via PostgreSQL temporal exclusion locks, accelerated inquiry response cycles through AI draft generation, and ensured 100% pre-dispatch Fair Housing compliance across multi-agent brokerages.',
-    coverImage: '/projects/estatepilot/estatedashboard.png',
-    images: [
-      '/projects/estatepilot/estatecontrol.png',
-      '/projects/estatepilot/estateleadetail.png',
-      '/projects/estatepilot/estateleadmatch.png',
-      '/projects/estatepilot/estateleads.png',
-    ],
+    coverImage: '/visuals/platform-architecture.jpg',
+    images: [],
     technologies: [],
     servicesUsed: [
       'AI & Intelligent Automation',
@@ -187,13 +177,8 @@ export const FALLBACK_CASE_STUDIES: readonly CaseStudyEntity[] = [
     ].join('\n\n'),
     results:
       'Eliminated the manual review bottleneck by condensing hours of qualitative synthesis into instant, evidence-backed domain verdicts while maintaining zero duplicate records and strict PII compliance.',
-    coverImage: '/projects/datacollector/dataaintelligence.png',
-    images: [
-      '/projects/datacollector/datacollector.png',
-      '/projects/datacollector/datacreate.png',
-      '/projects/datacollector/dataintellig.png',
-      '/projects/datacollector/dataquestion.png',
-    ],
+    coverImage: '/visuals/ai-pipeline.jpg',
+    images: [],
     technologies: [],
     servicesUsed: ['AI & Intelligent Automation', 'Full-Stack Web App Engineering'],
     duration: '5 weeks',
@@ -260,13 +245,8 @@ export const FALLBACK_CASE_STUDIES: readonly CaseStudyEntity[] = [
     ].join('\n\n'),
     results:
       'Delivered an end-to-end hospitality management solution capable of supporting restaurants, delivery businesses, and hospitality groups with centralized operations, real-time workflows, and data-driven decision making.',
-    coverImage: '/projects/restaurant/menu-restaurant.png',
-    images: [
-      '/projects/restaurant/orders-restaurant.png',
-      '/projects/restaurant/myorders-restaurant.png',
-      '/projects/restaurant/inventory-restaurant.png',
-      '/projects/restaurant/mobile-menu-restaurant.png',
-    ],
+    coverImage: '/visuals/platform-architecture.jpg',
+    images: [],
     technologies: [],
     servicesUsed: ['Custom Enterprise Software', 'Full-Stack Web App Engineering'],
     duration: '6+ months',
