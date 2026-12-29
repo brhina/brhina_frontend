@@ -107,7 +107,7 @@ export function LeadDetailPage() {
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Top Action Header */}
-      <div className="flex items-center justify-end pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center justify-end pb-4 border-b border-concrete-200 dark:border-carbon-800">
         <div className="flex items-center gap-2">
           {lead.status !== LeadStatus.CONVERTED && (
             <Button
@@ -131,21 +131,21 @@ export function LeadDetailPage() {
       </div>
 
       {/* Hero Overview */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white dark:bg-carbon-900 rounded-2xl p-6 sm:p-8 border border-concrete-200 dark:border-carbon-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
               {lead.name}
             </h1>
             <LeadStatusBadge status={lead.status} size="md" />
           </div>
           {lead.company && (
-            <p className="text-base font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-              <Building2 className="w-4 h-4 text-slate-400" />
+            <p className="text-base font-medium text-graphite-600 dark:text-zinc-300 flex items-center gap-1.5">
+              <Building2 className="w-4 h-4 text-graphite-500" />
               {lead.company}
             </p>
           )}
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1">
+          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] text-graphite-500 dark:text-zinc-400 pt-1">
             <span className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
               Inquiry created {lead.createdAt ? new Date(lead.createdAt).toLocaleDateString() : 'N/A'}
@@ -155,7 +155,7 @@ export function LeadDetailPage() {
         </div>
 
         <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <span className="font-mono text-[10px] font-bold text-graphite-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
             Lead Qualification
           </span>
           <LeadQualificationScore score={lead.qualificationScore} showDetails />
@@ -163,22 +163,22 @@ export function LeadDetailPage() {
       </div>
 
       {/* Main Grid: Details & Management */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Technical Scope & Discussion Notes */}
         <div className="lg:col-span-2 space-y-6">
           {/* Brief Card */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-carbon-900 rounded-2xl p-6 border border-concrete-200 dark:border-carbon-800 space-y-4">
+            <h3 className="font-display text-base font-bold text-carbon-950 dark:text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-brand-600" />
-              Project Brief & Requirements
+              Project Brief &amp; Requirements
             </h3>
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">
+            <div className="p-4 rounded-xl bg-concrete-100/70 dark:bg-carbon-950/60 border border-concrete-200 dark:border-carbon-800 text-sm text-carbon-950 dark:text-zinc-200 leading-relaxed whitespace-pre-wrap">
               {lead.message || 'No project description provided with this inquiry.'}
             </div>
 
             {/* Service Focus */}
             <div className="space-y-1.5 pt-2">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <span className="font-mono text-[10px] font-bold text-graphite-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
                 Requested Capabilities
               </span>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -192,10 +192,10 @@ export function LeadDetailPage() {
           </div>
 
           {/* Internal Notes Editor */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div className="bg-white dark:bg-carbon-900 rounded-2xl p-6 border border-concrete-200 dark:border-carbon-800 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Sales Engineer Notes & Next Actions
+              <h3 className="font-display text-base font-bold text-carbon-950 dark:text-white">
+                Sales Engineer Notes &amp; Next Actions
               </h3>
               <Button
                 size="sm"
@@ -218,15 +218,15 @@ export function LeadDetailPage() {
         {/* Right 1 Col: Contact Info & Pipeline Controls */}
         <div className="space-y-6">
           {/* Contact Card */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+          <div className="bg-white dark:bg-carbon-900 rounded-2xl p-6 border border-concrete-200 dark:border-carbon-800 space-y-4">
+            <h3 className="font-display text-base font-bold text-carbon-950 dark:text-white">
               Contact Dossier
             </h3>
 
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-brand-600 shrink-0" />
-                <a href={`mailto:${lead.email}`} className="text-brand-600 hover:underline truncate">
+                <a href={`mailto:${lead.email}`} className="text-brand-700 dark:text-brand-400 hover:underline truncate">
                   {lead.email}
                 </a>
               </div>
@@ -234,7 +234,7 @@ export function LeadDetailPage() {
               {lead.phone && (
                 <div className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-brand-600 shrink-0" />
-                  <a href={`tel:${lead.phone}`} className="text-slate-800 dark:text-slate-200 hover:underline">
+                  <a href={`tel:${lead.phone}`} className="text-carbon-950 dark:text-zinc-200 hover:underline">
                     {lead.phone}
                   </a>
                 </div>
@@ -251,7 +251,7 @@ export function LeadDetailPage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-brand-600 hover:underline truncate"
+                    className="text-brand-700 dark:text-brand-400 hover:underline truncate"
                   >
                     {lead.website}
                   </a>
@@ -259,20 +259,20 @@ export function LeadDetailPage() {
               )}
             </div>
 
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
+            <div className="pt-4 border-t border-concrete-200 dark:border-carbon-800 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-500 flex items-center gap-1">
-                  <DollarSign className="w-3.5 h-3.5 text-slate-400" /> Budget:
+                <span className="text-graphite-500 dark:text-zinc-400 flex items-center gap-1">
+                  <DollarSign className="w-3.5 h-3.5 text-graphite-500" /> Budget:
                 </span>
-                <span className="font-semibold text-slate-900 dark:text-white">
+                <span className="font-mono font-semibold text-carbon-950 dark:text-white">
                   {lead.budget ? `$${lead.budget.toLocaleString()} ${lead.budgetCurrency}` : 'Undisclosed'}
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-500 flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" /> Timeline:
+                <span className="text-graphite-500 dark:text-zinc-400 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-graphite-500" /> Timeline:
                 </span>
-                <span className="font-semibold text-slate-900 dark:text-white">
+                <span className="font-semibold text-carbon-950 dark:text-white">
                   {lead.timeline || 'Flexible'}
                 </span>
               </div>
@@ -280,8 +280,8 @@ export function LeadDetailPage() {
           </div>
 
           {/* Pipeline Stage Buttons */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+          <div className="bg-white dark:bg-carbon-900 rounded-2xl p-6 border border-concrete-200 dark:border-carbon-800 space-y-3">
+            <h3 className="font-mono text-[10px] font-bold text-graphite-500 dark:text-zinc-400 uppercase tracking-[0.06em]">
               Change Pipeline Stage
             </h3>
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
@@ -301,9 +301,9 @@ export function LeadDetailPage() {
           </div>
 
           {/* Score Slider */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="bg-white dark:bg-carbon-900 rounded-2xl p-6 border border-concrete-200 dark:border-carbon-800 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+              <h3 className="font-mono text-[10px] font-bold text-graphite-500 dark:text-zinc-400 uppercase tracking-[0.06em] flex items-center gap-1">
                 <Sliders className="w-3.5 h-3.5 text-brand-600" /> Score ({qualifyScore}/100)
               </h3>
               <Button

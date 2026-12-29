@@ -26,17 +26,17 @@ export function LeadsPage() {
       {/* AUTHORIZED STAFF CRM HEADER */}
       {canViewCRM ? (
         <div className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-concrete-200 dark:border-carbon-800">
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
                   Lead Generation Pipeline
                 </h1>
-                <Badge variant="brand" size="sm">
+                <Badge variant="success" size="sm" dot className="font-mono text-[10px] font-bold uppercase tracking-wider">
                   CRM Live
                 </Badge>
               </div>
-              <p className="text-slate-600 dark:text-slate-400 mt-1 text-sm">
+              <p className="text-graphite-600 dark:text-zinc-400 mt-1 text-sm">
                 Review, qualify, score, and convert enterprise inbound opportunities.
               </p>
             </div>
@@ -44,14 +44,14 @@ export function LeadsPage() {
             {/* INLINE ADMIN CONTROLS */}
             <div className="flex items-center gap-3">
               {/* View Switcher (CRM Table vs Visitor Form Preview) */}
-              <div className="flex bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
+              <div className="flex bg-concrete-100 dark:bg-carbon-800 rounded-[10px] p-0.5 border border-concrete-200 dark:border-zinc-700">
                 <button
                   type="button"
                   onClick={() => setActiveView('crm')}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-[8px] transition-all cursor-pointer ${
                     activeView === 'crm'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-carbon-950 text-carbon-950 dark:text-white shadow-xs'
+                      : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white'
                   }`}
                 >
                   CRM Table
@@ -59,10 +59,10 @@ export function LeadsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveView('form')}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-[8px] transition-all cursor-pointer ${
                     activeView === 'form'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-carbon-950 text-carbon-950 dark:text-white shadow-xs'
+                      : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white'
                   }`}
                 >
                   Public Intake Preview
@@ -92,7 +92,7 @@ export function LeadsPage() {
                   Back to Table
                 </Button>
               </div>
-              <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <div className="bg-white dark:bg-carbon-900 p-8 rounded-2xl border border-concrete-200 dark:border-carbon-800">
                 <LeadForm initialService={service} />
               </div>
             </div>
@@ -100,46 +100,46 @@ export function LeadsPage() {
         </div>
       ) : (
         /* PUBLIC VISITOR HIGH-CONVERTING INBOUND INTAKE */
-        <div className="max-w-4xl mx-auto py-4 space-y-10">
-          <div className="text-center space-y-4">
-            <Badge variant="brand" size="md" className="mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-12 py-4">
+          <div className="lg:col-span-5 space-y-6">
+            <Badge variant="brand" size="md" dot className="font-mono text-[10px] font-bold uppercase tracking-wider">
               Request a quote
             </Badge>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-              Start Your Project with Veyroo Tech
+            <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-carbon-950 dark:text-white tracking-[-0.03em] leading-[1.06]">
+              Start your project with Veyroo Tech
             </h1>
-            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Describe a problem in your own words. Tell us who it affects, what you do today and what you’d like to happen instead.
+            <p className="text-base text-graphite-600 dark:text-zinc-300 leading-relaxed">
+              Tell us what you want to improve, who uses it, and your ideal timeline.
             </p>
 
-            {/* Value Indicators */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 max-w-2xl mx-auto text-left">
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            {/* Simple Value Indicators */}
+            <div className="space-y-3 pt-2 border-t border-concrete-200 dark:border-carbon-800">
+              <div className="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800">
                 <Zap className="w-5 h-5 text-brand-600 shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Your goal</div>
-                  <div className="text-[11px] text-slate-500">What should get easier?</div>
+                  <div className="text-xs font-bold text-carbon-950 dark:text-white">Your goal</div>
+                  <div className="text-[11px] text-graphite-500 dark:text-zinc-400">What should get easier?</div>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800">
                 <ShieldCheck className="w-5 h-5 text-brand-600 shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Your budget</div>
-                  <div className="text-[11px] text-slate-500">An estimate is fine</div>
+                  <div className="text-xs font-bold text-carbon-950 dark:text-white">Your budget</div>
+                  <div className="text-[11px] text-graphite-500 dark:text-zinc-400">An estimate is fine</div>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800">
                 <Users className="w-5 h-5 text-brand-600 shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Your timing</div>
-                  <div className="text-[11px] text-slate-500">When do you need help?</div>
+                  <div className="text-xs font-bold text-carbon-950 dark:text-white">Your timing</div>
+                  <div className="text-[11px] text-graphite-500 dark:text-zinc-400">When do you need help?</div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Form Card */}
-          <div className="bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800">
+          <div className="lg:col-span-7 bg-white dark:bg-carbon-900 p-6 sm:p-10 rounded-2xl border border-concrete-200 dark:border-carbon-800">
             <LeadForm initialService={service} />
           </div>
         </div>
