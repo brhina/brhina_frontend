@@ -50,15 +50,15 @@ describe('Shared Kernel UI Primitives Rendering', () => {
     expect(htmlLoading).toContain('animate-spin');
   });
 
-  it('renders Badge with variants and dot indicator', () => {
+  it('renders Badge with semantic variants and dot indicator', () => {
     const html = renderToStaticMarkup(
       <Badge variant="success" dot>
         Published
       </Badge>,
     );
     expect(html).toContain('Published');
-    expect(html).toContain('bg-brand-50');
-    expect(html).toContain('bg-brand-500'); // dot
+    expect(html).toContain('bg-emerald-50');
+    expect(html).toContain('bg-emerald-500'); // dot
   });
 
   it('renders Table with columns and data rows', () => {

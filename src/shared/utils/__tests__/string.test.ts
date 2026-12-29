@@ -4,6 +4,7 @@ import {
   capitalize,
   getInitials,
   kebabToTitle,
+  parseStructuredNarrative,
   slugify,
   toTitleCase,
   truncate,
@@ -38,5 +39,16 @@ describe('String Utilities', () => {
     expect(getInitials('Brie')).toBe('B');
     expect(getInitials('Jane Alice Doe', 2)).toBe('JA');
     expect(getInitials('')).toBe('');
+  });
+
+  it('parses structured product/case-study descriptions into overview, sections, and outcome', () => {
+    const parsed = parseStructuredNarrative(
+      'Summary paragraph.\n\nKey Highlights:\n• Fast setup\n• Clean UI\n\nOutcome:\nSaved 4 hours weekly.',
+    );
+    expect(parsed.overview).toEqual(['Summary paragraph.']);
+    expect(parsed.sections).toEqual([
+      { title: 'Key Highlights', items: ['Fast setup', 'Clean UI'] },
+    ]);
+    expect(parsed.outcome).toBe('Saved 4 hours weekly.');
   });
 });

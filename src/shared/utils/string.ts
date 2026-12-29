@@ -76,3 +76,49 @@ export function getInitials(name?: string | null, maxInitials = 2): string {
     .map((part) => part.charAt(0).toUpperCase())
     .join('');
 }
+
+export interface ParsedNarrative {
+  overview: string[];
+  sections: Array<{ title: string; items: string[] }>;
+  outcome?: string;
+}
+
+/**
+ * Splits multi-section product or case-study prose (with `Heading:\n• item` and
+ * `Outcome:` blocks) into clean paragraphs and bullet lists.
+ */
+export function parseStructuredNarrative(raw: string): ParsedNarrative {
+  const blocks = (raw || '')
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  const overview: string[] = [];
+  const sections: Array<{ title: string; items: string[] }> = [];
+  let outcome: string | undefined;
+
+  for (const block of blocks) {
+    const lines = block.split('\n');
+    const firstLine = lines[0]?.trim() ?? '';
+    const hasBullets = lines.length > 1 && lines.slice(1).some((l) => /^[•\-*]\s*/.test(l.trim()));
+
+    if (firstLine.endsWith(':') && hasBullets) {
+      const items = lines
+        .slice(1)
+        .map((line) => line.replace(/^[•\-*]\s*/, '').trim())
+        .filter(Boolean);
+      if (items.length > 0) {
+        sections.push({
+          title: firstLine.slice(0, -1).trim(),
+          items,
+        });
+      }
+    } else if (/^Outcome:/i.test(block)) {
+      outcome = block.replace(/^Outcome:\s*/i, '').trim();
+    } else {
+      overview.push(block);
+    }
+  }
+
+  return { overview, sections, outcome };
+}
