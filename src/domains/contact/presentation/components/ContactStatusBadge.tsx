@@ -1,4 +1,4 @@
-import { Badge } from '@/shared/ui/badge';
+import { Badge, type BadgeVariant } from '@/shared/ui/badge';
 import { ContactStatus } from '../../domain/enums/contact-status.enum';
 
 interface ContactStatusBadgeProps {
@@ -12,40 +12,42 @@ export function ContactStatusBadge({
   size = 'sm',
   className,
 }: ContactStatusBadgeProps) {
+  let label = status;
+  let variant: BadgeVariant = 'neutral';
   switch (status) {
     case ContactStatus.PENDING:
     case 'pending':
-      return (
-        <Badge variant="brand" size={size} className={className}>
-          Pending
-        </Badge>
-      );
+      label = 'Pending';
+      variant = 'warning';
+      break;
     case ContactStatus.READ:
     case 'read':
-      return (
-        <Badge variant="brand" size={size} className={className}>
-          Read
-        </Badge>
-      );
+      label = 'Read';
+      variant = 'info';
+      break;
     case ContactStatus.REPLIED:
     case 'replied':
-      return (
-        <Badge variant="brand" size={size} className={className}>
-          Replied
-        </Badge>
-      );
+      label = 'Replied';
+      variant = 'success';
+      break;
     case ContactStatus.ARCHIVED:
     case 'archived':
-      return (
-        <Badge variant="brand" size={size} className={className}>
-          Archived
-        </Badge>
-      );
+      label = 'Archived';
+      variant = 'neutral';
+      break;
     default:
-      return (
-        <Badge variant="brand" size={size} className={className}>
-          {status}
-        </Badge>
-      );
+      label = status;
+      variant = 'neutral';
   }
+
+  return (
+    <Badge
+      variant={variant}
+      size={size}
+      dot
+      className={`font-mono text-[10px] font-bold uppercase tracking-wider ${className ?? ''}`}
+    >
+      {label}
+    </Badge>
+  );
 }

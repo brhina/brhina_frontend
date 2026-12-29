@@ -331,7 +331,7 @@ export function ConsultationDetailPage() {
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Staff Control Header */}
       {showStaffControls && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/60">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-concrete-200 bg-concrete-100/70 p-4 dark:border-carbon-800 dark:bg-carbon-900">
           <div className="flex flex-wrap items-center gap-2">
             {renderStatusBadge(consultation.status, true)}
             <Badge variant="neutral" size="sm">
@@ -375,7 +375,7 @@ export function ConsultationDetailPage() {
       )}
 
       {/* Title Header */}
-      <div className="space-y-4">
+      <div className="space-y-4 border-b border-concrete-200 dark:border-carbon-800 pb-8">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant={isTraining ? 'brand' : 'info'} size="sm">
@@ -402,7 +402,7 @@ export function ConsultationDetailPage() {
           )}
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
           {consultation.displayTitle}
         </h1>
 

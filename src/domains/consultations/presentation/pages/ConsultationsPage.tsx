@@ -147,30 +147,30 @@ export function ConsultationsPage() {
         />
       ) : (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-concrete-200 dark:border-carbon-800">
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
                   Consultations &amp; Trainings
                 </h1>
-                <Badge variant="brand" size="sm">
+                <Badge variant="brand" size="sm" dot className="font-mono text-[10px] font-bold uppercase tracking-wider">
                   Admin
                 </Badge>
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs sm:text-sm text-graphite-500 dark:text-zinc-400 mt-1">
                 Create consultation tracks and training programs. Open any program to review submitted forms.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
+              <div className="flex bg-concrete-100 dark:bg-carbon-800 rounded-[10px] p-0.5 border border-concrete-200 dark:border-zinc-700">
                 <button
                   type="button"
                   onClick={() => setActiveView('grid')}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-[8px] transition-all cursor-pointer ${
                     activeView === 'grid'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-carbon-950 text-carbon-950 dark:text-white shadow-xs'
+                      : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white'
                   }`}
                 >
                   Grid
@@ -178,10 +178,10 @@ export function ConsultationsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveView('table')}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-[8px] transition-all cursor-pointer ${
                     activeView === 'table'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-carbon-950 text-carbon-950 dark:text-white shadow-xs'
+                      : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white'
                   }`}
                 >
                   Table
@@ -202,43 +202,43 @@ export function ConsultationsPage() {
             </div>
           </div>
 
-          {/* Simple 4-Metric Admin Overview Row */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          {/* Architectural 4-Metric Admin Overview Row */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="px-5 py-4 rounded-2xl bg-white dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:text-zinc-400">
                 Total Programs
               </div>
-              <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+              <div className="font-display text-2xl font-extrabold tracking-[-0.02em] text-carbon-950 dark:text-white mt-1">
                 {stats.total}
               </div>
             </div>
 
-            <div className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <div className="px-5 py-4 rounded-2xl bg-white dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:text-zinc-400">
                 Trainings
               </div>
-              <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+              <div className="font-display text-2xl font-extrabold tracking-[-0.02em] text-carbon-950 dark:text-white mt-1">
                 {stats.trainings}
               </div>
             </div>
 
-            <div className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <div className="px-5 py-4 rounded-2xl bg-white dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:text-zinc-400">
                 Consultations
               </div>
-              <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+              <div className="font-display text-2xl font-extrabold tracking-[-0.02em] text-brand-600 dark:text-brand-400 mt-1">
                 {stats.consultations}
               </div>
             </div>
 
-            <div className="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <div className="px-5 py-4 rounded-2xl bg-white dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:text-zinc-400">
                 Submitted Forms
               </div>
-              <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5 flex items-center gap-2">
+              <div className="font-display text-2xl font-extrabold tracking-[-0.02em] text-carbon-950 dark:text-white mt-1 flex items-center gap-2">
                 <span>{stats.totalSubmissions}</span>
                 {stats.pendingSubmissions > 0 && (
-                  <Badge variant="warning" size="sm" className="text-[10px]">
+                  <Badge variant="warning" size="sm" dot className="font-mono text-[10px]">
                     {stats.pendingSubmissions} pending
                   </Badge>
                 )}
@@ -284,7 +284,7 @@ export function ConsultationsPage() {
         <div className="space-y-6">
           {/* Clean Segmented Filter Tabs & Search */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 self-start">
+            <div className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-[10px] bg-concrete-100 dark:bg-carbon-800 border border-concrete-200 dark:border-zinc-700 self-start">
               {[
                 { id: 'all', label: 'All Offerings', count: stats.total },
                 {
@@ -304,14 +304,14 @@ export function ConsultationsPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setSelectedType(tab.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-semibold transition-all cursor-pointer ${
                       active
-                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-white dark:bg-carbon-950 text-carbon-950 dark:text-white shadow-xs'
+                        : 'text-graphite-600 dark:text-zinc-400 hover:text-carbon-950 dark:hover:text-white'
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                    <span className="font-mono text-[10px] text-graphite-500 dark:text-zinc-500">
                       ({tab.count})
                     </span>
                   </button>
@@ -320,13 +320,13 @@ export function ConsultationsPage() {
             </div>
 
             <div className="relative w-full md:w-72">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-graphite-500" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search trainings, consultations..."
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full pl-9 pr-3 py-2 text-xs rounded-[10px] border border-concrete-200 bg-white dark:border-carbon-800 dark:bg-carbon-900 text-carbon-950 dark:text-white placeholder:text-graphite-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
