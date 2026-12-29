@@ -131,13 +131,13 @@ export function UsersPage() {
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Page Header */}
-      <div className="pb-6 border-b border-slate-200 dark:border-slate-800">
+      <div className="pb-6 border-b border-concrete-200 dark:border-carbon-800">
         <div className="flex items-center gap-2.5">
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-            Team Directory & Governance
+          <h1 className="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
+            Team Directory &amp; Governance
           </h1>
         </div>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-sm text-graphite-500 dark:text-zinc-400 mt-1">
           Senior leadership, distributed systems architects, and engineering personnel.
         </p>
       </div>
@@ -154,21 +154,21 @@ export function UsersPage() {
           activeChips={activeChips}
           onClearAllFilters={handleResetFilters}
           resultsSummary={
-            <span className="text-xs text-slate-500 font-medium">
-              Showing <span className="font-semibold text-slate-700 dark:text-slate-300">{displayedUsers.length}</span> team members
+            <span className="font-mono text-xs text-graphite-500 dark:text-zinc-400">
+              Showing <span className="font-semibold text-carbon-950 dark:text-zinc-200">{displayedUsers.length}</span> team members
             </span>
           }
           actions={
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 bg-white dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
+              <div className="flex items-center gap-1 bg-concrete-100 dark:bg-carbon-800 p-0.5 rounded-[10px] border border-concrete-200 dark:border-zinc-700 shrink-0">
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
                   aria-pressed={viewMode === 'grid'}
-                  className={`p-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-[8px] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                     viewMode === 'grid'
-                      ? 'bg-slate-100 text-slate-900 dark:bg-slate-700 dark:text-white shadow-xs'
-                      : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                      ? 'bg-white text-carbon-950 dark:bg-carbon-950 dark:text-white shadow-xs'
+                      : 'text-graphite-600 hover:text-carbon-950 dark:text-zinc-400 dark:hover:text-white'
                   }`}
                   title="Card Grid Showcase"
                 >
@@ -178,10 +178,10 @@ export function UsersPage() {
                   type="button"
                   onClick={() => setViewMode('table')}
                   aria-pressed={viewMode === 'table'}
-                  className={`p-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-[8px] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                     viewMode === 'table'
-                      ? 'bg-slate-100 text-slate-900 dark:bg-slate-700 dark:text-white shadow-xs'
-                      : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                      ? 'bg-white text-carbon-950 dark:bg-carbon-950 dark:text-white shadow-xs'
+                      : 'text-graphite-600 hover:text-carbon-950 dark:text-zinc-400 dark:hover:text-white'
                   }`}
                   title="Management Table"
                 >

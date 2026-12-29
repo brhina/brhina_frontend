@@ -53,7 +53,7 @@ export function UserDetailPage() {
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* User Header Profile Card */}
-      <Card className="border-slate-200 dark:border-slate-800">
+      <Card className="rounded-2xl border-concrete-200 dark:border-carbon-800 dark:bg-carbon-900">
         <CardContent className="p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-5">
@@ -65,17 +65,17 @@ export function UserDetailPage() {
               />
               <div className="space-y-1">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h1 className="text-2xl font-black text-slate-900 dark:text-white">
+                  <h1 className="font-display text-2xl font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
                     {user.fullName}
                   </h1>
                   <UserStatusBadge status={user.status} size="md" />
                   {user.isAdmin && (
-                    <Badge variant="brand" size="md" className="font-mono text-xs">
+                    <Badge variant="brand" size="md" className="font-mono text-[10px] font-bold uppercase tracking-wider">
                       <span>Super Admin</span>
                     </Badge>
                   )}
                 </div>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-graphite-500 dark:text-zinc-400">
                   {user.isAdmin
                     ? 'Principal Administrator & Systems Architect'
                     : 'Engineering Team Personnel'}
@@ -131,11 +131,11 @@ export function UserDetailPage() {
       </Card>
 
       {/* Permissions & Security Matrix Card */}
-      <Card className="border-slate-200 dark:border-slate-800">
+      <Card className="rounded-2xl border-concrete-200 dark:border-carbon-800 dark:bg-carbon-900">
         <CardHeader>
           <div className="flex items-center gap-2">
             <Key className="h-5 w-5 text-brand-500" />
-            <CardTitle className="text-lg">Access Governance & Capabilities</CardTitle>
+            <CardTitle className="font-display text-lg">Access Governance &amp; Capabilities</CardTitle>
           </div>
           <CardDescription>
             Granular Role-Based Access Control (RBAC) grants mapped to this account.

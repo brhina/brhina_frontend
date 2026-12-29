@@ -16,12 +16,7 @@ import { TestimonialCard } from '../components/TestimonialCard';
 import { TestimonialCarousel } from '../components/TestimonialCarousel';
 import { TestimonialForm } from '../components/TestimonialForm';
 import { Button } from '@/shared/ui/button';
-import { HeaderBanner } from '@/layouts/components';
-import {
-  SearchFilterBar,
-  FilterGroup,
-  FilterSelect,
-} from '@/shared/ui/filter';
+import { FilterSelect } from '@/shared/ui/filter';
 import { Modal } from '@/shared/ui/modal';
 import { Drawer } from '@/shared/ui/drawer';
 import { Skeleton } from '@/shared/ui/skeleton';
@@ -44,10 +39,6 @@ export function TestimonialsPage() {
 
   // State
   const [activeTab, setActiveTab] = useState<'wall' | 'pending' | 'rejected'>('wall');
-  const [selectedRating, setSelectedRating] = useState<number | 'all'>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isFilterExpanded, setIsFilterExpanded] = useState(false);
-  const [sortBy, setSortBy] = useState<'rating' | 'newest' | 'author'>('rating');
 
   // Modals & Drawers
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
@@ -56,17 +47,12 @@ export function TestimonialsPage() {
   const [testimonialToDelete, setTestimonialToDelete] = useState<TestimonialEntity | null>(null);
 
   // Queries
-  const { data: publicList = [], isLoading: isLoadingPublic } = useTestimonials({
-    search: searchQuery || undefined,
-  });
+  const { data: publicList = [], isLoading: isLoadingPublic } = useTestimonials({});
 
   const { data: featuredList = [] } = useFeaturedTestimonials();
 
   // Admin query for all / moderation queue
-  const { data: adminData, isLoading: isLoadingAdmin } = useAdminTestimonials(
-    { search: searchQuery || undefined },
-    isStaff,
-  );
+  const { data: adminData, isLoading: isLoadingAdmin } = useAdminTestimonials({}, isStaff);
 
   const adminList = useMemo(() => adminData?.items || [], [adminData?.items]);
 
@@ -87,7 +73,7 @@ export function TestimonialsPage() {
   }, [adminList]);
 
   // Display list depending on activeTab
-  const displayItems = useMemo(() => {
+  const sortedDisplayItems = useMemo(() => {
     let sourceList: TestimonialEntity[] = [];
 
     if (isStaff && activeTab === 'pending') {
@@ -98,79 +84,8 @@ export function TestimonialsPage() {
       sourceList = isStaff ? adminList.filter((t) => t.status === 'approved') : publicList;
     }
 
-    if (selectedRating !== 'all') {
-      sourceList = sourceList.filter((t) => t.rating === selectedRating);
-    }
-
-    return sourceList;
-  }, [activeTab, isStaff, adminList, publicList, selectedRating]);
-
-  // Active filter count
-  const activeFilterCount = useMemo(() => {
-    let count = 0;
-    if (selectedRating !== 'all') count++;
-    if (activeTab !== 'wall') count++;
-    if (sortBy !== 'rating') count++;
-    return count;
-  }, [selectedRating, activeTab, sortBy]);
-
-  // Active filter chips
-  const activeChips = useMemo(() => {
-    const chips = [];
-    if (searchQuery) {
-      chips.push({
-        id: 'search',
-        label: `Search: "${searchQuery}"`,
-        onRemove: () => setSearchQuery(''),
-      });
-    }
-    if (selectedRating !== 'all') {
-      chips.push({
-        id: 'rating',
-        label: `${selectedRating} Stars`,
-        onRemove: () => setSelectedRating('all'),
-      });
-    }
-    if (activeTab !== 'wall') {
-      chips.push({
-        id: 'tab',
-        label: `Queue: ${activeTab === 'pending' ? 'Pending Review' : 'Rejected'}`,
-        onRemove: () => setActiveTab('wall'),
-      });
-    }
-    if (sortBy !== 'rating') {
-      chips.push({
-        id: 'sort',
-        label: `Sort: ${sortBy === 'newest' ? 'Most Recent' : 'Author (A-Z)'}`,
-        onRemove: () => setSortBy('rating'),
-      });
-    }
-    return chips;
-  }, [searchQuery, selectedRating, activeTab, sortBy]);
-
-  const handleResetFilters = () => {
-    setSearchQuery('');
-    setSelectedRating('all');
-    setActiveTab('wall');
-    setSortBy('rating');
-  };
-
-  // Sorted display items
-  const sortedDisplayItems = useMemo(() => {
-    const list = [...displayItems];
-    if (sortBy === 'author') {
-      list.sort((a, b) => a.author.localeCompare(b.author));
-    } else if (sortBy === 'newest') {
-      list.sort((a, b) => {
-        const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-        const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-        return timeB - timeA;
-      });
-    } else {
-      list.sort((a, b) => b.rating - a.rating);
-    }
-    return list;
-  }, [displayItems, sortBy]);
+    return [...sourceList].sort((a, b) => b.rating - a.rating);
+  }, [activeTab, isStaff, adminList, publicList]);
 
   // Average rating
   const avgRating = useMemo(() => {
@@ -222,58 +137,38 @@ export function TestimonialsPage() {
 
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-10">
-      {/* Header Banner */}
-      <HeaderBanner
-        isLoading={isLoadingSettings}
-        title={bannerContent.banner.title}
-        description={bannerContent.banner.description}
-      >
-        <div className="inline-flex items-center gap-2 bg-white/90 dark:bg-slate-800/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-slate-200 dark:border-slate-700">
-          <StarRating rating={5} size="sm" />
-          <span className="text-sm font-bold text-slate-900 dark:text-white">
-            {avgRating} / 5.0
+      {/* Editorial Header */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-concrete-200 dark:border-carbon-800 pb-8">
+        <div className="space-y-3 max-w-2xl">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-400">
+            Client Stories
           </span>
+          {isLoadingSettings ? (
+            <div className="space-y-2.5 animate-pulse">
+              <div className="h-10 w-72 rounded-lg bg-concrete-200 dark:bg-carbon-800" />
+              <div className="h-5 w-96 max-w-full rounded-lg bg-concrete-200/70 dark:bg-carbon-800/70" />
+            </div>
+          ) : (
+            <>
+              <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-carbon-950 dark:text-white text-balance">
+                {bannerContent.banner.title || 'What our clients say'}
+              </h1>
+              {bannerContent.banner.description && (
+                <p className="text-[15px] leading-6 text-graphite-600 dark:text-slate-300">
+                  {bannerContent.banner.description}
+                </p>
+              )}
+            </>
+          )}
         </div>
-      </HeaderBanner>
 
-      {/* Featured Testimonials Carousel */}
-      {featuredList.length > 0 && activeTab === 'wall' && (
-        <TestimonialCarousel testimonials={featuredList} />
-      )}
-
-      {/* Moderation / View Selector (For Staff) */}
-      {isStaff && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
-          <div className="w-full sm:w-72">
-            <FilterSelect
-              label="Moderation Queue"
-              value={activeTab}
-              onChange={(e) => setActiveTab(e.target.value as 'wall' | 'pending' | 'rejected')}
-              options={[
-                { value: 'wall', label: 'Public Wall of Love' },
-                { value: 'pending', label: 'Pending Moderation Queue', count: pendingCount },
-                { value: 'rejected', label: 'Rejected', count: rejectedCount },
-              ]}
-            />
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="inline-flex items-center gap-2 bg-concrete-100 dark:bg-carbon-900 px-3.5 py-2 rounded-xl border border-concrete-200 dark:border-carbon-800">
+            <StarRating rating={5} size="sm" />
+            <span className="text-sm font-bold text-carbon-950 dark:text-white">
+              {avgRating} / 5.0
+            </span>
           </div>
-        </div>
-      )}
-
-      {/* Unified Search & Advanced Filters Bar */}
-      <SearchFilterBar
-        search={searchQuery}
-        onSearchChange={setSearchQuery}
-        searchPlaceholder="Search reviews by client, endorsement, or company..."
-        isExpanded={isFilterExpanded}
-        onToggleExpanded={setIsFilterExpanded}
-        activeFilterCount={activeFilterCount}
-        hasActiveFilters={activeFilterCount > 0 || Boolean(searchQuery)}
-        onReset={handleResetFilters}
-        totalCount={publicList.length || adminList.length}
-        filteredCount={sortedDisplayItems.length}
-        resultsLabel="verified reviews"
-        activeChips={activeChips}
-        actions={
           <Button
             variant="primary"
             size="sm"
@@ -281,60 +176,37 @@ export function TestimonialsPage() {
           >
             <span>Submit Review</span>
           </Button>
-        }
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-          {/* Star Rating Filter */}
-          <FilterGroup label="Client Rating">
-            <FilterSelect
-              value={selectedRating === 'all' ? 'all' : String(selectedRating)}
-              onChange={(e) =>
-                setSelectedRating(e.target.value === 'all' ? 'all' : Number(e.target.value))
-              }
-              options={[
-                { value: 'all', label: 'All Ratings' },
-                { value: '5', label: '5 Stars Only' },
-                { value: '4', label: '4 Stars Only' },
-                { value: '3', label: '3 Stars Only' },
-              ]}
-            />
-          </FilterGroup>
+        </div>
+      </div>
 
-          {/* Moderation Stage (for Staff) */}
+      {/* Featured Testimonials Carousel */}
+      {featuredList.length > 0 && activeTab === 'wall' && (
+        <TestimonialCarousel testimonials={featuredList} />
+      )}
+
+      {/* Moderation Queue (Staff) */}
+      {(isStaff || sortedDisplayItems.length > 0) && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-concrete-200 dark:border-carbon-800 pb-4">
           {isStaff ? (
-            <FilterGroup label="Review Moderation Queue">
+            <div className="w-full sm:w-72">
               <FilterSelect
+                label="Moderation Queue"
                 value={activeTab}
                 onChange={(e) => setActiveTab(e.target.value as 'wall' | 'pending' | 'rejected')}
                 options={[
                   { value: 'wall', label: 'Public Wall of Love' },
-                  { value: 'pending', label: `Pending Queue (${pendingCount})` },
-                  { value: 'rejected', label: `Rejected (${rejectedCount})` },
+                  { value: 'pending', label: 'Pending Moderation Queue', count: pendingCount },
+                  { value: 'rejected', label: 'Rejected', count: rejectedCount },
                 ]}
               />
-            </FilterGroup>
+            </div>
           ) : (
-            <FilterGroup label="Verification Status">
-              <p className="text-xs text-slate-500 dark:text-slate-400 pt-1 leading-relaxed">
-                100% verified enterprise engineering feedback audited by leadership.
-              </p>
-            </FilterGroup>
+            <span className="text-xs font-mono uppercase tracking-[0.06em] text-graphite-500 dark:text-zinc-400">
+              {sortedDisplayItems.length} {sortedDisplayItems.length === 1 ? 'Review' : 'Reviews'}
+            </span>
           )}
-
-          {/* Sort By */}
-          <FilterGroup label="Sort Endorsements">
-            <FilterSelect
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'rating' | 'newest' | 'author')}
-              options={[
-                { value: 'rating', label: 'Highest Rated (5.0 First)' },
-                { value: 'newest', label: 'Most Recent Submission' },
-                { value: 'author', label: 'Author Name (A-Z)' },
-              ]}
-            />
-          </FilterGroup>
         </div>
-      </SearchFilterBar>
+      )}
 
       {/* Loading Skeletons */}
       {isLoading && (
@@ -370,7 +242,7 @@ export function TestimonialsPage() {
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
             {activeTab === 'pending'
               ? 'All submitted client reviews have been processed and verified.'
-              : 'No testimonials currently match your filter criteria.'}
+              : 'No testimonials have been published yet.'}
           </p>
         </div>
       )}

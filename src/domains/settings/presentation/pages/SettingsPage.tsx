@@ -135,18 +135,18 @@ export function SettingsPage() {
       />
 
       {/* Global Actions & Status Context Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="p-2 rounded-xl bg-brand-500/10 text-brand-500 dark:bg-brand-500/20 shrink-0">
+          <div className="p-2 rounded-[10px] bg-brand-50 text-brand-600 border border-brand-200/80 dark:bg-brand-950/50 dark:text-brand-400 dark:border-brand-800/60 shrink-0">
             <Layers className="w-5 h-5" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs font-semibold">
-              <span className="text-slate-400 dark:text-slate-500 hidden sm:inline">Settings /</span>
-              <span className="text-slate-500 dark:text-slate-400">{activeCluster.name} /</span>
-              <span className="text-slate-900 dark:text-white font-bold">{activeTab.label}</span>
+              <span className="text-graphite-500 dark:text-zinc-500 hidden sm:inline">Settings /</span>
+              <span className="text-graphite-600 dark:text-zinc-400">{activeCluster.name} /</span>
+              <span className="text-carbon-950 dark:text-white font-bold">{activeTab.label}</span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            <p className="font-mono text-[11px] text-graphite-500 dark:text-zinc-400 truncate">
               {allSettings.length} platform parameters configured across {SETTINGS_TABS.length} specialized categories
             </p>
           </div>
@@ -220,7 +220,7 @@ export function SettingsPage() {
         <aside className="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24 space-y-5">
           <nav
             aria-label="Settings Categories Navigation"
-            className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs space-y-6"
+            className="bg-carbon-950 border border-carbon-800 rounded-2xl p-3.5 space-y-6 text-white"
           >
             {SETTINGS_CLUSTERS.map((cluster) => {
               const clusterCount = cluster.tabs.reduce(
@@ -229,9 +229,9 @@ export function SettingsPage() {
               );
               return (
                 <div key={cluster.id} className="space-y-2">
-                  <div className="px-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <div className="px-3 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-zinc-500">
                     <span>{cluster.name}</span>
-                    <span className="text-[10px] font-normal text-slate-400 dark:text-slate-500">
+                    <span className="text-[10px] font-mono text-zinc-600">
                       {clusterCount}
                     </span>
                   </div>
@@ -248,10 +248,10 @@ export function SettingsPage() {
                           type="button"
                           onClick={() => setActiveTabKey(tab.key)}
                           className={cn(
-                            'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer text-xs font-medium',
+                            'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[10px] text-left transition-all cursor-pointer text-[13px] font-medium border',
                             isActive
-                              ? 'bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 font-bold border border-brand-500/40 shadow-xs'
-                              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-850 hover:text-slate-900 dark:hover:text-white border border-transparent active:scale-[0.99]',
+                              ? 'bg-carbon-900 text-white font-semibold border-carbon-800'
+                              : 'text-zinc-400 hover:bg-carbon-900/70 hover:text-zinc-100 border-transparent',
                           )}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -259,8 +259,8 @@ export function SettingsPage() {
                               className={cn(
                                 'p-1.5 rounded-lg shrink-0 transition-colors',
                                 isActive
-                                  ? 'bg-brand-500 text-white'
-                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400',
+                                  ? 'bg-brand-600 text-white'
+                                  : 'bg-carbon-800 text-zinc-400',
                               )}
                             >
                               <Icon className="w-4 h-4" />
@@ -270,10 +270,10 @@ export function SettingsPage() {
 
                           <span
                             className={cn(
-                              'px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0',
+                              'px-2 py-0.5 rounded-full font-mono text-[10px] font-bold shrink-0',
                               isActive
-                                ? 'bg-brand-500/20 text-brand-700 dark:text-brand-300'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300',
+                                ? 'bg-brand-500/20 text-brand-300'
+                                : 'bg-carbon-800 text-zinc-400',
                             )}
                           >
                             {count}
@@ -288,17 +288,17 @@ export function SettingsPage() {
           </nav>
 
           {/* Sidebar Auxiliary Card */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-xs space-y-3 shadow-xs">
-            <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-semibold">
-              <ShieldCheck className="w-4 h-4 text-brand-500 dark:text-brand-400" />
+          <div className="p-4 rounded-2xl bg-white dark:bg-carbon-900 border border-concrete-200 dark:border-carbon-800 text-xs space-y-3">
+            <div className="flex items-center gap-2 text-carbon-950 dark:text-zinc-100 font-semibold">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Registry Status: Active</span>
             </div>
-            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-[11px] text-graphite-600 dark:text-zinc-400 leading-relaxed">
               Updates saved here are immediately populated to production caches and served live to public landing pages.
             </p>
-            <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="pt-2 border-t border-concrete-200 dark:border-carbon-800 flex items-center justify-between text-[11px] text-graphite-500 dark:text-zinc-400">
               <span>Category parameters:</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200">
+              <span className="font-mono font-semibold text-carbon-950 dark:text-zinc-200">
                 {filteredSettings.length} active
               </span>
             </div>
