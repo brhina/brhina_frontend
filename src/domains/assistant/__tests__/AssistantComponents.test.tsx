@@ -40,7 +40,7 @@ describe('Veyroo Assistant UI Components (SSR)', () => {
     });
   });
 
-  it('renders top-positioned launcher with lg:right-6 for public visitors and lg:right-72 when AdminBar is expanded', () => {
+  it('renders top-positioned launcher cleanly at lg:right-6 without colliding with the left-side AdminBar', () => {
     const publicHtml = renderWithProviders(<AssistantWidget />);
     expect(publicHtml).toContain('Ask Veyroo');
     expect(publicHtml).toContain('top-20');
@@ -64,7 +64,8 @@ describe('Veyroo Assistant UI Components (SSR)', () => {
 
     const staffHtml = renderWithProviders(<AssistantWidget />);
     expect(staffHtml).toContain('top-20');
-    expect(staffHtml).toContain('lg:right-72');
+    expect(staffHtml).toContain('lg:right-6');
+    expect(staffHtml).not.toContain('lg:right-72');
   });
 
   it('renders uncluttered open chat dialog anchored at the top without RAG Advisor tags or noisy subtitles', () => {

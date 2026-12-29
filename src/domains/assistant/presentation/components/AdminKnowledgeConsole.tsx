@@ -49,12 +49,12 @@ export function AdminKnowledgeConsole() {
   return (
     <div className="space-y-6">
       {/* Top Action Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-concrete-200 bg-white p-5 dark:border-carbon-800 dark:bg-carbon-900">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-carbon-950 dark:text-white">
             RAG Knowledge Base &amp; Evaluation
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-graphite-500 dark:text-zinc-400 mt-0.5">
             Synced automatically via backend EventBus and BullMQ workers across all public Veyroo domains.
           </p>
         </div>
@@ -87,61 +87,61 @@ export function AdminKnowledgeConsole() {
 
       {/* KPI Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <Card className="rounded-2xl border border-concrete-200 bg-white p-5 dark:border-carbon-800 dark:bg-carbon-900">
+          <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:text-zinc-400">
             <span>Indexed Documents</span>
-            <Database className="h-4 w-4 text-brand-500" />
+            <Database className="h-4 w-4 text-brand-600" />
           </div>
-          <div className="mt-2 text-2xl font-black text-slate-900 dark:text-white">
+          <div className="mt-2 font-display text-3xl font-extrabold tracking-[-0.03em] text-carbon-950 dark:text-white">
             {metrics?.index?.totalDocuments ?? 0}
           </div>
-          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="mt-1 font-mono text-[11px] text-graphite-500 dark:text-zinc-400">
             {metrics?.index?.totalChunks ?? 0} searchable vector/FTS chunks
           </p>
         </Card>
 
-        <Card className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <Card className="rounded-2xl border border-concrete-200 bg-white p-5 dark:border-carbon-800 dark:bg-carbon-900">
+          <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:text-zinc-400">
             <span>Assistant Turns</span>
-            <Layers className="h-4 w-4 text-brand-500" />
+            <Layers className="h-4 w-4 text-brand-600" />
           </div>
-          <div className="mt-2 text-2xl font-black text-slate-900 dark:text-white">
+          <div className="mt-2 font-display text-3xl font-extrabold tracking-[-0.03em] text-brand-600 dark:text-brand-400">
             {metrics?.usage?.assistantReplies ?? 0}
           </div>
-          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="mt-1 font-mono text-[11px] text-graphite-500 dark:text-zinc-400">
             Across {metrics?.usage?.totalSessions ?? 0} conversations
           </p>
         </Card>
 
-        <Card className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <Card className="rounded-2xl border border-concrete-200 bg-white p-5 dark:border-carbon-800 dark:bg-carbon-900">
+          <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-graphite-500 dark:text-zinc-400">
             <span>Avg Latency</span>
-            <Clock className="h-4 w-4 text-brand-500" />
+            <Clock className="h-4 w-4 text-sky-600" />
           </div>
-          <div className="mt-2 text-2xl font-black text-slate-900 dark:text-white">
+          <div className="mt-2 font-display text-3xl font-extrabold tracking-[-0.03em] text-carbon-950 dark:text-white">
             {metrics?.usage?.avgLatencyMs ?? 0} ms
           </div>
-          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="mt-1 font-mono text-[11px] text-graphite-500 dark:text-zinc-400">
             Hybrid retrieval + synthesis time
           </p>
         </Card>
 
-        <Card className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <Card className="rounded-2xl border border-carbon-800 bg-carbon-950 p-5 text-white">
+          <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-brand-500">
             <span>User Feedback</span>
-            <ThumbsUp className="h-4 w-4 text-emerald-500" />
+            <ThumbsUp className="h-4 w-4 text-emerald-400" />
           </div>
-          <div className="mt-2 flex items-center gap-4 text-lg font-black text-slate-900 dark:text-white">
-            <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+          <div className="mt-2 flex items-center gap-4 font-display text-2xl font-extrabold">
+            <span className="inline-flex items-center gap-1.5 text-emerald-400">
               <ThumbsUp className="h-4 w-4" />
               {metrics?.usage?.thumbsUp ?? 0}
             </span>
-            <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400">
+            <span className="inline-flex items-center gap-1.5 text-red-400">
               <ThumbsDown className="h-4 w-4" />
               {metrics?.usage?.thumbsDown ?? 0}
             </span>
           </div>
-          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="mt-1 font-mono text-[11px] text-zinc-400">
             Real-time response rating telemetry
           </p>
         </Card>
@@ -185,10 +185,10 @@ export function AdminKnowledgeConsole() {
       )}
 
       {/* Search Bar & Documents Table */}
-      <Card className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 overflow-hidden">
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+      <Card className="rounded-2xl border border-concrete-200 bg-white dark:border-carbon-800 dark:bg-carbon-900 overflow-hidden">
+        <div className="p-4 border-b border-concrete-200 dark:border-carbon-800 flex items-center gap-3">
           <div className="relative flex-1 max-w-sm">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="h-4 w-4 text-graphite-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
               onChange={(e) => {
@@ -206,13 +206,13 @@ export function AdminKnowledgeConsole() {
             <Spinner size="md" />
           </div>
         ) : docs.length === 0 ? (
-          <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+          <div className="py-12 text-center text-sm text-graphite-500 dark:text-zinc-400">
             No indexed documents match this filter. Trigger an Incremental Sync to populate the RAG store.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">
+              <thead className="bg-concrete-100/70 dark:bg-carbon-950/60 border-b border-concrete-200 dark:border-carbon-800 text-graphite-500 dark:text-zinc-400 font-mono uppercase tracking-[0.06em] text-[10px]">
                 <tr>
                   <th className="px-4 py-3 font-bold">Title</th>
                   <th className="px-4 py-3 font-bold">Domain</th>
@@ -222,13 +222,13 @@ export function AdminKnowledgeConsole() {
                   <th className="px-4 py-3 font-bold text-right">Route</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-concrete-200 dark:divide-carbon-800">
                 {docs.map((doc) => (
                   <tr
                     key={doc.id}
-                    className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                    className="hover:bg-concrete-100/60 dark:hover:bg-carbon-950/60 transition-colors"
                   >
-                    <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
+                    <td className="px-4 py-3 font-semibold text-carbon-950 dark:text-white">
                       {doc.title}
                     </td>
                     <td className="px-4 py-3">
@@ -236,21 +236,21 @@ export function AdminKnowledgeConsole() {
                         {doc.sourceType}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
+                    <td className="px-4 py-3 text-graphite-600 dark:text-zinc-300">
                       {doc.visibility}
                     </td>
-                    <td className="px-4 py-3 font-mono text-slate-700 dark:text-slate-200">
+                    <td className="px-4 py-3 font-mono text-carbon-950 dark:text-zinc-200">
                       {doc.chunkCount}
                     </td>
                     <td className="px-4 py-3">
-                      <Badge variant="success" size="sm">
+                      <Badge variant="success" size="sm" dot className="font-mono text-[10px] uppercase">
                         {doc.status}
                       </Badge>
                     </td>
                     <td className="px-4 py-3 text-right">
                       <Link
                         to={doc.routePath || '/'}
-                        className="inline-flex items-center gap-1 font-medium text-brand-600 hover:underline dark:text-brand-400"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-brand-700 hover:underline dark:text-brand-400"
                       >
                         <span>{doc.routePath}</span>
                         <ExternalLink className="h-3 w-3" />

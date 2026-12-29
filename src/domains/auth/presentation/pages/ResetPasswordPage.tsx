@@ -46,12 +46,12 @@ export function ResetPasswordPage() {
 
   if (!/^[a-f0-9]{64}$/.test(token)) {
     return (
-      <Card className="w-full text-center p-6 border-slate-200 dark:border-slate-800">
+      <Card className="w-full text-center p-6 rounded-2xl border-concrete-200 dark:border-carbon-800 dark:bg-carbon-900">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-400 mb-4">
           <AlertTriangle className="h-6 w-6" />
         </div>
-        <CardTitle className="text-xl font-bold">Invalid Reset Token</CardTitle>
-        <CardDescription className="text-xs mt-2">
+        <CardTitle className="font-display text-xl font-bold text-carbon-950 dark:text-white">Invalid Reset Token</CardTitle>
+        <CardDescription className="text-xs mt-2 text-graphite-500 dark:text-zinc-400">
           The password reset token is missing or malformed. Please request a new link from the login page.
         </CardDescription>
         <div className="pt-6">
@@ -73,12 +73,12 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <Card className="w-full border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
+    <Card className="w-full rounded-2xl border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900">
       <CardHeader className="text-center pb-4">
-        <CardTitle className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+        <CardTitle className="font-display text-2xl font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
           Reset Password
         </CardTitle>
-        <CardDescription className="text-xs text-slate-500 dark:text-slate-400">
+        <CardDescription className="text-xs text-graphite-500 dark:text-zinc-400">
           Choose a secure, strong password for your Veyroo Tech account.
         </CardDescription>
       </CardHeader>
