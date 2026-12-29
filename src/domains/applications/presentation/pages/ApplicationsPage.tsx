@@ -12,7 +12,6 @@ import { Drawer } from '@/shared/ui/drawer';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Badge } from '@/shared/ui/badge';
-import { Card, CardHeader, CardTitle, CardContent } from '@/shared/ui/card';
 import {
   SearchFilterBar,
   FilterGroup,
@@ -21,6 +20,7 @@ import {
 import {
   Users,
   FileCheck2,
+  ArrowRight,
 } from 'lucide-react';
 import type { JobApplicationEntity } from '../../domain/entities/job-application.entity';
 import type { ApplicationStatus } from '../../domain/enums/application-status.enum';
@@ -217,24 +217,25 @@ export function ApplicationsPage() {
 
   return (
     <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      {/* Page Header */}
-      <div className="pb-6 border-b border-concrete-200 dark:border-carbon-800">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
-            Recruitment &amp; Candidate Pipeline
-          </h1>
-          <Badge variant="brand" size="sm" dot className="font-mono text-[10px] font-bold uppercase tracking-wider">
-            Talent Engine
-          </Badge>
-        </div>
-        <p className="text-sm text-graphite-600 dark:text-zinc-400 mt-1 max-w-2xl">
-          Streamlined candidate evaluation, resume screening, and hiring stage progression.
-        </p>
-      </div>
-
       {isRecruiter ? (
         /* ================= RECRUITER PIPELINE BOARD ================= */
-        <div className="space-y-6">
+        <div className="space-y-8">
+          {/* Page Header */}
+          <div className="pb-6 border-b border-concrete-200 dark:border-carbon-800">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
+                Recruitment &amp; Candidate Pipeline
+              </h1>
+              <Badge variant="brand" size="sm" dot className="font-mono text-[10px] font-bold uppercase tracking-wider">
+                Talent Engine
+              </Badge>
+            </div>
+            <p className="text-sm text-graphite-600 dark:text-zinc-400 mt-1 max-w-2xl">
+              Streamlined candidate evaluation, resume screening, and hiring stage progression.
+            </p>
+          </div>
+
+          <div className="space-y-6">
           {/* Pipeline Stage Summary Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
             <div className="p-4 rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900">
@@ -369,64 +370,147 @@ export function ApplicationsPage() {
             onUpdateStatus={handleQuickStatusChange}
             onDelete={handleDelete}
           />
+          </div>
         </div>
       ) : (
         /* ================= CANDIDATE PUBLIC PORTAL ================= */
-        <div className="space-y-12">
-          {/* Status Lookup Card */}
-          <Card className="border-slate-200 dark:border-slate-800 max-w-2xl mx-auto">
-            <CardHeader className="text-center pb-2">
-              <div className="h-12 w-12 rounded-full bg-brand-500/10 dark:bg-brand-950/60 flex items-center justify-center mx-auto text-brand-600 dark:text-brand-400 mb-2">
-                <FileCheck2 className="h-6 w-6" />
-              </div>
-              <CardTitle className="text-xl">
-                Check Your Application Status
-              </CardTitle>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Enter your application Reference ID and the email address used during submission to view its current evaluation stage.
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-8 lg:gap-12 py-2">
+          {/* Left: Overview & Hiring Steps */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-3">
+              <Badge
+                variant="brand"
+                size="sm"
+                dot
+                className="font-mono text-[10px] font-bold uppercase tracking-wider"
+              >
+                Application Status
+              </Badge>
+              <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-carbon-950 dark:text-white">
+                Check your application status
+              </h1>
+              <p className="text-sm text-graphite-600 dark:text-zinc-300 leading-relaxed">
+                Enter your reference ID and the email you used to apply to see your current stage.
               </p>
-            </CardHeader>
-            <CardContent className="space-y-4 pt-2">
-              <form onSubmit={handleLookup} className="@container space-y-3">
-                <div className="grid grid-cols-1 @md:grid-cols-2 gap-3">
+            </div>
+
+            <div className="rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-concrete-50/70 dark:bg-carbon-900/60 p-5 space-y-4">
+              <h2 className="font-display text-sm font-bold text-carbon-950 dark:text-white">
+                How our hiring process works
+              </h2>
+              <ol className="space-y-3">
+                {[
+                  {
+                    step: '1',
+                    title: 'Application review',
+                    desc: 'We review your resume, portfolio, or sample work.',
+                  },
+                  {
+                    step: '2',
+                    title: 'Intro chat',
+                    desc: 'A 30-minute conversation about the role and how we work.',
+                  },
+                  {
+                    step: '3',
+                    title: 'Practical session',
+                    desc: 'Work through a realistic task together with the team.',
+                  },
+                  {
+                    step: '4',
+                    title: 'Offer',
+                    desc: 'Clear compensation details and onboarding schedule.',
+                  },
+                ].map((item) => (
+                  <li key={item.step} className="flex items-start gap-3">
+                    <span className="mt-0.5 h-5 w-5 rounded-full bg-brand-500/10 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+                      {item.step}
+                    </span>
+                    <div className="text-xs leading-relaxed">
+                      <span className="font-semibold text-carbon-900 dark:text-white">
+                        {item.title}
+                      </span>
+                      <span className="text-graphite-600 dark:text-zinc-400">
+                        {' '}— {item.desc}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="pt-1">
+              <Link
+                to="/careers"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 transition-colors"
+              >
+                <span>Browse open roles</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Status Lookup Form */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-concrete-200 dark:border-carbon-800 bg-white dark:bg-carbon-900 p-6 sm:p-8 space-y-6">
+              <div className="flex items-start gap-3.5 pb-5 border-b border-concrete-200 dark:border-carbon-800">
+                <div className="h-10 w-10 rounded-xl bg-brand-500/10 dark:bg-brand-500/15 flex items-center justify-center text-brand-600 dark:text-brand-400 shrink-0">
+                  <FileCheck2 className="h-5 w-5" />
+                </div>
+                <div className="space-y-1">
+                  <h2 className="font-display text-lg font-bold text-carbon-950 dark:text-white">
+                    Look up your submission
+                  </h2>
+                  <p className="text-xs text-graphite-600 dark:text-zinc-400">
+                    Use the reference ID from your confirmation email and the email address on your application.
+                  </p>
+                </div>
+              </div>
+
+              <form onSubmit={handleLookup} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Input
                     type="text"
+                    label="Reference ID"
                     value={lookupApplicationId}
                     onChange={(e) => setLookupApplicationId(e.target.value)}
-                    placeholder="Application Reference ID"
+                    placeholder="e.g. APP-1234"
                     aria-label="Application Reference ID"
                     required
                   />
                   <Input
                     type="email"
+                    label="Email address"
                     value={lookupEmail}
                     onChange={(e) => setLookupEmail(e.target.value)}
-                    placeholder="ada@example.com"
+                    placeholder="you@example.com"
                     aria-label="Application Email"
                     required
                   />
                 </div>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  isLoading={isCheckingStatus}
-                  className="w-full sm:w-auto"
-                >
-                  <span>Check Application Status</span>
-                </Button>
+
+                <div className="pt-1">
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    isLoading={isCheckingStatus}
+                    className="w-full sm:w-auto"
+                  >
+                    <span>Check Status</span>
+                  </Button>
+                </div>
               </form>
 
               {hasSearched && !isCheckingStatus && (
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="pt-4 border-t border-concrete-200 dark:border-carbon-800">
                   {lookupResult ? (
-                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">
+                    <div className="p-4 rounded-xl bg-concrete-50 dark:bg-carbon-950/60 border border-concrete-200 dark:border-carbon-800 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-carbon-900 dark:text-zinc-200 truncate">
                           Ref: {lookupResult.applicationId}
                         </span>
                         <ApplicationStatusBadge status={lookupResult.status} />
                       </div>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-graphite-600 dark:text-zinc-400">
                         Submitted on{' '}
                         {lookupResult.submittedAt
                           ? new Date(lookupResult.submittedAt).toLocaleDateString()
@@ -437,75 +521,13 @@ export function ApplicationsPage() {
                       </p>
                     </div>
                   ) : (
-                    <div className="p-4 rounded-xl bg-brand-500/10 dark:bg-brand-950/30 border border-brand-500/20 dark:border-brand-800 text-center text-xs text-brand-800 dark:text-brand-200">
+                    <div className="p-4 rounded-xl bg-brand-500/10 dark:bg-brand-950/30 border border-brand-500/20 dark:border-brand-800 text-xs text-brand-800 dark:text-brand-200">
                       {lookupError ||
-                        'No active submission matched the provided details. Please verify your Reference ID and email address.'}
+                        'No application matched those details. Please check your reference ID and email address.'}
                     </div>
                   )}
                 </div>
               )}
-            </CardContent>
-          </Card>
-
-          {/* Hiring Process Transparency */}
-          <div className="space-y-6 max-w-4xl mx-auto">
-            <div className="text-center space-y-1">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                Our Engineering Hiring Pipeline
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Respecting candidate time with transparent evaluation criteria and zero algorithmic ghosting.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs space-y-2">
-                <span className="h-6 w-6 rounded-full bg-brand-500/10 dark:bg-brand-950/60 text-brand-600 font-bold flex items-center justify-center">
-                  1
-                </span>
-                <h4 className="font-bold text-slate-900 dark:text-white">
-                  Resume & Work Review
-                </h4>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Screening of your code artifacts, GitHub repositories, and system design background.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs space-y-2">
-                <span className="h-6 w-6 rounded-full bg-brand-500/10 dark:bg-brand-950/60 text-brand-600 font-bold flex items-center justify-center">
-                  2
-                </span>
-                <h4 className="font-bold text-slate-900 dark:text-white">
-                  Technical Chat
-                </h4>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                  30-minute discussion on distributed systems trade-offs, architecture patterns, and team fit.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs space-y-2">
-                <span className="h-6 w-6 rounded-full bg-brand-500/10 dark:bg-brand-950/60 text-brand-600 font-bold flex items-center justify-center">
-                  3
-                </span>
-                <h4 className="font-bold text-slate-900 dark:text-white">
-                  Real-World Pairing
-                </h4>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Hands-on pair programming solving an actual engineering issue or designing an API schema.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs space-y-2">
-                <span className="h-6 w-6 rounded-full bg-brand-500/10 dark:bg-brand-950/60 text-brand-600 font-bold flex items-center justify-center">
-                  4
-                </span>
-                <h4 className="font-bold text-slate-900 dark:text-white">
-                  Offer & Onboarding
-                </h4>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Competitive USD compensation proposal, equity grant details, and equipment ordering.
-                </p>
-              </div>
             </div>
           </div>
         </div>
