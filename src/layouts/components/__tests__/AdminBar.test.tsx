@@ -56,13 +56,13 @@ describe('AdminBar', () => {
     expect(html).toBe('');
   });
 
-  it('renders for administrator with quick access links without mode controls', () => {
+  it('renders for administrator with Doop workspace links and bottom Super Admin profile card', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
-        firstName: 'Jane',
-        lastName: 'Admin',
-        fullName: 'Jane Admin',
+        firstName: 'Birhina',
+        lastName: 'Wubet',
+        fullName: 'Birhina Wubet',
         email: 'admin@veyroo.tech',
         isAdmin: true,
         permissions: [],
@@ -76,19 +76,26 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    expect(html).not.toContain('Super Admin');
-    expect(html).not.toContain('Jane Admin');
-    expect(html).not.toContain('admin@veyroo.tech');
+    expect(html).toContain('VEYROO');
+    expect(html).toContain('TECH');
+    expect(html).toContain('Birhina Wubet');
+    expect(html).toContain('SUPER ADMIN');
+    expect(html).toContain('>BW<');
     expect(html).not.toContain('Mode Controls');
     expect(html).not.toContain('Edit Mode');
     expect(html).toContain('/dashboard');
+    expect(html).toContain('/consultations');
     expect(html).toContain('/leads');
     expect(html).toContain('/applications');
+    expect(html).toContain('/analytics');
+    expect(html).not.toContain('href="/services"');
+    expect(html).not.toContain('href="/case-studies"');
     expect(html).toContain('/newsletter');
     expect(html).toContain('/settings');
+    expect(html).toContain('/audit');
   });
 
-  it('renders for staff member with explicit permissions', () => {
+  it('renders Staff Editor label for non-admin staff member with explicit permissions', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -109,14 +116,12 @@ describe('AdminBar', () => {
     );
 
     expect(html).toContain('aria-label="Administrative toolbar"');
-    expect(html).not.toContain('Staff Editor');
-    expect(html).not.toContain('Editor One');
-    expect(html).not.toContain('editor@veyroo.tech');
-    expect(html).not.toContain('Mode Controls');
-    expect(html).not.toContain('Edit Mode');
+    expect(html).toContain('Editor One');
+    expect(html).toContain('STAFF EDITOR');
+    expect(html).toContain('>EO<');
   });
 
-  it('renders right-side sidebar layout classes on lg viewports', () => {
+  it('renders full-height left-side sidebar layout classes on lg viewports', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -136,11 +141,14 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    expect(html).toContain('hidden lg:block');
+    expect(html).toContain('hidden lg:flex');
     expect(html).toContain('lg:fixed');
-    expect(html).toContain('lg:top-16');
-    expect(html).toContain('lg:right-0');
-    expect(html).toContain('lg:w-64');
+    expect(html).toContain('lg:top-0');
+    expect(html).toContain('lg:left-0');
+    expect(html).toContain('lg:h-screen');
+    expect(html).toContain('lg:w-[248px]');
+    expect(html).toContain('lg:border-r');
+    expect(html).not.toContain('lg:right-0');
   });
 
   it('uses an icon only for the minimize control', () => {
@@ -164,22 +172,20 @@ describe('AdminBar', () => {
     );
 
     expect(html.match(/<svg/g)).toHaveLength(1);
-    // Verify text labels are fully present
-    expect(html).toContain('Dashboard');
-    expect(html).toContain('Leads');
-    expect(html).toContain('Recruiting');
-    expect(html).toContain('Newsletter');
-    expect(html).toContain('Media');
-    expect(html).toContain('Users');
-    expect(html).toContain('Settings');
-    expect(html).not.toContain('View format switcher');
-    expect(html).not.toContain('Showcase');
-    expect(html).not.toContain('<span>Manage</span>');
+    expect(html).toContain('Overview');
+    expect(html).toContain('Consultations');
+    expect(html).toContain('Leads &amp; Scoping');
+    expect(html).toContain('Applications');
+    expect(html).toContain('Analytics');
+    expect(html).not.toContain('Services &amp; Products');
+    expect(html).not.toContain('Case Studies &amp; Blog');
+    expect(html).toContain('Settings &amp; Pages');
+    expect(html).toContain('Audit Log');
     expect(html).toContain('aria-label="Minimize administrative bar"');
     expect(html).not.toContain('>Minimize<');
   });
 
-  it('renders an icon-only expand button at the top when minimized', () => {
+  it('renders an icon-only expand button on the left when minimized', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -202,16 +208,12 @@ describe('AdminBar', () => {
 
     expect(html).toContain('hidden lg:block');
     expect(html).toContain('aria-label="Expand Admin Bar"');
-    expect(html).not.toContain('>Admin Bar<');
-    expect(html).not.toContain('Edit Mode');
-    expect(html).toContain('top-20');
-    expect(html).not.toContain('bottom-4');
-    expect(html).toContain('lucide-panel-right-close');
-    expect(html).not.toContain('animate-ping');
-    expect(html).not.toContain('h-2 w-2 rounded-full');
+    expect(html).toContain('top-20 left-4');
+    expect(html).toContain('lucide-panel-left-open');
+    expect(html).not.toContain('lucide-panel-right-close');
   });
 
-  it('renders Quick Access links stacked vertically and not side-by-side', () => {
+  it('renders WORKSPACE and CONTENT & OPS grouped sections stacked vertically', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -231,13 +233,12 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    expect(html).toContain('Quick Access');
-    // Verify vertical column stacking and full width links (no horizontal flex-wrap)
-    expect(html).toContain('flex flex-col items-stretch w-full gap-1');
-    expect(html).not.toContain('flex items-center gap-1 sm:gap-1.5 flex-wrap');
+    expect(html).toContain('WORKSPACE');
+    expect(html).toContain('CONTENT &amp; OPS');
+    expect(html).toContain('flex flex-col gap-1');
   });
 
-  it('styles active tab with header nav tab styling (text-brand-600 dark:text-brand-400 font-semibold)', () => {
+  it('styles active tab with Doop carbon elevated card and orange dot indicator', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -257,13 +258,13 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    // Verify active link has header nav tab styling
-    expect(html).toContain('text-brand-600');
-    expect(html).toContain('dark:text-brand-400');
+    expect(html).toContain('bg-carbon-900');
+    expect(html).toContain('border-carbon-800');
+    expect(html).toContain('bg-brand-600');
     expect(html).toContain('font-semibold');
   });
 
-  it('supports both light and dark themes across full and minimized states', () => {
+  it('renders high-contrast carbon sidebar across full and minimized states', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -283,15 +284,10 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    // Full state has light mode and dark mode classes
-    expect(fullHtml).toContain('bg-white/95');
-    expect(fullHtml).toContain('text-slate-900');
-    expect(fullHtml).toContain('dark:bg-slate-950/95');
-    expect(fullHtml).toContain('dark:text-slate-100');
-    expect(fullHtml).toContain('border-slate-200');
-    expect(fullHtml).toContain('dark:border-slate-800/80');
+    expect(fullHtml).toContain('bg-carbon-950');
+    expect(fullHtml).toContain('text-white');
+    expect(fullHtml).toContain('border-carbon-800');
 
-    // Minimized state has light mode and dark mode classes
     useUIStore.setState({ adminBarMinimized: true });
     const minHtml = renderToStaticMarkup(
       <MemoryRouter>
@@ -299,9 +295,40 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    expect(minHtml).toContain('bg-white/95');
-    expect(minHtml).toContain('text-slate-800');
-    expect(minHtml).toContain('dark:bg-slate-900/95');
-    expect(minHtml).toContain('dark:text-slate-100');
+    expect(minHtml).toContain('bg-carbon-950');
+    expect(minHtml).toContain('text-zinc-100');
+    expect(minHtml).toContain('border-carbon-800');
+  });
+
+  it('keeps the top logo header and bottom profile fixed while only the nav list scrolls', () => {
+    useAuthStore.setState({
+      isAuthenticated: true,
+      user: {
+        firstName: 'Jane',
+        lastName: 'Admin',
+        fullName: 'Jane Admin',
+        email: 'admin@veyroo.tech',
+        isAdmin: true,
+        permissions: [],
+        status: 'active',
+      },
+    });
+
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <AdminBar />
+      </MemoryRouter>
+    );
+
+    expect(html).toContain('overflow-hidden z-40');
+    expect(html).toContain('flex-1 min-h-0 overflow-y-auto');
+    const [headerPart, scrollAndFooter] = html.split('<div class="flex-1 min-h-0 overflow-y-auto');
+    const [scrollPart, footerPart] = scrollAndFooter.split('</nav></div>');
+    expect(headerPart).toContain('VEYROO');
+    expect(headerPart).not.toContain('overflow-y-auto');
+    expect(scrollPart).toContain('Admin workspace navigation');
+    expect(footerPart).toContain('Jane Admin');
+    expect(footerPart).not.toContain('overflow-y-auto');
+    expect(footerPart).toContain('shrink-0 px-4 pt-3 pb-5');
   });
 });

@@ -60,19 +60,17 @@ describe('DashboardPage', () => {
     expect(html).toContain('Active Consultations');
     expect(html).toContain('Career Applications');
     expect(html).toContain('Start an Enterprise Project');
-    expect(html).not.toContain('Executive Operations Console');
-    expect(html).not.toContain('Mission Control &amp; Operations Hub');
-    expect(html).not.toContain('Administrative Command Center');
+    expect(html).not.toContain('Operations Overview');
   });
 
-  it('renders Executive Operations Console with live KPI metrics for admin staff', () => {
+  it('renders Doop Operations Overview dashboard with KPIs, Inbound Project Demand, Service Health, and Recent Consultation Requests for admin staff', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
-        firstName: 'Bob',
-        lastName: 'Admin',
-        fullName: 'Bob Admin',
-        email: 'bob@veyroo.tech',
+        firstName: 'Birhina',
+        lastName: 'Wubet',
+        fullName: 'Birhina Wubet',
+        email: 'admin@veyroo.tech',
         isAdmin: true,
         permissions: ['system:admin'],
         status: 'active',
@@ -81,19 +79,26 @@ describe('DashboardPage', () => {
 
     const html = renderDashboard();
 
-    expect(html).toContain('Executive Operations Console');
-    expect(html).toContain('Unified operational overview, live telemetry metrics, and platform administration.');
-    expect(html).not.toContain('Mission Control &amp; Operations Hub');
-    expect(html).toContain('Bob Admin');
-    expect(html).toContain('Active Leads');
-    expect(html).toContain('Pending Reviews');
-    expect(html).toContain('Unread Inquiries');
-    expect(html).toContain('Server Health');
-    expect(html).toContain('Administrative Command Center');
-    expect(html).toContain('Recent Administrative Mutations');
-    expect(html).toContain('/settings');
+    expect(html).toContain('Operations Overview');
+    expect(html).toContain('API HEALTHY');
+    expect(html).toContain('Search leads, bookings…');
+    expect(html).toContain('+ New service');
+    expect(html).toContain('OPEN CONSULTATIONS');
+    expect(html).toContain('QUALIFIED LEADS');
+    expect(html).toContain('CANDIDATE REVIEWS');
+    expect(html).toContain('NEWSLETTER REACH');
+    expect(html).toContain('Inbound Project Demand');
+    expect(html).toContain('SERVICE HEALTH');
+    expect(html).toContain('PostgreSQL Primary');
+    expect(html).toContain('Redis Cache &amp; BullMQ');
+    expect(html).toContain('AI Assistant Index');
+    expect(html).toContain('SMTP Notification Relay');
+    expect(html).toContain('Recent Consultation Requests');
+    expect(html).toContain('/consultations');
+    expect(html).toContain('/leads');
+    expect(html).toContain('/applications');
+    expect(html).toContain('/newsletter');
+    expect(html).toContain('/services?create=true');
     expect(html).toContain('/health');
-    expect(html).toContain('/audit');
-    expect(html).not.toContain('Edit Mode');
   });
 });
