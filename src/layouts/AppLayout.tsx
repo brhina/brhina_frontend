@@ -19,8 +19,8 @@ export interface AppLayoutProps {
  * Universal Application Shell.
  * Unifies public visitors and authenticated administrators into a single, cohesive
  * interface layout.
- * When AdminBar is active on desktop (lg+), it renders as a full-height dark carbon
- * left sidebar (248px wide) matching the Doop design, while the right workspace
+ * When AdminBar is active on desktop (lg+), it renders as a full-height left sidebar
+ * (248px wide) supporting both light and dark modes, while the right workspace
  * (header, content, footer) is offset via lg:pl-[248px].
  */
 export function AppLayout({ className = '' }: AppLayoutProps) {

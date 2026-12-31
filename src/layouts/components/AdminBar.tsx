@@ -70,18 +70,6 @@ const NAV_GROUPS: SidebarGroup[] = [
   },
 ];
 
-function getInitials(name?: string | null, email?: string | null): string {
-  const source = (name || '').trim();
-  if (source) {
-    const parts = source.split(/\s+/).filter(Boolean);
-    if (parts.length >= 2) {
-      return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-    }
-    return source.slice(0, 2).toUpperCase();
-  }
-  return (email || 'VT').slice(0, 2).toUpperCase();
-}
-
 /**
  * Floating button on the top-left that expands the minimized Administrative Sidebar.
  * Hidden below lg viewports where mobile navigation exposes admin controls.
@@ -100,7 +88,7 @@ export function AdminBarCollapsedButton({ className }: { className?: string }) {
       type="button"
       onClick={() => setAdminBarMinimized(false)}
       className={cn(
-        'pointer-events-auto hidden lg:inline-flex size-9 items-center justify-center rounded-full border border-carbon-800 bg-carbon-950 text-zinc-100 shadow-lg shadow-black/25 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-carbon-900 hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer',
+        'pointer-events-auto hidden lg:inline-flex size-9 items-center justify-center rounded-full border border-concrete-200 bg-white/95 text-carbon-950 shadow-lg shadow-black/10 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-concrete-100 hover:border-concrete-300 dark:border-carbon-800 dark:bg-carbon-950 dark:text-zinc-100 dark:shadow-black/25 dark:hover:bg-carbon-900 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer',
         className,
       )}
       title="Expand Administrative Sidebar"
@@ -150,23 +138,16 @@ function AdminBarShell({
     );
   }
 
-  const displayName =
-    user.fullName ||
-    [user.firstName, user.lastName].filter(Boolean).join(' ') ||
-    user.email;
-  const initials = getInitials(displayName, user.email);
-  const roleLabel = user.isAdmin ? 'SUPER ADMIN' : 'STAFF EDITOR';
-
   return (
     <aside
       aria-label="Administrative toolbar"
       className={cn(
-        'hidden lg:flex lg:flex-col lg:fixed lg:top-0 lg:left-0 lg:bottom-0 lg:h-screen lg:w-[248px] lg:border-r border-carbon-800 bg-carbon-950 text-white overflow-hidden z-40',
+        'hidden lg:flex lg:flex-col lg:fixed lg:top-0 lg:left-0 lg:bottom-0 lg:h-screen lg:w-[248px] lg:border-r border-concrete-200 bg-white text-carbon-950 dark:border-carbon-800 dark:bg-carbon-950 dark:text-white overflow-hidden z-40 transition-colors',
         className,
       )}
     >
       {/* Fixed Top Brand Header + Collapse Control */}
-      <div className="shrink-0 flex items-center justify-between px-6 pt-6 pb-4 border-b border-carbon-800/80">
+      <div className="shrink-0 flex items-center justify-between px-6 pt-6 pb-4 border-b border-concrete-200 dark:border-carbon-800/80">
         <Link
           to="/"
           className="flex items-center gap-2.5 min-w-0 group"
@@ -179,8 +160,8 @@ function AdminBarShell({
             width={28}
             height={28}
           />
-          <span className="font-display text-[15px] font-bold tracking-tight text-white truncate">
-            VEYROO <span className="text-brand-600">TECH</span>
+          <span className="font-display text-[15px] font-bold tracking-tight text-carbon-950 dark:text-white truncate">
+            VEYROO <span className="text-brand-600 dark:text-brand-400">TECH</span>
           </span>
         </Link>
 
@@ -188,7 +169,7 @@ function AdminBarShell({
           type="button"
           onClick={() => setIsMinimized(true)}
           aria-label="Minimize administrative bar"
-          className="inline-flex rounded-[8px] p-1.5 text-zinc-400 hover:bg-carbon-900 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer shrink-0"
+          className="inline-flex rounded-[8px] p-1.5 text-graphite-500 hover:bg-concrete-100 hover:text-carbon-950 dark:text-zinc-400 dark:hover:bg-carbon-900 dark:hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer shrink-0"
           title="Minimize Sidebar"
         >
           <PanelLeftClose aria-hidden="true" className="size-4" />
@@ -200,7 +181,7 @@ function AdminBarShell({
         <nav aria-label="Admin workspace navigation" className="flex flex-col gap-7">
           {NAV_GROUPS.map((group) => (
             <div key={group.label} className="flex flex-col gap-1">
-              <div className="font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-zinc-500 px-3 pb-1.5">
+              <div className="font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-graphite-500 dark:text-zinc-500 px-3 pb-1.5">
                 {group.label}
               </div>
               {group.links
@@ -220,8 +201,8 @@ function AdminBarShell({
                       return cn(
                         'flex items-center justify-between w-full rounded-[8px] px-3 py-[9px] text-[13px] transition-colors border',
                         active
-                          ? 'bg-carbon-900 border-carbon-800 text-white font-semibold'
-                          : 'font-medium text-zinc-400 border-transparent hover:bg-carbon-900/70 hover:text-zinc-100',
+                          ? 'bg-concrete-100 border-concrete-200 text-carbon-950 font-semibold dark:bg-carbon-900 dark:border-carbon-800 dark:text-white'
+                          : 'font-medium text-graphite-600 border-transparent hover:bg-concrete-100/70 hover:text-carbon-950 dark:text-zinc-400 dark:hover:bg-carbon-900/70 dark:hover:text-zinc-100',
                       );
                     }}
                   >
@@ -243,8 +224,8 @@ function AdminBarShell({
                               className={cn(
                                 'font-mono text-[10px] shrink-0',
                                 link.badgeKey === 'consultations'
-                                  ? 'text-brand-300'
-                                  : 'text-zinc-400',
+                                  ? 'text-brand-600 dark:text-brand-300'
+                                  : 'text-graphite-500 dark:text-zinc-400',
                               )}
                             >
                               {count}
@@ -259,24 +240,6 @@ function AdminBarShell({
             </div>
           ))}
         </nav>
-      </div>
-
-      {/* Fixed Bottom Operator Profile Card */}
-      <div className="shrink-0 px-4 pt-3 pb-5 border-t border-carbon-800/80 bg-carbon-950">
-        <div className="rounded-[12px] bg-carbon-900 border border-carbon-800 p-3 flex items-center gap-2.5">
-          <div
-            className="h-8 w-8 rounded-full bg-brand-600 flex items-center justify-center font-display text-xs font-bold text-white shrink-0"
-            aria-hidden="true"
-          >
-            {initials}
-          </div>
-          <div className="min-w-0">
-            <div className="text-xs font-semibold text-white truncate">{displayName}</div>
-            <div className="font-mono text-[10px] text-zinc-400 uppercase tracking-[0.04em] truncate">
-              {roleLabel}
-            </div>
-          </div>
-        </div>
       </div>
     </aside>
   );
@@ -320,11 +283,11 @@ function AdminBarConnected(props: AdminBarProps) {
 }
 
 /**
- * Administrative Left Carbon Sidebar (Veyroo Tech v2.0 — Doop Dashboard Design).
+ * Administrative Left Sidebar (Veyroo Tech v2.0 — Doop Dashboard Design).
  * Automatically mounts when an authenticated user has elevated privileges
  * (isAdmin or at least one explicit permission).
  * - On mobile/tablet (< lg): Hidden to eliminate viewport clutter (mobile drawer provides all admin actions).
- * - On desktop (lg+): Renders as a dedicated dark carbon left-side sidebar matching the Doop design.
+ * - On desktop (lg+): Renders as a dedicated left-side sidebar supporting both light and dark modes.
  */
 export function AdminBar(props: AdminBarProps) {
   const queryClient = useContext(QueryClientContext);

@@ -160,7 +160,6 @@ export function CaseStudiesPage() {
                         </span>
                         <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-graphite-500 dark:text-zinc-400">
                           &middot; {study.clientIndustry}
-                          {study.duration ? ` · ${study.duration}` : ''}
                         </span>
                       </div>
 

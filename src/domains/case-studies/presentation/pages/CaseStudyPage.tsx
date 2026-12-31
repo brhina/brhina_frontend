@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router';
 import {
   Building2,
   Users,
-  Clock,
   AlertTriangle,
   Lightbulb,
   Cpu,
@@ -142,13 +141,6 @@ export function CaseStudyPage() {
               <Building2 className="h-4 w-4 text-brand-600" />
               <span>{study.client}</span>
             </span>
-
-            {study.duration && (
-              <span className="flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" />
-                <span>{study.duration}</span>
-              </span>
-            )}
 
             {study.teamSize && (
               <span className="flex items-center gap-1">
@@ -289,12 +281,6 @@ export function CaseStudyPage() {
                 <div className="flex justify-between pt-2.5">
                   <dt className="text-graphite-500 dark:text-zinc-400">Scale</dt>
                   <dd className="font-semibold text-carbon-950 dark:text-white">{study.clientSize}</dd>
-                </div>
-              )}
-              {study.duration && (
-                <div className="flex justify-between pt-2.5">
-                  <dt className="text-graphite-500 dark:text-zinc-400">Timeline</dt>
-                  <dd className="font-semibold text-carbon-950 dark:text-white">{study.duration}</dd>
                 </div>
               )}
             </dl>

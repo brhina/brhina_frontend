@@ -191,11 +191,6 @@ export function ServicesPage() {
                           <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
                           Most Requested
                         </span>
-                        {spotlightService.estimatedTimeline && (
-                          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-400">
-                            {spotlightService.estimatedTimeline}
-                          </span>
-                        )}
                       </div>
                       <h2 className="font-display text-3xl sm:text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
                         <Link to={`/services/${spotlightService.slug}`} className="hover:text-brand-300 transition-colors">
@@ -304,22 +299,15 @@ export function ServicesPage() {
                             <span>View details</span>
                             <ArrowUpRight className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
                           </Link>
-                          <div className="flex items-center gap-3">
-                            {service.estimatedTimeline && (
-                              <span className="font-mono text-[11px] text-graphite-500 dark:text-zinc-400">
-                                {service.estimatedTimeline}
-                              </span>
-                            )}
-                            {canWrite && (
-                              <button
-                                type="button"
-                                onClick={() => handleOpenEdit(service)}
-                                className="font-mono text-[11px] font-semibold text-graphite-500 hover:text-carbon-950 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
-                              >
-                                Edit
-                              </button>
-                            )}
-                          </div>
+                          {canWrite && (
+                            <button
+                              type="button"
+                              onClick={() => handleOpenEdit(service)}
+                              className="font-mono text-[11px] font-semibold text-graphite-500 hover:text-carbon-950 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
+                            >
+                              Edit
+                            </button>
+                          )}
                         </div>
                       </div>
                     ))}
@@ -372,7 +360,7 @@ export function ServicesPage() {
 
                         <div className="mx-6 mb-5 flex items-center justify-between border-t border-concrete-200 pt-3.5 font-mono text-[11px] dark:border-carbon-800">
                           <span className="font-semibold text-carbon-950 dark:text-white truncate pr-2">
-                            {ws.estimatedTimeline || 'Custom schedule'}
+                            Team workshop
                           </span>
                           <span className="shrink-0 font-semibold text-brand-700 dark:text-brand-400">
                             Request &rarr;

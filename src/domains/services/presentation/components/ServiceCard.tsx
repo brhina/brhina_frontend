@@ -1,5 +1,4 @@
 import { Link } from 'react-router';
-import { Clock } from 'lucide-react';
 import { isFallbackId } from '@/core/cache/fallback.utils';
 import type { ServiceEntity } from '../../domain/entities/service.entity';
 import { ServiceCategoryBadge } from './ServiceCategoryBadge';
@@ -76,25 +75,16 @@ export function ServiceCard({
         )}
       </div>
 
-      {/* Footer / Timeline & CTA */}
-      <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-        <div className="flex flex-col gap-1">
-          {service.estimatedTimeline && (
-            <span className="flex items-center gap-1 text-[11px] text-slate-400">
-              <Clock className="h-3 w-3" />
-              <span>{service.estimatedTimeline}</span>
-            </span>
-          )}
-        </div>
-
-        {published && (
+      {/* Footer & CTA */}
+      {published && (
+        <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
           <Link to={`/services/${service.slug}`}>
             <Button variant="outline" size="xs" className="group-hover:border-brand-500 group-hover:text-brand-600 dark:group-hover:text-brand-400">
               <span>View details</span>
             </Button>
           </Link>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

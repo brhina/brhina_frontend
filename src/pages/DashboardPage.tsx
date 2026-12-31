@@ -327,40 +327,42 @@ export function DashboardPage() {
   return (
     <div className="w-full flex-1 flex flex-col bg-concrete-100 dark:bg-carbon-950">
       {/* Doop Top Operations Bar */}
-      <div className="min-h-[68px] w-full bg-white dark:bg-carbon-900 border-b border-concrete-200 dark:border-carbon-800 px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="font-display text-xl font-bold tracking-[-0.02em] text-carbon-950 dark:text-white">
-            Operations Overview
-          </h1>
-          <Badge
-            variant={apiBadgeConfig.variant}
-            size="sm"
-            dot
-            className="font-mono text-[10px] font-bold uppercase tracking-[0.06em]"
-          >
-            {apiBadgeConfig.label}
-          </Badge>
-        </div>
+      <div className="w-full bg-white dark:bg-carbon-900 border-b border-concrete-200 dark:border-carbon-800">
+        <div className="max-w-7xl mx-auto w-full min-h-[68px] px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-xl font-bold tracking-[-0.02em] text-carbon-950 dark:text-white">
+              Operations Overview
+            </h1>
+            <Badge
+              variant={apiBadgeConfig.variant}
+              size="sm"
+              dot
+              className="font-mono text-[10px] font-bold uppercase tracking-[0.06em]"
+            >
+              {apiBadgeConfig.label}
+            </Badge>
+          </div>
 
-        <div className="flex items-center gap-3">
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search leads, bookings…"
-            aria-label="Search leads, bookings"
-            className="w-full sm:w-[220px] rounded-[8px] border border-concrete-300 dark:border-carbon-800 bg-white dark:bg-carbon-950 px-3.5 py-2 text-xs text-carbon-950 dark:text-white placeholder:text-graphite-500 dark:placeholder:text-zinc-500 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-500"
-          />
-          <Link to="/services?create=true" className="shrink-0">
-            <Button variant="primary" size="sm">
-              + New service
-            </Button>
-          </Link>
+          <div className="flex items-center gap-3">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search leads, bookings…"
+              aria-label="Search leads, bookings"
+              className="w-full sm:w-[220px] rounded-[8px] border border-concrete-300 dark:border-carbon-800 bg-white dark:bg-carbon-950 px-3.5 py-2 text-xs text-carbon-950 dark:text-white placeholder:text-graphite-500 dark:placeholder:text-zinc-500 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-500"
+            />
+            <Link to="/services?create=true" className="shrink-0">
+              <Button variant="primary" size="sm">
+                + New service
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
 
       {/* Main Workspace */}
-      <div className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-7 flex flex-col gap-[22px]">
+      <div className="max-w-7xl mx-auto w-full flex-1 px-4 sm:px-6 lg:px-8 py-7 flex flex-col gap-[22px]">
         {/* KPI Row (4 cards matching Doop Admin Dashboard) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <Link

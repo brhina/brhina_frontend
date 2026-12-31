@@ -4,7 +4,6 @@ import {
   Edit3,
   Trash2,
 } from 'lucide-react';
-import { isFallbackId } from '@/core/cache/fallback.utils';
 import type { TestimonialEntity } from '../../domain/entities/testimonial.entity';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
@@ -30,7 +29,7 @@ export function TestimonialCard({
 }: TestimonialCardProps) {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
-  const allowModeration = canModerate && !isFallbackId(testimonial.id);
+  const allowModeration = canModerate;
   const isPending = testimonial.status === 'pending';
   const isRejected = testimonial.status === 'rejected';
 

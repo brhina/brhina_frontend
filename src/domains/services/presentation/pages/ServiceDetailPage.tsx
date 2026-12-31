@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router';
 import {
-  Clock,
   CheckCircle2,
   Package,
 } from 'lucide-react';
@@ -238,17 +237,9 @@ export function ServiceDetailPage() {
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-brand-400">
                 Next Steps
               </p>
-              <CardTitle className="font-display text-lg text-white">Timeline &amp; booking</CardTitle>
+              <CardTitle className="font-display text-lg text-white">Booking &amp; inquiry</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6 pt-5">
-              {/* Timeline */}
-              {service.estimatedTimeline && (
-                <div className="flex items-center gap-3 rounded-xl border border-carbon-800 bg-carbon-900 px-3.5 py-2.5 text-xs text-zinc-300">
-                  <Clock className="h-4 w-4 text-brand-400 shrink-0" />
-                  <span>Estimated time <strong className="text-white">{service.estimatedTimeline}</strong></span>
-                </div>
-              )}
-
               {/* CTAs */}
               <div className="space-y-2.5 pt-1">
                 {service.category === 'training' ? (
