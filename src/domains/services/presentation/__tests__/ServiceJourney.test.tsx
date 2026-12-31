@@ -160,4 +160,26 @@ describe('Choosing a service', () => {
     expect(servicesHtml).toContain('/visuals/platform-architecture.jpg');
     expect(servicesHtml).toContain('dark:hover:bg-carbon-800/80');
   });
+
+  it('omits timeline tags like 1 - 2 weeks on ServicesPage, ServiceDetailPage, and ServiceCard', () => {
+    const withTimeline: ServiceEntity = { ...item, estimatedTimeline: '1 - 2 weeks' };
+    const detailHtml = render('/services/software-review', withTimeline);
+    expect(detailHtml).not.toContain('1 - 2 weeks');
+    expect(detailHtml).not.toContain('Estimated time');
+
+    const cardHtml = renderToStaticMarkup(<MemoryRouter><ServiceCard service={withTimeline} /></MemoryRouter>);
+    expect(cardHtml).not.toContain('1 - 2 weeks');
+
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const servicesHtml = renderToStaticMarkup(
+      <QueryClientProvider client={client}>
+        <MemoryRouter initialEntries={['/services']}>
+          <ServicesPage />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(servicesHtml).not.toContain('1 - 2 weeks');
+    expect(servicesHtml).not.toContain('4 - 8 weeks');
+    expect(servicesHtml).not.toContain('2 - 3 weeks');
+  });
 });

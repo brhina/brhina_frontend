@@ -69,8 +69,8 @@ describe('Layouts', () => {
       const html = renderWithProviders(<AppLayout />);
 
       expect(html).toContain('aria-label="Administrative toolbar"');
-      expect(html).toContain('SUPER ADMIN');
-      expect(html).toContain('Admin User');
+      expect(html).not.toContain('SUPER ADMIN');
+      expect(html).not.toContain('STAFF EDITOR');
       expect(html).not.toContain('Mode Controls');
       expect(html).not.toContain('Edit Mode');
       expect(html).toContain('aria-label="Open user profile menu"');

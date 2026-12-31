@@ -21,10 +21,6 @@ import {
   findFallbackCaseStudyBySlug,
 } from '@/domains/case-studies/domain/case-studies.fallback';
 import {
-  FALLBACK_TESTIMONIALS,
-  filterFallbackTestimonials,
-} from '@/domains/testimonials/domain/testimonials.fallback';
-import {
   FALLBACK_CONSULTATIONS,
   filterFallbackConsultations,
   findFallbackConsultationById,
@@ -99,9 +95,6 @@ describe('Seeded frontend mock fallbacks', () => {
       findFallbackCaseStudyBySlug('cadence-multi-tenant-okr-project-management')?.client,
     ).toBe('Veyroo Product Suite');
     expect(filterFallbackCaseStudies({ industry: 'proptech' }).items).toHaveLength(1);
-
-    expect(FALLBACK_TESTIMONIALS).toHaveLength(4);
-    expect(filterFallbackTestimonials({ search: 'PaySwift' })).toHaveLength(1);
 
     expect(FALLBACK_CONSULTATIONS).toHaveLength(7);
     expect(filterFallbackConsultations({ type: 'consultation' }).items).toHaveLength(4);
@@ -214,8 +207,8 @@ describe('Seeded frontend mock fallbacks', () => {
       <TestimonialsPage />,
       '/testimonials',
     );
-    expect(testimonialsHtml).toContain('David Sterling');
-    expect(testimonialsHtml).toContain('Amanda Thorne');
+    expect(testimonialsHtml).not.toContain('David Sterling');
+    expect(testimonialsHtml).not.toContain('Amanda Thorne');
 
     const consultationsHtml = renderWithEmptyQueryClient(
       <ConsultationsPage />,

@@ -154,6 +154,24 @@ describe('HomePage', () => {
     expect(html).not.toContain('Inline Editing Mode Active');
   });
 
+  it('does not render static fallback testimonials when client stories are loading or empty', () => {
+    queryClient.removeQueries({ queryKey: ['testimonials'] });
+    const loadingHtml = renderHome();
+
+    expect(loadingHtml).toContain('What our clients say');
+    expect(loadingHtml).toContain('Loading client endorsements...');
+    expect(loadingHtml).not.toContain('David Sterling');
+    expect(loadingHtml).not.toContain('Amanda Thorne');
+
+    queryClient.setQueryData(['testimonials', 'featured'], []);
+    queryClient.setQueryData(['testimonials', 'public', {}], []);
+    const emptyHtml = renderHome();
+
+    expect(emptyHtml).toContain('What our clients say');
+    expect(emptyHtml).toContain('Client endorsements and partner reviews will appear here once published.');
+    expect(emptyHtml).not.toContain('David Sterling');
+  });
+
   it('renders delivery process framework section with steps for public visitors', () => {
     const html = renderHome();
 

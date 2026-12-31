@@ -56,7 +56,7 @@ describe('AdminBar', () => {
     expect(html).toBe('');
   });
 
-  it('renders for administrator with Doop workspace links and bottom Super Admin profile card', () => {
+  it('renders for administrator with workspace links and omits bottom profile card', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -78,9 +78,10 @@ describe('AdminBar', () => {
 
     expect(html).toContain('VEYROO');
     expect(html).toContain('TECH');
-    expect(html).toContain('Birhina Wubet');
-    expect(html).toContain('SUPER ADMIN');
-    expect(html).toContain('>BW<');
+    expect(html).not.toContain('Birhina Wubet');
+    expect(html).not.toContain('SUPER ADMIN');
+    expect(html).not.toContain('STAFF EDITOR');
+    expect(html).not.toContain('>BW<');
     expect(html).not.toContain('Mode Controls');
     expect(html).not.toContain('Edit Mode');
     expect(html).toContain('/dashboard');
@@ -95,7 +96,7 @@ describe('AdminBar', () => {
     expect(html).toContain('/audit');
   });
 
-  it('renders Staff Editor label for non-admin staff member with explicit permissions', () => {
+  it('renders sidebar for non-admin staff member with explicit permissions without bottom profile card', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -116,9 +117,9 @@ describe('AdminBar', () => {
     );
 
     expect(html).toContain('aria-label="Administrative toolbar"');
-    expect(html).toContain('Editor One');
-    expect(html).toContain('STAFF EDITOR');
-    expect(html).toContain('>EO<');
+    expect(html).not.toContain('Editor One');
+    expect(html).not.toContain('STAFF EDITOR');
+    expect(html).not.toContain('>EO<');
   });
 
   it('renders full-height left-side sidebar layout classes on lg viewports', () => {
@@ -238,7 +239,7 @@ describe('AdminBar', () => {
     expect(html).toContain('flex flex-col gap-1');
   });
 
-  it('styles active tab with Doop carbon elevated card and orange dot indicator', () => {
+  it('styles active tab with light and dark mode elevated card and orange dot indicator', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -258,13 +259,15 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    expect(html).toContain('bg-carbon-900');
-    expect(html).toContain('border-carbon-800');
+    expect(html).toContain('bg-concrete-100');
+    expect(html).toContain('border-concrete-200');
+    expect(html).toContain('dark:bg-carbon-900');
+    expect(html).toContain('dark:border-carbon-800');
     expect(html).toContain('bg-brand-600');
     expect(html).toContain('font-semibold');
   });
 
-  it('renders high-contrast carbon sidebar across full and minimized states', () => {
+  it('supports both light mode and dark mode across full and minimized states', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -284,9 +287,12 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    expect(fullHtml).toContain('bg-carbon-950');
-    expect(fullHtml).toContain('text-white');
-    expect(fullHtml).toContain('border-carbon-800');
+    expect(fullHtml).toContain('bg-white');
+    expect(fullHtml).toContain('text-carbon-950');
+    expect(fullHtml).toContain('border-concrete-200');
+    expect(fullHtml).toContain('dark:bg-carbon-950');
+    expect(fullHtml).toContain('dark:text-white');
+    expect(fullHtml).toContain('dark:border-carbon-800');
 
     useUIStore.setState({ adminBarMinimized: true });
     const minHtml = renderToStaticMarkup(
@@ -295,12 +301,15 @@ describe('AdminBar', () => {
       </MemoryRouter>
     );
 
-    expect(minHtml).toContain('bg-carbon-950');
-    expect(minHtml).toContain('text-zinc-100');
-    expect(minHtml).toContain('border-carbon-800');
+    expect(minHtml).toContain('bg-white/95');
+    expect(minHtml).toContain('text-carbon-950');
+    expect(minHtml).toContain('border-concrete-200');
+    expect(minHtml).toContain('dark:bg-carbon-950');
+    expect(minHtml).toContain('dark:text-zinc-100');
+    expect(minHtml).toContain('dark:border-carbon-800');
   });
 
-  it('keeps the top logo header and bottom profile fixed while only the nav list scrolls', () => {
+  it('keeps the top logo header fixed while the nav list scrolls and omits bottom profile footer', () => {
     useAuthStore.setState({
       isAuthenticated: true,
       user: {
@@ -327,9 +336,8 @@ describe('AdminBar', () => {
     expect(headerPart).toContain('VEYROO');
     expect(headerPart).not.toContain('overflow-y-auto');
     expect(scrollPart).toContain('Admin workspace navigation');
-    expect(footerPart).toContain('Jane Admin');
-    expect(footerPart).not.toContain('overflow-y-auto');
-    expect(footerPart).toContain('shrink-0 px-4 pt-3 pb-5');
+    expect(footerPart).not.toContain('Jane Admin');
+    expect(footerPart).toBe('</aside>');
   });
 
   it('shows the Health link only to admins and hides it from non-admin staff', () => {

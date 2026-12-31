@@ -100,5 +100,6 @@ describe('DashboardPage', () => {
     expect(html).toContain('/newsletter');
     expect(html).toContain('/services?create=true');
     expect(html).toContain('/health');
+    expect(html).toContain('max-w-7xl mx-auto');
   });
 });
